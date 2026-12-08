@@ -3,7 +3,7 @@
 
 import { NavLink, useLocation } from 'react-router-dom'
 import { useEffect, useState } from 'react'
-import { LayoutDashboard, LogOut, Sprout, Table2, BarChart3, KeyRound, Calculator, Building2, BookOpen, Scissors, Activity, CalendarDays, FlaskConical, CircuitBoard } from 'lucide-react'
+import { LayoutDashboard, LogOut, Sprout, Table2, BarChart3, KeyRound, Calculator, Building2, BookOpen, CalendarDays, FlaskConical, CircuitBoard } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { toast } from 'sonner'
 import { useAuth } from '../../hooks/useAuth'
@@ -51,6 +51,10 @@ export default function Sidebar({ colapsado: colapsadoProp }: { colapsado?: bool
   // Cada seccion declara que permiso necesita. Sin permiso no se muestra: entrar
   // a una pantalla que devuelve vacio parece un error del sistema, no una
   // restriccion. Solo Manual va sin permiso: lo lee cualquiera que entre.
+  const entradaCultivo = tienePermiso('ver_cultivo') ? '/sala'
+    : tienePermiso('ver_cosecha') ? '/cosecha'
+    : tienePermiso('ver_ambiente') ? '/ambiente' : null
+
   const todos: Item[] = [
     { nombre: 'Panel', ruta: '/', icono: LayoutDashboard, permiso: 'ver_panel' },
     // AGRONOMICO: eran tres items para un solo responsable. Cultivo, Cosecha y
@@ -61,10 +65,13 @@ export default function Sidebar({ colapsado: colapsadoProp }: { colapsado?: bool
     // desde el 02/09, y el menu tiene que llevar a lo mismo que abre la barra.
     // GrowFlow conserva sus items de siempre: Cultivo, Cosecha y Ambiente abren
     // la misma pantalla (PaginaAgronomico) en su seccion.
-    { nombre: 'Cultivo', ruta: '/sala', icono: Sprout, permiso: 'ver_cultivo',
-      alias: ['/plantas', '/geneticas', '/linea-tiempo', '/cultivo', '/agronomico', '/plan'] },
-    { nombre: 'Cosecha', ruta: '/cosecha', icono: Scissors, permiso: 'ver_cosecha' },
-    { nombre: 'Ambiente', ruta: '/ambiente', icono: Activity, permiso: 'ver_ambiente' },
+    // COSECHA Y AMBIENTE YA NO SON ÍTEMS DEL MENÚ (08/12/2026): son secciones
+    // de Cultivo —la grilla de arriba de esa pantalla— y estaban dos veces.
+    // «Cultivo» lleva a la primera sección que el rol puede ver: el mostrador
+    // ve Ambiente pero no Sala, y sin esto se quedaba sin cómo llegar.
+    { nombre: 'Cultivo', ruta: entradaCultivo ?? '/sala', icono: Sprout,
+      permiso: entradaCultivo ? undefined : 'ver_cultivo',
+      alias: ['/sala', '/plantas', '/geneticas', '/linea-tiempo', '/cultivo', '/agronomico', '/plan', '/cosecha', '/ambiente'] },
     { nombre: 'Calendario', ruta: '/calendario', icono: CalendarDays, permiso: 'ver_cultivo' },
     { nombre: 'Calculadora Fertilizantes', ruta: '/nutrientes', icono: FlaskConical, permiso: 'ver_cultivo' },
     { nombre: 'Instalación', ruta: '/hardware-diy', icono: CircuitBoard, permiso: 'ver_plata',
@@ -112,19 +119,26 @@ export default function Sidebar({ colapsado: colapsadoProp }: { colapsado?: bool
            para que el renglón no salte un píxel al activarse. */
         className={`group relative flex items-center ${
           colapsado ? 'flex-col justify-center py-2.5 px-1'
-            : `gap-3 py-2 min-h-[44px] sm:min-h-[36px] ${item.sub ? 'pl-8 pr-3 text-[12.5px]' : 'px-3 text-[13px]'}`
-        } rounded-lg border border-transparent transition-colors duration-150 ${
+            : `gap-3 py-1 min-h-[44px] ${item.sub ? 'pl-7 pr-2.5 text-[13px]' : 'px-2.5 text-[14px]'}`
+        } rounded-xl border border-transparent font-medium transition-colors duration-150 ${
           isActive
-            ? `bg-[#a3e635]/[0.08] text-[#ececf1] font-medium ${colapsado ? '' : "before:content-[''] before:absolute before:-left-2.5 before:top-1/2 before:-translate-y-1/2 before:h-5 before:w-[3px] before:rounded-r-full before:bg-[#a3e635]"}`
+            ? `bg-[#a3e635]/[0.08] text-[#ececf1] font-semibold ${colapsado ? '' : "before:content-[''] before:absolute before:-left-2.5 before:top-1/2 before:-translate-y-1/2 before:h-5 before:w-[3px] before:rounded-r-full before:bg-[#a3e635]"}`
             : 'text-[#a6a6b5] hover:bg-[#15151d] hover:text-[#ececf1]'
         }`}
       >
-        <item.icono aria-hidden strokeWidth={1.8}
-          className={`w-[18px] h-[18px] flex-shrink-0 ${isActive ? 'text-[#a3e635]' : 'text-[#8a8a9c] group-hover:text-[#ececf1]'}`} />
+        {/* EL ÍCONO EN SU FICHA, como en las secciones de Cultivo y en la
+            botonera: el menú y la pantalla hablan el mismo idioma. Los
+            submenús llevan la ficha más chica, que es lo que dice «cuelga». */}
+        <span aria-hidden className={`ficha-3d flex items-center justify-center flex-shrink-0 rounded-lg border transition-colors ${
+          item.sub ? 'w-7 h-7' : 'w-8 h-8'} ${
+          isActive ? 'border-[#2c3a1a] bg-[#a3e635]/[0.12]' : 'border-white/[0.07] bg-[#15151d] group-hover:border-white/[0.14]'}`}>
+          <item.icono strokeWidth={1.8}
+            className={`${item.sub ? 'w-[15px] h-[15px]' : 'w-[17px] h-[17px]'} ${isActive ? 'text-[#a3e635]' : 'text-[#a6a6b5] group-hover:text-[#ececf1]'}`} />
+        </span>
         {colapsado ? (
           <span className="text-[10px] mt-1 leading-tight text-center truncate max-w-full">{item.nombre}</span>
         ) : (
-          <span className="flex-1 truncate font-sans">{item.nombre}</span>
+          <span className="flex-1 truncate font-sans tracking-[-0.005em]">{item.nombre}</span>
         )}
       </NavLink>
     )
@@ -151,7 +165,7 @@ export default function Sidebar({ colapsado: colapsadoProp }: { colapsado?: bool
       </div>
 
       {/* Nav */}
-      <nav className="ct-sidebar-nav flex-1 px-2.5 py-2 space-y-0.5 overflow-y-auto overflow-x-hidden">
+      <nav className="ct-sidebar-nav flex-1 px-2.5 py-2 space-y-1 overflow-y-auto overflow-x-hidden">
         {items.map(renderItem)}
       </nav>
 
