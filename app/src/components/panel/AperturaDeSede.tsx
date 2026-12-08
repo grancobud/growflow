@@ -20,6 +20,7 @@
 import { Link } from 'react-router-dom'
 import { Thermometer, Wallet, Package, ClipboardList, Check, ChevronRight } from 'lucide-react'
 import type { ResumenCaja } from '../../lib/ong'
+import { presionFila, tarjetaLimpia, tituloSeccion } from '../../lib/ui'
 
 /** Un lote con lo que le queda, ya calculado por el padre. */
 export interface LoteEnStock {
@@ -76,22 +77,36 @@ function Paso({ n, estado, icono: Ic, titulo, valor, a, onIr }: {
     hecho: 'border-[#404d20] bg-[#a3e635]/[0.12] text-[#bef264]',
     sin_saber: 'border-[#2a2a3a] bg-[#15151d] text-[#a6a6b5]',
   }[estado]
+  // EN EL CELULAR ES UNA LISTA; EN LA PC, UNA COLUMNA POR PASO.
+  //
+  // A 1366 px la fila de lista medía 1.066 px de ancho con el texto en los
+  // primeros 300 y la flecha sola en la otra punta: el ojo tenía que cruzar la
+  // pantalla para unir un paso con su «ir». En columnas, cada paso es un bloque
+  // que se lee de arriba abajo —número, título, dato— y los pasos quedan uno al
+  // lado del otro, que es como se recorre una rutina en orden.
   const dentro = (
     <>
-      <span aria-hidden
-        className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 text-[12px] font-display font-bold border ${marca}`}>
-        {estado === 'hecho' ? <Check className="w-3.5 h-3.5" strokeWidth={2.4} /> : n}
+      <span className="flex items-center gap-3 lg:w-full">
+        <span aria-hidden
+          className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 text-[12px] font-display font-bold border tabular-nums ${marca}`}>
+          {estado === 'hecho' ? <Check className="w-3.5 h-3.5" strokeWidth={2.4} /> : n}
+        </span>
+        <span aria-hidden className="ficha-3d w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 border border-[#2a2a3a] bg-[#15151d]">
+          <Ic className={`giro-3d w-4 h-4 ${pendiente ? 'text-[#facc15]' : 'text-[#a3e635]'}`} strokeWidth={1.8} />
+        </span>
+        <ChevronRight aria-hidden className="hidden lg:block ml-auto w-4 h-4 text-[#6e6e80] flex-shrink-0 transition-transform group-hover:translate-x-0.5" />
       </span>
-      <Ic aria-hidden className={`w-4 h-4 flex-shrink-0 ${pendiente ? 'text-[#facc15]' : 'text-[#8a8a9c]'}`} strokeWidth={1.8} />
-      <span className="min-w-0 flex-1">
-        <span className="block text-[12px] font-medium text-[#ececf1]">{titulo}</span>
-        <span className="block text-[11px] text-[#a6a6b5] mt-0.5 [text-wrap:pretty]">{valor}</span>
+      <span className="min-w-0 flex-1 lg:flex-none lg:w-full">
+        <span className="block font-display font-semibold text-[13px] text-[#ececf1] leading-snug [text-wrap:balance]">{titulo}</span>
+        <span className="block text-[12px] text-[#a6a6b5] mt-1 leading-relaxed [text-wrap:pretty]">{valor}</span>
       </span>
-      <ChevronRight aria-hidden className="w-4 h-4 text-[#6e6e80] flex-shrink-0" />
+      <ChevronRight aria-hidden className="lg:hidden w-4 h-4 text-[#6e6e80] flex-shrink-0" />
     </>
   )
-  const cls = 'w-full flex items-center gap-3 px-3 sm:px-4 py-3 min-h-[44px] text-left '
-    + 'border-t border-[#1f1f2b] first:border-t-0 hover:bg-[#15151d] transition-colors'
+  const cls = `group w-full flex items-center gap-3 px-4 py-3.5 min-h-[44px] text-left ${presionFila} `
+    + 'lg:flex-col lg:items-start lg:gap-3 lg:px-5 lg:py-5 '
+    + 'border-t border-[#1f1f2b] first:border-t-0 lg:border-t-0 lg:border-l lg:first:border-l-0 '
+    + 'hover:bg-[#15151d] focus-visible:outline-none focus-visible:bg-[#15151d]'
 
   return a
     ? <Link to={a} className={cls}>{dentro}</Link>
@@ -120,16 +135,40 @@ export function AperturaDeSede({ ambiente, caja, stock, arqueoDeHoy, onArquear, 
   const hayAlgo = (ambiente && ambiente.falta !== null) || caja || stock
   if (!hayAlgo) return null
 
+  // EL PROGRESO SE CUENTA SOBRE LO QUE EL SISTEMA SABE, igual que el tilde.
+  // Un segmento por paso visible: lima si está hecho, ámbar si falta y el
+  // sistema lo sabe, gris si no hay forma de saberlo. «1 de 4» con dos grises
+  // sería mentir para abajo; por eso el número cuenta sólo los hechos y la barra
+  // muestra el resto con su color.
+  const estados: EstadoPaso[] = [
+    ...(ambiente && ambiente.falta !== null ? [ambiente.falta ? 'pendiente' as const : 'hecho' as const] : []),
+    ...(caja ? [arqueoDeHoy?.caja ? 'hecho' as const : 'sin_saber' as const] : []),
+    ...(stock ? [arqueoDeHoy?.stock ? 'hecho' as const : 'sin_saber' as const] : []),
+    'sin_saber' as const,
+  ]
+  const hechos = estados.filter(e => e === 'hecho').length
+  const colorSegmento = { hecho: 'bg-[#a3e635]', pendiente: 'bg-[#facc15]/70', sin_saber: 'bg-[#2a2a3a]' }
+
   let n = 0
   return (
     <section aria-labelledby="apertura-titulo"
-      className="rounded-xl bg-[#101016] border border-[#1f1f2b] overflow-hidden">
-      <div className="px-3 sm:px-4 pt-3 pb-2">
-        <h2 id="apertura-titulo" className="text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium">
-          Al abrir la sede
-        </h2>
-      </div>
+      className={`${tarjetaLimpia} overflow-hidden`}>
+      <header className="flex items-center justify-between gap-4 px-4 lg:px-5 py-3.5 border-b border-[#1f1f2b]">
+        <h2 id="apertura-titulo" className={`${tituloSeccion} min-w-0`}>Al abrir la sede</h2>
+        <div className="flex flex-col items-end gap-1.5 flex-shrink-0">
+          <span className="text-[11px] text-[#a6a6b5] tabular-nums">
+            <span className="text-[#ececf1] font-medium">{hechos}</span> de {estados.length} hechos
+          </span>
+          <span aria-hidden className="flex gap-1">
+            {estados.map((e, i) => (
+              <span key={i} className={`h-1 w-6 sm:w-8 rounded-full ${colorSegmento[e]}`} />
+            ))}
+          </span>
+        </div>
+      </header>
 
+      <div className="flex flex-col lg:grid lg:grid-cols-[repeat(var(--pasos),minmax(0,1fr))]"
+        style={{ '--pasos': estados.length } as React.CSSProperties}>
       {ambiente && ambiente.falta !== null && (
         <Paso n={++n} estado={ambiente.falta ? 'pendiente' : 'hecho'} icono={Thermometer} a="/ambiente"
           titulo={ambiente.falta ? ambiente.tituloFalta : 'Valores de la sala'}
@@ -191,6 +230,7 @@ export function AperturaDeSede({ ambiente, caja, stock, arqueoDeHoy, onArquear, 
       <Paso n={++n} estado="sin_saber" icono={ClipboardList} onIr={onNovedades}
         titulo="Asentar las novedades"
         valor="Lo que pasó desde la última vez: entregas, gastos, visitas." />
+      </div>
     </section>
   )
 }

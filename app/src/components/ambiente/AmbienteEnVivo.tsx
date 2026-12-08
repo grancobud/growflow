@@ -349,11 +349,11 @@ export default function AmbienteEnVivo() {
                 <div className="flex gap-1">
                   {(['vegetativo', 'floracion'] as Etapa[]).map(e => (
                     <button key={e} onClick={() => setEtapaManual(e)}
-                      className={`px-2 py-1 rounded-md text-[10.5px] font-medium border transition-colors ${etapa === e ? 'border-[#463a66] bg-[#a78bfa]/12 text-[#c4b5fd]' : 'border-[#2a2a3a] bg-[#15151d] text-[#8a8a9c] hover:text-[#a6a6b5]'}`}>
+                      className={`px-2.5 py-1 min-h-[44px] sm:min-h-0 rounded-md text-[10.5px] font-medium border transition-colors ${etapa === e ? 'border-[#463a66] bg-[#a78bfa]/12 text-[#c4b5fd]' : 'border-[#2a2a3a] bg-[#15151d] text-[#8a8a9c] hover:text-[#a6a6b5]'}`}>
                       {ETAPA_LABEL[e]}
                     </button>
                   ))}
-                  {etapaManual && <button onClick={() => setEtapaManual(null)} title="Volver a automático" className="px-2 py-1 rounded-md text-[10.5px] border border-[#2a2a3a] bg-[#15151d] text-[#8a8a9c] hover:text-[#a6a6b5]">Auto</button>}
+                  {etapaManual && <button onClick={() => setEtapaManual(null)} title="Volver a automático" className="px-2.5 py-1 min-h-[44px] sm:min-h-0 rounded-md text-[10.5px] border border-[#2a2a3a] bg-[#15151d] text-[#8a8a9c] hover:text-[#a6a6b5]">Auto</button>}
                 </div>
               </div>
               <ul className="divide-y divide-[#1f1f2b]/60">

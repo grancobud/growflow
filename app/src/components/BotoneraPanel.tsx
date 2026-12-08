@@ -33,6 +33,7 @@ import {
 import { FilaAccion } from './ong/FilaAccion'
 import { EASE } from '../lib/motion'
 import { Desplegable } from './ui/Desplegable'
+import { tarjetaLimpia, tituloSeccion, rotuloSeccion } from '../lib/ui'
 
 
 /** Cuántas acciones disponibles se muestran. Más que esto deja de ser botonera. */
@@ -81,11 +82,11 @@ export function BotoneraPanel({ acciones }: { acciones: Accion[] }) {
   return (
     <motion.section initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.2, ease: EASE }}
-      className="rounded-xl bg-[#101016] border border-[#1f1f2b] overflow-hidden">
+      className={`${tarjetaLimpia} overflow-hidden`}>
 
-      <div className="px-3 sm:px-4 py-3 border-b border-[#1f1f2b]">
-        <h2 className="font-display font-semibold text-[13px] text-[#ececf1]">¿Qué querés hacer?</h2>
-        <p className="text-[11px] text-[#8a8a9c] mt-0.5">
+      <div className="px-4 lg:px-5 py-3.5 border-b border-[#1f1f2b]">
+        <h2 className={tituloSeccion}>¿Qué querés hacer?</h2>
+        <p className="text-[12px] text-[#8a8a9c] mt-0.5">
           Lo de todos los días. Cada sección tiene el resto de lo suyo.
         </p>
       </div>
@@ -97,7 +98,7 @@ export function BotoneraPanel({ acciones }: { acciones: Accion[] }) {
           otra. Ahora las dos dibujan `FilaAccion`, así que cambiar una cambia
           las dos. */}
       {listas.length > 0 && (
-        <div className="p-3 sm:p-4 flex flex-col gap-1.5 sm:gap-3">
+        <div className="p-4 lg:p-5 flex flex-col gap-2 sm:gap-4">
           {ORDEN_RITMO.map(ritmo => {
             const delGrupo = listas.filter(a => a.ritmo === ritmo)
             if (delGrupo.length === 0) return null
@@ -106,12 +107,12 @@ export function BotoneraPanel({ acciones }: { acciones: Accion[] }) {
                 {/* El título del grupo sólo donde sobra lugar: en el teléfono
                     los tres devolvían el bloque de 375 px a 465. */}
                 <div className="hidden sm:flex items-center gap-2 mb-1.5">
-                  <span className="text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium whitespace-nowrap">
+                  <span className={`${rotuloSeccion} whitespace-nowrap`}>
                     {TITULO_RITMO[ritmo]}
                   </span>
                   <span aria-hidden className="flex-1 h-px bg-[#1f1f2b]" />
                 </div>
-                <div className="grid gap-1.5 sm:grid-cols-2 auto-rows-fr">
+                <div className="giro-escalonado grid gap-2 sm:gap-2.5 sm:grid-cols-2 auto-rows-fr">
                   {delGrupo.map(a => <FilaAccion key={a.id} a={a} />)}
                 </div>
               </div>
@@ -120,7 +121,7 @@ export function BotoneraPanel({ acciones }: { acciones: Accion[] }) {
           {/* Una frecuente sin ritmo no se pierde: cae acá. El test lo impide de
               entrada, pero esconderla sería peor que mostrarla suelta. */}
           {listas.some(a => !a.ritmo) && (
-            <div className="grid gap-1.5 sm:grid-cols-2 auto-rows-fr">
+            <div className="giro-escalonado grid gap-2 sm:gap-2.5 sm:grid-cols-2 auto-rows-fr">
               {listas.filter(a => !a.ritmo).map(a => <FilaAccion key={a.id} a={a} />)}
             </div>
           )}
@@ -134,10 +135,10 @@ export function BotoneraPanel({ acciones }: { acciones: Accion[] }) {
           las distingue ya es suficiente —el candado, el gris, y el «Falta:»— y
           eso lo pone `FilaAccion` sola. */}
       {trabadas.length > 0 && (
-        <div className="px-3 sm:px-4 pb-3 sm:pb-4">
+        <div className="px-4 lg:px-5 pb-4 lg:pb-5">
           <div className="flex items-center gap-2 mb-1.5">
             <Lock aria-hidden className="w-3 h-3 text-[#8a8a9c] flex-shrink-0" strokeWidth={2} />
-            <span className="text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium whitespace-nowrap">
+            <span className={`${rotuloSeccion} whitespace-nowrap`}>
               Todavía no se puede
             </span>
             <span aria-hidden className="flex-1 h-px bg-[#1f1f2b]" />
@@ -145,7 +146,7 @@ export function BotoneraPanel({ acciones }: { acciones: Accion[] }) {
           {/* Cada fila lleva a DONDE SE RESUELVE, no a la acción trabada:
               mandar a la pantalla que no funciona sería repetir el problema.
               Eso ya lo decide `FilaAccion`. */}
-          <div className="grid gap-1.5 sm:grid-cols-2 auto-rows-fr">
+          <div className="giro-escalonado grid gap-2 sm:gap-2.5 sm:grid-cols-2 auto-rows-fr">
             {trabadas.map(a => <FilaAccion key={a.id} a={a} />)}
           </div>
         </div>
@@ -158,24 +159,24 @@ export function BotoneraPanel({ acciones }: { acciones: Accion[] }) {
         <>
           <button onClick={() => setVerTodo(v => !v)}
             aria-expanded={verTodo}
-            className="w-full flex items-center justify-center gap-1.5 py-2.5 min-h-[44px] border-t border-[#1f1f2b] text-[12px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#15151d] transition-colors">
+            className="mx-4 lg:mx-5 mb-4 lg:mb-5 w-[calc(100%-2rem)] lg:w-[calc(100%-2.5rem)] flex items-center justify-center gap-1.5 py-2.5 min-h-[44px] rounded-full border border-white/[0.08] bg-white/[0.02] text-[12px] font-medium text-[#a6a6b5] hover:text-[#ececf1] hover:border-[#a3e635]/35 hover:bg-[#a3e635]/[0.05] transition-colors">
             {verTodo ? 'Ver sólo lo de todos los días' : `Ver todo lo que se puede hacer (${resto.length} más)`}
             <ChevronDown aria-hidden className={`w-3.5 h-3.5 transition-transform ${verTodo ? 'rotate-180' : ''}`} />
           </button>
 
-          <Desplegable abierto={verTodo} className="p-3 sm:p-4 pt-0 flex flex-col gap-3">
+          <Desplegable abierto={verTodo} className="p-4 lg:p-5 pt-0 lg:pt-0 flex flex-col gap-4">
               {GRUPOS_ACCION_ORDEN.map(g => {
                 const delGrupo = resto.filter(a => a.grupo === g.id)
                 if (delGrupo.length === 0) return null
                 return (
                   <div key={g.id}>
                     <div className="flex items-center gap-2 mb-1.5">
-                      <span className="text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium whitespace-nowrap">
+                      <span className={`${rotuloSeccion} whitespace-nowrap`}>
                         {g.label}
                       </span>
                       <span aria-hidden className="flex-1 h-px bg-[#1f1f2b]" />
                     </div>
-                    <div className="grid gap-1.5 sm:grid-cols-2 auto-rows-fr">
+                    <div className="giro-escalonado grid gap-2 sm:gap-2.5 sm:grid-cols-2 auto-rows-fr">
                       {delGrupo.map(a => <FilaChica key={a.id} a={a} />)}
                     </div>
                   </div>
@@ -203,13 +204,13 @@ function FilaChica({ a }: { a: Accion }) {
   return (
     <Link to={bloqueada ? (a.rutaMotivo ?? a.ruta) : a.ruta}
       aria-label={a.motivo ? `${a.label}. ${bloqueada ? 'No se puede todavía' : 'Ojo'}: ${a.motivo}.` : a.label}
-      className={`flex items-center gap-2 px-2.5 py-2 min-h-[44px] rounded-lg border transition-colors ${
+      className={`group flex items-center gap-2.5 px-3 py-2.5 min-h-[44px] rounded-xl border transition-[border-color,box-shadow,transform] duration-200 ${
         bloqueada
-          ? 'border-[#1f1f2b] bg-[#0d0d12] hover:border-[#2a2a3a]'
-          : 'border-[#1f1f2b] bg-[#15151d] hover:border-[#404d20] hover:bg-[#1c1c27]'}`}>
+          ? 'border-white/[0.04] bg-[#0e0e14] hover:border-white/[0.09]'
+          : 'border-white/[0.07] bg-[linear-gradient(180deg,#191922_0%,#13131a_100%)] hover:border-[#a3e635]/35 hover:-translate-y-px hover:shadow-[0_8px_24px_-10px_rgba(163,230,53,0.35)]'}`}>
       {bloqueada
         ? <Lock aria-hidden className="w-3.5 h-3.5 text-[#6e6e80] flex-shrink-0" strokeWidth={2} />
-        : <Icono nombre={a.icono} className="w-3.5 h-3.5 text-[#a3e635] flex-shrink-0" />}
+        : <Icono nombre={a.icono} className="giro-3d w-4 h-4 text-[#a3e635] flex-shrink-0" />}
       <span className="min-w-0 flex-1 text-[11px] leading-snug"
         style={{ color: bloqueada ? '#8f8f9f' : '#d4d4dd' }}>
         {a.label}

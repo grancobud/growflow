@@ -60,15 +60,15 @@ export function FilaAccion({ a, detalle = false, sale }: {
           primera línea de texto quedan centrados entre sí en la fila de un
           renglón Y en la de dos. Sin eso, alinear arriba dejaba el icono
           pegado al borde superior. */}
-      <span aria-hidden className={`flex-shrink-0 w-[26px] h-[26px] rounded-md flex items-center justify-center border ${
+      <span aria-hidden className={`ficha-3d flex-shrink-0 w-[30px] h-[30px] rounded-lg flex items-center justify-center border ${
         bloqueada ? 'bg-[#15151d] border-[#1f1f2b]' : 'bg-[#a3e635]/[0.08] border-[#2c3a1a]'}`}>
         {bloqueada
-          ? <Lock className="w-[15px] h-[15px] text-[#6e6e80]" />
-          : createElement(iconoDeAccion(a.icono), { className: 'w-[15px] h-[15px] text-[#a3e635]', strokeWidth: 1.8 })}
+          ? <Lock className="giro-3d w-4 h-4 text-[#6e6e80]" />
+          : createElement(iconoDeAccion(a.icono), { className: 'giro-3d w-4 h-4 text-[#a3e635]', strokeWidth: 1.8 })}
       </span>
 
       <span className="min-w-0 flex-1">
-        <span className="flex items-center min-h-[26px] font-display font-semibold text-[12px] leading-tight [text-wrap:pretty]"
+        <span className="flex items-center min-h-[30px] font-display font-semibold text-[12.5px] sm:text-[13px] leading-tight [text-wrap:pretty]"
           style={{ color: bloqueada ? '#8f8f9f' : '#ececf1' }}>
           {a.label}
         </span>
@@ -83,7 +83,7 @@ export function FilaAccion({ a, detalle = false, sale }: {
             tarjetas, es la diferencia entre ver la portada entera o tener que
             scrollear. */}
         {detalle && a.detalle && (
-          <span className="block text-[10px] text-[#8a8a9c] leading-snug mt-0.5 [text-wrap:pretty]">{a.detalle}</span>
+          <span className="block text-[11px] text-[#8a8a9c] leading-snug mt-0.5 [text-wrap:pretty]">{a.detalle}</span>
         )}
         {a.motivo && (
           <span className="block text-[10px] leading-snug mt-0.5 [text-wrap:pretty]"
@@ -93,17 +93,17 @@ export function FilaAccion({ a, detalle = false, sale }: {
         )}
       </span>
 
-      {/* `mt-[5px]` centra estos iconos contra la PRIMERA linea del titulo, que
+      {/* `mt-[7px]` centra estos iconos contra la PRIMERA linea del titulo, que
           es a lo que se refieren. Sin eso quedaban arriba de todo, y en una fila
           de dos renglones la flecha apuntaba a un renglon mas alto que el texto
           que la explica. */}
       {a.estado === 'aviso' && !a.motivo && (
-        <AlertTriangle aria-hidden className="w-3.5 h-3.5 text-[#f59e0b] flex-shrink-0 mt-[5px]" />
+        <AlertTriangle aria-hidden className="w-3.5 h-3.5 text-[#f59e0b] flex-shrink-0 mt-[7px]" />
       )}
       {/* Avisa ANTES de tocar que la acción te saca de la O.N.G. Enterarse
           después, ya en otra pantalla, se siente como haberse perdido. */}
       {(sale ?? saleDeLaOng(a)) && (
-        <ArrowUpRight aria-hidden className="w-3.5 h-3.5 text-[#6e6e80] flex-shrink-0 mt-[5px]" />
+        <ArrowUpRight aria-hidden className="w-3.5 h-3.5 text-[#6e6e80] flex-shrink-0 mt-[7px]" />
       )}
     </FilaTocable>
   )
