@@ -11,11 +11,11 @@ import interactionPlugin from '@fullcalendar/interaction'
 import esLocale from '@fullcalendar/core/locales/es'
 import type { EventInput, DatesSetArg, EventClickArg, EventContentArg } from '@fullcalendar/core'
 import type { DateClickArg } from '@fullcalendar/interaction'
-import { CalendarDays, Plus, X, Loader2, Trash2, Pencil } from 'lucide-react'
+import { Plus, X, Loader2, Trash2, Pencil, ChevronLeft, ChevronRight, SlidersHorizontal, ChevronDown } from 'lucide-react'
 import {
   calendarioService, COLOR_CAL, TIPOS_CAL, REPETICIONES, LABEL_CAL, ICONO_CAL,
   type EventoCal, type TipoCal, type Recordatorio, type Repeticion, iconoCal } from '../lib/calendario'
-import { btnPrimario, btnSutil } from '../lib/ui'
+import { btnPrimario, btnSutil, tarjetaLimpia } from '../lib/ui'
 import { hoyLocal } from '../lib/fechaLocal'
 import { useAnchoDesde, SM } from '../lib/useAnchoDesde'
 
@@ -43,7 +43,7 @@ function renderEvento(arg: EventContentArg) {
   return (
     <div className="flex items-center gap-1 w-full min-w-0 px-1 py-[2px] leading-none">
       {Ic && <Ic className="w-3 h-3 shrink-0" strokeWidth={2} />}
-      <span className="truncate text-[10.5px]">{arg.event.title}</span>
+      <span className="truncate text-[11px]">{arg.event.title}</span>
     </div>
   )
 }
@@ -63,46 +63,46 @@ function renderEventoIcono(arg: EventContentArg) {
   )
 }
 
+// EL CALENDARIO, REDISEÑADO EL 08/12/2026 («está horrible», Gastón).
+//
+// - La navegación del mes deja de ser la barra de FullCalendar (tres botones de
+//   28 px a la izquierda y el mes al centro, sin relación entre sí): es una
+//   cabecera propia, mes grande a la izquierda y ◀ Hoy ▶ juntos a la derecha.
+// - HOY SE MARCA CON EL LIMA DE LA MARCA, en un círculo alrededor del número,
+//   no con el violeta que no aparece en ningún otro lado de la app.
+// - La grilla vive en una tarjeta con el ancho máximo del Panel (1120 px):
+//   estirada a 1366 px, cada día medía 150 px de ancho por 66 de alto.
+// - El número del día va arriba a la izquierda, como se lee una agenda.
+// - Los eventos son pastillas con una franja del color de su tipo.
 const CAL_CSS = `
-/* Telefono: los eventos de un dia van en fila (iconos), no apilados. */
 .gf-cal-angosto .fc-daygrid-day-events { display:flex; flex-wrap:wrap; gap:2px; padding:0 3px 3px; min-height:0 !important; }
 .gf-cal-angosto .fc-daygrid-event-harness { margin-top:0 !important; }
 .gf-cal-angosto .fc-daygrid-event { margin:0 !important; padding:0 !important; border-radius:5px; }
 .gf-cal-angosto .fc-daygrid-day-bottom { flex-basis:100%; font-size:10px; }
-.gf-cal { --fc-border-color:#191921; --fc-page-bg-color:#0a0a0f; --fc-neutral-bg-color:#0e0e14; --fc-today-bg-color:rgba(167,139,250,0.07); overflow-x:hidden; }
-/* Forzar 7 columnas que ocupen 100% exacto (mata la columna fantasma / desborde a la derecha) */
-.gf-cal .fc-scrollgrid { table-layout:fixed !important; }
+.gf-cal { --fc-border-color:rgba(255,255,255,0.06); --fc-page-bg-color:#101016; --fc-neutral-bg-color:#0c0c11; --fc-today-bg-color:transparent; overflow-x:hidden; }
+.gf-cal .fc-scrollgrid { table-layout:fixed !important; border:none !important; }
 .gf-cal .fc-scrollgrid, .gf-cal .fc-scrollgrid > table, .gf-cal .fc-col-header, .gf-cal .fc-daygrid-body, .gf-cal .fc-scrollgrid-sync-table { width:100% !important; }
+.gf-cal .fc-scrollgrid-section > td, .gf-cal .fc-scrollgrid-section > th { border:none !important; }
 .gf-cal .fc-daygrid-day-frame { overflow:hidden; }
 .gf-cal .fc { color:#cfcfda; font-family:inherit; }
-.gf-cal .fc .fc-toolbar.fc-header-toolbar { margin-bottom:12px; }
-.gf-cal .fc .fc-toolbar-title { font-size:15px; font-weight:500; color:#ececf1; letter-spacing:0.2px; }
-/* Solo la primera letra: capitalize entero daba «Septiembre De 2026». */
-.gf-cal .fc .fc-toolbar-title::first-letter { text-transform:uppercase; }
-.gf-cal .fc .fc-col-header-cell-cushion { color:#8a8a9c; font-size:10.5px; font-weight:500; text-transform:uppercase; letter-spacing:0.7px; text-decoration:none; padding:6px 4px; }
-.gf-cal .fc .fc-daygrid-day-number { color:#c4c4d0; font-size:11.5px; text-decoration:none; padding:5px 7px; }
-.gf-cal .fc .fc-day-today .fc-daygrid-day-number { color:#c9b8e8; font-weight:600; }
-/* Dias de otros meses: atenuados y diferenciados para que no se mezclen con el mes actual */
-.gf-cal .fc .fc-day-other { background:#08080c; }
+.gf-cal .fc .fc-col-header-cell { background:#0c0c11; border-bottom:1px solid rgba(255,255,255,0.06) !important; }
+.gf-cal .fc .fc-col-header-cell-cushion { color:#8a8a9c; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.12em; text-decoration:none; padding:10px 4px; }
+.gf-cal .fc .fc-daygrid-day-top { flex-direction:row; padding:6px 6px 2px; }
+.gf-cal .fc .fc-daygrid-day-number { color:#c4c4d0; font-size:12.5px; font-weight:500; text-decoration:none; padding:0; width:26px; height:26px; display:flex; align-items:center; justify-content:center; border-radius:999px; font-variant-numeric:tabular-nums; }
+.gf-cal .fc .fc-day-today .fc-daygrid-day-number { background:#a3e635; color:#0a0a0f; font-weight:700; box-shadow:0 0 0 3px rgba(163,230,53,0.18); }
+.gf-cal .fc .fc-day-today { background:rgba(163,230,53,0.035) !important; }
+.gf-cal .fc .fc-day-other { background:#0c0c11; }
 .gf-cal .fc .fc-day-other .fc-daygrid-day-number { color:#8a8a9c; }
 .gf-cal .fc .fc-day-other .fc-daygrid-day-events { opacity:.4; }
-.gf-cal .fc .fc-button { background:transparent; border:1px solid #26262f; color:#a6a6b5; font-size:12px; text-transform:none; box-shadow:none; padding:4px 10px; border-radius:8px; }
-.gf-cal .fc .fc-button:hover { background:#15151d; border-color:#33333f; color:#ececf1; }
-.gf-cal .fc .fc-button-primary:not(:disabled).fc-button-active, .gf-cal .fc .fc-button-primary:not(:disabled):active { background:#1c1c27; color:#d9f99d; border-color:#404d20; }
-.gf-cal .fc .fc-button:focus { box-shadow:none; }
-/* Los botones de FullCalendar vienen en 28-29px de alto. En celular quedan por
-   debajo del minimo tactil de 44px que sigue el resto de la app, asi que se
-   suben solo en mobile: en desktop 29px con el mouse esta bien. */
-@media (max-width: 639px) {
-  .gf-cal .fc .fc-button { min-height:44px; min-width:44px; display:inline-flex; align-items:center; justify-content:center; }
-}
-.gf-cal .fc .fc-button:disabled { opacity:.4; }
-.gf-cal .fc-theme-standard td, .gf-cal .fc-theme-standard th { border-color:#191921; }
-.gf-cal .fc-daygrid-event { border:none; border-radius:6px; padding:2px 7px; margin:1px 3px; font-size:11px; font-weight:500; letter-spacing:0.1px; cursor:pointer; transition:filter .12s ease; }
-.gf-cal .fc-daygrid-event:hover { filter:brightness(1.35); }
-.gf-cal .fc .fc-daygrid-day-frame { min-height:66px; }
-.gf-cal .fc .fc-more-link { color:#7a7a88; font-size:10.5px; font-weight:500; }
-.gf-cal .fc .fc-daygrid-day.fc-day-today { background:rgba(167,139,250,0.06); }
+.gf-cal .fc .fc-daygrid-day { cursor:pointer; transition:background-color .15s ease; }
+.gf-cal .fc .fc-daygrid-day:not(.fc-day-other):hover { background:rgba(255,255,255,0.025); }
+.gf-cal .fc-theme-standard td, .gf-cal .fc-theme-standard th { border-color:rgba(255,255,255,0.06); }
+.gf-cal .fc-daygrid-event { border-style:solid !important; border-width:0 0 0 3px !important; border-radius:6px; padding:3px 6px; margin:2px 5px; font-size:11px; font-weight:500; cursor:pointer; transition:filter .12s ease; }
+.gf-cal-angosto .fc-daygrid-event { border-width:0 !important; }
+.gf-cal .fc-daygrid-event:hover { filter:brightness(1.3); }
+.gf-cal .fc .fc-daygrid-day-frame { min-height:72px; }
+@media (min-width: 640px) { .gf-cal .fc .fc-daygrid-day-frame { min-height:104px; } }
+.gf-cal .fc .fc-more-link { color:#a6a6b5; font-size:11px; font-weight:500; padding-left:6px; }
 `
 
 export default function PaginaCalendarioCultivo() {
@@ -120,6 +120,9 @@ export default function PaginaCalendarioCultivo() {
   const [detalle, setDetalle] = useState<EventoCal | null>(null)
   const refDetalle = useDialogo(() => setDetalle(null), !!detalle)
   const recsRef = useRef<Recordatorio[]>([])
+  const calRef = useRef<FullCalendar>(null)
+  const [titulo, setTitulo] = useState('')
+  const [filtrosAbiertos, setFiltrosAbiertos] = useState(false)
 
   const cargar = useCallback(async (desde: string, hasta: string) => {
     setCargando(true)
@@ -140,13 +143,16 @@ export default function PaginaCalendarioCultivo() {
     const desde = arg.startStr.slice(0, 10)
     const hasta = arg.endStr.slice(0, 10)
     setRango(prev => (prev.desde === desde && prev.hasta === hasta ? prev : { desde, hasta }))
+    // «diciembre de 2026» → «Diciembre 2026»: el «de» no dice nada y en el
+    // celular era lo que hacía que el mes no entrara entero.
+    setTitulo(arg.view.title.replace(' de ', ' '))
   }
 
   const eventosFC: EventInput[] = useMemo(() => eventos
     .filter(e => !ocultos.has(e.tipo))
     .map(e => ({
       id: e.id, title: e.titulo, start: e.fecha, allDay: true,
-      backgroundColor: e.color + '22', borderColor: e.color + '40', textColor: e.color,
+      backgroundColor: e.color + '1f', borderColor: e.color, textColor: e.color,
       extendedProps: { ev: e },
     })), [eventos, ocultos])
 
@@ -191,58 +197,110 @@ export default function PaginaCalendarioCultivo() {
   return (
     <div className="flex-1 overflow-y-auto bg-[#0a0a0f] text-[#d4d4dd] font-sans">
       <style>{CAL_CSS}</style>
-      <div className="sticky top-0 z-40 bg-[#0a0a0f]/95 backdrop-blur-[2px] border-b border-[#1f1f2b]">
-        <div className="flex items-center flex-wrap gap-2 px-3 sm:px-6 py-3">
-          <h1 className="font-display font-bold tracking-tight text-[15px] sm:text-[17px] text-[#ececf1] flex items-center gap-2">
-            <CalendarDays className="w-4 h-4 text-[#bef264]" /> Calendario
-          </h1>
-          <span className="text-[10.5px] sm:text-[11px] text-[#8a8a9c]">{eventos.length} eventos este mes</span>
+      <div className="sticky top-0 z-40 bg-[#0a0a0f]/90 backdrop-blur supports-[backdrop-filter]:bg-[#0a0a0f]/75 border-b border-[#1f1f2b]">
+        {/* La misma cabecera que el Panel y la Sala: título grande, el dato del
+            mes abajo y la acción principal a la derecha. */}
+        <div className="mx-auto max-w-[1120px] flex items-center gap-3 sm:gap-4 px-4 sm:px-6 lg:px-8 py-3 sm:py-4">
+          <div className="min-w-0">
+            <h1 className="font-display font-bold tracking-[-0.02em] text-[19px] sm:text-[24px] leading-tight text-[#ececf1]">Calendario</h1>
+            <p className="mt-1 text-[11px] sm:text-[12px] text-[#8a8a9c]">
+              <span className="text-[#ececf1] font-medium tabular-nums">{eventos.length}</span> {eventos.length === 1 ? 'evento' : 'eventos'} en este mes
+            </p>
+          </div>
           <div className="flex-1" />
           <button onClick={() => { setEditRec(null); setFechaPre(hoyISO()); setModal(true) }} className={btnPrimario}>
-            <Plus className="w-3.5 h-3.5" /> <span className="hidden sm:inline">Recordatorio</span>
+            <Plus aria-hidden className="w-4 h-4" /> <span className="hidden sm:inline">Recordatorio</span>
           </button>
         </div>
-        {/* Leyenda / filtros */}
-        <div className="flex flex-wrap gap-1.5 px-3 sm:px-6 pb-2.5">
+      </div>
+
+      <div className="mx-auto max-w-[1120px] px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-24 space-y-4">
+        {/* Filtros por tipo: chips con el ícono en el color del tipo. Tocar uno
+            lo oculta; el chip queda apagado para que se vea qué falta.
+            EN EL CELULAR VAN DETRÁS DE UN BOTÓN: los nueve chips eran cuatro
+            renglones —180 px— antes de llegar al calendario, que es lo que se
+            viene a mirar. En la PC entran en uno y quedan a la vista. */}
+        <button onClick={() => setFiltrosAbiertos(v => !v)} aria-expanded={filtrosAbiertos}
+          className="sm:hidden w-full flex items-center gap-2 px-3.5 min-h-[44px] rounded-xl border border-white/[0.08] bg-[linear-gradient(180deg,#191922_0%,#13131a_100%)] text-[13px] font-medium text-[#d4d4dd]">
+          <SlidersHorizontal aria-hidden className="w-4 h-4 text-[#8a8a9c]" />
+          Filtrar por tipo
+          {ocultos.size > 0 && <span className="px-1.5 rounded-full bg-[#a3e635]/15 text-[11px] text-[#d9f99d] tabular-nums">{ocultos.size} oculto{ocultos.size === 1 ? '' : 's'}</span>}
+          <ChevronDown aria-hidden className={`ml-auto w-4 h-4 text-[#8a8a9c] transition-transform ${filtrosAbiertos ? 'rotate-180' : ''}`} />
+        </button>
+        {/* UNA GRILLA PAREJA Y NO CHIPS SUELTOS (08/12/2026). Los chips medían
+            lo que su palabra —«Otro» 70 px, «Mantenimiento» 150— y caían en
+            filas desparejas, con «Otro» solo en el último renglón. En grilla
+            todos miden lo mismo y quedan en columnas, como las secciones de
+            Cultivo: ficha del color del tipo arriba, nombre abajo. */}
+        <div className={`${filtrosAbiertos ? 'grid' : 'hidden'} sm:grid grid-cols-3 sm:grid-cols-[repeat(var(--tipos),minmax(0,1fr))] gap-2`}
+          style={{ '--tipos': TIPOS_CAL.length } as React.CSSProperties}>
           {TIPOS_CAL.map(t => {
             const off = ocultos.has(t)
             const Ic = ICONO_CAL[t]
+            const n = conteo(t)
             return (
               <button key={t} onClick={() => toggleTipo(t)}
-                className={`inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 min-h-[44px] rounded-full text-[10.5px] leading-none border transition-colors ${off ? 'border-[#1f1f2b] bg-transparent text-[#8a8a9c]' : 'border-[#2a2a3a] bg-[#101016] text-[#a6a6b5] hover:text-[#ececf1]'}`}
+                className={`relative flex flex-col items-center justify-start gap-1.5 px-1 pt-2.5 pb-2 min-h-[76px] rounded-xl border text-[11.5px] font-medium leading-tight text-center transition-[color,background-color,border-color,opacity] ${
+                  off ? 'border-white/[0.04] bg-transparent text-[#8a8a9c]'
+                      : 'border-white/[0.08] bg-[linear-gradient(180deg,#191922_0%,#13131a_100%)] text-[#d4d4dd] hover:border-white/[0.16]'}`}
                 title={off ? `Mostrar ${LABEL_CAL[t]}` : `Ocultar ${LABEL_CAL[t]}`}
                 aria-pressed={!off}>
-                {/* El icono reemplaza al cuadradito de color: una tijera se
-                    entiende sin mirar la leyenda, un punto lavanda no. El color
-                    se conserva sobre el propio icono, como refuerzo. */}
-                <Ic className="w-3.5 h-3.5 shrink-0" strokeWidth={1.9}
-                  style={{ color: off ? '#4a4a5a' : COLOR_CAL[t] }} />
-                <span>{LABEL_CAL[t]}</span>
-                {conteo(t) > 0 && <span className="text-[#8a8a9c] tabular-nums">({conteo(t)})</span>}
+                <span aria-hidden className="ficha-3d w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 border"
+                  style={{ background: off ? '#15151d' : COLOR_CAL[t] + '1f', borderColor: off ? 'rgba(255,255,255,0.06)' : COLOR_CAL[t] + '55' }}>
+                  <Ic className="w-4 h-4" strokeWidth={1.8} style={{ color: off ? '#6e6e80' : COLOR_CAL[t] }} />
+                </span>
+                <span className="w-full truncate px-0.5">{LABEL_CAL[t]}</span>
+                {n > 0 && (
+                  <span className="absolute top-1.5 right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-white/[0.08] text-[10.5px] leading-[18px] text-[#d4d4dd] tabular-nums">{n}</span>
+                )}
               </button>
             )
           })}
         </div>
-      </div>
 
-      <div className={`px-3 sm:px-6 py-4 pb-24 gf-cal relative ${anchoPC ? '' : 'gf-cal-angosto'}`}>
-        {cargando && <div className="absolute right-8 top-6 z-10"><Loader2 className="w-4 h-4 animate-spin text-[#bef264]" /></div>}
-        <FullCalendar
-          plugins={[dayGridPlugin, interactionPlugin]}
-          initialView="dayGridMonth"
-          locale={esLocale}
-          firstDay={1}
-          height="auto"
-          headerToolbar={{ left: 'prev,next today', center: 'title', right: '' }}
-          events={eventosFC}
-          datesSet={onDatesSet}
-          eventClick={onEventClick}
-          dateClick={onDateClick}
-          dayMaxEvents={anchoPC ? 3 : 6}
-          fixedWeekCount={false}
-          eventContent={anchoPC ? renderEvento : renderEventoIcono}
-        />
-        <p className="mt-3 text-[10.5px] text-[#8a8a9c]">{anchoPC ? 'Tocá un día para agregar un recordatorio.' : 'Tocá un día para ver sus eventos o agregar un recordatorio.'} Los riegos, podas, cosechas y mantenimientos aparecen solos desde lo que cargás en la app.</p>
+        <section className={`${tarjetaLimpia} overflow-hidden`}>
+          {/* NAVEGACIÓN PROPIA: el mes grande a la izquierda y ◀ Hoy ▶ juntos a
+              la derecha. La de FullCalendar ponía los tres botones de 28 px en
+              un rincón y el mes, solo, en el centro. */}
+          <div className="flex items-center gap-3 px-4 lg:px-5 py-3.5 border-b border-white/[0.06]">
+            <h2 className="font-display font-semibold text-[16px] sm:text-[20px] tracking-[-0.01em] text-[#ececf1] first-letter:uppercase min-w-0 truncate">{titulo}</h2>
+            {cargando && <Loader2 aria-label="Cargando" className="w-4 h-4 animate-spin text-[#a3e635] flex-shrink-0" />}
+            <div className="flex-1" />
+            <div className="flex items-center gap-1 p-1 rounded-xl border border-white/[0.07] bg-[#0c0c11]">
+              <button onClick={() => calRef.current?.getApi().prev()} aria-label="Mes anterior"
+                className="w-11 h-11 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center text-[#a6a6b5] hover:text-[#ececf1] hover:bg-white/[0.06] transition-colors">
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button onClick={() => calRef.current?.getApi().today()}
+                className="h-11 sm:h-9 px-3 sm:px-3.5 rounded-lg text-[12.5px] font-medium text-[#d4d4dd] hover:text-[#ececf1] hover:bg-white/[0.06] transition-colors">
+                Hoy
+              </button>
+              <button onClick={() => calRef.current?.getApi().next()} aria-label="Mes siguiente"
+                className="w-11 h-11 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center text-[#a6a6b5] hover:text-[#ececf1] hover:bg-white/[0.06] transition-colors">
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+          <div className={`gf-cal ${anchoPC ? '' : 'gf-cal-angosto'}`}>
+            <FullCalendar
+              ref={calRef}
+              plugins={[dayGridPlugin, interactionPlugin]}
+              initialView="dayGridMonth"
+              locale={esLocale}
+              firstDay={1}
+              height="auto"
+              headerToolbar={false}
+              events={eventosFC}
+              datesSet={onDatesSet}
+              eventClick={onEventClick}
+              dateClick={onDateClick}
+              dayMaxEvents={anchoPC ? 3 : 6}
+              fixedWeekCount={false}
+              eventContent={anchoPC ? renderEvento : renderEventoIcono}
+            />
+          </div>
+        </section>
+        <p className="text-[12px] text-[#8a8a9c] [text-wrap:pretty]">{anchoPC ? 'Tocá un día para agregar un recordatorio.' : 'Tocá un día para ver sus eventos o agregar un recordatorio.'} Las fertilizaciones, podas, cosechas y mantenimientos aparecen solos desde lo que cargás en la app; los riegos no, porque son de todos los días.</p>
       </div>
 
       {modal && <ModalRecordatorio rec={editRec} fechaPre={fechaPre} onCerrar={() => setModal(false)} onGuardado={() => { setModal(false); recargar() }} />}
