@@ -222,4 +222,9 @@ export const tarjetaLimpia = 'rounded-xl bg-[#101016] border border-[#1f1f2b]'
  * el peso o el color, no un píxel de diferencia — la misma regla que la escala
  * de cuerpo.
  */
-export const tituloSeccion = 'font-display font-semibold text-[14px] text-[#ececf1]'
+//
+// 08/12/2026: subió a 15 px con tracking apenas negativo. A 14 px el título y
+// el cuerpo de 13 quedaban a un píxel —la mezcla que este mismo comentario
+// condena—; con 15 y el ajuste óptico de tracking que se le pone a la letra
+// grande, el título se despega del cuerpo por tamaño Y por peso.
+export const tituloSeccion = 'font-display font-semibold text-[15px] tracking-[-0.01em] text-[#ececf1] [text-wrap:balance]'

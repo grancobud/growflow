@@ -48,9 +48,17 @@ import { presionFila } from '../../lib/ui'
 // —las seis acciones de la portada y las variedades de Cosecha—, y en el
 // teléfono era la que menos contestaba: el `hover:` de acá abajo no existe con
 // el dedo, así que entre el toque y la pantalla nueva no pasaba nada.
-const BASE = `flex items-start gap-2.5 px-3 py-3 min-h-[44px] h-full rounded-lg border ${presionFila} text-left w-full`
-const VIVA = 'border-[#2a2a3a] bg-[#15151d] hover:border-[#404d20] hover:bg-[#1c1c27]'
-const APAGADA = 'border-[#1f1f2b] bg-[#0d0d12] hover:border-[#2a2a3a]'
+// 08/12/2026: de caja a tecla. Eran rectángulos de borde gris con 8 px de
+// radio, todos iguales, y se leían como celdas de una planilla. Ahora: 12 px de
+// radio, superficie con luz arriba (degradé de 2 tonos del mismo gris), y al
+// pasar el mouse se levantan un píxel y el borde y la sombra toman el lima de
+// la marca. Siguen siendo filas —el texto es lo que se lee—, pero se ven como
+// algo que se aprieta.
+const BASE = `group relative flex items-center gap-3 px-3.5 py-3 min-h-[52px] h-full rounded-xl border ${presionFila} transition-[color,background-color,border-color,box-shadow,transform] duration-200 text-left w-full`
+const VIVA = 'border-white/[0.07] bg-[linear-gradient(180deg,#191922_0%,#13131a_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_1px_2px_rgba(0,0,0,0.4)] '
+  + 'hover:border-[#a3e635]/35 hover:-translate-y-px hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_8px_24px_-10px_rgba(163,230,53,0.35)] '
+  + 'focus-visible:outline-none focus-visible:border-[#a3e635]/60'
+const APAGADA = 'border-white/[0.04] bg-[#0e0e14] hover:border-white/[0.09]'
 
 export function FilaTocable({ to, onClick, apagada = false, etiqueta, children }: {
   /** Adónde lleva. Excluyente con `onClick`. */

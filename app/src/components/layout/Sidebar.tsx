@@ -103,16 +103,24 @@ export default function Sidebar({ colapsado: colapsadoProp }: { colapsado?: bool
            que se lee como «esto cuelga de lo de arriba» sin dibujar una linea
            ni un arbol. Colapsado no se indenta —ahi solo entra el icono— ni se
            achica, que lo dejaria ilegible. */
-        className={`relative flex items-center ${
+        /* EL ACTIVO SE MARCA CON UNA BARRA Y EL ÍCONO EN LIMA, no con una
+           pastilla con borde (08/12/2026). La pastilla lima con borde era el
+           elemento más fuerte de toda la pantalla, más que el título de la
+           página: el menú le ganaba al contenido. Ahora el activo se reconoce
+           igual —barra, ícono de color, texto en blanco— y el peso vuelve a lo
+           que se está mirando. El borde transparente queda en los dos estados
+           para que el renglón no salte un píxel al activarse. */
+        className={`group relative flex items-center ${
           colapsado ? 'flex-col justify-center py-2.5 px-1'
-            : `gap-2.5 py-2 min-h-[44px] sm:min-h-0 ${item.sub ? 'pl-7 pr-3 text-[11.5px]' : 'px-3 text-[12px]'}`
-        } rounded-lg transition duration-200 ${
+            : `gap-3 py-2 min-h-[44px] sm:min-h-[36px] ${item.sub ? 'pl-8 pr-3 text-[12.5px]' : 'px-3 text-[13px]'}`
+        } rounded-lg border border-transparent transition-colors duration-150 ${
           isActive
-            ? 'bg-[#a3e635]/12 border border-[#404d20] text-[#d9f99d] font-medium'
-            : 'border border-transparent text-[#a6a6b5] hover:bg-[#15151d] hover:text-[#ececf1]'
+            ? `bg-[#a3e635]/[0.08] text-[#ececf1] font-medium ${colapsado ? '' : "before:content-[''] before:absolute before:-left-2.5 before:top-1/2 before:-translate-y-1/2 before:h-5 before:w-[3px] before:rounded-r-full before:bg-[#a3e635]"}`
+            : 'text-[#a6a6b5] hover:bg-[#15151d] hover:text-[#ececf1]'
         }`}
       >
-        <item.icono className="w-4 h-4 flex-shrink-0" strokeWidth={isActive ? 2 : 1.7} />
+        <item.icono aria-hidden strokeWidth={1.8}
+          className={`giro-3d w-[18px] h-[18px] flex-shrink-0 ${isActive ? 'text-[#a3e635]' : 'text-[#8a8a9c] group-hover:text-[#ececf1]'}`} />
         {colapsado ? (
           <span className="text-[10px] mt-1 leading-tight text-center truncate max-w-full">{item.nombre}</span>
         ) : (
@@ -143,7 +151,7 @@ export default function Sidebar({ colapsado: colapsadoProp }: { colapsado?: bool
       </div>
 
       {/* Nav */}
-      <nav className="ct-sidebar-nav flex-1 px-2.5 py-2 space-y-0.5 overflow-y-auto overflow-x-hidden">
+      <nav className="giro-escalonado ct-sidebar-nav flex-1 px-2.5 py-2 space-y-0.5 overflow-y-auto overflow-x-hidden">
         {items.map(renderItem)}
       </nav>
 

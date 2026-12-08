@@ -32,6 +32,7 @@ import {
   diasSinLectura, tituloFaltaLectura,
 } from '../lib/ambiente'
 import { EASE } from '../lib/motion'
+import { btnPrimario, rotuloSeccion } from '../lib/ui'
 import { useAuth } from '../hooks/useAuth'
 import { nombreParaMostrar } from '../lib/buscarPersonas'
 import { fechaLocal } from '../lib/fechaLocal'
@@ -247,28 +248,35 @@ export default function PaginaPanel() {
 
   return (
     <div className="flex-1 min-h-0 overflow-y-auto bg-[#0a0a0f] text-[#d4d4dd] font-sans">
-      <div className="sticky top-0 z-40 bg-[#0a0a0f] border-b border-[#1f1f2b]">
-        <div className="flex items-center gap-2 sm:gap-4 px-3 sm:px-6 py-3">
+      {/* EL ANCHO MÁXIMO ES LO QUE ORDENA LA PC.
+          Sin tope, a 1366 px cada fila medía 1.066 px: el texto quedaba pegado a
+          la izquierda y la flecha sola en la otra punta. 1120 px es lo que
+          entra en una laptop de 13" con el menú abierto, y de ahí para arriba
+          el Panel se centra en vez de estirarse. El mismo tope va en la cabecera
+          y en el cuerpo, para que el saludo y las tarjetas arranquen en la misma
+          línea vertical. */}
+      <div className="sticky top-0 z-40 bg-[#0a0a0f]/90 backdrop-blur supports-[backdrop-filter]:bg-[#0a0a0f]/75 border-b border-[#1f1f2b]">
+        <div className="mx-auto max-w-[1120px] flex items-center gap-3 sm:gap-4 px-4 sm:px-6 lg:px-8 py-3 sm:py-4">
           <div className="min-w-0">
             {/* Un saludo y la fecha, no la marca: la marca ya esta en el menu
-                (y vive en Marca.tsx, no escrita a mano aca). */}
-            <h1 className="font-display font-bold tracking-tight text-[15px] sm:text-[17px] text-[#ececf1] truncate">
+                (y vive en Marca.tsx, no escrita a mano aca). La fecha va ARRIBA
+                y chica, como antetítulo: es contexto, y el saludo es lo que se
+                lee primero. */}
+            <p className={`${rotuloSeccion} truncate`}>
+              {fechaLarga()}
+            </p>
+            <h1 className="mt-0.5 font-display font-bold tracking-[-0.02em] text-[19px] sm:text-[24px] leading-tight text-[#ececf1] truncate">
               {saludo()}{primerNombre(usuario?.nombre_completo) ? `, ${primerNombre(usuario?.nombre_completo)}` : ''}
             </h1>
-            <div className="mt-0.5 text-[10px] sm:text-[11px] text-[#8a8a9c] first-letter:uppercase">
-              {fechaLarga()}<span className="hidden sm:inline"> · lo de todos los días, en orden</span>
-            </div>
           </div>
           <div className="flex-1" />
-          {/* min-h-[44px] en mobile: con py-1.5 el boton queda en 31px de alto. */}
-          <Link to="/plantas"
-            className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-0 rounded-md border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[11px] font-medium text-[#d9f99d]">
-            <Sprout className="w-3.5 h-3.5" /> Plantas
+          <Link to="/plantas" className={btnPrimario}>
+            <Sprout aria-hidden className="w-3.5 h-3.5" /> Plantas
           </Link>
         </div>
       </div>
 
-      <div className="px-3 sm:px-6 py-4 sm:py-5 pb-20 space-y-4 sm:space-y-5">
+      <div className="mx-auto max-w-[1120px] px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-20 space-y-4 sm:space-y-6">
         {/* LA RUTINA DE APERTURA VA PRIMERO, arriba de los vencimientos y de las
             alarmas. No es que importe mas: es que es lo que se hace TODOS los
             dias, y lo otro son excepciones. Una pantalla que abre con la
@@ -293,10 +301,10 @@ export default function PaginaPanel() {
         {vencONG.length > 0 && (
           <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease: EASE }}
             className="rounded-xl border border-[#7a2820] bg-[#7a2820]/10 overflow-hidden">
-            <Link to="/ong" className="block px-4 py-3 hover:bg-[#7a2820]/10 transition-colors">
+            <Link to="/ong" className="block px-4 lg:px-5 py-3.5 hover:bg-[#7a2820]/10 transition-colors">
               <div className="flex items-center gap-2 mb-1.5">
-                <AlertTriangle className="w-4 h-4 text-[#ff8a7a] flex-shrink-0" />
-                <h3 className="font-display font-bold text-[13px] text-[#ff8a7a]">
+                <AlertTriangle aria-hidden className="w-4 h-4 text-[#ff8a7a] flex-shrink-0" strokeWidth={1.8} />
+                <h3 className="font-display font-semibold text-[14px] tracking-[-0.01em] text-[#ff8a7a]">
                   {vencONG.length} vencimiento{vencONG.length === 1 ? '' : 's'} de la ONG
                 </h3>
               </div>
@@ -317,13 +325,12 @@ export default function PaginaPanel() {
         {/* Alarmas de mantenimiento (se ven apenas entrás a la app) */}
         {alarmas.length > 0 && (
           <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease: EASE }}
-            className="rounded-xl border border-[#5a4a20] bg-gradient-to-br from-[#f59e0b]/12 to-[#ff8a7a]/[0.08] overflow-hidden">
-            <div className="flex items-center gap-2 px-4 py-2.5 border-b border-[#5a4a20]/60 bg-[#f59e0b]/[0.08]">
-              <span className="relative flex h-4 w-4 items-center justify-center flex-shrink-0">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#fbbf24]/40" />
-                <BellRing className="w-4 h-4 text-[#fbbf24] relative" />
-              </span>
-              <h3 className="font-display font-bold text-[13px] text-[#fbbf24]">
+            className="rounded-xl border border-[#5a4a20] bg-[#f59e0b]/[0.06] overflow-hidden">
+            <div className="flex items-center gap-2 px-4 lg:px-5 py-3 border-b border-[#5a4a20]/60">
+              {/* Sin el pulso infinito: un aviso que titila siempre deja de
+                  verse a la semana, y el ámbar ya dice que es urgente. */}
+              <BellRing aria-hidden className="w-4 h-4 text-[#fbbf24] flex-shrink-0" strokeWidth={1.8} />
+              <h3 className="font-display font-semibold text-[14px] tracking-[-0.01em] text-[#fbbf24]">
                 {alarmas.length} alarma{alarmas.length === 1 ? '' : 's'} de mantenimiento
               </h3>
               <span className="hidden sm:inline text-[10px] text-[#a6a6b5]">— para hoy, mañana o vencidas</span>
@@ -338,7 +345,7 @@ export default function PaginaPanel() {
                 const titulo = vinc?.nombre || m.equipo || 'Equipo'
                 const cuando = d < 0 ? { txt: `Vencido hace ${Math.abs(d)}d`, col: '#ff8a7a' } : d === 0 ? { txt: 'Hoy', col: '#fb923c' } : { txt: 'Mañana', col: '#fbbf24' }
                 return (
-                  <li key={m.id} className="flex items-center gap-2.5 px-4 py-2">
+                  <li key={m.id} className="flex items-center gap-2.5 px-4 lg:px-5 py-2.5">
                     <Wrench className="w-3.5 h-3.5 text-[#a78bfa] flex-shrink-0" />
                     <span className="font-medium text-[12px] text-[#ececf1] truncate">{titulo}</span>
                     <span className="hidden sm:inline text-[10px] text-[#a6a6b5] truncate">· {m.tipo} · próx {proximoEfectivo(m) ? new Date(proximoEfectivo(m)! + 'T00:00:00').toLocaleDateString('es-AR', { day: '2-digit', month: 'short' }) : '—'}</span>
@@ -428,10 +435,10 @@ function TarjetaCredenciales({ cred }: { cred: CredencialesDelPadron | null }) {
       transition={{ duration: 0.3, ease: EASE }}
       className="rounded-xl border overflow-hidden"
       style={{ borderColor: borde, background: `${borde}1a` }}>
-      <Link to="/ong/pacientes" className="block px-4 py-3 transition-colors hover:brightness-125">
+      <Link to="/ong/pacientes" className="block px-4 lg:px-5 py-3.5 transition-colors hover:brightness-125">
         <div className="flex items-center gap-2 mb-1.5">
-          <AlertTriangle className="w-4 h-4 flex-shrink-0" style={{ color }} />
-          <h3 className="font-display font-bold text-[13px]" style={{ color }}>
+          <AlertTriangle aria-hidden className="w-4 h-4 flex-shrink-0" strokeWidth={1.8} style={{ color }} />
+          <h3 className="font-display font-semibold text-[14px] tracking-[-0.01em]" style={{ color }}>
             {hayVencidas
               ? `${vencidas.length} credencial${vencidas.length === 1 ? '' : 'es'} REPROCANN vencida${vencidas.length === 1 ? '' : 's'}`
               : `${porVencer.length} credencial${porVencer.length === 1 ? '' : 'es'} vence${porVencer.length === 1 ? '' : 'n'} en ${DIAS_AVISO_CREDENCIAL} días`}
