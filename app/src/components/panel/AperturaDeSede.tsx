@@ -92,7 +92,7 @@ function Paso({ n, estado, icono: Ic, titulo, valor, a, onIr }: {
           {estado === 'hecho' ? <Check className="w-3.5 h-3.5" strokeWidth={2.4} /> : n}
         </span>
         <span aria-hidden className="ficha-3d w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 border border-[#2a2a3a] bg-[#15151d]">
-          <Ic className={`giro-3d w-4 h-4 ${pendiente ? 'text-[#facc15]' : 'text-[#a3e635]'}`} strokeWidth={1.8} />
+          <Ic className={`w-4 h-4 ${pendiente ? 'text-[#facc15]' : 'text-[#a3e635]'}`} strokeWidth={1.8} />
         </span>
         <ChevronRight aria-hidden className="hidden lg:block ml-auto w-4 h-4 text-[#6e6e80] flex-shrink-0 transition-transform group-hover:translate-x-0.5" />
       </span>

@@ -112,7 +112,7 @@ export function BotoneraPanel({ acciones }: { acciones: Accion[] }) {
                   </span>
                   <span aria-hidden className="flex-1 h-px bg-[#1f1f2b]" />
                 </div>
-                <div className="giro-escalonado grid gap-2 sm:gap-2.5 sm:grid-cols-2 auto-rows-fr">
+                <div className="grid gap-2 sm:gap-2.5 sm:grid-cols-2 auto-rows-fr">
                   {delGrupo.map(a => <FilaAccion key={a.id} a={a} />)}
                 </div>
               </div>
@@ -121,7 +121,7 @@ export function BotoneraPanel({ acciones }: { acciones: Accion[] }) {
           {/* Una frecuente sin ritmo no se pierde: cae acá. El test lo impide de
               entrada, pero esconderla sería peor que mostrarla suelta. */}
           {listas.some(a => !a.ritmo) && (
-            <div className="giro-escalonado grid gap-2 sm:gap-2.5 sm:grid-cols-2 auto-rows-fr">
+            <div className="grid gap-2 sm:gap-2.5 sm:grid-cols-2 auto-rows-fr">
               {listas.filter(a => !a.ritmo).map(a => <FilaAccion key={a.id} a={a} />)}
             </div>
           )}
@@ -146,7 +146,7 @@ export function BotoneraPanel({ acciones }: { acciones: Accion[] }) {
           {/* Cada fila lleva a DONDE SE RESUELVE, no a la acción trabada:
               mandar a la pantalla que no funciona sería repetir el problema.
               Eso ya lo decide `FilaAccion`. */}
-          <div className="giro-escalonado grid gap-2 sm:gap-2.5 sm:grid-cols-2 auto-rows-fr">
+          <div className="grid gap-2 sm:gap-2.5 sm:grid-cols-2 auto-rows-fr">
             {trabadas.map(a => <FilaAccion key={a.id} a={a} />)}
           </div>
         </div>
@@ -176,7 +176,7 @@ export function BotoneraPanel({ acciones }: { acciones: Accion[] }) {
                       </span>
                       <span aria-hidden className="flex-1 h-px bg-[#1f1f2b]" />
                     </div>
-                    <div className="giro-escalonado grid gap-2 sm:gap-2.5 sm:grid-cols-2 auto-rows-fr">
+                    <div className="grid gap-2 sm:gap-2.5 sm:grid-cols-2 auto-rows-fr">
                       {delGrupo.map(a => <FilaChica key={a.id} a={a} />)}
                     </div>
                   </div>
@@ -210,7 +210,7 @@ function FilaChica({ a }: { a: Accion }) {
           : 'border-white/[0.07] bg-[linear-gradient(180deg,#191922_0%,#13131a_100%)] hover:border-[#a3e635]/35 hover:-translate-y-px hover:shadow-[0_8px_24px_-10px_rgba(163,230,53,0.35)]'}`}>
       {bloqueada
         ? <Lock aria-hidden className="w-3.5 h-3.5 text-[#6e6e80] flex-shrink-0" strokeWidth={2} />
-        : <Icono nombre={a.icono} className="giro-3d w-4 h-4 text-[#a3e635] flex-shrink-0" />}
+        : <Icono nombre={a.icono} className="w-4 h-4 text-[#a3e635] flex-shrink-0" />}
       <span className="min-w-0 flex-1 text-[11px] leading-snug"
         style={{ color: bloqueada ? '#8f8f9f' : '#d4d4dd' }}>
         {a.label}

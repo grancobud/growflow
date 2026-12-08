@@ -21,26 +21,29 @@ import { useState } from 'react'
 import { ChevronDown, Wrench } from 'lucide-react'
 import { FilaAccion } from './ong/FilaAccion'
 import { ACCIONES_CULTIVO, saleDeCultivo } from '../lib/accionesOng'
+import { tarjetaLimpia, tituloSeccion } from '../lib/ui'
 
 export function BotoneraCultivo() {
   const [abierta, setAbierta] = useState(false)
 
   return (
-    <section className="rounded-xl bg-[#101016] border border-[#1f1f2b] overflow-hidden">
+    <section className={`${tarjetaLimpia} overflow-hidden`}>
       <button onClick={() => setAbierta(v => !v)}
         aria-expanded={abierta}
-        className="w-full flex items-center gap-2 px-3 sm:px-4 py-2.5 min-h-[44px] text-left hover:bg-[#15151d] transition-colors">
-        <Wrench aria-hidden className="w-3.5 h-3.5 text-[#a3e635] flex-shrink-0" strokeWidth={2} />
-        <span className="font-display font-semibold text-[13px] text-[#ececf1]">
+        className="group w-full flex items-center gap-3 px-4 lg:px-5 py-3 min-h-[52px] text-left hover:bg-[#15151d] transition-colors">
+        <span aria-hidden className="ficha-3d w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 border border-[#2c3a1a] bg-[#a3e635]/[0.08]">
+          <Wrench className="w-4 h-4 text-[#a3e635]" strokeWidth={1.8} />
+        </span>
+        <span className={tituloSeccion}>
           ¿Qué querés hacer?
         </span>
-        <span className="text-[11px] text-[#8a8a9c]">{ACCIONES_CULTIVO.length}</span>
+        <span className="px-2 py-0.5 rounded-full bg-white/[0.05] text-[11px] font-medium text-[#a6a6b5] tabular-nums">{ACCIONES_CULTIVO.length}</span>
         <ChevronDown aria-hidden
-          className={`w-3.5 h-3.5 text-[#8a8a9c] ml-auto flex-shrink-0 transition-transform ${abierta ? 'rotate-180' : ''}`} />
+          className={`w-4 h-4 text-[#8a8a9c] ml-auto flex-shrink-0 transition-transform ${abierta ? 'rotate-180' : ''}`} />
       </button>
 
       {abierta && (
-        <div className="px-3 sm:px-4 pb-3 sm:pb-4 border-t border-[#1f1f2b] pt-3 grid gap-1.5 sm:grid-cols-2 auto-rows-fr">
+        <div className="px-4 lg:px-5 pb-4 lg:pb-5 border-t border-[#1f1f2b] pt-4 grid gap-2 sm:gap-2.5 sm:grid-cols-2 auto-rows-fr">
           {ACCIONES_CULTIVO.map(a => (
             <FilaAccion key={a.id} a={a} detalle sale={saleDeCultivo(a)} />
           ))}
