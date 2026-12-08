@@ -6,6 +6,7 @@ declare global {
 }
 
 import { Suspense, useState, useEffect, useRef } from 'react'
+import { Marca } from '../Marca'
 import { useLocation } from 'react-router-dom'
 import { Loader2, Menu, X } from 'lucide-react'
 import Sidebar from './Sidebar'
@@ -151,7 +152,10 @@ export default function Layout() {
             >
               <Menu className="w-6 h-6" />
             </button>
-            <span className="text-lg font-bold">GrowFlow</span>
+            {/* La marca de verdad (Marca.tsx), no el nombre escrito a mano: así
+                el celular también tiene el logo que gira y la palabra que brilla,
+                y el día que cambie el nombre cambia acá también. */}
+            <Marca tamano="sm" />
           </div>
           <Suspense fallback={<div className="flex-1 flex items-center justify-center"><Loader2 className="w-8 h-8 animate-spin text-primary-600" aria-label="Cargando" /></div>}>
             <PageTransition />
