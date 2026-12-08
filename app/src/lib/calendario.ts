@@ -28,8 +28,12 @@ export const COLOR_CAL: Record<TipoCal, string> = {
   Otro: '#b7b3c2',           // gris lavanda
 }
 
+// SIN 'Riego' (08/12/2026, pedido de Gastón): se riega todos los días, así que
+// en el calendario era una fila por planta por día que tapaba lo que sí es un
+// hecho puntual. El tipo sigue existiendo —COLOR_CAL, LABEL_CAL e ICONO_CAL lo
+// conocen— por si algún dato viejo lo trae, pero no se carga ni se filtra.
 export const TIPOS_CAL: TipoCal[] = [
-  'Riego', 'Fertilizacion', 'Poda', 'Trasplante', 'Fumigacion',
+  'Fertilizacion', 'Poda', 'Trasplante', 'Fumigacion',
   'Germinacion', 'Cosecha', 'Mantenimiento', 'Recordatorio', 'Otro',
 ]
 
@@ -119,7 +123,6 @@ function expandir(r: Recordatorio, desde: string, hasta: string): string[] {
 
 // Las filas tal como las devuelve cada select de `cargarEventos`.
 interface FilaEvento { id: string; tipo: string; fecha: string; detalle: string | null; planta_id: string | null }
-interface FilaRiego { id: string; fecha: string; ppm: number | null; ph: number | null; escurrio: boolean | null; planta_id: string | null }
 interface FilaAplicacion { id: string; fecha: string; categoria: string; producto: string | null; planta_id: string | null }
 interface FilaCosecha { id: string; fecha: string; peso_seco_g: number | null; planta_id: string | null }
 interface FilaMantenimiento { id: string; equipo: string | null; tipo: string; fecha_realizado: string | null; proximo: string | null }
@@ -129,9 +132,9 @@ interface FilaGenetica { id: string; nombre: string; tipo: string | null; tiempo
 export const calendarioService = {
   // Carga y normaliza TODO lo del rango. Las recurrencias se expanden.
   async cargarEventos(desde: string, hasta: string): Promise<EventoCal[]> {
-    const [eventos, riegos, aplic, cosechas, mantes, recs, plantas, geneticas] = await Promise.all([
+    // Los riegos NO se cargan: son de todos los días (ver TIPOS_CAL).
+    const [eventos, aplic, cosechas, mantes, recs, plantas, geneticas] = await Promise.all([
       supabase.from('eventos').select('id,tipo,fecha,detalle,planta_id').gte('fecha', desde).lte('fecha', hasta),
-      supabase.from('riegos').select('id,fecha,ppm,ph,escurrio,planta_id').gte('fecha', desde).lte('fecha', hasta),
       supabase.from('aplicaciones').select('id,fecha,categoria,producto,planta_id').gte('fecha', desde).lte('fecha', hasta),
       supabase.from('cosechas').select('id,fecha,peso_seco_g,planta_id').gte('fecha', desde).lte('fecha', hasta),
       supabase.from('mantenimientos').select('id,equipo,tipo,fecha_realizado,proximo,insumo_id'),
@@ -156,14 +159,12 @@ export const calendarioService = {
 
     for (const e of (eventos.data ?? []) as FilaEvento[]) {
       const tipo = mapTipoEvento(e.tipo)
+      // Un evento de planta de tipo riego tampoco: es el mismo riego diario.
+      if (tipo === 'Riego') continue
       // El titulo sale de LABEL_CAL y no de `e.tipo`: el valor crudo escribia
       // "Fertilizacion" sin tilde adentro del calendario.
       const etiqueta = LABEL_CAL[tipo] ?? e.tipo
       out.push({ id: `ev:${e.id}`, titulo: `${etiqueta}${nombrePlanta(e.planta_id) ? ' ' + nombrePlanta(e.planta_id) : ''}`, fecha: e.fecha, tipo, color: COLOR_CAL[tipo], fuente: 'evento', detalle: e.detalle ?? undefined, editable: false })
-    }
-    for (const r of (riegos.data ?? []) as FilaRiego[]) {
-      const d = [r.ppm ? `${r.ppm}ppm` : '', r.ph ? `pH${r.ph}` : '', r.escurrio ? 'escurrió' : ''].filter(Boolean).join(' · ')
-      out.push({ id: `ri:${r.id}`, titulo: `Riego ${nombrePlanta(r.planta_id)}`.trim(), fecha: r.fecha, tipo: 'Riego', color: COLOR_CAL.Riego, fuente: 'riego', detalle: d, editable: false })
     }
     for (const a of (aplic.data ?? []) as FilaAplicacion[]) {
       // `a.categoria` es texto libre de la carga ("Fumigacion", "Foliar"...):
