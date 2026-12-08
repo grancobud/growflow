@@ -484,8 +484,7 @@ label {
       degradé de blanco al 9% que se apaga a la mitad), un filo claro en el
       borde superior y una sombra corta abajo. Es el relieve de una tecla, no
       un adorno: se lee como «esto se aprieta».
-   2. `.giro-3d` — el ícono gira sobre su eje vertical, con perspectiva
-      (ver la regla de abajo: gira solo y se frena bajo el puntero). */
+   2. El giro quedó sólo para el logo (`.giro-marca`, abajo). */
 .ficha-3d {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0) 55%);
   box-shadow:
@@ -493,37 +492,46 @@ label {
     inset 0 -1px 0 rgba(0, 0, 0, 0.35),
     0 2px 6px -1px rgba(0, 0, 0, 0.55);
 }
-/* GIRAN SOLOS Y SE FRENAN BAJO EL PUNTERO (08/12/2026, segundo pedido).
-   Una vuelta de 1,6 s y después quietos 3,4 s: girar sin descanso se vuelve
-   ruido de fondo; girar y parar se lee como algo vivo. Al apoyar el mouse —o
-   el dedo, o el foco del teclado— la animación se PAUSA en el ángulo en que
-   esté, que es lo que se pidió: «cuando apoyás el mouse, que se detenga». */
-@keyframes giro-3d {
-  0%   { transform: perspective(160px) rotateY(0deg); }
-  32%  { transform: perspective(160px) rotateY(360deg); }
-  100% { transform: perspective(160px) rotateY(360deg); }
+/* SÓLO GIRA EL LOGO (08/12/2026, tercer pedido de Gastón).
+   Probamos que giraran todos los íconos —escalonados, frenando bajo el puntero—
+   y no gustó: con cincuenta cosas moviéndose nada se destaca. Queda el giro en
+   UN lugar, el emblema de GrowFlow, que es la firma de la app: una vuelta sobre
+   su eje con perspectiva, descanso, y otra vez. Al apoyar el mouse se frena. */
+@keyframes giro-marca {
+  0%   { transform: perspective(260px) rotateY(0deg); }
+  30%  { transform: perspective(260px) rotateY(360deg); }
+  100% { transform: perspective(260px) rotateY(360deg); }
 }
-.giro-3d {
-  animation: giro-3d 5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-  animation-delay: var(--giro-retardo, 0s);
-  backface-visibility: visible;
+.giro-marca {
+  animation: giro-marca 6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
-.group:hover .giro-3d,
-.group:focus-visible .giro-3d,
-.group:active .giro-3d {
-  animation-play-state: paused;
+.giro-marca:hover { animation-play-state: paused; }
+
+/* LA PALABRA «GrowFlow» ACOMPAÑA AL LOGO (mismo pedido).
+   Un brillo lima que la recorre de izquierda a derecha mientras el emblema da
+   su vuelta: mismo ciclo de 6 s y la misma ventana del 0 al 30 %, así los dos
+   se mueven juntos y descansan juntos. Brillo y no giro: una palabra que gira
+   no se lee durante la vuelta; una que brilla se lee siempre. El texto queda
+   en su color de siempre: el degradé sólo pinta la franja que pasa. */
+@keyframes brillo-marca {
+  0%   { background-position: 150% 0; }
+  30%  { background-position: -50% 0; }
+  100% { background-position: -50% 0; }
+}
+.marca-brillo {
+  background-image: linear-gradient(100deg, #ececf1 0%, #ececf1 40%, #d9f99d 48%, #a3e635 50%, #d9f99d 52%, #ececf1 60%, #ececf1 100%);
+  background-size: 250% 100%;
+  background-position: 150% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: brillo-marca 6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 @media (prefers-reduced-motion: reduce) {
-  .giro-3d { animation: none; }
+  .marca-brillo { animation: none; background: none; -webkit-text-fill-color: currentColor; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .giro-marca { animation: none; }
 }
 
-/* La ola: en una grilla de íconos que giran, cada uno arranca un poco después
-   del anterior. Todos a la vez se ve mecánico, como un reloj; escalonados se ve
-   como una ola que recorre la botonera. */
-.giro-escalonado > :nth-child(2) { --giro-retardo: 0.15s; }
-.giro-escalonado > :nth-child(3) { --giro-retardo: 0.3s; }
-.giro-escalonado > :nth-child(4) { --giro-retardo: 0.45s; }
-.giro-escalonado > :nth-child(5) { --giro-retardo: 0.6s; }
-.giro-escalonado > :nth-child(6) { --giro-retardo: 0.75s; }
-.giro-escalonado > :nth-child(7) { --giro-retardo: 0.9s; }
-.giro-escalonado > :nth-child(8) { --giro-retardo: 1.05s; }
+

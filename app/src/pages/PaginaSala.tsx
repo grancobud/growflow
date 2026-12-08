@@ -9,7 +9,7 @@
 // nueva veia cinco carpas que nunca habia creado.
 
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
-import { btnSutil, btnIcono, etiquetaCampo } from '../lib/ui'
+import { btnSutil, btnIcono, etiquetaCampo, btnPrimario, tarjetaLimpia } from '../lib/ui'
 import { toast } from 'sonner'
 import { Droplets, Move, Dna, RefreshCw, Download, Upload, X, Loader2, SprayCan, Plus, Pencil, Trash2, LayoutGrid, ChevronDown, TestTube } from 'lucide-react'
 import { supabase } from '../lib/supabase'
@@ -50,7 +50,7 @@ type Modo = 'regar' | 'escorrentia' | 'fumigar' | 'mover' | 'genetica'
 function hoyStr() { return new Date().toLocaleDateString('en-CA') }
 
 // text-[16px] en mobile a proposito: menos de 16 y iOS hace zoom al enfocar.
-const inputReceta = 'px-2 py-1 rounded-lg bg-[#15151d] border border-[#2a2a3a] text-[16px] sm:text-[11px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#38bdf8]/60 min-h-[44px] sm:min-h-0'
+const inputReceta = 'px-2.5 py-1.5 rounded-lg bg-[#0c0c11] border border-white/[0.08] text-[16px] sm:text-[12px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#38bdf8]/60 min-h-[44px] sm:min-h-0'
 
 /**
  * Las dos filas que esta pantalla lee de la base, con lo minimo que usa.
@@ -790,12 +790,15 @@ export default function PaginaSala() {
           </div>
         </div>
       )}
-      <div className="sticky top-0 z-40 bg-[#0a0a0f] border-b border-[#1f1f2b]">
-        <div className="flex items-center gap-2 sm:gap-4 px-3 sm:px-6 py-3 flex-wrap">
+      <div className="sticky top-0 z-40 bg-[#0a0a0f]/90 backdrop-blur supports-[backdrop-filter]:bg-[#0a0a0f]/75 border-b border-[#1f1f2b]">
+        {/* Misma cabecera que el Panel: título en 19/24 con tracking negativo y
+            el dato del día abajo, chico. Es la segunda pantalla que más se abre
+            y tenía el título de 17 px que el Panel ya dejó atrás. */}
+        <div className="flex items-center gap-3 sm:gap-4 px-4 sm:px-6 lg:px-8 py-3 sm:py-4 flex-wrap">
           <div className="min-w-0">
-            <h1 className="font-display font-bold tracking-tight text-[15px] sm:text-[17px] text-[#ececf1]">Sala de Riego</h1>
-            <div className="mt-0.5 text-[10px] sm:text-[11px] text-[#8a8a9c]">
-              <span className="text-[#34c97a] font-semibold tabular-nums">{regadasHoy}</span> / {plantas.length} regadas hoy
+            <h1 className="font-display font-bold tracking-[-0.02em] text-[19px] sm:text-[24px] leading-tight text-[#ececf1]">Sala de riego</h1>
+            <div className="mt-1 text-[11px] sm:text-[12px] text-[#8a8a9c]">
+              <span className="text-[#34c97a] font-semibold tabular-nums">{regadasHoy}</span> de <span className="tabular-nums">{plantas.length}</span> regadas hoy
             </div>
           </div>
           <div className="flex-1" />
@@ -833,29 +836,30 @@ export default function PaginaSala() {
             habia que reconocer un glifo de 14px, y para descubrir que existe el
             modo Escorrentia habia que tocarlos de a uno.
 
-            EL ACTIVO DICE SU NOMBRE Y LOS DEMAS NO. Con las cinco etiquetas no
-            entran a 375px («Escorrentia» sola se lleva 62), y sin ninguna la
-            barra no dice nada. Que se abra la que esta elegida resuelve las dos:
-            siempre se lee en que modo estas, y las otras cuatro quedan como
-            destinos a los que se llega tocando. Los inactivos se reparten el
-            sobrante en partes iguales, asi que la fila nunca queda despareja. */}
+            TODOS DICEN SU NOMBRE (08/12/2026). Antes sólo el activo lo decía,
+            porque las cinco etiquetas EN FILA no entraban a 375 px; Gastón no
+            sabía qué eran los otros cuatro íconos. En el celular ahora van con
+            el ícono arriba y el nombre abajo, en cinco partes iguales —así sí
+            entran—, y desde `sm` en fila, juntos a la izquierda. */}
         <div role="tablist" aria-label="Modo de trabajo"
-          className="mx-3 sm:mx-6 flex rounded-lg border border-[#2a2a3a] overflow-hidden">
+          className="mx-4 sm:mx-6 lg:mx-8 flex sm:w-fit gap-1.5">
           {([['regar', Droplets, 'Regar'], ['escorrentia', TestTube, 'Escorrentía'], ['fumigar', SprayCan, 'Fumigar'], ['mover', Move, 'Mover'], ['genetica', Dna, 'Genética']] as const).map(([m, Ic, lbl]) => {
             const activo = modo === m
             return (
               <button key={m} role="tab" aria-selected={activo} aria-label={lbl}
                 onClick={() => { setModo(m); setMoviendo(null) }}
-                className={`inline-flex items-center justify-center gap-1.5 h-11 sm:h-9 px-3 text-[11px] font-medium whitespace-nowrap transition-colors ${
-                  activo ? 'flex-none bg-[#a3e635]/15 text-[#d9f99d]' : 'flex-1 min-w-0 bg-[#15151d] text-[#8a8a9c] hover:text-[#a6a6b5]'
+                className={`group flex-1 sm:flex-none min-w-0 inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 h-[52px] sm:h-9 px-1 sm:px-3.5 rounded-xl border text-[10.5px] sm:text-[12px] font-medium whitespace-nowrap transition-[color,background-color,border-color] duration-200 ${
+                  activo
+                    ? 'border-[#a3e635]/45 bg-[#a3e635]/[0.05] text-[#ecfccb]'
+                    : 'border-white/[0.07] bg-[linear-gradient(180deg,#191922_0%,#13131a_100%)] text-[#a6a6b5] hover:text-[#ececf1] hover:border-white/[0.14]'
                 }`}>
-                <Ic className="w-4 h-4 flex-shrink-0" />
-                {activo ? <span>{lbl}</span> : <span className="hidden sm:inline">{lbl}</span>}
+                <Ic aria-hidden className={`w-4 h-4 flex-shrink-0 ${activo ? 'text-[#a3e635]' : 'text-[#8a8a9c] group-hover:text-[#ececf1]'}`} strokeWidth={1.8} />
+                <span>{lbl}</span>
               </button>
             )
           })}
         </div>
-        <div className="flex items-center gap-2 px-3 sm:px-6 pt-2 flex-wrap">
+        <div className="flex items-center gap-2 px-4 sm:px-6 lg:px-8 pt-2 flex-wrap">
           {modo === 'genetica' && (
             <select value={genSel} onChange={e => setGenSel(e.target.value)}
               className="px-2 py-1.5 rounded-lg bg-[#15151d] border border-[#2a2a3a] text-[16px] sm:text-[11px] text-[#ececf1] focus:outline-none focus:border-[#a3e635]/60 min-h-[44px] sm:min-h-0">
@@ -865,7 +869,7 @@ export default function PaginaSala() {
           )}
         </div>
         {/* Leyenda */}
-        <div className="flex flex-wrap gap-x-4 gap-y-1 px-3 sm:px-6 pb-2.5 text-[10px] text-[#8a8a9c]">
+        <div className="flex flex-wrap gap-x-4 gap-y-1 px-4 sm:px-6 lg:px-8 pt-1 pb-3 text-[11px] text-[#8a8a9c]">
           {[['Regada hoy', ESTADOS.hoy], ['1-2 días', ESTADOS.reciente], ['3+ días', ESTADOS.atrasada], ['Sin registro', ESTADOS.nunca]].map(([l, c]) => (
             <span key={l} className="inline-flex items-center gap-1.5">
               <i className="w-2.5 h-2.5 rounded-full inline-block" style={{ background: c }} /> {l}
@@ -880,7 +884,7 @@ export default function PaginaSala() {
         </div>
         {/* Receta de riego: se aplica a cada planta que toques */}
         {modo === 'regar' && (
-          <div className="px-3 sm:px-6 pb-2.5">
+          <div className="px-4 sm:px-6 lg:px-8 pb-3">
           {/* El boton que la abre, solo en el telefono. Dice lo que hay
               cargado: cerrada resume el dato, no lo esconde. */}
           <button type="button" onClick={() => setRecetaAbierta(v => !v)}
@@ -906,8 +910,12 @@ export default function PaginaSala() {
               fila entra entera y cada campo puede medir lo que su contenido
               pide. */}
           <Desplegable abierto={recetaAbierta} sinRecorte={anchoSm}
-            className="grid grid-cols-2 gap-2 pt-2 sm:flex sm:items-center sm:flex-wrap sm:pt-0">
-            <span className="hidden sm:inline text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium">Receta:</span>
+            className="grid grid-cols-2 gap-2 pt-2 sm:flex sm:items-center sm:flex-wrap sm:gap-2.5 sm:pt-0 sm:px-3 sm:py-2.5 sm:rounded-xl sm:border sm:border-white/[0.07] sm:bg-[#101016]">
+            {/* En la PC la receta es UNA tarjeta y no siete campos sueltos en la
+                cabecera: se lee como «la mezcla de hoy», que es lo que es. */}
+            <span className="hidden sm:inline-flex items-center gap-1.5 pr-1 text-[12px] font-display font-semibold text-[#ececf1]">
+              <Droplets aria-hidden className="w-4 h-4 text-[#38bdf8]" strokeWidth={1.8} /> Receta del riego
+            </span>
             {/* La fecha es editable. Antes iba fija en hoy y un riego de ayer no
                 se podia cargar sin falsear el dato. */}
             <input type="date" value={receta.fecha} max={hoyStr()}
@@ -950,7 +958,7 @@ export default function PaginaSala() {
               <option value={500}>×500</option>
               <option value={700}>×700</option>
             </select>
-            <span className="col-span-2 sm:col-auto text-[10px] text-[#8a8a9c]">se guarda en cada planta que toques</span>
+            <span className="col-span-2 sm:col-auto text-[11px] text-[#8a8a9c]">se guarda en cada planta que toques</span>
           </Desplegable>
           </div>
         )}
@@ -963,7 +971,7 @@ export default function PaginaSala() {
             a la par —el sustrato y el pie solo en pantalla ancha, donde sobra
             lugar— y el bloque baja a una fila. */}
         {modo === 'regar' && grupos.length > 0 && (
-          <div className="flex items-center flex-wrap gap-2 px-3 sm:px-6 pb-2.5">
+          <div className="flex items-center flex-wrap gap-2 px-4 sm:px-6 lg:px-8 pb-3">
             <span className="w-full sm:w-auto text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium">
               <span className="sm:hidden">o de una vez:</span>
               <span className="hidden sm:inline">o registrala de una vez para:</span>
@@ -992,7 +1000,7 @@ export default function PaginaSala() {
         )}
         {/* Receta de fumigacion/aplicacion */}
         {modo === 'fumigar' && (
-          <div className="flex items-center flex-wrap gap-2 px-3 sm:px-6 pb-2.5">
+          <div className="flex items-center flex-wrap gap-2 px-4 sm:px-6 lg:px-8 pb-3">
             <span className="text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium">Aplicación:</span>
             <select value={recetaA.categoria} onChange={e => setRecetaA(r => ({ ...r, categoria: e.target.value }))}
               className="px-2 py-1 rounded-lg bg-[#15151d] border border-[#2a2a3a] text-[16px] sm:text-[11px] text-[#ececf1] focus:outline-none focus:border-[#c4b5fd]/60 min-h-[44px] sm:min-h-0">
@@ -1009,20 +1017,22 @@ export default function PaginaSala() {
         )}
       </div>
 
-      <div className="px-3 sm:px-6 py-5 pb-20">
+      <div className="px-4 sm:px-6 lg:px-8 py-6 pb-20">
         {/* Sin areas todavia: no dibujamos un tablero inventado. */}
         {!cargando && areas.length === 0 ? (
           // Mismo ancho que la bandeja «Sin ubicar» de abajo (max-w-2xl): con
           // anchos distintos, las dos cajas centradas no compartian ningun borde.
-          <div className="max-w-2xl mx-auto text-center rounded-xl bg-[#101016] border border-dashed border-[#2a2a3a] px-6 py-10">
-            <LayoutGrid className="w-7 h-7 mx-auto mb-3 text-[#8a8a9c]" />
-            <h2 className="font-display font-semibold text-[15px] text-[#ececf1] mb-1.5">Todavía no hay áreas</h2>
-            <p className="text-[12px] text-[#8f8f9f] leading-relaxed mb-5">
+          <div className={`${tarjetaLimpia} max-w-2xl mx-auto text-center px-6 py-12`}>
+            <span aria-hidden className="group ficha-3d mx-auto mb-4 w-14 h-14 rounded-2xl flex items-center justify-center border border-[#2c3a1a] bg-[#a3e635]/[0.08]">
+              <LayoutGrid className="w-6 h-6 text-[#a3e635]" strokeWidth={1.8} />
+            </span>
+            <h2 className="font-display font-semibold text-[17px] tracking-[-0.01em] text-[#ececf1] mb-2">Todavía no hay áreas</h2>
+            <p className="max-w-[46ch] mx-auto text-[13px] text-[#a6a6b5] leading-relaxed mb-6 [text-wrap:pretty]">
               Un área es cada lugar donde ponés plantas: una carpa, una cama, un sector.
               Creá la primera con sus medidas y cuántas plantas entran, y el tablero se dibuja solo.
             </p>
             <button onClick={() => setModalArea('nueva')}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[44px] rounded-lg border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[12px] font-medium text-[#d9f99d]">
+              className={`${btnPrimario} px-5 sm:py-2.5 sm:text-[13px]`}>
               <Plus className="w-4 h-4" /> Crear la primera área
             </button>
           </div>

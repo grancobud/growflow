@@ -120,7 +120,7 @@ export default function Sidebar({ colapsado: colapsadoProp }: { colapsado?: bool
         }`}
       >
         <item.icono aria-hidden strokeWidth={1.8}
-          className={`giro-3d w-[18px] h-[18px] flex-shrink-0 ${isActive ? 'text-[#a3e635]' : 'text-[#8a8a9c] group-hover:text-[#ececf1]'}`} />
+          className={`w-[18px] h-[18px] flex-shrink-0 ${isActive ? 'text-[#a3e635]' : 'text-[#8a8a9c] group-hover:text-[#ececf1]'}`} />
         {colapsado ? (
           <span className="text-[10px] mt-1 leading-tight text-center truncate max-w-full">{item.nombre}</span>
         ) : (
@@ -151,7 +151,7 @@ export default function Sidebar({ colapsado: colapsadoProp }: { colapsado?: bool
       </div>
 
       {/* Nav */}
-      <nav className="giro-escalonado ct-sidebar-nav flex-1 px-2.5 py-2 space-y-0.5 overflow-y-auto overflow-x-hidden">
+      <nav className="ct-sidebar-nav flex-1 px-2.5 py-2 space-y-0.5 overflow-y-auto overflow-x-hidden">
         {items.map(renderItem)}
       </nav>
 

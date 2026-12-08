@@ -37,7 +37,7 @@ function Emblema({ clase }: { clase: string }) {
       alt=""
       aria-hidden="true"
       style={{ aspectRatio: '1 / 1' }}
-      className={`flex-shrink-0 object-contain drop-shadow-[0_0_10px_rgba(163,230,53,0.18)] ${clase}`}
+      className={`giro-marca flex-shrink-0 object-contain drop-shadow-[0_0_10px_rgba(163,230,53,0.18)] ${clase}`}
     />
   )
 }
@@ -63,7 +63,7 @@ export function Marca({ tamano = 'md', centrado = false, soloTexto = false }: {
   soloTexto?: boolean
 }) {
   const nombre = (
-    <div className={`font-display font-bold tracking-tight leading-tight text-[#ececf1] ${TITULO[tamano]}`}
+    <div className={`marca-brillo font-display font-bold tracking-tight leading-tight text-[#ececf1] ${TITULO[tamano]}`}
          aria-label={NOMBRE_APP}>
       Grow<span className="text-[#bef264]">Flow</span>
     </div>
