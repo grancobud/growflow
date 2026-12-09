@@ -15,7 +15,7 @@ import { useAbrirAlLlegar } from '../lib/useAbrirAlLlegar'
 import { GuiaDelFormulario, AyudaCampo } from '../components/ong/GuiaDelFormulario'
 import { useIrASeccion } from '../lib/useIrASeccion'
 import { TABS, GRUPOS, GRUPO_DE, puedeVerTab, esTab, type Tab } from '../lib/pestanasOng'
-import { SelectorGrupo } from '../components/layout/SelectorGrupo'
+import { GruposOng, SolapasOng } from '../components/ong/BotoneraOng'
 import { QueQuieroHacer } from '../components/ong/QueQuieroHacer'
 import { BarraFlujo } from '../components/ong/BarraFlujo'
 import { toast } from 'sonner'
@@ -46,7 +46,6 @@ import { PadronEnElTope } from '../components/ong/PadronEnElTope'
 import { PasosAlta } from '../components/ong/PasosAlta'
 import { ImportarFormulario } from '../components/ong/ImportarFormulario'
 import { type Solicitud } from '../lib/solicitudes'
-import { BarraPestanas } from '../components/layout/BarraPestanas'
 // El registro de pacientes vive acá: el cupo, las dispensas y los documentos
 // cuelgan de el, y tenerlo en otro item del menu obligaba a saltar de pantalla.
 import { econometriaService, configService, resumenEconomico, VIDA_UTIL_DEFECTO, materialDelCiclo, type VidaUtil } from '../lib/econometria'
@@ -582,46 +581,44 @@ export default function PaginaONG() {
 
   return (
     <div className="flex-1 min-h-0 overflow-y-auto bg-[#0a0a0f] text-[#d4d4dd] font-sans">
-      <div className="sticky top-0 z-40 bg-[#0a0a0f] border-b border-[#1f1f2b]">
-        {/* `flex-1` en el bloque del título, y el botón SIN `ml-auto`.
-            Con `ml-auto` el botón se pegaba a la derecha cuando entraba en la
-            fila, y seguía pegado cuando NO entraba: ahí caía a un renglón propio
-            con 286 px de aire a la izquierda. Sacándolo se arreglaba ese caso y
-            se rompía el otro: quedaba flotando en el medio, a 64 px del borde,
-            ni pegado al título ni al margen. Medido en las siete pestañas.
-
-            Que el título ocupe el sobrante resuelve los dos a la vez: empuja el
-            botón contra el margen derecho sin `ml-auto`, y como el título tiene
-            `min-w-0` se encoge antes de que el botón tenga que bajar. */}
-        <div className="flex items-center flex-wrap gap-2 sm:gap-x-4 px-3 sm:px-6 py-3">
+      {/* LA CABECERA YA NO ES STICKY (09/12/2026). Con las dos botoneras en
+          grilla mide ~250 px en el celular: fija arriba se comía media pantalla
+          en cada solapa. Scrollea con el contenido, como el Panel. */}
+      <div className="border-b border-[#1f1f2b]">
+        {/* El título con la misma escala que el Panel (19/24 px) y el ícono en
+            su ficha, como en el menú. `flex-1` en el bloque del título para que
+            el botón quede contra el margen sin `ml-auto`. */}
+        <div className="flex items-center gap-3 px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-3 sm:pb-4">
+          <span aria-hidden className="ficha-3d flex-shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-xl border border-[#2c3a1a] bg-[#a3e635]/[0.08] flex items-center justify-center">
+            <Building2 className="w-5 h-5 text-[#a3e635]" strokeWidth={1.8} />
+          </span>
           <div className="min-w-0 flex-1">
-            <h1 className="font-display font-bold tracking-tight text-[15px] sm:text-[17px] text-[#ececf1] flex items-center gap-2">
-              <Building2 className="w-4 h-4 text-[#a3e635]" strokeWidth={1.8} /> O.N.G.
+            <h1 className="font-display font-bold tracking-[-0.02em] text-[19px] sm:text-[24px] leading-tight text-[#ececf1] truncate">
+              O.N.G.
             </h1>
-            <div className="mt-0.5 text-[10px] sm:text-[11px] text-[#8a8a9c]">
+            <p className="mt-0.5 text-[11px] sm:text-[12px] text-[#8a8a9c] truncate">
               {entidad?.razon_social || 'Asociación civil'} · vida institucional y habilitaciones
-            </div>
+            </p>
           </div>
           <BotonPlanilla lotes={lotes} dispensas={dispensas} caja={caja} />
         </div>
-        {/* Dos filas: el grupo arriba, sus pestañas abajo.
-            Elegir un grupo lleva a su PRIMERA pestaña, no a una pantalla de
-            grupo: un grupo no es un lugar, es una forma de encontrar el lugar. */}
-        <SelectorGrupo
-          grupos={GRUPOS.map(g => ({
-            id: g.id, label: g.label, badge: pendientesPorGrupo.get(g.id) }))}
-          activo={grupoActivo}
-          onCambio={id => {
-            const g = GRUPOS.find(x => x.id === id)
-            if (g) setTab(g.tabs[0])
-          }} />
-        {/* En el orden del GRUPO, no en el de TABS.
-            El grupo las lista en el orden en que conviene cargarlas, y al
-            elegirlo se cae en la primera. Si la fila las mostrara en el orden
-            viejo, se caeria en «La entidad» pero se la veria tercera. */}
-        <BarraPestanas
-          pestanas={tabsDelGrupo.map(id => TABS.find(t => t.id === id)!)}
-          activa={tab} onCambio={setTab} />
+        {/* Dos botoneras: el grupo arriba, sus pantallas abajo.
+            Elegir un grupo lleva a su PRIMERA pantalla: un grupo no es un
+            lugar, es una forma de encontrar el lugar. Las pantallas van en el
+            orden del GRUPO, que es el orden en que conviene cargarlas. */}
+        <div className="px-4 sm:px-6 lg:px-8 pb-3 sm:pb-4 space-y-2 sm:space-y-3">
+          <GruposOng
+            grupos={GRUPOS.map(g => ({
+              id: g.id, label: g.label, badge: pendientesPorGrupo.get(g.id) }))}
+            activo={grupoActivo}
+            onCambio={id => {
+              const g = GRUPOS.find(x => x.id === id)
+              if (g) setTab(g.tabs[0])
+            }} />
+          <SolapasOng
+            solapas={tabsDelGrupo.map(id => TABS.find(t => t.id === id)!)}
+            activa={tab} onCambio={setTab} />
+        </div>
 
         {/* Aviso de Coherencia, visible en TODAS las pestañas.
             Los cruces vivían sólo adentro de su propia solapa: nueve chequeos
@@ -630,7 +627,7 @@ export default function PaginaONG() {
         {tab !== 'coherencia' && (nErrores > 0 || nAlertas > 0) && (
           <button
             onClick={() => setTab('coherencia')}
-            className="w-full flex items-center gap-2 px-3 sm:px-6 py-2 min-h-[44px] sm:min-h-0 text-left border-t border-[#1f1f2b] bg-[#ff8a7a]/5 hover:bg-[#ff8a7a]/10 transition-colors">
+            className="w-full flex items-center gap-2 px-4 sm:px-6 lg:px-8 py-2 min-h-[44px] sm:min-h-0 text-left border-t border-[#1f1f2b] bg-[#ff8a7a]/5 hover:bg-[#ff8a7a]/10 transition-colors">
             <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0"
               style={{ color: nErrores > 0 ? '#ff8a7a' : '#fbbf24' }} strokeWidth={1.8} />
             <span className="text-[11px] text-[#d4d4dd] min-w-0">
@@ -650,7 +647,7 @@ export default function PaginaONG() {
         )}
       </div>
 
-      <div className="px-3 sm:px-6 py-4 pb-20 space-y-4">
+      <div className="px-4 sm:px-6 lg:px-8 py-4 pb-20 space-y-4">
         {/* La tarea en curso, arriba de todo y en TODAS las pestañas.
             Va afuera del switch a proposito: un flujo cruza pantallas, asi que
             la barra tiene que seguir ahi cuando el paso siguiente esta en otra

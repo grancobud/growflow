@@ -64,9 +64,9 @@ export function QueQuieroHacer(datos: {
   const resto = todas.filter(a => !a.frecuente)
 
   return (
-    <section className="rounded-xl bg-[#101016] border border-[#1f1f2b] overflow-hidden">
+    <section className="rounded-2xl bg-[#101016] border border-[#1f1f2b] overflow-hidden">
       <div className="px-3 sm:px-4 py-3 border-b border-[#1f1f2b]">
-        <h2 className="font-display font-semibold text-[14px] text-[#ececf1]">¿Qué querés hacer?</h2>
+        <h2 className="font-display font-semibold text-[15px] tracking-[-0.01em] text-[#ececf1]">¿Qué querés hacer?</h2>
         <p className="text-[11px] text-[#8a8a9c] mt-0.5 [text-wrap:pretty]">
           Cada una te abre la pantalla donde se hace. Si algo no se puede
           todavía, dice qué falta.
@@ -82,7 +82,11 @@ export function QueQuieroHacer(datos: {
           el resto de las acciones, que son las que no se conocen de memoria. */}
       <div className="p-3 sm:p-4 flex flex-col gap-1.5 sm:gap-3">
         {ORDEN_RITMO.map(ritmo => {
+          // Las que se pueden hacer primero y las bloqueadas al final: con el
+          // candado intercalado, la grilla arrancaba con un hueco apagado
+          // arriba a la derecha y la acción usable quedaba sola abajo.
           const delGrupo = frecuentes.filter(a => a.ritmo === ritmo)
+            .sort((a, b) => Number(a.estado === 'bloqueada') - Number(b.estado === 'bloqueada'))
           if (delGrupo.length === 0) return null
           return (
             <div key={ritmo}>
