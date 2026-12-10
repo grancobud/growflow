@@ -142,39 +142,37 @@ export default function PaginaGeneticas() {
 
   return (
     <div className="flex-1 min-h-0 overflow-y-auto bg-[#0a0a0f] text-[#d4d4dd] font-sans">
-      <div className="sticky top-0 z-40 bg-[#0a0a0f] border-b border-[#1f1f2b]">
-        <div className="flex items-center flex-wrap gap-2 sm:gap-x-4 px-3 sm:px-6 py-3">
-          <div className="min-w-0">
-            <h1 className="font-display font-bold tracking-tight text-[15px] sm:text-[17px] text-[#ececf1]">Genéticas</h1>
-            {/* Cuántas hay y cuántas están en la carpa. El total solo no
-                contesta la pregunta con la que se entra acá. */}
-            <div className="mt-0.5 text-[10px] sm:text-[11px] text-[#8a8a9c]">
-              {geneticas.length} en el banco
-              {plantasPorGenetica.size > 0 && (
-                <> · <span className="text-[#bef264]">{geneticas.filter(g => enCultivo(g) > 0).length} con stock</span></>
-              )}
+      <div className="px-3 sm:px-6 pt-4 sm:pt-6">
+        <section className="rounded-3xl border border-white/[0.07] p-4 sm:p-5" style={{ background: 'radial-gradient(80% 120% at 0% 0%, rgba(163,230,53,0.15), transparent 62%), #111118' }}>
+          <div className="flex items-center gap-3">
+            <div className="min-w-0 flex-1">
+              <h1 className="font-display font-bold tracking-tight text-[26px] sm:text-[30px] leading-none text-white">Genéticas</h1>
+              <p className="mt-2 text-[13px] text-[#a6a6b5]">
+                {geneticas.length === 1 ? '1 variedad' : `${geneticas.length} variedades`}{plantasPorGenetica.size > 0 && <>, <span className="text-[#d9f99d]">{geneticas.filter(g => enCultivo(g) > 0).length} en cultivo</span></>}
+              </p>
+            </div>
+            <button type="button" onClick={nuevaGenetica}
+              className="flex-shrink-0 inline-flex items-center gap-2 pl-3.5 pr-4 min-h-[48px] rounded-2xl bg-gradient-to-b from-[#bef264] to-[#a3e635] hover:brightness-105 text-[#0a0a0f] text-[14px] font-semibold transition-[filter]">
+              <Plus aria-hidden className="w-5 h-5" strokeWidth={2.2} /> Agregar
+            </button>
+          </div>
+          <div className="mt-4 flex flex-col sm:flex-row gap-2">
+            <label className="flex-1 min-w-0 flex flex-row! items-center gap-2.5 px-4 min-h-[52px] rounded-2xl bg-black/30 border border-transparent focus-within:border-[#a3e635]/60 transition-colors">
+              <Search aria-hidden className="w-5 h-5 flex-shrink-0 text-[#8a8a9c]" strokeWidth={1.8} />
+              <input type="search" value={busqueda} onChange={e => setBusqueda(e.target.value)} placeholder="Buscar variedad o banco" aria-label="Buscar variedad o banco"
+                className="flex-1 min-w-0 w-full p-0! bg-transparent! border-0! shadow-none! ring-0! outline-none! text-[16px] sm:text-[15px] text-white! placeholder:text-[#8a8a9c]! [&::-webkit-search-cancel-button]:hidden" />
+              {busqueda && <button type="button" onClick={() => setBusqueda('')} aria-label="Borrar la búsqueda" className="w-11 h-11 -mr-3 flex items-center justify-center flex-shrink-0 text-[#a6a6b5] hover:text-white"><X aria-hidden className="w-4 h-4" /></button>}
+            </label>
+            <div role="group" aria-label="Qué variedades ver" className="flex gap-1 rounded-2xl bg-black/30 p-1">
+              {([[false, 'Todas', Dna], [true, 'En cultivo', Sprout]] as const).map(([v, texto, Ic]) => (
+                <button key={texto} type="button" aria-pressed={soloEnCultivo === v} onClick={() => setSoloEnCultivo(v)}
+                  className={`flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 min-h-[44px] rounded-xl text-[14px] font-medium whitespace-nowrap transition-colors ${soloEnCultivo === v ? 'bg-[#22222e] text-white' : 'text-[#a6a6b5] hover:text-white'}`}>
+                  <Ic aria-hidden className={`w-4 h-4 ${soloEnCultivo === v ? 'text-[#a3e635]' : ''}`} />{texto}
+                </button>
+              ))}
             </div>
           </div>
-          <div className="flex-1" />
-          <div className="relative">
-            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#8a8a9c]" />
-            <input value={busqueda} onChange={e => setBusqueda(e.target.value)} placeholder="Buscar nombre / banco"
-              className="pl-8 pr-3 py-2 rounded-lg bg-[#15151d] border border-[#2a2a3a] text-[16px] sm:text-[12px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#a3e635]/60 w-[170px] min-h-[44px] sm:min-h-0" />
-          </div>
-          <button type="button" onClick={() => setSoloEnCultivo(v => !v)}
-            aria-pressed={soloEnCultivo}
-            title={soloEnCultivo ? 'Ver también las que no están en las salas' : 'Ver sólo las que están en las salas'}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-2 min-h-[44px] sm:min-h-0 rounded-lg border text-[11px] font-medium transition-colors ${
-              soloEnCultivo
-                ? 'border-[#404d20] bg-[#a3e635]/10 text-[#d9f99d]'
-                : 'border-[#2a2a3a] bg-[#15151d] text-[#a6a6b5] hover:text-[#ececf1]'}`}>
-            <Sprout className="w-3.5 h-3.5" />
-            {soloEnCultivo ? 'En cultivo' : 'Todas'}
-          </button>
-          <button onClick={() => { setEditar(null); setModalForm(true) }} className={btnPrimario}>
-            <Plus className="w-3.5 h-3.5" /> <span>Genética</span>
-          </button>
-        </div>
+        </section>
       </div>
 
       <div className="px-3 sm:px-6 py-4 pb-20">
