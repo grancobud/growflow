@@ -5,7 +5,7 @@
 import { supabase } from './supabase'
 import {
   Droplets, FlaskConical, Scissors, Shovel, SprayCan, Sprout, Scale,
-  Wrench, Repeat, BellRing, CircleDashed, type LucideIcon,
+  Wrench, Repeat, BellRing, StickyNote, type LucideIcon,
 } from 'lucide-react'
 import { fechaLocal } from './fechaLocal'
 
@@ -57,7 +57,8 @@ export const LABEL_CAL: Record<TipoCal, string> = {
   Mantenimiento: 'Mantenimiento',
   CambioFase: 'Cambio de fase',
   Recordatorio: 'Recordatorio',
-  Otro: 'Otro',
+  // Casi todo lo que cae acá son notas de planta: «Otro» no decía nada.
+  Otro: 'Nota',
 }
 
 export type Repeticion = 'ninguna' | 'diaria' | 'cada_n_dias' | 'semanal' | 'mensual'
@@ -307,5 +308,5 @@ export const ICONO_CAL: Record<TipoCal, LucideIcon> = {
   Mantenimiento: Wrench,
   CambioFase: Repeat,
   Recordatorio: BellRing,
-  Otro: CircleDashed,
+  Otro: StickyNote,
 }

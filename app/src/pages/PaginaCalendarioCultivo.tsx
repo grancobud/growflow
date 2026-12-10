@@ -16,7 +16,7 @@ import {
   calendarioService, COLOR_CAL, TIPOS_CAL, REPETICIONES, LABEL_CAL, ICONO_CAL,
   type EventoCal, type TipoCal, type Recordatorio, type Repeticion, iconoCal } from '../lib/calendario'
 import { btnPrimario, btnSutil, tarjetaLimpia, cabecera, tituloPantalla, bajadaPantalla } from '../lib/ui'
-import { hoyLocal } from '../lib/fechaLocal'
+import { hoyLocal, fechaLocal } from '../lib/fechaLocal'
 import { useAnchoDesde, SM } from '../lib/useAnchoDesde'
 
 // text-[16px] en celular: iOS Safari hace zoom sobre cualquier campo con letra
@@ -27,38 +27,49 @@ const labelCls = 'block text-[12px] text-[#8a8a9c] font-medium mb-1'
 const hoyISO = () => hoyLocal()
 
 /**
- * Como se dibuja cada evento adentro de una celda del calendario.
+ * UN SOLO RENGLÓN POR TIPO Y POR DÍA (10/12/2026, «queda feo», Gastón).
  *
- * Por defecto FullCalendar pone un puntito y el titulo, y con once tipos de
- * paleta pastel el puntito no distingue nada. Va el icono del tipo, que se lee
- * sin consultar la leyenda.
- *
- * El icono no se encoge (`shrink-0`) y el texto se corta con puntos suspensivos:
- * sin eso, un titulo largo empujaba el icono y las filas de una misma semana
- * quedaban con los iconos a distintas alturas.
+ * Antes iba un ícono por evento: catorce plantas germinadas el mismo día eran
+ * el mismo brote repetido y un «+22 más». Ahora es el ícono una vez y la
+ * cantidad al lado; tocándolo se abre la lista del día.
  */
+interface Grupo { fecha: string; tipo: TipoCal; color: string; eventos: EventoCal[] }
+
+function agruparPor(evs: EventoCal[], clave: (e: EventoCal) => string): Grupo[] {
+  const m = new Map<string, Grupo>()
+  for (const e of evs) {
+    const k = clave(e)
+    const g = m.get(k)
+    if (g) g.eventos.push(e)
+    else m.set(k, { fecha: e.fecha, tipo: e.tipo, color: e.color, eventos: [e] })
+  }
+  return [...m.values()]
+}
+/** La misma anotación cargada en varias plantas es UNA cosa que pasó, no catorce. */
+const juntarIguales = (evs: EventoCal[]) => agruparPor(evs, e => `${e.fecha}|${e.tipo}|${e.detalle ?? e.titulo}`)
+
 function renderEvento(arg: EventContentArg) {
-  const ev = arg.event.extendedProps.ev as EventoCal | undefined
-  const Ic = ev ? iconoCal(ev.tipo) : null
+  const g = arg.event.extendedProps.grupo as Grupo
+  const Ic = iconoCal(g.tipo)
+  const n = g.eventos.length
   return (
-    <div className="flex items-center gap-1 w-full min-w-0 px-1 py-[2px] leading-none">
-      {Ic && <Ic className="w-3 h-3 shrink-0" strokeWidth={2} />}
-      <span className="truncate text-[12px]">{arg.event.title}</span>
+    <div className="flex items-center gap-1.5 w-full min-w-0 h-[24px] px-2 leading-none">
+      <Ic className="w-3.5 h-3.5 shrink-0" strokeWidth={2} />
+      <span className="truncate text-[12px] flex-1">{n > 1 ? (LABEL_CAL[g.tipo] ?? g.tipo) : arg.event.title}</span>
+      {n > 1 && <span className="shrink-0 text-[12px] font-semibold tabular-nums">{n}</span>}
     </div>
   )
 }
 
-/**
- * En el TELEFONO, solo el icono. Una celda mide ~48 px: el titulo se cortaba en
- * «C.» o «P.» y no decia nada. El icono del tipo se reconoce solo, y tocando el
- * dia se abre la lista con los titulos completos.
- */
+/** En el teléfono la celda mide ~50 px: ícono y cantidad, centrados. */
 function renderEventoIcono(arg: EventContentArg) {
-  const ev = arg.event.extendedProps.ev as EventoCal | undefined
-  const Ic = ev ? iconoCal(ev.tipo) : null
+  const g = arg.event.extendedProps.grupo as Grupo
+  const Ic = iconoCal(g.tipo)
+  const n = g.eventos.length
   return (
-    <span className="flex items-center justify-center w-[18px] h-[18px]" title={arg.event.title}>
-      {Ic && <Ic className="w-3 h-3" strokeWidth={2.2} />}
+    <span className="flex items-center justify-center gap-1 w-full h-[24px]" title={LABEL_CAL[g.tipo] ?? g.tipo}>
+      <Ic className="w-[15px] h-[15px] shrink-0" strokeWidth={2} />
+      {n > 1 && <span className="text-[12px] font-semibold leading-none tabular-nums">{n}</span>}
     </span>
   )
 }
@@ -75,10 +86,6 @@ function renderEventoIcono(arg: EventContentArg) {
 // - El número del día va arriba a la izquierda, como se lee una agenda.
 // - Los eventos son pastillas con una franja del color de su tipo.
 const CAL_CSS = `
-.gf-cal-angosto .fc-daygrid-day-events { display:flex; flex-wrap:wrap; gap:2px; padding:0 3px 3px; min-height:0 !important; }
-.gf-cal-angosto .fc-daygrid-event-harness { margin-top:0 !important; }
-.gf-cal-angosto .fc-daygrid-event { margin:0 !important; padding:0 !important; border-radius:5px; }
-.gf-cal-angosto .fc-daygrid-day-bottom { flex-basis:100%; font-size:10px; }
 .gf-cal { --fc-border-color:rgba(255,255,255,0.06); --fc-page-bg-color:#101016; --fc-neutral-bg-color:#0c0c11; --fc-today-bg-color:transparent; overflow-x:hidden; }
 .gf-cal .fc-scrollgrid { table-layout:fixed !important; border:none !important; }
 .gf-cal .fc-scrollgrid, .gf-cal .fc-scrollgrid > table, .gf-cal .fc-col-header, .gf-cal .fc-daygrid-body, .gf-cal .fc-scrollgrid-sync-table { width:100% !important; }
@@ -97,11 +104,17 @@ const CAL_CSS = `
 .gf-cal .fc .fc-daygrid-day { cursor:pointer; transition:background-color .15s ease; }
 .gf-cal .fc .fc-daygrid-day:not(.fc-day-other):hover { background:rgba(255,255,255,0.025); }
 .gf-cal .fc-theme-standard td, .gf-cal .fc-theme-standard th { border-color:rgba(255,255,255,0.06); }
-.gf-cal .fc-daygrid-event { border-style:solid !important; border-width:0 0 0 3px !important; border-radius:6px; padding:3px 6px; margin:2px 5px; font-size:12px; font-weight:500; cursor:pointer; transition:filter .12s ease; }
-.gf-cal-angosto .fc-daygrid-event { border-width:0 !important; }
+.gf-cal .fc-daygrid-event { border-style:solid !important; border-width:0 0 0 3px !important; border-radius:8px; padding:0; margin:0 6px 4px !important; overflow:hidden; font-size:12px; font-weight:500; cursor:pointer; transition:filter .12s ease; }
+.gf-cal.gf-cal-angosto .fc-daygrid-event { border-width:0 !important; }
 .gf-cal .fc-daygrid-event:hover { filter:brightness(1.3); }
-.gf-cal .fc .fc-daygrid-day-frame { min-height:72px; }
-@media (min-width: 640px) { .gf-cal .fc .fc-daygrid-day-frame { min-height:104px; } }
+.gf-cal .fc .fc-daygrid-day-frame { min-height:132px; }
+.gf-cal-angosto .fc .fc-daygrid-day-frame { min-height:94px; }
+.gf-cal-angosto .fc .fc-daygrid-day-top { justify-content:center; padding:6px 0 4px; }
+.gf-cal-angosto .fc .fc-col-header-cell-cushion { letter-spacing:0.04em; padding:10px 0; }
+.gf-cal-angosto .fc .fc-daygrid-event { margin:0 4px 3px !important; padding:0; border-radius:8px; }
+.gf-cal-angosto .fc .fc-daygrid-day-bottom { margin:0 !important; text-align:center; }
+.gf-cal-angosto .fc .fc-more-link { padding:2px 0; float:none; }
+.gf-cal .fc .fc-daygrid-day-top, .gf-cal .fc .fc-day-other .fc-daygrid-day-top { opacity:1; }
 .gf-cal .fc .fc-more-link { color:#a6a6b5; font-size:12px; font-weight:500; padding-left:6px; }
 `
 
@@ -148,12 +161,11 @@ export default function PaginaCalendarioCultivo() {
     setTitulo(arg.view.title.replace(' de ', ' '))
   }
 
-  const eventosFC: EventInput[] = useMemo(() => eventos
-    .filter(e => !ocultos.has(e.tipo))
-    .map(e => ({
-      id: e.id, title: e.titulo, start: e.fecha, allDay: true,
-      backgroundColor: e.color + '1f', borderColor: e.color, textColor: e.color,
-      extendedProps: { ev: e },
+  const eventosFC: EventInput[] = useMemo(() => agruparPor(eventos.filter(e => !ocultos.has(e.tipo)), e => `${e.fecha}|${e.tipo}`)
+    .map(g => ({
+      id: `${g.fecha}|${g.tipo}`, title: g.eventos[0].titulo, start: g.fecha, allDay: true,
+      backgroundColor: g.color + '26', borderColor: g.color, textColor: g.color,
+      extendedProps: { grupo: g },
     })), [eventos, ocultos])
 
   const toggleTipo = (t: TipoCal) => setOcultos(prev => {
@@ -161,10 +173,10 @@ export default function PaginaCalendarioCultivo() {
   })
 
   const onEventClick = (arg: EventClickArg) => {
-    // En el telefono el icono mide 18 px: tocarlo abre el dia entero, que es
-    // un blanco que se puede acertar con el dedo.
-    if (!anchoPC) { setDia(arg.event.startStr.slice(0, 10)); return }
-    setDetalle(arg.event.extendedProps.ev as EventoCal)
+    // En el teléfono, o si son varios, se abre la lista del día.
+    const g = arg.event.extendedProps.grupo as Grupo
+    if (!anchoPC || g.eventos.length > 1) { setDia(g.fecha); return }
+    setDetalle(g.eventos[0])
   }
 
   const borrarDetalle = async () => {
@@ -192,7 +204,8 @@ export default function PaginaCalendarioCultivo() {
   const eventosDelDia = dia ? eventos.filter(e => e.fecha === dia && !ocultos.has(e.tipo)) : []
 
   const recargar = () => cargar(rango.desde, rango.hasta)
-  const conteo = (t: TipoCal) => eventos.filter(e => e.tipo === t).length
+  const juntos = juntarIguales(eventos)
+  const conteo = (t: TipoCal) => juntos.filter(g => g.tipo === t).length
 
   return (
     <div className="flex-1 overflow-y-auto bg-[#0a0a0f] text-[#d4d4dd] font-sans">
@@ -204,7 +217,7 @@ export default function PaginaCalendarioCultivo() {
           <div className="min-w-0">
             <h1 className={tituloPantalla}>Calendario</h1>
             <p className={bajadaPantalla}>
-              <span className="text-[#ececf1] font-medium tabular-nums">{eventos.length}</span> {eventos.length === 1 ? 'evento' : 'eventos'} en este mes
+              <span className="text-[#ececf1] font-medium tabular-nums">{juntos.length}</span> {juntos.length === 1 ? 'evento' : 'eventos'} en este mes
             </p>
           </div>
           <div className="flex-1" />
@@ -294,7 +307,9 @@ export default function PaginaCalendarioCultivo() {
               datesSet={onDatesSet}
               eventClick={onEventClick}
               dateClick={onDateClick}
-              dayMaxEvents={anchoPC ? 3 : 6}
+              dayMaxEvents={anchoPC ? 3 : 2}
+              moreLinkContent={arg => (anchoPC ? `+${arg.num} más` : `+${arg.num}`)}
+              moreLinkClick={arg => { setDia(fechaLocal(arg.date)) }}
               fixedWeekCount={false}
               eventContent={anchoPC ? renderEvento : renderEventoIcono}
             />
@@ -306,8 +321,8 @@ export default function PaginaCalendarioCultivo() {
       {modal && <ModalRecordatorio rec={editRec} fechaPre={fechaPre} onCerrar={() => setModal(false)} onGuardado={() => { setModal(false); recargar() }} />}
 
       {dia && (
-        <div ref={refDia} className="fixed inset-0 z-[60] flex items-end justify-center bg-black/70 backdrop-blur-sm" onClick={() => setDia(null)}>
-          <div className="bg-[#111118] border border-white/[0.09] w-full rounded-t-3xl max-h-[80dvh] flex flex-col" onClick={e => e.stopPropagation()}>
+        <div ref={refDia} className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm sm:p-4" onClick={() => setDia(null)}>
+          <div className="bg-[#111118] border border-white/[0.09] w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl max-h-[80dvh] flex flex-col" onClick={e => e.stopPropagation()}>
             <div className="px-4 py-3 border-b border-white/[0.07] flex items-center gap-2">
               <h2 className="font-display font-semibold text-[16px] text-[#ececf1] flex-1 first-letter:uppercase">
                 {new Date(dia + 'T00:00:00').toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' })}
@@ -318,21 +333,50 @@ export default function PaginaCalendarioCultivo() {
               {eventosDelDia.length === 0
                 ? <p className="px-4 py-6 text-center text-[13px] text-[#8a8a9c]">No hay nada cargado este día.</p>
                 : <ul className="divide-y divide-white/[0.07]">
-                    {eventosDelDia.map(e => {
-                      const Ic = iconoCal(e.tipo)
-                      return (
+                    {juntarIguales(eventosDelDia).map(g => {
+                      const Ic = iconoCal(g.tipo)
+                      const [e] = g.eventos
+                      const n = g.eventos.length
+                      const ficha = (
+                        <span className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 border"
+                          style={{ background: g.color + '1a', borderColor: g.color + '40' }}>
+                          <Ic className="w-4 h-4" style={{ color: g.color }} strokeWidth={2} />
+                        </span>
+                      )
+                      const tipo = LABEL_CAL[g.tipo] ?? g.tipo
+                      if (n === 1) return (
                         <li key={e.id}>
                           <button onClick={() => { setDia(null); setDetalle(e) }}
-                            className="w-full flex items-center gap-3 px-4 py-2.5 min-h-[52px] text-left hover:bg-white/[0.06] transition-colors">
-                            <span className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 border"
-                              style={{ background: e.color + '1a', borderColor: e.color + '40' }}>
-                              <Ic className="w-4 h-4" style={{ color: e.color }} strokeWidth={2} />
-                            </span>
+                            className="w-full flex items-center gap-3 px-4 py-2.5 min-h-[56px] text-left hover:bg-white/[0.06] transition-colors">
+                            {ficha}
                             <span className="min-w-0 flex-1">
-                              <span className="block text-[13px] text-[#ececf1] truncate">{e.titulo}</span>
-                              <span className="block text-[12px] text-[#8a8a9c]">{LABEL_CAL[e.tipo] ?? e.tipo}</span>
+                              <span className="block text-[14px] text-[#ececf1] truncate">{e.titulo}</span>
+                              <span className="block text-[12px] text-[#8a8a9c] truncate">{e.detalle ?? tipo}</span>
                             </span>
                           </button>
+                        </li>
+                      )
+                      return (
+                        <li key={e.id}>
+                          <details className="group">
+                            <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer flex items-center gap-3 px-4 py-2.5 min-h-[56px] hover:bg-white/[0.06] transition-colors">
+                              {ficha}
+                              <span className="min-w-0 flex-1">
+                                <span className="block text-[14px] text-[#ececf1]">{tipo}</span>
+                                {e.detalle && <span className="block text-[12px] text-[#8a8a9c] line-clamp-2">{e.fuente === 'planta' ? `${n} variedades` : e.detalle}</span>}
+                              </span>
+                              <span className="min-w-[28px] px-2 py-0.5 rounded-full bg-white/[0.08] text-center text-[13px] font-semibold text-[#ececf1] tabular-nums">{n}</span>
+                              <ChevronDown aria-hidden className="w-4 h-4 text-[#8a8a9c] flex-shrink-0 transition-transform group-open:rotate-180" />
+                            </summary>
+                            <ul className="pb-2">
+                              {g.eventos.map(x => (
+                                <li key={x.id}>
+                                  <button onClick={() => { setDia(null); setDetalle(x) }}
+                                    className="w-full min-h-[44px] pl-16 pr-4 text-left text-[13px] text-[#d4d4dd] truncate hover:bg-white/[0.06] transition-colors">{x.titulo}</button>
+                                </li>
+                              ))}
+                            </ul>
+                          </details>
                         </li>
                       )
                     })}
@@ -361,7 +405,7 @@ export default function PaginaCalendarioCultivo() {
               ) })()}
               <div className="min-w-0 flex-1">
                 <div className="font-display font-semibold text-[14px] text-[#ececf1] truncate">{detalle.titulo}</div>
-                <div className="text-[12px] text-[#8a8a9c] capitalize">{detalle.tipo} · {new Date(detalle.fecha + 'T00:00:00').toLocaleDateString('es-AR', { weekday: 'long', day: '2-digit', month: 'long' })}</div>
+                <div className="text-[12px] text-[#8a8a9c] first-letter:uppercase">{LABEL_CAL[detalle.tipo] ?? detalle.tipo} · {new Date(detalle.fecha + 'T00:00:00').toLocaleDateString('es-AR', { weekday: 'long', day: '2-digit', month: 'long' })}</div>
               </div>
               <button onClick={() => setDetalle(null)} aria-label="Cerrar" className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors"><X className="w-4 h-4" /></button>
             </div>
