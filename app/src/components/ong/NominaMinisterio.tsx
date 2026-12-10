@@ -57,15 +57,15 @@ export function NominaMinisterio({ datos, geneticas, onCambio }: {
   const errores = requisitos.filter(r => r.estado === 'error').length
 
   return (
-    <div className="px-3 sm:px-6 py-4 pb-[calc(6rem+env(safe-area-inset-bottom))] space-y-4">
+    <div className="space-y-4">
 
       {/* PRIMERO SI SE PUEDE PRESENTAR, DESPUÉS LOS BOTONES.
           Un botón de «generar» arriba de todo invita a generar y mandar sin
           mirar, que es exactamente el error que esta pantalla viene a evitar. */}
       <div className={`${tarjeta} ${listo ? 'border-[#2a3a1d]' : 'border-[#3a1d1d]'}`}>
         <div className="flex items-center gap-2 mb-1">
-          <FileText className="w-4 h-4 text-[#38bdf8]" strokeWidth={1.8} />
-          <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">
+          <FileText className="w-4 h-4 text-[#a3e635]" strokeWidth={1.8} />
+          <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">
             Nómina y presentaciones al Ministerio de Salud
           </h3>
         </div>
@@ -85,7 +85,7 @@ export function NominaMinisterio({ datos, geneticas, onCambio }: {
 
       {/* El control, requisito por requisito. */}
       <div className={tarjeta}>
-        <h3 className="font-display font-semibold text-[14px] text-[#ececf1] mb-3">Qué falta</h3>
+        <h3 className="font-display font-semibold text-[16px] text-[#ececf1] mb-3">Qué falta</h3>
         <div className="divide-y divide-white/[0.09]">
           {requisitos.map(r => (
             <div key={r.clave} className="py-2.5 flex gap-2.5">
@@ -109,7 +109,7 @@ export function NominaMinisterio({ datos, geneticas, onCambio }: {
 
       {/* Los documentos que esta pantalla sí puede armar. */}
       <div className={tarjeta}>
-        <h3 className="font-display font-semibold text-[14px] text-[#ececf1] mb-1">Generar</h3>
+        <h3 className="font-display font-semibold text-[16px] text-[#ececf1] mb-1">Generar</h3>
         <p className="text-[13px] text-[#8a8a9c] mb-3">
           Salen con los datos de hoy. Los renglones incompletos van marcados, no se omiten:
           una nómina más corta que el padrón real es lo primero que una inspección pregunta.
@@ -145,7 +145,7 @@ export function NominaMinisterio({ datos, geneticas, onCambio }: {
       <div className={tarjeta}>
         <div className="flex items-center gap-2 mb-3">
           <Mail className="w-4 h-4 text-[#a3e635]" strokeWidth={1.8} />
-          <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">Cómo se presenta</h3>
+          <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">Cómo se presenta</h3>
         </div>
         <ol className="space-y-3">
           {PASOS_PRESENTACION.map((p, i) => (

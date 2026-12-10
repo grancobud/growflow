@@ -183,8 +183,8 @@ export default function PaginaGeneticas() {
         ) : filtradas.length === 0 ? (
           <div className="py-16 text-center">
             <div className="mx-auto w-11 h-11 rounded-full bg-[#1c1c27] border border-white/[0.09] flex items-center justify-center mb-3"><Dna className="w-5 h-5 text-[#8a8a9c]" /></div>
-            <div className="font-display font-semibold text-[#d4d4dd] text-[14px]">{geneticas.length === 0 ? 'Sin genéticas cargadas' : 'Sin resultados'}</div>
-            <div className="mt-1 text-[11px] text-[#8a8a9c]">
+            <div className="font-display font-semibold text-[#ececf1] text-[17px]">{geneticas.length === 0 ? 'Sin genéticas cargadas' : 'Sin resultados'}</div>
+            <div className="mt-1 text-[12px] text-[#8a8a9c]">
               {geneticas.length === 0
                 ? 'Creá la primera ficha de genética.'
                 : soloEnCultivo && !q
@@ -277,42 +277,14 @@ export default function PaginaGeneticas() {
                     <div className="mt-2.5 flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-[#8f8f9f] tabular-nums">
                       {g.thc_estimado != null && <span className="inline-flex items-center gap-1"><FlaskConical className="w-3 h-3 text-[#bef264]" />THC {g.thc_estimado}%</span>}
                       {g.cbd_estimado != null && <span>CBD {g.cbd_estimado}%</span>}
-                      {g.tiempo_flora_dias != null && <span className="inline-flex items-center gap-1"><Clock className="w-3 h-3 text-[#c4b5fd]" />{g.tiempo_flora_dias}d flora</span>}
-                      {/* El ciclo y el rinde son los dos datos por los que se elige una
-                          variedad, y la tarjeta no los mostraba: había que abrir la ficha
-                          para saber cuánto tarda y cuánto da. */}
-                      {g.ciclo_semanas && <span className="inline-flex items-center gap-1"><Clock className="w-3 h-3 text-[#c4b5fd]" />{g.ciclo_semanas} sem.</span>}
-                      {g.rendimiento_g && <span className="inline-flex items-center gap-1 text-[#bef264]"><Scale className="w-3 h-3" />{g.rendimiento_g}</span>}
-                      {g.altura && <span className="inline-flex items-center gap-1"><Sprout className="w-3 h-3 text-[#34c97a]" />Planta {g.altura.toLowerCase()}</span>}
-                    </div>
-
-                    {/* SABOR y USOS, en ese orden.
-                        El sabor es lo primero que se pregunta de una variedad y
-                        estaba sólo adentro de la ficha: había que abrir para
-                        saber a qué sabe. Los dos van juntos bajo la misma línea
-                        y cada uno aparece sólo si tiene dato — un rótulo con la
-                        nada debajo ocupa el mismo lugar y no dice nada. */}
-                    {(g.terpenos || g.usos_medicinales) && (
-                      <div className="mt-2.5 pt-2.5 border-t border-[#1f1f2b] space-y-2">
-                        {g.terpenos && (
-                          <div>
-                            <span className={rotuloSeccion}>Sabor</span>
-                            <p className="text-[11px] text-[#a6a6b5] mt-0.5 line-clamp-2">{g.terpenos}</p>
-                          </div>
-                        )}
-                        {g.usos_medicinales && (
-                          <div>
-                            <span className={rotuloSeccion}>Usos</span>
-                            <p className="text-[11px] text-[#a6a6b5] mt-0.5 line-clamp-2">{g.usos_medicinales}</p>
-                          </div>
-                        )}
-                      </div>
-                    )}
-
-                    {/* Borrar es lo unico que NO puede vivir en el click de la
-                        tarjeta: es lo unico que no se deshace. */}
-                    <div className="mt-auto pt-3 flex items-center gap-1.5">
-                      <span className="text-[10px] text-[#8a8a9c] group-hover:text-[#7c8b5c] transition-colors">Ver ficha</span>
+                      {g.tiempo_flora_dias != null && <span className="inline-flex items-center gap-1"><Clock aria-hidden className="w-3.5 h-3.5 text-[#c4b5fd]" />{g.tiempo_flora_dias} días{g.tipo === 'Automatica' ? '' : ' de flora'}</span>}
+                    </p>
+                    <div className="mt-auto pt-2 flex items-center flex-wrap gap-1.5">
+                      {cg && <span className="px-2 py-0.5 rounded-full border text-[12px] font-medium" style={{ color: cg.text, background: cg.bg, borderColor: cg.border }}>{g.genotipo}</span>}
+                      {enCultivo(g) > 0
+                        ? <span className="inline-flex items-center gap-1 text-[12px] text-[#bef264]"><Sprout aria-hidden className="w-3.5 h-3.5" />{enCultivo(g)} {enCultivo(g) === 1 ? 'planta' : 'plantas'}</span>
+                        : <span className="text-[12px] text-[#ff8a7a]">Sin stock</span>}
+                      {/* Borrar no puede vivir en el click de la tarjeta: no se deshace. */}
                       <button onClick={() => borrar(g)}
                         className="pointer-events-auto inline-flex items-center justify-center relative z-10 min-h-[44px] min-w-[44px] -mr-2.5 text-[#6e6e80] hover:text-[#ff8a7a] rounded-xl transition-colors ml-auto"
                         aria-label={`Borrar la genética ${g.nombre}`} title="Borrar"><Trash2 aria-hidden className="w-4 h-4" /></button>
@@ -342,7 +314,7 @@ function Modal({ titulo, onCerrar, children }: { titulo: string; onCerrar: () =>
       <div className="relative w-full max-w-2xl max-h-[90dvh] overflow-y-auto overscroll-contain rounded-3xl bg-[#111118] border border-white/[0.09] shadow-2xl">
         <div className="sticky top-0 bg-[#111118] flex items-center justify-between px-5 py-3.5 border-b border-white/[0.07]">
           <h2 className="font-display font-semibold text-[17px] text-[#ececf1]">{titulo}</h2>
-          <button onClick={onCerrar} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1 text-[#8a8a9c] hover:text-[#ececf1]" aria-label="Cerrar"><X className="w-4 h-4" /></button>
+          <button onClick={onCerrar} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ececf1]" aria-label="Cerrar"><X className="w-4 h-4" /></button>
         </div>
         <div className="p-5">{children}</div>
         <div className="px-4 py-3 border-t border-white/[0.07] sticky bottom-0 bg-[#111118]">
@@ -485,7 +457,7 @@ function ModalGeneticaFicha({ genetica, onCerrar, onGuardado }: {
         </div>
         <div><label className={etiquetaCampo}>Linaje / Cruza</label><input className={inputFormulario} placeholder="Chem's Sister x Sour Dubb x Chocolate Diesel" value={form.linaje} onChange={e => set('linaje', e.target.value)} /></div>
 
-        <div className="pt-2 border-t border-white/[0.07]"><div className="text-[10px] text-[#a78bfa] mb-2">Cannabinoides y tiempos</div></div>
+        <div className="pt-2 border-t border-white/[0.07]"><div className="text-[12px] text-[#a78bfa] mb-2">Cannabinoides y tiempos</div></div>
         <div className="grid grid-cols-3 gap-3">
           <div><label className={etiquetaCampo}>THC %</label><input className={inputFormulario} type="number" step="0.1" placeholder="25" value={form.thc} onChange={e => set('thc', e.target.value)} /></div>
           <div><label className={etiquetaCampo}>CBD %</label><input className={inputFormulario} type="number" step="0.1" placeholder="0.1" value={form.cbd} onChange={e => set('cbd', e.target.value)} /></div>
@@ -493,7 +465,7 @@ function ModalGeneticaFicha({ genetica, onCerrar, onGuardado }: {
           <div><label className={etiquetaCampo}>Flora (días)</label><input className={inputFormulario} type="number" placeholder="63" value={form.flora} onChange={e => set('flora', e.target.value)} /></div>
         </div>
 
-        <div className="pt-2 border-t border-white/[0.07]"><div className="text-[10px] text-[#a78bfa] mb-2">Cultivo</div></div>
+        <div className="pt-2 border-t border-white/[0.07]"><div className="text-[12px] text-[#a78bfa] mb-2">Cultivo</div></div>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div><label className={etiquetaCampo}>Altura</label><select className={inputFormulario} value={form.altura} onChange={e => set('altura', e.target.value)}><option value="">—</option>{ALTURAS.map(a => <option key={a} value={a}>{a}</option>)}</select></div>
           <div><label className={etiquetaCampo}>Dificultad</label><select className={inputFormulario} value={form.dificultad} onChange={e => set('dificultad', e.target.value)}><option value="">—</option>{DIFICULTADES.map(a => <option key={a} value={a}>{a}</option>)}</select></div>
@@ -510,13 +482,13 @@ function ModalGeneticaFicha({ genetica, onCerrar, onGuardado }: {
           <div><label className={etiquetaCampo}>Resistencia</label><input className={inputFormulario} placeholder="Hongos / plagas" value={form.resistencia} onChange={e => set('resistencia', e.target.value)} /></div>
         </div>
 
-        <div className="pt-2 border-t border-white/[0.07]"><div className="text-[10px] text-[#a78bfa] mb-2">Perfil y usos</div></div>
+        <div className="pt-2 border-t border-white/[0.07]"><div className="text-[12px] text-[#a78bfa] mb-2">Perfil y usos</div></div>
         <div><label className={etiquetaCampo}>Terpenos / Aroma</label><input className={inputFormulario} placeholder="Mirceno, limoneno · cítrico, pino" value={form.terpenos} onChange={e => set('terpenos', e.target.value)} /></div>
         <div><label className={etiquetaCampo}>Efectos</label><input className={inputFormulario} placeholder="Relajante, corporal, sedante" value={form.efectos} onChange={e => set('efectos', e.target.value)} /></div>
         <div><label className={etiquetaCampo}>Usos medicinales</label><input className={inputFormulario} placeholder="Dolor crónico, insomnio, apetito" value={form.usos} onChange={e => set('usos', e.target.value)} /></div>
 
-        <div className="pt-2 border-t border-white/[0.07]"><div className="text-[10px] text-[#a78bfa] mb-2">Foto</div></div>
-        {MODO_DEMO && <p className="text-[10px] text-[#f59e0b] -mt-1">Modo demo: la foto queda en este navegador.</p>}
+        <div className="pt-2 border-t border-white/[0.07]"><div className="text-[12px] text-[#a78bfa] mb-2">Foto</div></div>
+        {MODO_DEMO && <p className="text-[12px] text-[#f59e0b] -mt-1">Modo demo: la foto queda en este navegador.</p>}
         <div className="flex items-center gap-3 flex-wrap">
           {fotoUrl && <FotoPrivada valor={fotoUrl} className="w-14 h-14 rounded-xl object-cover border border-white/[0.09]" />}
           <label className={`${btnSutil} cursor-pointer`}>
@@ -552,7 +524,7 @@ function CampoFicha({ label, valor }: { label: string; valor: React.ReactNode })
   if (valor == null || valor === '') return null
   return (
     <div>
-      <div className="text-[10px] text-[#8a8a9c] font-medium mb-0.5">{label}</div>
+      <div className="text-[12px] text-[#8a8a9c] font-medium mb-0.5">{label}</div>
       <div className="text-[12px] text-[#ececf1] break-words">{valor}</div>
     </div>
   )
@@ -570,10 +542,10 @@ function ModalVerFicha({ genetica, onCerrar, onEditar }: {
   return (
     <Modal titulo={`Ficha: ${g.nombre}`} onCerrar={onCerrar}>
       <div className="space-y-4">
-        {g.foto_url && <FotoPrivada valor={g.foto_url} className="w-full max-h-52 rounded-lg object-cover border border-[#2a2a3a]" />}
-        <div className="flex items-center gap-2 flex-wrap text-[11px] text-[#8a8a9c]">
-          {cg && <span className="px-2 py-0.5 rounded-full border text-[11px] font-medium" style={{ color: cg.text, background: cg.bg, borderColor: cg.border }}>{g.genotipo}</span>}
-          {g.tipo && <span>{g.tipo}</span>}
+        {g.foto_url && <FotoGenetica valor={g.foto_url} nombre={g.nombre} referencia={!!g.notas?.includes('Imagen de referencia')} className="h-72 rounded-2xl" />}
+        <div className="flex items-center gap-2 flex-wrap text-[12px] text-[#8a8a9c]">
+          {cg && <span className="px-2 py-0.5 rounded-full border text-[12px] font-medium" style={{ color: cg.text, background: cg.bg, borderColor: cg.border }}>{g.genotipo}</span>}
+          {g.tipo && g.tipo !== 'Desconocido' && <span>{etiquetaTipo(g.tipo)}</span>}
           {g.banco && <span>· {g.banco}</span>}
         </div>
         <div className="grid grid-cols-2 gap-x-4 gap-y-3">

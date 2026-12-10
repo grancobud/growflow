@@ -217,7 +217,7 @@ export default function PaginaStockInsumos({ embebida = false, tabExterna, onAla
           {insumosFiltrados.length === 0 ? (
             <div className="py-16 text-center">
               <div className="mx-auto w-11 h-11 rounded-full bg-[#1c1c27] border border-white/[0.09] flex items-center justify-center mb-3"><Boxes className="w-5 h-5 text-[#8a8a9c]" /></div>
-              <div className="font-display font-semibold text-[#d4d4dd] text-[14px]">{insumos.length === 0 ? 'Inventario vacío' : 'Sin resultados'}</div>
+              <div className="font-display font-semibold text-[#ececf1] text-[17px]">{insumos.length === 0 ? 'Inventario vacío' : 'Sin resultados'}</div>
               <div className="mt-1 text-[13px] text-[#8a8a9c]">{insumos.length === 0 ? 'Agregá tu primer equipo, fertilizante o herramienta.' : 'Probá con otra búsqueda o categoría.'}</div>
             </div>
           ) : (
@@ -251,8 +251,8 @@ export default function PaginaStockInsumos({ embebida = false, tabExterna, onAla
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
-                          <h3 className="font-display font-semibold text-[13px] text-[#ececf1] truncate">{i.nombre}</h3>
-                          {bajo && <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-lg text-[12px] font-medium bg-[#ff8a7a]/12 border border-[#5a2a26] text-[#ff8a7a] flex-shrink-0"><AlertTriangle className="w-2.5 h-2.5" /> Reponer</span>}
+                          <h3 className="font-display font-semibold text-[16px] text-[#ececf1] truncate">{i.nombre}</h3>
+                          {bajo && <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[12px] font-medium bg-[#ff8a7a]/12 border border-[#5a2a26] text-[#ff8a7a] flex-shrink-0"><AlertTriangle className="w-2.5 h-2.5" /> Reponer</span>}
                         </div>
                         <div className="text-[12px] text-[#8a8a9c] truncate">
                           <span style={{ color: e.text }}>{i.categoria}</span>
@@ -262,12 +262,12 @@ export default function PaginaStockInsumos({ embebida = false, tabExterna, onAla
                     </div>
 
                     <div className="mt-2.5 flex flex-wrap gap-1.5">
-                      <span className="px-2 py-0.5 rounded-lg text-[13px] bg-white/[0.04] border border-white/[0.09] text-[#ececf1] font-medium">
+                      <span className="px-2.5 py-0.5 rounded-full text-[13px] bg-white/[0.04] border border-white/[0.09] text-[#ececf1] font-medium">
                         {i.cantidad} {i.unidad || 'u'}
                       </span>
-                      {i.potencia_w != null && <span className="px-2 py-0.5 rounded-lg text-[13px] bg-white/[0.04] border border-white/[0.09] text-[#fbbf24]">{i.potencia_w} W</span>}
-                      {i.dosis && <span className="px-2 py-0.5 rounded-lg text-[13px] bg-white/[0.04] border border-white/[0.09] text-[#a6a6b5]">Dosis: {i.dosis}</span>}
-                      {i.precio != null && <span className="px-2 py-0.5 rounded-lg text-[13px] bg-white/[0.04] border border-white/[0.09] text-[#8a8a9c] tabular-nums">{fmtPesos(Number(i.precio))}</span>}
+                      {i.potencia_w != null && <span className="px-2.5 py-0.5 rounded-full text-[13px] bg-white/[0.04] border border-white/[0.09] text-[#fbbf24]">{i.potencia_w} W</span>}
+                      {i.dosis && <span className="px-2.5 py-0.5 rounded-full text-[13px] bg-white/[0.04] border border-white/[0.09] text-[#a6a6b5]">Dosis: {i.dosis}</span>}
+                      {i.precio != null && <span className="px-2.5 py-0.5 rounded-full text-[13px] bg-white/[0.04] border border-white/[0.09] text-[#8a8a9c] tabular-nums">{fmtPesos(Number(i.precio))}</span>}
                     </div>
 
                     {min > 0 && (
@@ -287,7 +287,7 @@ export default function PaginaStockInsumos({ embebida = false, tabExterna, onAla
                     <div className="mt-auto pt-3 flex items-center gap-1.5">
                       <span className="text-[12px] text-[#8a8a9c] group-hover:text-[#7c8b5c] transition-colors">Ver ficha</span>
                       <button onClick={() => borrarInsumo(i)}
-                        className="inline-flex items-center justify-center relative z-10 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1.5 text-[#8a8a9c] hover:text-[#ff8a7a] hover:bg-white/[0.06] rounded-xl transition-colors ml-auto"
+                        className="inline-flex items-center justify-center relative z-10 min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ff8a7a] hover:bg-white/[0.06] rounded-xl transition-colors ml-auto"
                         aria-label={`Borrar ${i.nombre}`} title="Borrar"><Trash2 className="w-3.5 h-3.5" /></button>
                     </div>
                   </div>
@@ -299,13 +299,13 @@ export default function PaginaStockInsumos({ embebida = false, tabExterna, onAla
       ) : (
         <div className={embebida ? "" : "px-3 sm:px-6 py-4 pb-24"}>
           {alarmas.length > 0 && (
-            <div className="mb-4 rounded-xl border border-[#5a4a20] bg-gradient-to-br from-[#f59e0b]/12 to-[#ff8a7a]/[0.08] overflow-hidden">
+            <div className="mb-4 rounded-3xl border border-[#5a4a20] bg-[#111118] overflow-hidden">
               <div className="flex items-center gap-2 px-4 py-2.5 border-b border-[#5a4a20]/60 bg-[#f59e0b]/[0.08]">
                 <span className="relative flex h-4 w-4 items-center justify-center flex-shrink-0">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#fbbf24]/40" />
                   <BellRing className="w-4 h-4 text-[#fbbf24] relative" />
                 </span>
-                <h3 className="font-display font-bold text-[13px] text-[#fbbf24]">{alarmas.length} alarma{alarmas.length === 1 ? '' : 's'} de mantenimiento</h3>
+                <h3 className="font-display font-semibold text-[16px] text-[#fbbf24]">{alarmas.length} alarma{alarmas.length === 1 ? '' : 's'} de mantenimiento</h3>
                 <span className="hidden sm:inline text-[12px] text-[#a6a6b5]">— para hoy, mañana o vencidas</span>
               </div>
               <ul className="divide-y divide-[#5a4a20]/30">
@@ -332,7 +332,7 @@ export default function PaginaStockInsumos({ embebida = false, tabExterna, onAla
           {mantesOrdenados.length === 0 ? (
             <div className="py-16 text-center">
               <div className="mx-auto w-11 h-11 rounded-full bg-[#1c1c27] border border-white/[0.09] flex items-center justify-center mb-3"><Wrench className="w-5 h-5 text-[#8a8a9c]" /></div>
-              <div className="font-display font-semibold text-[#d4d4dd] text-[14px]">Sin mantenimientos cargados</div>
+              <div className="font-display font-semibold text-[#ececf1] text-[17px]">Sin mantenimientos cargados</div>
               <div className="mt-1 text-[13px] text-[#8a8a9c]">Registrá limpiezas, recargas de CO2, cambios de filtro y su frecuencia.</div>
             </div>
           ) : (
@@ -350,15 +350,15 @@ export default function PaginaStockInsumos({ embebida = false, tabExterna, onAla
                   else badge = { label: `En ${dias}d`, text: '#bef264', bg: 'rgba(163,230,53,0.12)', border: '#404d20' }
                 }
                 return (
-                  <div key={m.id} className={`rounded-xl p-3.5 flex items-start gap-3 transition-colors ${esAlarma ? 'bg-[#15120c] border border-[#5a4a20] ring-1 ring-[#fbbf24]/25' : 'bg-[#111118] border border-white/[0.07] hover:border-[#a3e635]/30'}`}>
+                  <div key={m.id} className={`rounded-3xl p-4 flex items-start gap-3 transition-colors ${esAlarma ? 'bg-[#15120c] border border-[#5a4a20] ring-1 ring-[#fbbf24]/25' : 'bg-[#111118] border border-white/[0.07] hover:border-[#a3e635]/30'}`}>
                     <div className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 border ${esAlarma ? 'bg-[#f59e0b]/12 border-[#5a4a20]' : 'bg-white/[0.04] border-white/[0.09]'}`}>
                       {esAlarma ? <BellRing className="w-4 h-4 text-[#fbbf24]" /> : <CalendarClock className="w-4 h-4 text-[#a78bfa]" />}
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h3 className="font-display font-semibold text-[13px] text-[#ececf1] truncate">{titulo}</h3>
-                        <span className="px-1.5 py-0.5 rounded-lg text-[12px] bg-white/[0.04] border border-white/[0.09] text-[#a6a6b5]">{m.tipo}</span>
-                        <span className="inline-flex items-center px-1.5 py-0.5 rounded-lg text-[12px] font-medium" style={{ background: badge.bg, borderColor: badge.border, color: badge.text, borderWidth: 1 }}>{badge.label}</span>
+                        <h3 className="font-display font-semibold text-[16px] text-[#ececf1] truncate">{titulo}</h3>
+                        <span className="px-2 py-0.5 rounded-full text-[12px] bg-white/[0.04] border border-white/[0.09] text-[#a6a6b5]">{m.tipo}</span>
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[12px] font-medium" style={{ background: badge.bg, borderColor: badge.border, color: badge.text, borderWidth: 1 }}>{badge.label}</span>
                       </div>
                       <div className="mt-1 text-[12px] text-[#8a8a9c] flex flex-wrap gap-x-3 gap-y-0.5">
                         <span>Último: {fmtFecha(m.fecha_realizado)}</span>
@@ -369,9 +369,9 @@ export default function PaginaStockInsumos({ embebida = false, tabExterna, onAla
                       {m.notas && <p className="mt-1.5 text-[13px] text-[#a6a6b5] leading-relaxed">{m.notas}</p>}
                     </div>
                     <div className="flex flex-col gap-1 flex-shrink-0">
-                      <button onClick={() => hechoHoy(m)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1.5 text-[#8a8a9c] hover:text-[#bef264] hover:bg-white/[0.06] rounded-xl transition-colors" title="Marcar hecho hoy"><CheckCircle2 className="w-3.5 h-3.5" /></button>
-                      <button onClick={() => { setEditMant(m); setModalMant(true) }} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1.5 text-[#8a8a9c] hover:text-[#d9f99d] hover:bg-white/[0.06] rounded-xl transition-colors" title="Editar"><Pencil className="w-3.5 h-3.5" /></button>
-                      <button onClick={() => borrarMant(m)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1.5 text-[#8a8a9c] hover:text-[#ff8a7a] hover:bg-white/[0.06] rounded-xl transition-colors" title="Borrar"><Trash2 className="w-3.5 h-3.5" /></button>
+                      <button onClick={() => hechoHoy(m)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#bef264] hover:bg-white/[0.06] rounded-xl transition-colors" title="Marcar hecho hoy"><CheckCircle2 className="w-3.5 h-3.5" /></button>
+                      <button onClick={() => { setEditMant(m); setModalMant(true) }} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#d9f99d] hover:bg-white/[0.06] rounded-xl transition-colors" title="Editar"><Pencil className="w-3.5 h-3.5" /></button>
+                      <button onClick={() => borrarMant(m)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ff8a7a] hover:bg-white/[0.06] rounded-xl transition-colors" title="Borrar"><Trash2 className="w-3.5 h-3.5" /></button>
                     </div>
                   </div>
                 )
@@ -419,8 +419,8 @@ export function ModalInsumo({ insumo, onCerrar, onGuardado }: { insumo: Insumo |
     <div ref={refDialogo1} className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm p-0 sm:p-4" onClick={onCerrar}>
       <div className="bg-[#111118] border border-white/[0.09] w-full sm:max-w-lg sm:rounded-3xl rounded-t-3xl max-h-[92dvh] overflow-y-auto overscroll-contain" onClick={e => e.stopPropagation()}>
         <div className="sticky top-0 bg-[#111118] border-b border-white/[0.07] px-4 py-3 flex items-center justify-between">
-          <h2 className="font-display font-bold text-[15px] text-[#ececf1]">{insumo ? 'Editar insumo' : 'Nuevo insumo'}</h2>
-          <button onClick={onCerrar} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1 text-[#8a8a9c] hover:text-[#ececf1]" aria-label="Cerrar"><X className="w-5 h-5" /></button>
+          <h2 className="font-display font-semibold text-[16px] text-[#ececf1]">{insumo ? 'Editar insumo' : 'Nuevo insumo'}</h2>
+          <button onClick={onCerrar} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ececf1]" aria-label="Cerrar"><X className="w-5 h-5" /></button>
         </div>
         <div className="p-4 space-y-3">
           <div>
@@ -498,8 +498,8 @@ function ModalMant({ mant, insumos, onCerrar, onGuardado }: { mant: Mantenimient
     <div ref={refDialogo2} className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm p-0 sm:p-4" onClick={onCerrar}>
       <div className="bg-[#111118] border border-white/[0.09] w-full sm:max-w-lg sm:rounded-3xl rounded-t-3xl max-h-[92dvh] overflow-y-auto overscroll-contain" onClick={e => e.stopPropagation()}>
         <div className="sticky top-0 bg-[#111118] border-b border-white/[0.07] px-4 py-3 flex items-center justify-between">
-          <h2 className="font-display font-bold text-[15px] text-[#ececf1]">{mant ? 'Editar mantenimiento' : 'Nuevo mantenimiento'}</h2>
-          <button onClick={onCerrar} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1 text-[#8a8a9c] hover:text-[#ececf1]" aria-label="Cerrar"><X className="w-5 h-5" /></button>
+          <h2 className="font-display font-semibold text-[16px] text-[#ececf1]">{mant ? 'Editar mantenimiento' : 'Nuevo mantenimiento'}</h2>
+          <button onClick={onCerrar} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ececf1]" aria-label="Cerrar"><X className="w-5 h-5" /></button>
         </div>
         <div className="p-4 space-y-3">
           <div>
@@ -562,13 +562,13 @@ export function ModalVerInsumo({ insumo, onCerrar, onEditar }: {
     <div ref={refDialogo3} className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm p-0 sm:p-4" onClick={onCerrar}>
       <div className="bg-[#111118] border border-white/[0.09] w-full sm:max-w-lg sm:rounded-3xl rounded-t-3xl max-h-[92dvh] overflow-y-auto overscroll-contain" onClick={ev => ev.stopPropagation()}>
         <div className="sticky top-0 bg-[#111118] border-b border-white/[0.07] px-4 py-3 flex items-center justify-between gap-2">
-          <h2 className="font-display font-bold text-[15px] text-[#ececf1] flex items-center gap-2 min-w-0">
+          <h2 className="font-display font-semibold text-[16px] text-[#ececf1] flex items-center gap-2 min-w-0">
             <span className="w-7 h-7 rounded-xl flex items-center justify-center flex-shrink-0 border" style={{ background: e.bg, borderColor: e.border }}>
               <e.icono className="w-3.5 h-3.5" style={{ color: e.text }} />
             </span>
             <span className="truncate">{i.nombre}</span>
           </h2>
-          <button onClick={onCerrar} className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1 text-[#8a8a9c] hover:text-[#ececf1] flex-shrink-0" aria-label="Cerrar"><X className="w-5 h-5" /></button>
+          <button onClick={onCerrar} className="min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ececf1] flex-shrink-0" aria-label="Cerrar"><X className="w-5 h-5" /></button>
         </div>
         <div className="p-4 space-y-4">
           <div className="flex items-center gap-2 flex-wrap">

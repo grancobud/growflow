@@ -18,7 +18,7 @@ import {
 import { ELEMENTOS, type ElementKey, type Perfil } from '../../lib/nutrientes'
 
 const card = 'rounded-3xl bg-[#111118] border border-white/[0.07]'
-const inp = 'w-full bg-white/[0.04] border border-white/[0.07] rounded-lg px-2.5 py-2 min-h-[42px] text-[16px] sm:text-[14px] text-[#ececf1] placeholder:text-[#4a4a58] focus:border-[#a3e635]/30 outline-none'
+const inp = 'w-full bg-white/[0.04] border border-white/[0.07] rounded-xl px-2.5 py-2 min-h-[42px] text-[16px] sm:text-[14px] text-[#ececf1] placeholder:text-[#4a4a58] focus:border-[#a3e635]/30 outline-none'
 const lbl = 'block text-[13px] text-[#8f8f9f] mb-1'
 
 const FICHA_VACIA: FichaNueva = {
@@ -91,7 +91,7 @@ export default function FichasTab({ onClonar }: { onClonar?: (p: Perfil, nombre:
               className={`${inp} pl-8`} />
           </div>
           <button onClick={() => setEditando('nueva')}
-            className="flex items-center gap-1.5 px-3 py-2 min-h-[42px] rounded-lg text-[14px] font-medium bg-[#a3e635]/15 border border-[#a3e635]/30 text-[#d9f99d] hover:bg-[#a3e635]/25 transition-colors flex-shrink-0">
+            className="flex items-center gap-1.5 px-3 py-2 min-h-[42px] rounded-xl text-[14px] font-medium bg-[#a3e635]/15 border border-[#a3e635]/30 text-[#d9f99d] hover:bg-[#a3e635]/25 transition-colors flex-shrink-0">
             <Plus className="w-4 h-4" strokeWidth={2} /> Nueva ficha
           </button>
         </div>
@@ -207,7 +207,7 @@ function TarjetaFicha({ f, onEditar, onBorrar, onClonar }: {
       <div className="flex items-center gap-1.5 flex-wrap mt-auto pt-1">
         {f.pdf_path ? (
           <button onClick={verPdf} disabled={abriendo}
-            className="flex items-center gap-1.5 text-[14px] px-2.5 py-2 min-h-[44px] rounded-lg bg-white/[0.04] border border-white/[0.07] text-[#a6a6b5] hover:text-[#c4b5fd] hover:border-[#463a66] transition-colors disabled:opacity-50">
+            className="flex items-center gap-1.5 text-[14px] px-2.5 py-2 min-h-[44px] rounded-xl bg-white/[0.04] border border-white/[0.07] text-[#a6a6b5] hover:text-[#c4b5fd] hover:border-[#463a66] transition-colors disabled:opacity-50">
             {abriendo ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.8} />}
             Ver ficha <span className="text-[#8a8a9c]">{pesoLegible(f.pdf_tam)}</span>
           </button>
@@ -217,16 +217,16 @@ function TarjetaFicha({ f, onEditar, onBorrar, onClonar }: {
         {onClonar && Object.keys(f.composicion).length > 0 && (
           <button onClick={() => onClonar(perfilDesdeFicha(f, dosisRef), `${f.marca} ${f.producto}`)}
             title={`Cargar en la calculadora el perfil a ${dosisRef} ${f.forma === 'liquido' ? 'mL/L' : 'g/L'}`}
-            className="flex items-center gap-1.5 text-[14px] px-2.5 py-2 min-h-[44px] rounded-lg bg-[#a3e635]/10 border border-[#a3e635]/30 text-[#d9f99d] hover:bg-[#a3e635]/20 transition-colors">
+            className="flex items-center gap-1.5 text-[14px] px-2.5 py-2 min-h-[44px] rounded-xl bg-[#a3e635]/10 border border-[#a3e635]/30 text-[#d9f99d] hover:bg-[#a3e635]/20 transition-colors">
             <FlaskConical className="w-3.5 h-3.5" strokeWidth={1.8} /> Clonar
           </button>
         )}
         <button onClick={onEditar} aria-label={`Editar ${f.producto}`}
-          className="ml-auto p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-[#8a8a9c] hover:text-[#d9f99d] hover:bg-[#a3e635]/10 transition-colors">
+          className="ml-auto p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-[#8a8a9c] hover:text-[#d9f99d] hover:bg-[#a3e635]/10 transition-colors">
           <Pencil className="w-3.5 h-3.5" strokeWidth={1.8} />
         </button>
         <button onClick={onBorrar} aria-label={`Borrar ${f.producto}`}
-          className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-[#8a8a9c] hover:text-[#ff8a7a] hover:bg-[#ff8a7a]/10 transition-colors">
+          className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-[#8a8a9c] hover:text-[#ff8a7a] hover:bg-[#ff8a7a]/10 transition-colors">
           <Trash2 className="w-3.5 h-3.5" strokeWidth={1.8} />
         </button>
       </div>
@@ -303,7 +303,7 @@ function ModalFicha({ inicial, onCerrar, onGuardado }: {
             {inicial ? `${inicial.marca} · ${inicial.producto}` : 'Nueva ficha técnica'}
           </h3>
           <button onClick={onCerrar} aria-label="Cerrar"
-            className="ml-auto p-2 rounded-lg text-[#8a8a9c] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">
+            className="ml-auto p-2 rounded-xl text-[#8a8a9c] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">
             <X className="w-4 h-4" strokeWidth={2} />
           </button>
         </div>
@@ -351,7 +351,7 @@ function ModalFicha({ inicial, onCerrar, onGuardado }: {
                   <input type="number" step="0.0001" min={0}
                     value={f.composicion[e.key] ?? ''}
                     onChange={ev => setComp(e.key, ev.target.value === '' ? 0 : +ev.target.value)}
-                    className="w-full bg-white/[0.04] border border-white/[0.07] rounded-lg px-2 py-2 min-h-[40px] text-[16px] sm:text-[14px] text-[#ececf1] tabular-nums focus:border-[#a3e635]/30 outline-none" />
+                    className="w-full bg-white/[0.04] border border-white/[0.07] rounded-xl px-2 py-2 min-h-[40px] text-[16px] sm:text-[14px] text-[#ececf1] tabular-nums focus:border-[#a3e635]/30 outline-none" />
                 </label>
               ))}
             </div>
@@ -377,7 +377,7 @@ function ModalFicha({ inicial, onCerrar, onGuardado }: {
             <p className={lbl}>Ficha / etiqueta <span className="text-[#8a8a9c]">— PDF o foto, hasta {PDF_MAX_MB} MB</span></p>
             <div className="flex items-center gap-2 flex-wrap">
               <button onClick={() => fileRef.current?.click()}
-                className="flex items-center gap-1.5 px-3 py-2 min-h-[42px] rounded-lg text-[14px] bg-white/[0.04] border border-white/[0.07] text-[#a6a6b5] hover:text-[#c4b5fd] hover:border-[#463a66] transition-colors">
+                className="flex items-center gap-1.5 px-3 py-2 min-h-[42px] rounded-xl text-[14px] bg-white/[0.04] border border-white/[0.07] text-[#a6a6b5] hover:text-[#c4b5fd] hover:border-[#463a66] transition-colors">
                 <Upload className="w-4 h-4" strokeWidth={1.8} /> {inicial?.pdf_path ? 'Reemplazar' : 'Subir'}
               </button>
               <input ref={fileRef} type="file" accept="application/pdf,image/*" className="hidden"
@@ -392,11 +392,11 @@ function ModalFicha({ inicial, onCerrar, onGuardado }: {
 
           <div className="flex gap-2 pt-1">
             <button onClick={onCerrar}
-              className="flex-1 px-3 py-2.5 min-h-[44px] rounded-lg text-[14px] bg-white/[0.04] border border-white/[0.07] text-[#a6a6b5] hover:text-[#ececf1] transition-colors">
+              className="flex-1 px-3 py-2.5 min-h-[44px] rounded-xl text-[14px] bg-white/[0.04] border border-white/[0.07] text-[#a6a6b5] hover:text-[#ececf1] transition-colors">
               Cancelar
             </button>
             <button onClick={guardar} disabled={guardando}
-              className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 min-h-[44px] rounded-lg text-[14px] font-medium bg-[#a3e635]/15 border border-[#a3e635]/30 text-[#d9f99d] hover:bg-[#a3e635]/25 transition-colors disabled:opacity-50">
+              className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 min-h-[44px] rounded-xl text-[14px] font-medium bg-[#a3e635]/15 border border-[#a3e635]/30 text-[#d9f99d] hover:bg-[#a3e635]/25 transition-colors disabled:opacity-50">
               {guardando ? <Loader2 className="w-4 h-4 animate-spin" /> : <Beaker className="w-4 h-4" strokeWidth={1.8} />}
               {inicial ? 'Guardar cambios' : 'Crear ficha'}
             </button>

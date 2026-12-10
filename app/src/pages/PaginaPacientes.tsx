@@ -305,7 +305,7 @@ export default function PaginaPacientes({ embebida = false, prefill = null, onPr
             <div className="mx-auto w-11 h-11 rounded-full bg-[#1c1c27] border border-white/[0.09] flex items-center justify-center mb-3">
               <IdCard className="w-5 h-5 text-[#8a8a9c]" />
             </div>
-            <div className="font-display font-semibold text-[#d4d4dd] text-[14px]">
+            <div className="font-display font-semibold text-[#ececf1] text-[17px]">
               {pacientes.length === 0 ? 'Sin pacientes cargados' : 'Sin resultados'}
             </div>
             <div className="mt-1 text-[13px] text-[#8a8a9c]">
@@ -329,12 +329,12 @@ export default function PaginaPacientes({ embebida = false, prefill = null, onPr
                       </div>
                       <div className="min-w-0 flex-1">
                         <button onClick={() => setDetalle(p)}
-                          className={`font-display font-semibold text-[14px] text-[#ececf1] truncate hover:text-[#bef264] transition-colors text-left block max-w-full ${nombreTocable}`}
+                          className={`font-display font-semibold text-[16px] text-[#ececf1] truncate hover:text-[#bef264] transition-colors text-left block max-w-full ${nombreTocable}`}
                           title="Ver ficha">{nombreParaMostrar(p)}</button>
                         {/* C3: el codigo tenia su lugar en `notas` y no se veia
                             en ningun lado. Es el que Panacea usa a diario. */}
                         {p.codigo && (
-                          <span className="ml-2 tabular-nums text-[12px] text-[#8a8a9c]">{p.codigo}</span>
+                          <span className="block mt-0.5 tabular-nums text-[12px] text-[#8a8a9c]">{p.codigo}</span>
                         )}
                         <p className="text-[13px] text-[#8a8a9c] truncate mt-0.5">
                           {p.dni ? `DNI ${p.dni}` : 'Sin DNI'}{p.reprocann_nro ? ` · N° ${p.reprocann_nro}` : ''}
@@ -364,13 +364,13 @@ export default function PaginaPacientes({ embebida = false, prefill = null, onPr
                       </div>
                     </div>
 
-                    <div className="mt-3 flex flex-wrap gap-1.5">
+                    <div className="mt-3 flex gap-1.5 [&>button:not(:last-child)]:flex-1 [&>button]:px-2">
                       <button onClick={() => setDetalle(p)} className={btnSutil}><User className="w-3.5 h-3.5" /> Ver ficha</button>
                       <button onClick={() => setCarnet(p)} className={btnSutil}
                         title="El carnet que la persona muestra en la sede"><IdCard className="w-3.5 h-3.5" /> Carnet</button>
                       {puedeEditar && <button onClick={() => { setEditar(p); setModalForm(true) }} className={btnSutil}><Pencil className="w-3.5 h-3.5" /> Editar</button>}
                       {puedeBorrar && (
-                        <button onClick={() => borrar(p)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1.5 text-[#8a8a9c] hover:text-[#ff8a7a] hover:bg-white/[0.06] rounded-xl transition-colors ml-auto" title="Borrar ficha">
+                        <button onClick={() => borrar(p)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ff8a7a] hover:bg-white/[0.06] rounded-xl transition-colors ml-auto" title="Borrar ficha">
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
                       )}
@@ -492,7 +492,7 @@ function Modal({ titulo, ancho = 'max-w-lg', onCerrar, accion, children }: {
       <div className={`relative w-full ${ancho} max-h-[90dvh] overflow-y-auto overscroll-contain rounded-xl bg-[#111118] border border-white/[0.09] shadow-2xl`}>
         <div className="sticky top-0 bg-[#111118] flex items-center justify-between px-5 py-3.5 border-b border-white/[0.07]">
           <h2 className="font-display font-semibold text-[17px] text-[#ececf1]">{titulo}</h2>
-          <button onClick={onCerrar} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1 text-[#8a8a9c] hover:text-[#ececf1]" aria-label="Cerrar"><X className="w-4 h-4" /></button>
+          <button onClick={onCerrar} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ececf1]" aria-label="Cerrar"><X className="w-4 h-4" /></button>
         </div>
         <div className="p-5">{children}</div>
         <div className="px-4 py-3 border-t border-white/[0.07] sticky bottom-0 bg-[#111118] flex gap-2">

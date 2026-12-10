@@ -309,15 +309,15 @@ export default function DetallePlanta({ planta, onCerrar, onCambio }: {
                       style={{ borderColor: cfg.color }}>
                       <cfg.Ic className="w-2 h-2" style={{ color: cfg.color }} />
                     </span>
-                    <div className="flex items-baseline gap-2">
-                      <span className="text-[13px] font-semibold text-[#ececf1]">{it.esCosecha ? 'Cosecha' : it.tipo}</span>
-                      <span className="text-[12px] text-[#8a8a9c] tabular-nums">{fmt(it.fecha)}</span>
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                      <span className="text-[14px] font-semibold text-[#ececf1]">{it.esCosecha ? 'Cosecha' : it.tipo}</span>
+                      <span className="text-[12px] text-[#8a8a9c] tabular-nums whitespace-nowrap">{fmt(it.fecha)}</span>
                       {/* Un evento del grupo o del lote se ve en TODAS sus
                           plantas. Sin este cartel parecería que se registró en
                           ésta, y no se entendería por qué borrarlo lo saca de
                           las otras 59. */}
                       {it.nivel && it.nivel !== 'planta' && (
-                        <span className="text-[12px] px-1.5 py-0.5 rounded border border-[#38bdf8]/40 bg-[#38bdf8]/10 text-[#7dd3fc] whitespace-nowrap">
+                        <span className="text-[12px] px-2 py-0.5 rounded-full border order-last border-white/[0.09] bg-white/[0.05] text-[#a6a6b5]">
                           {it.nivel === 'grupo' ? 'todo el grupo' : 'todo el lote'}
                           {it.nivelNombre ? ` · ${it.nivelNombre}` : ''}
                         </span>
@@ -346,11 +346,11 @@ export default function DetallePlanta({ planta, onCerrar, onCambio }: {
                       <div className="mt-2 rounded-xl border border-white/[0.08] bg-white/[0.04] p-2.5 space-y-2">
                         <input type="date" value={borrador.fecha}
                           onChange={e => setBorrador(b => ({ ...b, fecha: e.target.value }))}
-                          className="w-full bg-[#1c1c27] border border-white/[0.09] rounded px-2 py-2 min-h-[44px] sm:min-h-0 text-[16px] sm:text-[14px] text-[#ececf1] focus:outline-none focus:border-[#a3e635]/50" />
+                          className="w-full bg-[#1c1c27] border border-white/[0.09] rounded-xl px-3 py-2 min-h-[44px] sm:min-h-0 text-[16px] sm:text-[14px] text-[#ececf1] focus:outline-none focus:border-[#a3e635]/50" />
                         <input type="text" value={borrador.detalle}
                           onChange={e => setBorrador(b => ({ ...b, detalle: e.target.value }))}
                           placeholder={it.tipo === 'Aplicacion' ? 'Notas' : 'Detalle'}
-                          className="w-full bg-[#1c1c27] border border-white/[0.09] rounded px-2 py-2 min-h-[44px] sm:min-h-0 text-[16px] sm:text-[14px] text-[#ececf1] focus:outline-none focus:border-[#a3e635]/50" />
+                          className="w-full bg-[#1c1c27] border border-white/[0.09] rounded-xl px-3 py-2 min-h-[44px] sm:min-h-0 text-[16px] sm:text-[14px] text-[#ececf1] focus:outline-none focus:border-[#a3e635]/50" />
                         {it.tipo === 'Aplicacion' && (
                           <p className="text-[12px] text-[#8a8a9c] leading-snug">
                             En una aplicación esto edita las <b>notas</b>. Producto, dosis y
@@ -359,7 +359,7 @@ export default function DetallePlanta({ planta, onCerrar, onCambio }: {
                         )}
                         <div className="flex gap-1.5">
                           <button onClick={() => guardarEdicion(it)}
-                            className="flex-1 px-3 py-2 min-h-[44px] sm:min-h-0 rounded border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[13px] font-medium text-[#d9f99d]">
+                            className="flex-1 px-3 py-2 min-h-[44px] sm:min-h-0 rounded border border-transparent bg-gradient-to-b from-[#bef264] to-[#a3e635] hover:brightness-105 transition-colors text-[13px] font-semibold text-[#0a0a0f]">
                             Guardar
                           </button>
                           <button onClick={() => setEditando(null)}

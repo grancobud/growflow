@@ -87,7 +87,7 @@ export function Proveedores({ lotes = [], entidad }: {
       <div className={tarjeta}>
         <div className="flex items-center gap-2 mb-1">
           <Landmark className="w-4 h-4 text-[#38bdf8]" strokeWidth={1.8} />
-          <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">Saldo con proveedores</h3>
+          <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">Saldo con proveedores</h3>
         </div>
         <p className="text-[13px] text-[#8a8a9c] mb-3">
           Lo comprado por orden de servicio menos lo efectivamente pagado. Es lo
@@ -121,7 +121,7 @@ export function Proveedores({ lotes = [], entidad }: {
         <div className={`${tarjeta} border-[#a3e635]/30 bg-[#a3e635]/[0.05]`}>
           <div className="flex items-center gap-2 mb-1">
             <Sprout className="w-4 h-4 text-[#a3e635]" strokeWidth={1.8} />
-            <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">
+            <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">
               Producción propia
             </h3>
           </div>
@@ -216,7 +216,7 @@ export function Proveedores({ lotes = [], entidad }: {
                         orden quedo saldada, no se puede contestar cuando alguien
                         reclama una factura vieja. */}
                     <button type="button" onClick={() => setPagando(o)}
-                      className="text-[13px] px-2.5 py-1.5 min-h-[44px] rounded-xl border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[#d9f99d]">
+                      className="text-[13px] px-2.5 py-1.5 min-h-[44px] rounded-2xl border border-transparent bg-gradient-to-b from-[#bef264] to-[#a3e635] hover:brightness-105 transition-colors text-[#0a0a0f]">
                       Anotar pago
                     </button>
                   </div>
@@ -239,7 +239,7 @@ export function Proveedores({ lotes = [], entidad }: {
         <div className={tarjeta}>
           <div className="flex items-center gap-2 mb-1">
             <Sprout className="w-4 h-4 text-[#a3e635]" strokeWidth={1.8} />
-            <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">
+            <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">
               Producción por productor
             </h3>
           </div>

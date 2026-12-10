@@ -69,14 +69,14 @@ export function CostoPorGramo({ eco, material, nCosechas, plantasActivas, planta
   // tabular-nums en la sección entera: los párrafos comparan cifras entre sí
   // ("de $5.371 a $11.112") y con ancho de dígito variable se corren al recalcular.
   return (
-    <section className="rounded-xl bg-gradient-to-br from-[#12160f] to-[#101016] border border-[#2c3a1a] p-4 sm:p-5 tabular-nums">
-      <div className="text-[12px] text-[#7c8b5c] font-medium">Costo por gramo</div>
+    <section className="cabecera-pantalla rounded-3xl border border-white/[0.07] p-4 sm:p-5 tabular-nums">
+      <div className="text-[12px] text-[#a6a6b5] font-medium">Costo por gramo</div>
 
       <div className="mt-1 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
         <span className="font-display font-bold text-[38px] sm:text-[46px] leading-none text-[#bef264] tabular-nums">
           {hay ? fmt(eco.costoPorGramo ?? 0) : '—'}
         </span>
-        {hay && <span className="text-[15px] text-[#7c8b5c] font-medium">/g</span>}
+        {hay && <span className="text-[15px] text-[#a6a6b5] font-medium">/g</span>}
       </div>
 
       <p className="mt-2 text-[12px] sm:text-[13px] text-[#8a8a9a] leading-relaxed">
@@ -164,7 +164,7 @@ export function CostoPorGramo({ eco, material, nCosechas, plantasActivas, planta
           ya cosechadas (53g promedio)» sobre 795 g que no cosecho nadie. */}
       {hay && plantasEnFlora > 0 && costoProyectado != null && nCosechas > 0 && (
         <div className="mt-3.5 rounded-xl bg-[#0d120a]/70 border border-[#243018] p-3">
-          <div className="text-[12px] text-[#7c8b5c] font-medium mb-1.5">
+          <div className="text-[12px] text-[#a6a6b5] font-medium mb-1.5">
             Proyección del ciclo en curso
           </div>
           {/* Sin "~" delante de las cifras: pegado al número se lee como signo
@@ -177,7 +177,7 @@ export function CostoPorGramo({ eco, material, nCosechas, plantasActivas, planta
             a <b className="text-[#bef264] text-[13px]">{fmt(costoProyectado)}/g</b> aproximadamente.
           </p>
           {enVegetativo > 0 && (
-            <p className="text-[12px] text-[#7c8b5c] mt-1.5 leading-relaxed">
+            <p className="text-[12px] text-[#a6a6b5] mt-1.5 leading-relaxed">
               No se cuentan {enVegetativo} planta{enVegetativo === 1 ? '' : 's'} en vegetativo: son del ciclo que viene.
             </p>
           )}
@@ -271,7 +271,7 @@ export function ComposicionCosto({ eco }: { eco: ResumenEconomico }) {
   return (
     <section className="rounded-3xl bg-[#111118] border border-white/[0.07] p-3 sm:p-4">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 mb-3">
-        <h2 className="font-display font-semibold text-[13px] text-[#ececf1]">A dónde va cada peso</h2>
+        <h2 className="font-display font-semibold text-[16px] text-[#ececf1]">A dónde va cada peso</h2>
         <span className="text-[12px] text-[#a6a6b5] tabular-nums">
           {fmt(total)}/mes · {fmt(total * eco.mesesCiclo)} por ciclo
         </span>
@@ -377,7 +377,7 @@ export function DesgloseCostos({ eco, vida }: { eco: ResumenEconomico; vida: Vid
   const m = eco.mesesCiclo
   return (
     <section className="space-y-2.5">
-      <h2 className="font-display font-semibold text-[13px] text-[#ececf1] px-1">De dónde sale cada peso</h2>
+      <h2 className="font-display font-semibold text-[16px] text-[#ececf1] px-1">De dónde sale cada peso</h2>
 
       {/* Gastos fijos */}
       {eco.fijosMes > 0 && (

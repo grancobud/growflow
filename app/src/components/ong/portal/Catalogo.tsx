@@ -153,7 +153,7 @@ export function Catalogo({ lotes, pedidos, dispensas = [], geneticas, gramosCose
             no aparece en el desplegable al anotar una dispensa.
           </p>
           <button type="button" onClick={loteDeCosecha}
-            className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-xl border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[13px] font-medium text-[#d9f99d]">
+            className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-2xl border border-transparent bg-gradient-to-b from-[#bef264] to-[#a3e635] hover:brightness-105 transition-colors text-[13px] font-semibold text-[#0a0a0f]">
             <Plus className="w-3.5 h-3.5" /> Cargar el lote de la cosecha
           </button>
         </div>
@@ -162,7 +162,7 @@ export function Catalogo({ lotes, pedidos, dispensas = [], geneticas, gramosCose
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <div className="flex items-center gap-2">
             <Package className="w-4 h-4 text-[#a3e635]" strokeWidth={1.8} />
-            <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">Catálogo terapéutico</h3>
+            <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">Catálogo terapéutico</h3>
           </div>
           <button onClick={() => setEditando({ producto: 'flor', activo: true })} className={btnPrimario}>
             <Plus className="w-3.5 h-3.5" /> Lote
@@ -426,7 +426,7 @@ function ModalLote({ lote, geneticas, lotes, pedidos, dispensas, documentos, onC
       <div className="bg-[#111118] border border-white/[0.09] w-full sm:max-w-lg sm:rounded-3xl rounded-t-3xl max-h-[92dvh] overflow-y-auto overscroll-contain"
         onClick={e => e.stopPropagation()}>
         <div className="px-4 py-3 border-b border-white/[0.07] flex items-center gap-2">
-          <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">
+          <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">
             {f.id ? `Lote ${f.codigo}` : 'Nuevo lote'}
           </h3>
           <button onClick={onCerrar} aria-label="Cerrar"

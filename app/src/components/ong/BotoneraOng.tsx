@@ -50,24 +50,30 @@ export interface GrupoOng {
   badge?: number
 }
 
+function anchoCelular(i: number, n: number) {
+  if (n === 1) return 'col-span-6'
+  if (n === 2 || n === 4 || (n === 5 && i >= 3)) return 'col-span-3'
+  return 'col-span-2'
+}
+
 export function GruposOng({ grupos, activo, onCambio }: {
   grupos: GrupoOng[]
   activo: string
   onCambio: (id: string) => void
 }) {
   return (
-    // Los cinco en una fila también en el celular: son la navegación de toda la
-    // pantalla, y partidos en 3 + 2 el último renglón quedaba cojo.
+    // En el celular, tres arriba y dos abajo ocupando el renglón entero: los
+    // cinco en fila cortaban los nombres («Institucio…»).
     <div role="tablist" aria-label="Áreas de la O.N.G."
       style={{ '--cols': grupos.length } as React.CSSProperties}
-      className="grid grid-cols-[repeat(var(--cols),minmax(0,1fr))] gap-1 sm:gap-2">
-      {grupos.map(g => {
+      className="grid grid-cols-6 sm:grid-cols-[repeat(var(--cols),minmax(0,1fr))] gap-1 sm:gap-2">
+      {grupos.map((g, i) => {
         const sel = activo === g.id
         const Ic = iconoGrupo(g.id)
         return (
           <button key={g.id} role="tab" aria-selected={sel}
             onClick={() => onCambio(g.id)}
-            className={`group relative flex flex-col items-center justify-start gap-1.5 sm:gap-2 rounded-2xl px-0.5 pt-2.5 sm:pt-3 pb-2 sm:pb-2.5 min-h-[76px] sm:min-h-[92px] text-[12px] sm:text-[13px] leading-tight text-center font-semibold border transition-[color,background-color,border-color,box-shadow] duration-200 ${
+            className={`${anchoCelular(i, grupos.length)} sm:col-span-1 group relative flex flex-col items-center justify-start gap-1.5 sm:gap-2 rounded-2xl px-0.5 pt-2.5 sm:pt-3 pb-2 sm:pb-2.5 min-h-[76px] sm:min-h-[92px] text-[12px] sm:text-[13px] leading-tight text-center font-semibold border transition-[color,background-color,border-color,box-shadow] duration-200 ${
               sel
                 ? 'border-[#a3e635]/45 text-[#ecfccb] bg-[linear-gradient(180deg,rgba(163,230,53,0.18),rgba(163,230,53,0.06))] shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_8px_24px_-12px_rgba(163,230,53,0.45)]'
                 : 'border-transparent text-[#a6a6b5] hover:text-[#ececf1] hover:bg-white/[0.05] hover:border-white/[0.07]'}`}>
@@ -96,25 +102,23 @@ export function SolapasOng({ solapas, activa, onCambio }: {
   activa: Tab
   onCambio: (id: Tab) => void
 }) {
-  // En el celular, de a tres como máximo (el nombre más largo, «Autodispensación»,
-  // no entra en un cuarto de pantalla); desde `sm`, todas en una fila.
-  const n = solapas.length
+  // Cada una mide lo que su nombre pide y se estira hasta llenar el renglón, así
+  // ninguna sale cortada en el celular.
   return (
     <div role="tablist" aria-label="Pantallas del área"
-      style={{ '--cols-cel': Math.min(3, n), '--cols': n } as React.CSSProperties}
-      className="grid grid-cols-[repeat(var(--cols-cel),minmax(0,1fr))] sm:grid-cols-[repeat(var(--cols),minmax(0,1fr))] gap-1.5 sm:gap-2">
+      className="flex flex-wrap gap-1.5 sm:gap-2">
       {solapas.map(s => {
         const sel = activa === s.id
         const Ic = iconoTab(s.id)
         return (
           <button key={s.id} role="tab" aria-selected={sel} data-activa={sel ? '1' : undefined}
             onClick={() => onCambio(s.id)}
-            className={`group min-w-0 inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 h-[52px] sm:h-10 px-1 sm:px-3 rounded-xl border text-[12px] sm:text-[13px] font-medium transition-[color,background-color,border-color] duration-200 ${
+            className={`group flex-1 whitespace-nowrap inline-flex items-center justify-center gap-2 h-11 px-3 rounded-xl border text-[13px] sm:text-[14px] font-medium transition-[color,background-color,border-color] duration-200 ${
               sel
                 ? 'border-[#a3e635]/45 bg-[#a3e635]/[0.05] text-[#ecfccb]'
                 : 'border-white/[0.07] bg-[linear-gradient(180deg,#191922_0%,#13131a_100%)] text-[#a6a6b5] hover:text-[#ececf1] hover:border-white/[0.14]'}`}>
             <Ic aria-hidden className={`w-4 h-4 flex-shrink-0 ${sel ? 'text-[#a3e635]' : 'text-[#8a8a9c] group-hover:text-[#ececf1]'}`} strokeWidth={1.8} />
-            <span className="max-w-full truncate">{s.label}</span>
+            <span>{s.label}</span>
           </button>
         )
       })}

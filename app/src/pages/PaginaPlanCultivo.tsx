@@ -99,7 +99,7 @@ export default function PaginaPlanCultivo() {
             <div className="mx-auto w-11 h-11 rounded-full bg-[#1c1c27] border border-white/[0.09] flex items-center justify-center mb-3">
               <ClipboardList className="w-5 h-5 text-[#8a8a9c]" />
             </div>
-            <div className="font-display font-semibold text-[#d4d4dd] text-[14px]">Todavía no hay un plan cargado</div>
+            <div className="font-display font-semibold text-[#ececf1] text-[17px]">Todavía no hay un plan cargado</div>
             <p className="mt-1 text-[13px] text-[#8a8a9c] max-w-sm mx-auto [text-wrap:pretty]">
               Es el que se declara en REPROCANN: cuántas plantas, qué genéticas, en qué espacios.
               Con él cargado, el sistema puede avisar cuando lo que hay en la sala se separa de lo declarado.

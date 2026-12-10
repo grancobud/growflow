@@ -17,7 +17,7 @@ function Seccion({ icon: Icon, titulo, sub, children }: { icon: LucideIcon; titu
           <Icon className="w-4 h-4 text-[#a3e635]" strokeWidth={1.8} />
         </div>
         <div>
-          <h2 className="font-display font-semibold text-[14px] text-[#ececf1]">{titulo}</h2>
+          <h2 className="font-display font-semibold text-[16px] text-[#ececf1]">{titulo}</h2>
           {sub && <p className="text-[12px] text-[#8a8a9c] mt-0.5">{sub}</p>}
         </div>
       </div>
@@ -38,7 +38,7 @@ function Tabla({ cols, rows }: { cols: string[]; rows: (React.ReactNode)[][] }) 
 }
 
 const chip = (t: string, color = '#a3e635') => (
-  <span className="inline-block text-[12px] tabular-nums px-1.5 py-0.5 rounded border" style={{ color, borderColor: color + '55', background: color + '11' }}>{t}</span>
+  <span className="inline-block text-[12px] tabular-nums px-2 py-0.5 rounded-full border" style={{ color, borderColor: color + '55', background: color + '11' }}>{t}</span>
 )
 
 export default function GuiaHardware() {
@@ -382,7 +382,7 @@ climate: ...`}</pre>
               'Cargá las automatizaciones (luces por horario, AC por temp, CO₂ a pulsos). Conectá a growflow / Home Assistant.',
             ]},
           ].map((fase, i) => (
-            <div key={i} className="rounded-xl bg-[#111118] border border-white/[0.07] p-3">
+            <div key={i} className="rounded-3xl bg-[#111118] border border-white/[0.07] p-4">
               <p className="font-display font-semibold text-[13px] text-[#d9f99d] mb-2">{fase.f}</p>
               <ol className="space-y-1.5">
                 {fase.pasos.map((p, j) => (
@@ -761,7 +761,7 @@ climate:
               'VPD de hoja (MLX90614) + IR para el AC + override manual + (futuro) EC/pH con ADS1115.',
             ]},
           ].map((f, i) => (
-            <div key={i} className="rounded-xl bg-[#111118] border border-white/[0.07] p-3">
+            <div key={i} className="rounded-3xl bg-[#111118] border border-white/[0.07] p-4">
               <p className="font-display font-semibold text-[13px] mb-1.5" style={{ color: f.c }}>{f.v}</p>
               <ul className="space-y-1">
                 {f.items.map((it, j) => <li key={j} className="text-[13px] text-[#d4d4dd] pl-2">• {it}</li>)}

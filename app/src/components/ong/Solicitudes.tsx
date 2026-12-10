@@ -296,7 +296,7 @@ export function Solicitudes({ onAlta, padron = [], padronListo = true, topeVincu
       <div className={tarjeta}>
         <div className="flex items-center gap-2 flex-wrap">
           <Inbox className="w-4 h-4 text-[#38bdf8]" strokeWidth={1.8} />
-          <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">Solicitudes de alta</h3>
+          <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">Solicitudes de alta</h3>
           {sinRevisar > 0 && (
             <span className="text-[13px] font-medium px-2 py-0.5 rounded-xl border border-[#f59e0b]/40 bg-[#f59e0b]/10 text-[#fbbf24]">
               {sinRevisar} sin revisar

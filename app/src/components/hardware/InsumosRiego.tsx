@@ -91,7 +91,7 @@ export default function InsumosRiego() {
       <div className="flex items-center gap-2">
         <p className="text-[13px] text-[#a6a6b5]">Insumos de riego · {items.length}</p>
         <div className="flex-1" />
-        <button onClick={() => setNuevoOpen(v => !v)} className="flex items-center justify-center gap-1 text-[12px] bg-[#7dd3fc]/15 border border-[#7dd3fc]/30 text-[#7dd3fc] rounded-lg px-2 py-2 min-h-[44px] sm:min-h-[40px] sm:py-1 hover:bg-[#7dd3fc]/25">
+        <button onClick={() => setNuevoOpen(v => !v)} className="flex items-center justify-center gap-1 text-[14px] font-semibold bg-gradient-to-b from-[#bef264] to-[#a3e635] text-[#0a0a0f] rounded-2xl px-4 py-2 min-h-[44px] hover:brightness-105">
           <Plus className="w-3.5 h-3.5" /> Nuevo insumo
         </button>
       </div>
@@ -156,7 +156,7 @@ export default function InsumosRiego() {
               {editItem !== it.id && <>
                 {!editOferta && <FormOferta itemId={it.id} provs={provs} onListo={() => refrescarOfertas(it.id)} />}
                 <div className="flex items-center gap-3 pt-1">
-                  <button onClick={() => setEditItem(it.id)} className="flex items-center gap-1 text-[12px] text-[#7dd3fc] hover:underline py-2 min-h-[44px] sm:min-h-0">
+                  <button onClick={() => setEditItem(it.id)} className="flex items-center gap-1 text-[12px] text-[#a3e635] hover:underline py-2 min-h-[44px] sm:min-h-0">
                     <Pencil className="w-3 h-3" /> Editar ficha
                   </button>
                   <button onClick={async () => { if (confirm(`¿Eliminar "${it.nombre}" y sus precios de proveedor?`)) { await instalacionesService.eliminarItem(it.id); cargar() } }}
@@ -213,7 +213,7 @@ function FormItem({ item, onListo, onCancelar }: { item?: ItemInstalacion; onLis
         <label className="text-[12px] text-[#a6a6b5] col-span-2 sm:col-span-3">Link (opcional)<input className={`${inp} mt-0.5`} value={f.url} onChange={e => set('url', e.target.value)} placeholder="https://..." /></label>
       </div>
       <div className="flex items-center gap-2 mt-2">
-        <button onClick={guardar} className="text-[12px] bg-[#7dd3fc]/15 border border-[#7dd3fc]/30 text-[#7dd3fc] rounded-lg px-3 py-2 min-h-[44px] sm:min-h-[40px] sm:py-1.5 hover:bg-[#7dd3fc]/25">
+        <button onClick={guardar} className="text-[14px] font-semibold bg-gradient-to-b from-[#bef264] to-[#a3e635] text-[#0a0a0f] rounded-2xl px-4 py-2 min-h-[44px] hover:brightness-105">
           {item ? 'Guardar cambios' : 'Guardar insumo'}
         </button>
         {onCancelar && <button onClick={onCancelar} className="text-[12px] text-[#8a8a9c] px-2 py-2 min-h-[44px] sm:min-h-0 hover:text-[#a6a6b5]">Cancelar</button>}
@@ -269,9 +269,9 @@ function FormOferta({ itemId, provs, oferta, onListo, onCancelar }: {
       <div className="flex items-start gap-2">
         {f.imagen
           ? <img src={f.imagen} alt="" className="w-16 h-16 rounded-xl object-cover border border-white/[0.09] flex-shrink-0" />
-          : <label className="w-16 h-16 rounded-xl bg-white/[0.04] border border-dashed border-white/[0.09] flex flex-col items-center justify-center gap-0.5 cursor-pointer flex-shrink-0 text-[#7dd3fc]">
+          : <label className="w-16 h-16 rounded-xl bg-white/[0.04] border border-dashed border-white/[0.09] flex flex-col items-center justify-center gap-0.5 cursor-pointer flex-shrink-0 text-[#a3e635]">
               {subiendo ? <Loader2 className="w-4 h-4 animate-spin" /> : <ImagePlus className="w-4 h-4" />}
-              <span className="text-[11px]">Foto</span>
+              <span className="text-[12px]">Foto</span>
               <input type="file" accept="image/*" className="hidden" onChange={onFoto} />
             </label>}
         <div className="flex-1 grid grid-cols-2 gap-1.5">
@@ -282,7 +282,7 @@ function FormOferta({ itemId, provs, oferta, onListo, onCancelar }: {
         </div>
       </div>
       <div className="flex items-center gap-2 mt-2 flex-wrap">
-        <button onClick={guardar} className="text-[12px] bg-[#7dd3fc]/15 border border-[#7dd3fc]/30 text-[#7dd3fc] rounded-lg px-3 py-2 min-h-[44px] sm:min-h-[40px] sm:py-1 hover:bg-[#7dd3fc]/25">
+        <button onClick={guardar} className="text-[14px] font-semibold bg-gradient-to-b from-[#bef264] to-[#a3e635] text-[#0a0a0f] rounded-2xl px-4 py-2 min-h-[44px] hover:brightness-105">
           {oferta ? 'Guardar cambios' : 'Agregar proveedor'}
         </button>
         {onCancelar && <button onClick={onCancelar} className="text-[12px] text-[#8a8a9c] px-2 py-2 min-h-[44px] sm:min-h-0 hover:text-[#a6a6b5]">Cancelar</button>}

@@ -19,7 +19,7 @@ import {
   type AsientoCaja, type Dispensa, type DocumentoONG, type CategoriaCaja,
 } from '../../lib/ong'
 
-const inputCls = 'px-2 py-1 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[14px] text-[#ececf1] focus:outline-none focus:border-[#38bdf8]/60 min-h-[44px] sm:min-h-[40px]'
+const inputCls = 'px-2 py-1 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[14px] text-[#ececf1] focus:outline-none focus:border-[#a3e635]/60 min-h-[44px] sm:min-h-[40px]'
 // El signo va ANTES del peso: `$-592.821` se lee como un precio raro y no como
 // una deuda. Es el mismo menos —U+2212, no un guion— que usa el libro de caja.
 const pesos = (n: number) => {
@@ -102,8 +102,8 @@ export function Movimientos({ caja, dispensas, documentos = [] }: {
     <div className="space-y-3">
       <div className={tarjeta}>
         <div className="flex items-center gap-2 mb-1">
-          <Wallet className="w-4 h-4 text-[#38bdf8]" strokeWidth={1.8} />
-          <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">Movimientos</h3>
+          <Wallet className="w-4 h-4 text-[#a3e635]" strokeWidth={1.8} />
+          <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">Movimientos</h3>
         </div>
         <p className="text-[13px] text-[#8a8a9c] mb-3">
           Lo que entró y lo que salió en el período. El saldo de abajo es lo que
@@ -115,7 +115,7 @@ export function Movimientos({ caja, dispensas, documentos = [] }: {
             <button key={a.id} onClick={() => aplicar(a.id)}
               className={`px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-xl border text-[13px] transition-colors ${
                 activo === a.id
-                  ? 'border-[#38bdf8]/50 bg-[#38bdf8]/10 text-[#7dd3fc]'
+                  ? 'border-[#a3e635]/50 bg-[#a3e635]/10 text-[#d9f99d]'
                   : 'border-white/[0.09] bg-white/[0.04] text-[#a6a6b5] hover:text-[#ececf1]'}`}>
               {a.label}
             </button>
@@ -270,8 +270,8 @@ export function Movimientos({ caja, dispensas, documentos = [] }: {
       {(porCat.entradas.length > 0 || porCat.salidas.length > 0) && (
         <div className={tarjeta}>
           <div className="flex items-center gap-2 mb-1">
-            <Tags className="w-4 h-4 text-[#38bdf8]" strokeWidth={1.8} />
-            <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">
+            <Tags className="w-4 h-4 text-[#a3e635]" strokeWidth={1.8} />
+            <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">
               De qué entró y en qué se fue
             </h3>
           </div>
@@ -290,7 +290,7 @@ export function Movimientos({ caja, dispensas, documentos = [] }: {
         <div className={tarjeta}>
           <div className="flex items-center gap-2 mb-1">
             <HandCoins className="w-4 h-4 text-[#fbbf24]" strokeWidth={1.8} />
-            <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">
+            <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">
               Retiros por socio
             </h3>
           </div>

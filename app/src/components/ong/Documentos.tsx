@@ -167,7 +167,7 @@ export function Documentos({ documentos, asociados, pacientes, dispensas, caja, 
       <div className={tarjeta}>
         <div className="flex items-center gap-2 flex-wrap">
           <FileStack className="w-4 h-4 text-[#c4b5fd]" strokeWidth={1.8} />
-          <h3 className="font-display font-semibold text-[14px] text-[#ececf1] flex-1 min-w-0">Documentos</h3>
+          <h3 className="font-display font-semibold text-[16px] text-[#ececf1] flex-1 basis-[200px] min-w-0">Documentos</h3>
           <button onClick={nuevo} className={`${btnPrimario} flex-shrink-0`}>
             <Plus className="w-3.5 h-3.5" /> {vista === 'emitido' ? 'Emitir documento' : 'Cargar comprobante'}
           </button>
@@ -220,7 +220,7 @@ export function Documentos({ documentos, asociados, pacientes, dispensas, caja, 
       {/* Reparto del gasto por rubro: el cruce contra Econometría */}
       {vista === 'gasto' && r.porCategoria.length > 0 && (
         <div className={tarjeta}>
-          <h3 className="font-display font-semibold text-[13px] text-[#ececf1]">Gasto respaldado por rubro</h3>
+          <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">Gasto respaldado por rubro</h3>
           <div className="mt-2 space-y-1.5">
             {r.porCategoria.map(c => (
               <Rubro key={c.categoria} c={c} total={r.totalGastos} documentos={documentos} />
@@ -564,7 +564,7 @@ function FormDocumento({ form, setForm, asociados, pacientes, dispensas, documen
           )}
 
           {/* Archivo */}
-          <div className="rounded-xl bg-[#111118] border border-white/[0.07] p-3">
+          <div className="rounded-3xl bg-[#111118] border border-white/[0.07] p-4">
             <span className={etiquetaCampo}>Archivo</span>
             {form.archivo_path ? (
               <div className="flex items-center gap-2">

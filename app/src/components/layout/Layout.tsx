@@ -123,7 +123,7 @@ export default function Layout() {
         {mobileOpen && (
           <div ref={refDialogo} className="fixed inset-0 z-50 flex">
             <div className="absolute inset-0 bg-black/50" onClick={() => setMobileOpen(false)} />
-            <div className="relative w-64 h-full bg-surface-900 overflow-y-auto pt-[env(safe-area-inset-top)]">
+            <div className="relative w-64 h-full bg-[#0a0a0f] border-r border-white/[0.07] overflow-y-auto pt-[calc(env(safe-area-inset-top)+3rem)]">
               <button
                 onClick={() => setMobileOpen(false)}
                 className="absolute top-[calc(env(safe-area-inset-top)+0.75rem)] right-3 text-white p-1 z-10 min-h-[44px] min-w-[44px] flex items-center justify-center"
@@ -134,7 +134,7 @@ export default function Layout() {
               <Sidebar colapsado={false} />
               <div className="px-3 pb-4">
                 <button onClick={() => setMobileOpen(false)}
-                  className="w-full min-h-[44px] flex items-center justify-center rounded-xl border border-surface-300 dark:border-surface-700 text-[13px] text-surface-600 dark:text-surface-300 hover:bg-surface-200/60 dark:hover:bg-surface-800">
+                  className="w-full min-h-[44px] flex items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-[14px] font-medium text-[#d4d4dd]">
                   Cerrar
                 </button>
               </div>
@@ -142,7 +142,7 @@ export default function Layout() {
           </div>
         )}
         <div className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden pb-[env(safe-area-inset-bottom)]">
-          <div className="flex items-center gap-3 px-4 pb-3 pt-[calc(env(safe-area-inset-top)+0.75rem)] bg-surface-900 text-white">
+          <div className="flex items-center gap-3 px-4 pb-3 pt-[calc(env(safe-area-inset-top)+0.75rem)] bg-[#0a0a0f] border-b border-white/[0.07] text-white">
             {/* 44x44 minimo para el dedo. El -ml-1.5 compensa el padding extra
                 para que el icono siga alineado con el borde del contenedor. */}
             <button
@@ -193,8 +193,8 @@ export default function Layout() {
         .ct-resizer:hover .ct-resizer-line, .ct-resizer.is-dragging .ct-resizer-line { background: #a3e635; width: 2px; }
         .ct-resizer-grip { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 4px; height: 40px; border-radius: 4px; background: #2a2a3a; opacity: 0; transition: opacity 160ms ease, background 160ms ease, transform 160ms ease; pointer-events: none; }
         .ct-resizer:hover .ct-resizer-grip, .ct-resizer.is-dragging .ct-resizer-grip { opacity: 1; background: #bef264; transform: translate(-50%,-50%) scaleY(1.15); }
-        .ct-resizer-tooltip { position: absolute; top: 50%; left: calc(50% + 14px); transform: translateY(-50%); white-space: nowrap; background: #101016; border: 1px solid #1f1f2b; color: #d4d4dd; font-size: 11.5px; padding: 6px 9px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity 180ms ease 120ms; box-shadow: 0 6px 24px rgba(0,0,0,.4); line-height: 1.35; }
-        .ct-resizer-tooltip .kbd { display: inline-flex; align-items: center; margin-left: 8px; padding: 1px 5px; border-radius: 3px; background: #1f1f2b; border: 1px solid #2a2a3a; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; color: #8f8f9f; }
+        .ct-resizer-tooltip { position: absolute; top: 50%; left: calc(50% + 14px); transform: translateY(-50%); white-space: nowrap; background: #101016; border: 1px solid #1f1f2b; color: #d4d4dd; font-size: 12px; padding: 6px 10px; border-radius: 12px; opacity: 0; pointer-events: none; transition: opacity 180ms ease 120ms; box-shadow: 0 6px 24px rgba(0,0,0,.4); line-height: 1.35; }
+        .ct-resizer-tooltip .kbd { display: inline-flex; align-items: center; margin-left: 8px; padding: 1px 5px; border-radius: 3px; background: #1f1f2b; border: 1px solid #2a2a3a; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #a6a6b5; }
         .ct-resizer:hover .ct-resizer-tooltip { opacity: 1; }
         .ct-resizer.is-dragging .ct-resizer-tooltip { opacity: 0; }
         aside[data-ct-sidebar] { transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1); }

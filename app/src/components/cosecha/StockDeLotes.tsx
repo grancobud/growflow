@@ -23,7 +23,7 @@ import { toast } from 'sonner'
 import {
   stockService, totalesDeStock, ordenarPorLoQueQueda, type LoteEnStock,
 } from '../../lib/stockDeLotes'
-import { rotuloSeccion } from '../../lib/ui'
+import { rotuloSeccion, tarjeta, tituloSeccion } from '../../lib/ui'
 
 const g = (n: number) => `${Math.round(n).toLocaleString('es-AR')} g`
 
@@ -54,8 +54,8 @@ export function StockDeLotes() {
 
   return (
     <div className="space-y-4">
-      <div>
-        <h2 className="text-[15px] font-medium text-[#ececf1]">Stock por lote</h2>
+      <div className={tarjeta}>
+        <h2 className={tituloSeccion}>Stock por lote</h2>
         <p className="mt-1 text-[13px] leading-relaxed text-[#a6a6b5]">
           Lo que entró a cada lote, lo que salió y lo que queda. Los gramos entregados
           vienen sumados por lote: acá no se ve a quién se le dio ni cuánto aportó.

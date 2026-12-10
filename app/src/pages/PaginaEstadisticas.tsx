@@ -140,7 +140,7 @@ export default function PaginaEstadisticas() {
         {!hayDatos && !cargando && (
           <section className="rounded-3xl bg-[#111118] border border-white/[0.07] p-8 text-center">
             <BarChart3 className="w-8 h-8 mx-auto text-[#4a4a58]" strokeWidth={1.5} />
-            <h2 className="font-display font-semibold text-[15px] text-[#ececf1] mt-3">Todavía no hay nada que medir</h2>
+            <h2 className="font-display font-semibold text-[16px] text-[#ececf1] mt-3">Todavía no hay nada que medir</h2>
             <p className="text-[13px] text-[#8a8a9c] mt-1.5 max-w-md mx-auto leading-relaxed">
               Estas cuentas salen del libro de caja, de las entregas y del padrón. En cuanto cargues
               el primer movimiento, acá vas a ver la evolución mes a mes.

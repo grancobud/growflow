@@ -41,7 +41,7 @@ export function GuiaAlLlegar() {
       <div className="px-3.5 py-2.5 flex items-start gap-2">
         <Lightbulb aria-hidden className="w-4 h-4 text-[#a3e635] flex-shrink-0 mt-0.5" strokeWidth={1.8} />
         <div className="min-w-0 flex-1">
-          <h2 className="font-display font-semibold text-[13px] text-[#ececf1]">{g.titulo}</h2>
+          <h2 className="font-display font-semibold text-[16px] text-[#ececf1]">{g.titulo}</h2>
           <p className="text-[13px] text-[#a6a6b5] leading-snug mt-0.5">{g.porQue}</p>
 
           {g.necesitas.length > 0 && (

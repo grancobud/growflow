@@ -69,7 +69,7 @@ export function Asociados({ asociados, categorias, cuotas, actas, pacientes, cuo
       <div className={tarjeta}>
         <div className="flex items-center gap-2 flex-wrap">
           <Tags className="w-4 h-4 text-[#c4b5fd]" strokeWidth={1.8} />
-          <h3 className="font-display font-semibold text-[14px] text-[#ececf1] flex-1 min-w-0">Categorías del estatuto</h3>
+          <h3 className="font-display font-semibold text-[16px] text-[#ececf1] flex-1 basis-[200px] min-w-0">Categorías del estatuto</h3>
           <button onClick={() => setCat({ con_voto: true })} className={`${btnSutil} flex-shrink-0`}><Plus className="w-3.5 h-3.5" /> Agregar</button>
         </div>
         <p className="text-[13px] text-[#8a8a9c] mt-2">
@@ -102,7 +102,7 @@ export function Asociados({ asociados, categorias, cuotas, actas, pacientes, cuo
       <div className={tarjeta}>
         <div className="flex items-center gap-2 flex-wrap">
           <Coins className="w-4 h-4 text-[#facc15]" strokeWidth={1.8} />
-          <h3 className="font-display font-semibold text-[14px] text-[#ececf1] flex-1 min-w-0">Cuotas</h3>
+          <h3 className="font-display font-semibold text-[16px] text-[#ececf1] flex-1 basis-[200px] min-w-0">Cuotas</h3>
           <button onClick={() => setCuo({ tipo: 'social' })} className={`${btnSutil} flex-shrink-0`}><Plus className="w-3.5 h-3.5" /> Agregar</button>
         </div>
         <p className="text-[13px] text-[#8a8a9c] mt-2">
@@ -139,7 +139,7 @@ export function Asociados({ asociados, categorias, cuotas, actas, pacientes, cuo
       <div className={tarjeta}>
         <div className="flex items-center gap-2 flex-wrap">
           <Users className="w-4 h-4 text-[#38bdf8]" strokeWidth={1.8} />
-          <h3 className="font-display font-semibold text-[14px] text-[#ececf1] flex-1 min-w-0">Registro de Asociados</h3>
+          <h3 className="font-display font-semibold text-[16px] text-[#ececf1] flex-1 basis-[200px] min-w-0">Registro de Asociados</h3>
           <span className="text-[13px] tabular-nums text-[#a6a6b5]">{activos.length} activos</span>
           <button onClick={() => setForm({ activo: true })} className={`${btnPrimario} flex-shrink-0`}><Plus className="w-3.5 h-3.5" /> Agregar</button>
         </div>
@@ -332,7 +332,7 @@ function Cobranza({ asociados, cuotas, cuotasEmitidas, onCambio }: {
     <div className={tarjeta}>
       <div className="flex items-center gap-2 flex-wrap">
         <Receipt className="w-4 h-4 text-[#38bdf8]" strokeWidth={1.8} />
-        <h3 className="font-display font-semibold text-[14px] text-[#ececf1] flex-1 min-w-0">Cobranza del período</h3>
+        <h3 className="font-display font-semibold text-[16px] text-[#ececf1] flex-1 basis-[200px] min-w-0">Cobranza del período</h3>
         <input type="month" value={periodo} onChange={e => setPeriodo(e.target.value)}
           className="px-2 py-1.5 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[14px] text-[#ececf1] min-h-[44px] sm:min-h-[40px]" />
         {/* A ancho completo cuando baja de renglon: con el titulo y el mes ya
@@ -596,7 +596,7 @@ export function Coherencia(props: {
       <div className={tarjeta}>
         <div className="flex items-center gap-2 mb-1">
           <ClipboardCheck className="w-4 h-4 text-[#a3e635]" strokeWidth={1.8} />
-          <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">Coherencia entre libros</h3>
+          <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">Coherencia entre libros</h3>
         </div>
         <p className="text-[13px] text-[#8a8a9c]">
           Los organismos de control no miran sólo que estén los papeles: verifican que todos los libros cuenten la misma
@@ -664,7 +664,7 @@ function Mini({ txt, ok, alerta }: { txt: string; ok?: boolean; alerta?: boolean
   const c = ok ? { t: '#bef264', b: 'rgba(163,230,53,0.12)', br: '#404d20' }
     : alerta ? { t: '#ff8a7a', b: 'rgba(122,40,32,0.15)', br: '#7a2820' }
       : { t: '#8f8f9f', b: 'rgba(180,180,200,0.06)', br: '#2a2a3a' }
-  return <span className="text-[12px] px-1.5 py-0.5 rounded border" style={{ color: c.t, background: c.b, borderColor: c.br }}>{txt}</span>
+  return <span className="text-[12px] px-2 py-0.5 rounded-full border" style={{ color: c.t, background: c.b, borderColor: c.br }}>{txt}</span>
 }
 
 function Toggle({ label, v, on }: { label: string; v: boolean; on: (v: boolean) => void }) {

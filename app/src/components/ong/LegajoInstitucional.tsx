@@ -49,7 +49,7 @@ export function LegajoInstitucional({ docs, entidad = null, onCambio }: {
         <div className="flex items-start gap-2">
           <Landmark className="w-4 h-4 text-[#a3e635] flex-shrink-0 mt-0.5" strokeWidth={1.8} />
           <div className="min-w-0 flex-1">
-            <h3 className="font-display font-semibold text-[13px] text-[#ececf1]">
+            <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">
               Papeles de la entidad
             </h3>
             <p className="text-[13px] text-[#8a8a9c] mt-1">
@@ -271,7 +271,7 @@ function FormDelLegajo({ form, setForm, onCambio }: {
             <input className={inputFormulario} value={form.notas ?? ''}
               onChange={e => setForm({ ...form, notas: e.target.value || null })} /></label>
 
-          <div className="rounded-xl bg-[#111118] border border-white/[0.07] p-3">
+          <div className="rounded-3xl bg-[#111118] border border-white/[0.07] p-4">
             <span className={etiquetaCampo}>Archivo</span>
             {form.archivo_path ? (
               <div className="flex items-center gap-2">

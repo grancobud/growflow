@@ -109,7 +109,7 @@ export const btnSutil = `inline-flex items-center justify-center gap-2 px-3 py-2
  * y en el celular se le erra. El área táctil crece sin agrandar el ícono ni
  * empujar el layout: en desktop vuelve a ser compacto.
  */
-export const btnIcono = `inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:p-1.5 rounded-lg ${presionBoton} text-[#8a8a9c] hover:text-[#ececf1] hover:bg-[#15151d]`
+export const btnIcono = `inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] ${presionBoton} text-[#a6a6b5] hover:text-white hover:bg-white/[0.08]`
 
 /**
  * Nombre clickeable dentro de una tarjeta (una planta, un paciente, una genética).
@@ -238,6 +238,6 @@ export const tituloPantalla = 'font-display font-bold tracking-tight text-[26px]
 export const bajadaPantalla = 'mt-2 text-[13px] leading-snug text-[#a6a6b5]'
 
 /** Pestañas dentro de la cabecera: un riel oscuro con la elegida levantada. */
-export const pestanas = 'scrollbar-none flex gap-1 rounded-2xl bg-black/30 p-1 overflow-x-auto'
+export const pestanas = 'flex flex-wrap sm:flex-nowrap gap-1 rounded-2xl bg-black/30 p-1'
 export const pestana = (activa: boolean) =>
-  `flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 min-h-[44px] rounded-xl text-[14px] font-medium whitespace-nowrap transition-colors ${activa ? 'bg-[#22222e] text-white [&>svg]:text-[#a3e635]' : 'text-[#a6a6b5] hover:text-white'}`
+  `flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-3 sm:px-4 min-h-[44px] rounded-xl text-[14px] font-medium whitespace-nowrap transition-colors ${activa ? 'bg-[#22222e] text-white [&>svg]:text-[#a3e635]' : 'text-[#a6a6b5] hover:text-white'}`

@@ -82,7 +82,7 @@ export function AyudaCampo({ id, campo }: { id: string; campo: string }) {
       <button type="button" onClick={() => setAbierta(v => !v)}
         aria-expanded={abierta} aria-controls={idTexto}
         aria-label={abierta ? `Ocultar la ayuda de ${campo}` : `Qué va en ${campo}`}
-        className="relative mt-1 inline-flex items-center justify-center w-4 h-4 rounded-full border text-[12px] font-semibold leading-none
+        className="ayuda-campo relative mt-1 inline-flex items-center justify-center w-[18px] h-[18px] rounded-full border text-[12px] font-semibold leading-none
           after:absolute after:-inset-3 after:content-[''] sm:after:hidden transition-colors
           border-white/[0.09] bg-white/[0.04] text-[#8a8a9c] hover:text-[#ececf1] hover:border-[#a3e635]/30
           aria-expanded:border-[#a3e635]/30 aria-expanded:text-[#d9f99d]">

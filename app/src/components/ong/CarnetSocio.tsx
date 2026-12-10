@@ -34,11 +34,11 @@ const fmt = (f?: string | null) =>
 /** La tarjeta. Se usa en pantalla y se vuelve a dibujar para imprimir. */
 function Tarjeta({ c }: { c: Datos }) {
   return (
-    <div className="rounded-xl border border-white/[0.09] bg-gradient-to-br from-[#15151d] to-[#101016] p-4"
+    <div className="rounded-3xl border border-white/[0.09] bg-[#15151d] p-4"
       style={{ aspectRatio: '85.6 / 54' }}>
       <div className="flex h-full gap-3">
         <div className="flex-1 min-w-0 flex flex-col">
-          <p className="text-[11px] text-[#8a8a9c] truncate">
+          <p className="text-[12px] text-[#8a8a9c] truncate">
             {c.entidad ?? '— falta la razón social —'}
           </p>
           <p className="mt-2 text-[15px] leading-tight text-[#ececf1] font-display font-semibold break-words">
@@ -53,7 +53,7 @@ function Tarjeta({ c }: { c: Datos }) {
               {c.reprocannNro && <span className="text-[#a6a6b5]"> · {c.reprocannNro}</span>}
             </p>
             {c.vencimiento && (
-              <p className="text-[11px] text-[#8a8a9c]">
+              <p className="text-[12px] text-[#8a8a9c]">
                 {c.estado === 'vencida' ? 'Venció el' : 'Vence el'} {fmt(c.vencimiento)}
               </p>
             )}
@@ -62,7 +62,7 @@ function Tarjeta({ c }: { c: Datos }) {
         <div className="shrink-0 flex flex-col items-center justify-between">
           {c.qr
             ? <div className="bg-white p-1 rounded"><QR value={c.qr} size={72} /></div>
-            : <div className="w-[80px] h-[80px] rounded border border-dashed border-[#3a3a4a] grid place-items-center text-[11px] text-[#8a8a9c] text-center px-1">
+            : <div className="w-[80px] h-[80px] rounded border border-dashed border-[#3a3a4a] grid place-items-center text-[12px] text-[#8a8a9c] text-center px-1">
                 sin código
               </div>}
           <p className="mt-1 tabular-nums text-[13px] text-[#d9f99d]">{c.codigo ?? '—'}</p>
@@ -137,7 +137,7 @@ export function CarnetSocio({ paciente, entidad, onCerrar }: {
             scrollear. */}
         <div className="flex items-center gap-2 mb-3">
           <IdCard className="w-4 h-4 text-[#a3e635]" strokeWidth={1.8} />
-          <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">Carnet de socio</h3>
+          <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">Carnet de socio</h3>
           <button onClick={onCerrar} aria-label="Cerrar"
             className="ml-auto w-11 h-11 -mr-2 grid place-items-center text-[#8a8a9c] hover:text-[#ececf1]">
             <X className="w-4 h-4" strokeWidth={1.8} />

@@ -52,7 +52,7 @@ export function CupoReprocann({ pacientes, plantas, onCambio }: {
       <div className={tarjeta}>
         <div className="flex items-center gap-2">
           <IdCard className="w-4 h-4 text-[#38bdf8]" strokeWidth={1.8} />
-          <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">Cupo por REPROCANN</h3>
+          <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">Cupo por REPROCANN</h3>
         </div>
         <p className="text-[13px] text-[#8a8a9c] mt-2">
           El cultivo no tiene un cupo propio: tiene la suma de los permisos que aportó cada persona.
@@ -103,7 +103,7 @@ export function CupoReprocann({ pacientes, plantas, onCambio }: {
         <div className={tarjeta}>
           <div className="flex items-center gap-2 flex-wrap">
             <UserPlus className="w-4 h-4 text-[#f59e0b]" strokeWidth={1.8} />
-            <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">Sin imputar</h3>
+            <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">Sin imputar</h3>
             <span className="text-[13px] tabular-nums text-[#a6a6b5]">{huerfanas.length}</span>
           </div>
           <p className="text-[13px] text-[#8a8a9c] mt-2">

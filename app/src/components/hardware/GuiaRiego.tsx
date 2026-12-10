@@ -19,7 +19,7 @@ function Seccion({ icon: Icon, titulo, sub, children }: { icon: LucideIcon; titu
           <Icon className="w-4 h-4 text-[#7dd3fc]" strokeWidth={1.8} />
         </div>
         <div>
-          <h2 className="font-display font-semibold text-[14px] text-[#ececf1]">{titulo}</h2>
+          <h2 className="font-display font-semibold text-[16px] text-[#ececf1]">{titulo}</h2>
           {sub && <p className="text-[12px] text-[#8a8a9c] mt-0.5">{sub}</p>}
         </div>
       </div>
@@ -113,7 +113,7 @@ export default function GuiaRiego() {
             { f: 'P2 — Mantenimiento', c: '#7dd3fc', d: 'Shots espaciados durante el día para mantener la humedad objetivo.' },
             { f: 'Dryback por sensor', c: '#a78bfa', d: 'Con sensor de sustrato: riega cuando la humedad cae X% del objetivo (targetHumidity + dryback%).' },
           ].map((p, i) => (
-            <div key={i} className="rounded-xl bg-[#111118] border border-white/[0.07] p-3">
+            <div key={i} className="rounded-3xl bg-[#111118] border border-white/[0.07] p-4">
               <p className="font-display font-semibold text-[13px]" style={{ color: p.c }}>{p.f}</p>
               <p className="text-[13px] text-[#d4d4dd] mt-0.5">{p.d}</p>
             </div>

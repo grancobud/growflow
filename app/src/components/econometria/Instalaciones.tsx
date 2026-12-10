@@ -211,7 +211,7 @@ export default function Instalaciones() {
             {grupos.map(g => (
               <div key={g.sistema} className="rounded-3xl bg-[#111118] border border-white/[0.07] overflow-hidden">
                 <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/[0.07] bg-[#111118]">
-                  <h3 className="font-display font-semibold text-[13px] text-[#ececf1] flex items-center gap-2"><Package className="w-3.5 h-3.5 text-[#38bdf8]" /> {g.sistema}</h3>
+                  <h3 className="font-display font-semibold text-[16px] text-[#ececf1] flex items-center gap-2"><Package className="w-3.5 h-3.5 text-[#38bdf8]" /> {g.sistema}</h3>
                   <span className="text-[13px] font-medium text-[#d9f99d]">{fmt(g.items.reduce((s, i) => s + (i.precio ?? 0), 0))}</span>
                 </div>
                 <ul className="divide-y divide-[#1f1f2b]/60">
@@ -219,13 +219,13 @@ export default function Instalaciones() {
                     const prov = i.proveedor_id ? provPorId.get(i.proveedor_id) : null
                     const of = ofertasPorItem.get(i.id)
                     return (
-                      <li key={i.id} className="flex items-center gap-3 px-4 py-2.5 group">
-                        <div className="min-w-0 flex-1">
+                      <li key={i.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 group">
+                        <div className="min-w-0 flex-1 basis-[180px]">
                           <div className="flex items-center gap-2 flex-wrap">
                             <span className="text-[13px] text-[#ececf1] truncate">{i.nombre}</span>
                             {(i.marca || i.modelo) && <span className="text-[12px] text-[#8a8a9c]">{[i.marca, i.modelo].filter(Boolean).join(' · ')}</span>}
                           </div>
-                          <div className="mt-0.5 flex items-center gap-2 text-[12px] text-[#8a8a9c]">
+                          <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-[#8a8a9c]">
                             {prov ? <span className="text-[#84cc16]">{prov.nombre}</span> : <span className="text-[#8a8a9c]">sin proveedor</span>}
                             {of && of.n > 0 && <button onClick={() => setModalOfertas(i)} className="inline-flex items-center gap-0.5 text-[#fbbf24] hover:underline"><Tag className="w-3 h-3" /> {of.n} oferta{of.n === 1 ? '' : 's'}{of.min != null ? ` · mejor ${fmt(of.min)}` : ''}</button>}
                             {i.url && <a href={i.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-0.5 text-[#38bdf8] hover:underline"><ExternalLink className="w-3 h-3" /> link</a>}
@@ -236,10 +236,10 @@ export default function Instalaciones() {
                           <div className="text-[13px] font-medium text-[#ececf1]">{i.precio != null ? fmt(Number(i.precio)) : '—'}</div>
                           <div className="text-[12px] text-[#8a8a9c]">por {i.unidad || 'u'}</div>
                         </div>
-                        <div className="flex flex-col gap-1 flex-shrink-0">
-                          <button onClick={() => setModalOfertas(i)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1.5 text-[#8a8a9c] hover:text-[#fbbf24] hover:bg-white/[0.06] rounded-xl transition-colors" title="Ofertas / comparar precios"><Tag className="w-3.5 h-3.5" /></button>
-                          <button onClick={() => setModalItem(i)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1.5 text-[#8a8a9c] hover:text-[#d9f99d] hover:bg-white/[0.06] rounded-xl transition-colors" title="Editar"><Pencil className="w-3.5 h-3.5" /></button>
-                          <button onClick={() => borrarItem(i)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1.5 text-[#8a8a9c] hover:text-[#ff8a7a] hover:bg-white/[0.06] rounded-xl transition-colors" title="Borrar"><Trash2 className="w-3.5 h-3.5" /></button>
+                        <div className="flex gap-1.5 ml-auto flex-shrink-0">
+                          <button onClick={() => setModalOfertas(i)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#fbbf24] hover:bg-white/[0.06] rounded-xl transition-colors" title="Ofertas / comparar precios"><Tag className="w-3.5 h-3.5" /></button>
+                          <button onClick={() => setModalItem(i)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#d9f99d] hover:bg-white/[0.06] rounded-xl transition-colors" title="Editar"><Pencil className="w-3.5 h-3.5" /></button>
+                          <button onClick={() => borrarItem(i)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ff8a7a] hover:bg-white/[0.06] rounded-xl transition-colors" title="Borrar"><Trash2 className="w-3.5 h-3.5" /></button>
                         </div>
                       </li>
                     )
@@ -272,7 +272,7 @@ export default function Instalaciones() {
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 flex-wrap">
                         <span className="text-[13px] text-[#ececf1]">{p.nombre}</span>
-                        {p.zona && <span className="px-1.5 py-0.5 rounded-lg text-[12px] bg-white/[0.04] border border-white/[0.09] text-[#a6a6b5]">{p.zona}</span>}
+                        {p.zona && <span className="px-2 py-0.5 rounded-full text-[12px] bg-white/[0.04] border border-white/[0.09] text-[#a6a6b5]">{p.zona}</span>}
                         <span className="text-[12px] text-[#8a8a9c]">{nItems} ítem{nItems === 1 ? '' : 's'}</span>
                       </div>
                       <div className="mt-0.5 flex items-center gap-3 text-[12px] text-[#8a8a9c]">
@@ -282,8 +282,8 @@ export default function Instalaciones() {
                       {p.notas && <div className="mt-0.5 text-[12px] text-[#8a8a9c] truncate">{p.notas}</div>}
                     </div>
                     <div className="flex flex-col gap-1 flex-shrink-0">
-                      <button onClick={() => setModalProv(p)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1.5 text-[#8a8a9c] hover:text-[#d9f99d] hover:bg-white/[0.06] rounded-xl transition-colors" title="Editar"><Pencil className="w-3.5 h-3.5" /></button>
-                      <button onClick={() => borrarProv(p)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1.5 text-[#8a8a9c] hover:text-[#ff8a7a] hover:bg-white/[0.06] rounded-xl transition-colors" title="Borrar"><Trash2 className="w-3.5 h-3.5" /></button>
+                      <button onClick={() => setModalProv(p)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#d9f99d] hover:bg-white/[0.06] rounded-xl transition-colors" title="Editar"><Pencil className="w-3.5 h-3.5" /></button>
+                      <button onClick={() => borrarProv(p)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ff8a7a] hover:bg-white/[0.06] rounded-xl transition-colors" title="Borrar"><Trash2 className="w-3.5 h-3.5" /></button>
                     </div>
                   </li>
                 )
@@ -365,10 +365,10 @@ function ModalOfertas({ item, proveedores, onCerrar, onCambio }: {
       <div className="bg-[#111118] border border-white/[0.09] w-full sm:max-w-lg sm:rounded-3xl rounded-t-3xl max-h-[92dvh] overflow-y-auto overscroll-contain" onClick={e => e.stopPropagation()}>
         <div className="sticky top-0 bg-[#111118] border-b border-white/[0.07] px-4 py-3 flex items-center justify-between">
           <div className="min-w-0">
-            <h2 className="font-display font-bold text-[15px] text-[#ececf1] truncate flex items-center gap-2"><Tag className="w-4 h-4 text-[#fbbf24]" /> Ofertas · {item.nombre}</h2>
+            <h2 className="font-display font-semibold text-[16px] text-[#ececf1] truncate flex items-center gap-2"><Tag className="w-4 h-4 text-[#fbbf24]" /> Ofertas · {item.nombre}</h2>
             <div className="text-[12px] text-[#8a8a9c]">Cargá cada cotización con su foto y elegí ⭐ la de mejor precio</div>
           </div>
-          <button onClick={onCerrar} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1 text-[#8a8a9c] hover:text-[#ececf1]" aria-label="Cerrar"><X className="w-5 h-5" /></button>
+          <button onClick={onCerrar} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ececf1]" aria-label="Cerrar"><X className="w-5 h-5" /></button>
         </div>
         <div className="p-4 space-y-3">
           {cargando ? (
@@ -388,14 +388,14 @@ function ModalOfertas({ item, proveedores, onCerrar, onCambio }: {
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5 flex-wrap">
                         <span className="text-[13px] font-medium text-[#ececf1]">{o.precio != null ? fmt(Number(o.precio)) : 's/precio'}</span>
-                        {esMejor && <span className="px-1.5 py-0.5 rounded-lg text-[12px] bg-[#22c55e]/15 text-[#4ade80] border border-[#22c55e]/30">mejor</span>}
-                        {o.elegido && <span className="px-1.5 py-0.5 rounded-lg text-[12px] bg-[#a3e635]/15 text-[#d9f99d] border border-[#a3e635]/30">referencia</span>}
+                        {esMejor && <span className="px-2 py-0.5 rounded-full text-[12px] bg-[#22c55e]/15 text-[#4ade80] border border-[#22c55e]/30">mejor</span>}
+                        {o.elegido && <span className="px-2 py-0.5 rounded-full text-[12px] bg-[#a3e635]/15 text-[#d9f99d] border border-[#a3e635]/30">referencia</span>}
                       </div>
                       <div className="text-[12px] text-[#8a8a9c] truncate">{prov?.nombre ?? 'sin proveedor'}{o.presentacion ? ` · ${o.presentacion}` : ''}{o.nota ? ` · ${o.nota}` : ''}</div>
                     </div>
                     <button onClick={() => elegir(o)} title="Elegir como referencia" className={`inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1.5 rounded-xl transition-colors ${o.elegido ? 'text-[#a3e635]' : 'text-[#8a8a9c] hover:text-[#a3e635] hover:bg-white/[0.06]'}`}><Star className={`w-4 h-4 ${o.elegido ? 'fill-[#a3e635]' : ''}`} /></button>
-                    <button onClick={() => setEdit(o)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1.5 text-[#8a8a9c] hover:text-[#d9f99d] hover:bg-white/[0.06] rounded-xl" title="Editar"><Pencil className="w-3.5 h-3.5" /></button>
-                    <button onClick={() => borrar(o)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1.5 text-[#8a8a9c] hover:text-[#ff8a7a] hover:bg-white/[0.06] rounded-xl" title="Borrar"><Trash2 className="w-3.5 h-3.5" /></button>
+                    <button onClick={() => setEdit(o)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#d9f99d] hover:bg-white/[0.06] rounded-xl" title="Editar"><Pencil className="w-3.5 h-3.5" /></button>
+                    <button onClick={() => borrar(o)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ff8a7a] hover:bg-white/[0.06] rounded-xl" title="Borrar"><Trash2 className="w-3.5 h-3.5" /></button>
                   </li>
                 )
               })}
@@ -498,7 +498,7 @@ function Vacio({ icono: Ico, titulo, texto, accion, onAccion }: { icono: React.C
   return (
     <div className="py-12 text-center">
       <div className="mx-auto w-11 h-11 rounded-full bg-[#1c1c27] border border-white/[0.09] flex items-center justify-center mb-3"><Ico className="w-5 h-5 text-[#8a8a9c]" /></div>
-      <div className="font-display font-semibold text-[#d4d4dd] text-[14px]">{titulo}</div>
+      <div className="font-display font-semibold text-[#ececf1] text-[17px]">{titulo}</div>
       <div className="mt-1 text-[12px] text-[#8a8a9c] max-w-md mx-auto">{texto}</div>
       <button onClick={onAccion} className={`${btnPrimario} mt-3`}><Plus className="w-3.5 h-3.5" /> {accion}</button>
     </div>
@@ -557,7 +557,7 @@ function DetallePresupuesto({ presupuesto, items, provPorId, onVolver }: {
       <div className="flex items-center gap-2 mb-4">
         <button onClick={onVolver} className={btnSutil}><ChevronLeft className="w-3.5 h-3.5" /> Volver</button>
         <div className="min-w-0 flex-1">
-          <h2 className="font-display font-bold text-[15px] text-[#ececf1] truncate flex items-center gap-2"><FileText className="w-4 h-4 text-[#a78bfa]" /> {presupuesto.nombre}</h2>
+          <h2 className="font-display font-semibold text-[16px] text-[#ececf1] truncate flex items-center gap-2"><FileText className="w-4 h-4 text-[#a78bfa]" /> {presupuesto.nombre}</h2>
         </div>
         <button onClick={() => imprimirPresupuesto(presupuesto.nombre, grupos, total)} disabled={lineas.length === 0} className={btnSutil} title="Imprimir / PDF"><Printer className="w-3.5 h-3.5" /> <span className="hidden sm:inline">Imprimir</span></button>
         <button onClick={() => setAgregando(true)} className={btnPrimario}><Plus className="w-3.5 h-3.5" /> Ítem</button>
@@ -586,7 +586,7 @@ function DetallePresupuesto({ presupuesto, items, provPorId, onVolver }: {
           {grupos.map(g => (
             <div key={g.sistema} className="rounded-3xl bg-[#111118] border border-white/[0.07] overflow-hidden">
               <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/[0.07] bg-[#111118]">
-                <h3 className="font-display font-semibold text-[13px] text-[#ececf1]">{g.sistema}</h3>
+                <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">{g.sistema}</h3>
                 <span className="text-[13px] font-medium text-[#d9f99d]">{fmt(totalPresupuesto(g.items))}</span>
               </div>
               <ul className="divide-y divide-[#1f1f2b]/60">
@@ -602,7 +602,7 @@ function DetallePresupuesto({ presupuesto, items, provPorId, onVolver }: {
                     <div className="text-right flex-shrink-0 w-24">
                       <div className="text-[13px] font-medium text-[#ececf1]">{fmt(totalLinea(l))}</div>
                     </div>
-                    <button onClick={() => borrarLinea(l)} className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1.5 text-[#8a8a9c] hover:text-[#ff8a7a] hover:bg-white/[0.06] rounded-xl transition-colors flex-shrink-0" title="Quitar"><Trash2 className="w-3.5 h-3.5" /></button>
+                    <button onClick={() => borrarLinea(l)} className="min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ff8a7a] hover:bg-white/[0.06] rounded-xl transition-colors flex-shrink-0" title="Quitar"><Trash2 className="w-3.5 h-3.5" /></button>
                   </li>
                 ))}
               </ul>
@@ -883,8 +883,8 @@ function ModalShell({ titulo, children, onCerrar, onGuardar, guardando }: { titu
     <div ref={refDialogo3} className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm p-0 sm:p-4" onClick={onCerrar}>
       <div className="bg-[#111118] border border-white/[0.09] w-full sm:max-w-lg sm:rounded-3xl rounded-t-3xl max-h-[92dvh] overflow-y-auto overscroll-contain" onClick={e => e.stopPropagation()}>
         <div className="sticky top-0 bg-[#111118] border-b border-white/[0.07] px-4 py-3 flex items-center justify-between">
-          <h2 className="font-display font-bold text-[15px] text-[#ececf1]">{titulo}</h2>
-          <button onClick={onCerrar} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1 text-[#8a8a9c] hover:text-[#ececf1]" aria-label="Cerrar"><X className="w-5 h-5" /></button>
+          <h2 className="font-display font-semibold text-[16px] text-[#ececf1]">{titulo}</h2>
+          <button onClick={onCerrar} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ececf1]" aria-label="Cerrar"><X className="w-5 h-5" /></button>
         </div>
         <div className="p-4 space-y-3">{children}</div>
         <div className="sticky bottom-0 bg-[#111118] border-t border-white/[0.07] px-4 py-3 flex justify-end gap-2">

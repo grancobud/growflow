@@ -129,7 +129,7 @@ export function Declaraciones({ ddjj, traslados, pacientes, asociados = [], cult
       <div className={tarjeta}>
         <div className="flex items-center gap-2 flex-wrap">
           <FileSpreadsheet className="w-4 h-4 text-[#38bdf8]" strokeWidth={1.8} />
-          <h3 className="font-display font-semibold text-[14px] text-[#ececf1] flex-1 min-w-0">Declaración jurada semestral</h3>
+          <h3 className="font-display font-semibold text-[16px] text-[#ececf1] flex-1 basis-[200px] min-w-0">Declaración jurada semestral</h3>
           {!actual && (
             <button onClick={armar} className={`${btnPrimario} flex-shrink-0`}>
               <Wand2 className="w-3.5 h-3.5" /> Armar la de {periodo}
@@ -249,7 +249,7 @@ export function Declaraciones({ ddjj, traslados, pacientes, asociados = [], cult
       <div className={tarjeta}>
         <div className="flex items-center gap-2 flex-wrap">
           <Truck className="w-4 h-4 text-[#c4b5fd]" strokeWidth={1.8} />
-          <h3 className="font-display font-semibold text-[14px] text-[#ececf1] flex-1 min-w-0">Traslados y cartas de porte</h3>
+          <h3 className="font-display font-semibold text-[16px] text-[#ececf1] flex-1 basis-[200px] min-w-0">Traslados y cartas de porte</h3>
           <button onClick={nuevoTraslado}
             className={`${btnPrimario} flex-shrink-0`}>
             <Plus className="w-3.5 h-3.5" /> Registrar traslado

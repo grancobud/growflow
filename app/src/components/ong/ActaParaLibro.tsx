@@ -46,7 +46,7 @@ export function Asistentes({ nombres, candidatos, requerido, onChange }: {
   const extras = nombres.filter(n => !candidatos.includes(n))
 
   return (
-    <div className="rounded-xl bg-[#111118] border border-white/[0.07] p-3">
+    <div className="rounded-3xl bg-[#111118] border border-white/[0.07] p-4">
       <div className="flex items-baseline gap-2 flex-wrap">
         <span className={etiquetaCampo}>
           <Users className="w-3 h-3 inline mr-1 -mt-0.5" />Asistentes
@@ -342,7 +342,7 @@ export function VisorDocumento({
       <div className="bg-[#111118] border border-white/[0.09] w-full sm:max-w-2xl sm:rounded-3xl rounded-t-3xl max-h-[92dvh] overflow-y-auto overscroll-contain"
         onClick={e => e.stopPropagation()}>
         <div className="px-4 py-3 border-b border-white/[0.07] sticky top-0 bg-[#111118] flex items-center gap-2 flex-wrap">
-          <h3 className="font-display font-semibold text-[17px] text-[#ececf1] flex-1 min-w-0">{titulo}</h3>
+          <h3 className="font-display font-semibold text-[17px] text-[#ececf1] flex-1 basis-[200px] min-w-0">{titulo}</h3>
           {extra}
           <div className="w-full sm:w-auto sm:ml-auto flex gap-2 items-center">
             <button onClick={copiar} className={btnSutil}><Copy className="w-3.5 h-3.5" /> Copiar</button>

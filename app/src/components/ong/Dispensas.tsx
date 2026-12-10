@@ -366,7 +366,7 @@ export function Dispensas({ dispensas, pacientes, asociados, geneticas, costoPor
       <div className={tarjeta}>
         <div className="flex items-center gap-2 flex-wrap">
           <HandCoins className="w-4 h-4 text-[#bef264]" strokeWidth={1.8} />
-          <h3 className="font-display font-semibold text-[14px] text-[#ececf1] flex-1 min-w-0">Dispensas</h3>
+          <h3 className="font-display font-semibold text-[16px] text-[#ececf1] flex-1 basis-[200px] min-w-0">Dispensas</h3>
           <button onClick={nuevaDispensa}
             className={`${btnPrimario} flex-shrink-0`}><Plus className="w-3.5 h-3.5" /> Registrar</button>
         </div>
@@ -409,7 +409,7 @@ export function Dispensas({ dispensas, pacientes, asociados, geneticas, costoPor
         <div className={tarjeta}>
           <div className="flex items-center gap-2 mb-1">
             <HandCoins className="w-4 h-4 text-[#facc15]" strokeWidth={1.8} />
-            <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">Quedan a deber</h3>
+            <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">Quedan a deber</h3>
           </div>
           <p className="text-[13px] text-[#8a8a9c] mb-3">
             {deudores.length} {deudores.length === 1 ? 'socio' : 'socios'} ·{' '}
@@ -455,7 +455,7 @@ export function Dispensas({ dispensas, pacientes, asociados, geneticas, costoPor
         <div className={tarjeta}>
           <div className="flex items-center gap-2 mb-1">
             <Scale className="w-4 h-4 text-[#38bdf8]" strokeWidth={1.8} />
-            <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">Balance de materia</h3>
+            <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">Balance de materia</h3>
           </div>
           <p className="text-[13px] text-[#8a8a9c] mb-3">
             De lo que entró a lo entregado. La diferencia es el stock que deberías tener.
@@ -530,11 +530,11 @@ export function Dispensas({ dispensas, pacientes, asociados, geneticas, costoPor
                       <span className="text-[#8a8a9c] font-normal"> · {fmtFecha(d.fecha)}</span>
                     </p>
                     <div className="flex flex-wrap gap-2 mt-1.5 text-[12px]">
-                      <span className="px-1.5 py-0.5 rounded border border-white/[0.09] bg-white/[0.04] text-[#a6a6b5]">{d.producto}</span>
-                      {gen && <span className="px-1.5 py-0.5 rounded border border-white/[0.09] bg-white/[0.04] text-[#a6a6b5]">{gen}</span>}
-                      <span className="px-1.5 py-0.5 rounded border border-white/[0.09] bg-white/[0.04] text-[#a6a6b5]">{d.modalidad}</span>
-                      {d.con_receta && <span className="px-1.5 py-0.5 rounded border border-[#a3e635]/30 bg-[#a3e635]/10 text-[#bef264]">con receta</span>}
-                      {d.aporte != null && <span className="px-1.5 py-0.5 rounded border border-white/[0.09] bg-white/[0.04] text-[#facc15]">{fmtPesos(d.aporte)}</span>}
+                      <span className="px-2 py-0.5 rounded-full border border-white/[0.09] bg-white/[0.04] text-[#a6a6b5]">{d.producto}</span>
+                      {gen && <span className="px-2 py-0.5 rounded-full border border-white/[0.09] bg-white/[0.04] text-[#a6a6b5]">{gen}</span>}
+                      <span className="px-2 py-0.5 rounded-full border border-white/[0.09] bg-white/[0.04] text-[#a6a6b5]">{d.modalidad}</span>
+                      {d.con_receta && <span className="px-2 py-0.5 rounded-full border border-[#a3e635]/30 bg-[#a3e635]/10 text-[#bef264]">con receta</span>}
+                      {d.aporte != null && <span className="px-2 py-0.5 rounded-full border border-white/[0.09] bg-white/[0.04] text-[#facc15]">{fmtPesos(d.aporte)}</span>}
                     </div>
                     {avisos.map((a, i) => (
                       <p key={i} className="flex items-start gap-1.5 text-[13px] mt-1.5"
@@ -544,7 +544,7 @@ export function Dispensas({ dispensas, pacientes, asociados, geneticas, costoPor
                       </p>
                     ))}
                   </div>
-                  <div className="flex gap-1 flex-shrink-0">
+                  <div className="flex gap-1.5 w-full sm:w-auto [&>*]:flex-1 sm:[&>*]:flex-none">
                     <button onClick={() => setRecibo(d)} className={btnSutil}
                       aria-label="Recibo por reembolso de costos" title="Recibo por reembolso">
                       <Receipt className="w-3.5 h-3.5" />

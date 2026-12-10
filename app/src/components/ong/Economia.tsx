@@ -77,7 +77,7 @@ export function Economia({ caja, documentos, saldos, fijosCargadosMes }: {
       <div className={tarjeta}>
         <div className="flex items-center gap-2 mb-1">
           <TrendingUp className="w-4 h-4 text-[#38bdf8]" strokeWidth={1.8} />
-          <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">
+          <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">
             Cómo viene la plata
           </h3>
         </div>
@@ -109,7 +109,7 @@ export function Economia({ caja, documentos, saldos, fijosCargadosMes }: {
         <div className={tarjeta}>
           <div className="flex items-center gap-2 mb-1">
             <Repeat className="w-4 h-4 text-[#fbbf24]" strokeWidth={1.8} />
-            <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">
+            <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">
               Gastos fijos
             </h3>
           </div>
@@ -136,7 +136,7 @@ export function Economia({ caja, documentos, saldos, fijosCargadosMes }: {
         <div className={tarjeta}>
           <div className="flex items-center gap-2 mb-1">
             <Scale className="w-4 h-4 text-[#a78bfa]" strokeWidth={1.8} />
-            <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">
+            <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">
               Lo que Econometría supone vs. lo que se gastó
             </h3>
           </div>
@@ -168,7 +168,7 @@ export function Economia({ caja, documentos, saldos, fijosCargadosMes }: {
         <div className={tarjeta}>
           <div className="flex items-center gap-2 mb-2">
             <Landmark className="w-4 h-4 text-[#ff8a7a]" strokeWidth={1.8} />
-            <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">
+            <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">
               En qué se fue todo
             </h3>
           </div>

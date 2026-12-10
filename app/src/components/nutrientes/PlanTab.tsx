@@ -103,7 +103,7 @@ export default function PlanTab({ salesTodas, proveedores, onUsarPreset }: {
       <section className={`${card} p-4 sm:p-5`}>
         <div className="flex items-center gap-2 mb-1">
           <CalendarRange className="w-4 h-4 text-[#bef264]" strokeWidth={1.8} />
-          <h2 className="font-display font-semibold text-[15px] text-[#ececf1]">Mi plan · 14 semanas</h2>
+          <h2 className="font-display font-semibold text-[16px] text-[#ececf1]">Mi plan · 14 semanas</h2>
         </div>
         <p className="text-[13px] text-[#8a8a9a] leading-relaxed">
           Ciclo de 6 m² con CO₂ en floración y agua de ósmosis. Arranca suave, llega a
@@ -122,7 +122,7 @@ export default function PlanTab({ salesTodas, proveedores, onUsarPreset }: {
       <section className={`${card} overflow-hidden`}>
         <div className="px-4 py-3 border-b border-white/[0.07] flex items-center gap-2">
           <Beaker className="w-3.5 h-3.5 text-[#a78bfa]" strokeWidth={1.8} />
-          <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">Calendario</h3>
+          <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">Calendario</h3>
           <span className="ml-auto text-[12px] text-[#8a8a9c]">tocá una etapa para cargarla</span>
         </div>
 
@@ -221,7 +221,7 @@ export default function PlanTab({ salesTodas, proveedores, onUsarPreset }: {
       <section className={`${card} overflow-hidden`}>
         <div className="px-4 py-3 border-b border-white/[0.07] flex items-center gap-2">
           <ShoppingCart className="w-3.5 h-3.5 text-[#fbbf24]" strokeWidth={1.8} />
-          <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">Si comprás Ryanodine</h3>
+          <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">Si comprás Ryanodine</h3>
           <span className="ml-auto text-[13px] text-[#a6a6b5] tabular-nums">{money(totalCompra)}</span>
         </div>
         <div className="divide-y divide-[#16161e]">

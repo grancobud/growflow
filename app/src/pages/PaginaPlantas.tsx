@@ -250,15 +250,17 @@ export default function PaginaPlantas() {
             </div>
           </div>
           <div className="flex-1" />
+          <div className="w-full sm:w-auto flex gap-2 [&>*]:flex-1 sm:[&>*]:flex-none">
           <button onClick={() => setVerInactivas(v => !v)} className={btnSutil}>
             {verInactivas ? 'Solo activas' : 'Ver todas'}
           </button>
           <button onClick={() => setModalGenetica(true)} className={btnSutil}>
-            <Dna className="w-3.5 h-3.5" /> <span className="hidden sm:inline">Genética</span>
+            <Dna className="w-3.5 h-3.5" /> Genética
           </button>
           <button onClick={() => setModalPlanta(true)} className={btnPrimario}>
             <Plus className="w-3.5 h-3.5" /> Planta
           </button>
+          </div>
         </div>
       </div>
 
@@ -383,7 +385,7 @@ export default function PaginaPlantas() {
             <div className="mx-auto w-11 h-11 rounded-full bg-[#1c1c27] border border-white/[0.09] flex items-center justify-center mb-3">
               <Leaf className="w-5 h-5 text-[#8a8a9c]" />
             </div>
-            <div className="font-display font-semibold text-[#d4d4dd] text-[14px]">Sin plantas cargadas</div>
+            <div className="font-display font-semibold text-[#ececf1] text-[17px]">Sin plantas cargadas</div>
             <div className="mt-1 text-[13px] text-[#8a8a9c]">Arrancá creando una genética y después la planta.</div>
           </div>
         ) : plantasFiltradas.length === 0 ? (
@@ -391,7 +393,7 @@ export default function PaginaPlantas() {
             <div className="mx-auto w-11 h-11 rounded-full bg-[#1c1c27] border border-white/[0.09] flex items-center justify-center mb-3">
               <Leaf className="w-5 h-5 text-[#8a8a9c]" />
             </div>
-            <div className="font-display font-semibold text-[#d4d4dd] text-[14px]">Sin resultados</div>
+            <div className="font-display font-semibold text-[#ececf1] text-[17px]">Sin resultados</div>
             <div className="mt-1 text-[13px] text-[#8a8a9c]">Ninguna planta coincide con los filtros.</div>
             <button onClick={limpiarFiltros} className={`${btnSutil} mt-3`}><X className="w-3.5 h-3.5" /> Limpiar filtros</button>
           </div>
@@ -598,7 +600,7 @@ function NotaRapida({ onGuardar }: { onGuardar: (txt: string) => void }) {
           if (e.key === 'Escape') { setTexto(''); setAbierto(false) }
         }}
         placeholder="Escribí la nota y Enter..." className={inputFormulario} />
-      <button onClick={() => { setTexto(''); setAbierto(false) }} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1.5 text-[#8a8a9c] hover:text-[#ff8a7a]" aria-label="Cerrar">
+      <button onClick={() => { setTexto(''); setAbierto(false) }} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ff8a7a]" aria-label="Cerrar">
         <X className="w-3.5 h-3.5" />
       </button>
     </div>
@@ -616,7 +618,7 @@ function CosechaRapida({ onGuardar }: { onGuardar: (pesoSeco: number, valoracion
   }
   if (!abierto) {
     return (
-      <button onClick={() => setAbierto(true)} className={`${btnSutil} border-[#a3e635]/30 text-[#d9f99d]`} title="Registrar cosecha (peso seco)" aria-label="Registrar cosecha">
+      <button onClick={() => setAbierto(true)} className={`${btnSutil} col-span-2 border-[#a3e635]/30 text-[#d9f99d]`} title="Registrar cosecha (peso seco)" aria-label="Registrar cosecha">
         <Scissors className="w-3.5 h-3.5 text-[#bef264]" /> Cosecha
       </button>
     )
@@ -631,7 +633,7 @@ function CosechaRapida({ onGuardar }: { onGuardar: (pesoSeco: number, valoracion
         {Array.from({ length: 10 }, (_, i) => i + 1).map(n => <option key={n} value={n}>{n}</option>)}
       </select>
       <button onClick={guardar} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1.5 text-[#bef264] hover:text-[#d9f99d]" title="Guardar cosecha"><Scissors className="w-3.5 h-3.5" /></button>
-      <button onClick={() => { setPeso(''); setAbierto(false) }} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1.5 text-[#8a8a9c] hover:text-[#ff8a7a]" aria-label="Cerrar"><X className="w-3.5 h-3.5" /></button>
+      <button onClick={() => { setPeso(''); setAbierto(false) }} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ff8a7a]" aria-label="Cerrar"><X className="w-3.5 h-3.5" /></button>
     </div>
   )
 }
@@ -643,8 +645,8 @@ function Modal({ titulo, onCerrar, children }: { titulo: string; onCerrar: () =>
       <div className="absolute inset-0 bg-black/60" onClick={onCerrar} />
       <div className="relative w-full max-w-md rounded-3xl bg-[#111118] border border-white/[0.09] shadow-2xl">
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/[0.07]">
-          <h2 className="font-display font-semibold text-[14px] text-[#ececf1]">{titulo}</h2>
-          <button onClick={onCerrar} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1 text-[#8a8a9c] hover:text-[#ececf1]" aria-label="Cerrar">
+          <h2 className="font-display font-semibold text-[16px] text-[#ececf1]">{titulo}</h2>
+          <button onClick={onCerrar} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ececf1]" aria-label="Cerrar">
             <X className="w-4 h-4" />
           </button>
         </div>

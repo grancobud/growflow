@@ -90,7 +90,7 @@ function Lista({ titulo, items, numerada = false }: { titulo: string; items: str
   const Etiqueta = numerada ? 'ol' : 'ul'
   return (
     <div>
-      <h3 className="mb-2 font-mono text-[11px] uppercase tracking-[0.15em] text-[#a3e635]">{titulo}</h3>
+      <h3 className="mb-2 font-mono text-[12px] uppercase tracking-[0.15em] text-[#a3e635]">{titulo}</h3>
       <Etiqueta className="space-y-2 text-[13px] leading-snug text-[#d4d4dd]">
         {items.map((t, i) => (
           <li key={t} className="flex gap-2.5">
@@ -183,7 +183,7 @@ export default function PuertaPrueba({ children }: { children: ReactNode }) {
         {children}
         <button
           onClick={() => setVerInfo(true)}
-          className="fixed bottom-3 left-3 z-[9999] rounded-full border border-[#404d20] bg-[#0a0a0f]/90 px-3 py-1.5 text-[11px] font-medium text-[#bef264] shadow-lg backdrop-blur sm:left-auto sm:right-3"
+          className="fixed bottom-3 left-3 z-[9999] rounded-full border border-[#404d20] bg-[#0a0a0f]/90 px-3 py-1.5 text-[12px] font-medium text-[#bef264] shadow-lg backdrop-blur sm:left-auto sm:right-3"
         >
           Prueba gratis · {estado.dias === 1 ? 'queda 1 día' : `quedan ${estado.dias} días`}
         </button>

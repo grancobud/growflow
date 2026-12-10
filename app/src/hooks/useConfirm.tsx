@@ -50,42 +50,42 @@ function MarcoDialogo({ titulo, descripcion, Icon, iconBg, onCerrar, onEnter, ch
       role="dialog"
       aria-modal="true"
       aria-labelledby="confirm-titulo"
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm backdrop-blur-sm animate-in fade-in duration-150"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in duration-150"
       onClick={(e) => e.target === e.currentTarget && onCerrar()}
       onKeyDown={(e) => {
         if (e.key === 'Escape') onCerrar()
         if (e.key === 'Enter' && !e.shiftKey) onEnter()
       }}
     >
-      <div className="bg-white dark:bg-surface-900 rounded-xl shadow-xl w-full max-w-md overflow-hidden animate-in zoom-in-95 duration-150">
+      <div className="bg-[#111118] border border-white/[0.09] rounded-3xl shadow-2xl w-full max-w-md overflow-hidden animate-in zoom-in-95 duration-150">
         <div className="p-5 flex gap-4">
           <div className={`w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 ${iconBg}`}>
             <Icon className="w-5 h-5" />
           </div>
           <div className="flex-1 min-w-0">
-            <h3 id="confirm-titulo" className="text-base font-semibold text-surface-900 dark:text-surface-100">
+            <h3 id="confirm-titulo" className="font-display text-[17px] font-semibold text-white">
               {titulo}
             </h3>
             {descripcion && (
-              <p className="mt-1 text-sm text-surface-600 dark:text-surface-400">{descripcion}</p>
+              <p className="mt-1 text-[14px] leading-relaxed text-[#a6a6b5]">{descripcion}</p>
             )}
             {children}
           </div>
           <button
             onClick={onCerrar}
             aria-label="Cerrar"
-            className="-mt-1 -mr-1 self-start min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center rounded-xl text-surface-400 hover:text-surface-700 dark:hover:text-surface-200 hover:bg-surface-200/60 dark:hover:bg-surface-700/60 transition-colors"
+            className="-mt-1 -mr-1 self-start min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] flex items-center justify-center rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
-        <div className="px-5 py-3 bg-surface-50 dark:bg-surface-800/50 flex justify-end gap-2">{pie}</div>
+        <div className="px-5 pb-5 flex justify-end gap-2">{pie}</div>
       </div>
     </div>
   )
 }
 
-const btnCancelar = 'px-3 py-1.5 min-h-[44px] sm:min-h-[40px] text-sm font-medium rounded-xl text-surface-700 dark:text-surface-300 hover:bg-surface-200/60 dark:hover:bg-surface-700/60 transition-colors'
+const btnCancelar = 'px-4 py-2 min-h-[44px] text-[14px] font-medium rounded-2xl border border-white/[0.08] bg-white/[0.04] text-[#d4d4dd] hover:bg-white/[0.08] transition-colors'
 
 /**
  * El formulario corto de `pedirDatos`.
@@ -110,14 +110,14 @@ function FormularioPedido({ opts, onResolver, refDialogo }: {
     onResolver(Object.fromEntries(opts.campos.map(c => [c.nombre, (vals[c.nombre] ?? '').trim()])))
   }
 
-  const campoCls = 'w-full mt-1 px-3 py-2 min-h-[44px] rounded-xl border border-surface-300 dark:border-surface-700 bg-white dark:bg-surface-800 text-[16px] sm:text-sm text-surface-900 dark:text-surface-100 focus:outline-none focus:border-primary-500'
+  const campoCls = 'w-full mt-1 px-3 py-2 min-h-[44px] rounded-xl border border-white/[0.09] bg-[#0c0c12] text-[16px] sm:text-[14px] text-[#ececf1] focus:outline-none focus:border-[#a3e635]/60'
 
   return (
     <MarcoDialogo
       refDialogo={refDialogo}
       titulo={opts.titulo} descripcion={opts.descripcion}
       Icon={PencilLine}
-      iconBg="bg-primary-100 text-primary-700 dark:bg-primary-900/30 dark:text-primary-300"
+      iconBg="bg-[#a3e635]/10 text-[#a3e635]"
       onCerrar={() => onResolver(null)}
       onEnter={aceptar}
       pie={
@@ -126,7 +126,7 @@ function FormularioPedido({ opts, onResolver, refDialogo }: {
           <button
             onClick={aceptar}
             disabled={!completo}
-            className="px-3 py-1.5 min-h-[44px] sm:min-h-[40px] text-sm font-medium rounded-xl transition-colors bg-primary-700 hover:bg-primary-800 text-white disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-4 py-2 min-h-[44px] text-[14px] font-semibold rounded-2xl bg-gradient-to-b from-[#bef264] to-[#a3e635] hover:brightness-105 text-[#0a0a0f] disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {opts.confirmLabel ?? 'Guardar'}
           </button>
@@ -136,7 +136,7 @@ function FormularioPedido({ opts, onResolver, refDialogo }: {
       <div className="mt-3 space-y-3">
         {opts.campos.map((c, i) => (
           <label key={c.nombre} className="block">
-            <span className="text-[13px] text-surface-500 dark:text-surface-400 font-medium">
+            <span className="text-[13px] text-[#a6a6b5] font-medium">
               {c.etiqueta}{c.requerido === false ? ' (opcional)' : ''}
             </span>
             {c.multilinea ? (
@@ -219,7 +219,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
       ? 'bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400'
       : variant === 'warning'
       ? 'bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400'
-      : 'bg-primary-100 text-primary-700 dark:bg-primary-900/30 dark:text-primary-300'
+      : 'bg-[#a3e635]/10 text-[#a3e635]'
   const confirmBtn =
     variant === 'destructive'
       ? 'bg-red-600 hover:bg-red-700 text-white'

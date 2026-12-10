@@ -265,12 +265,12 @@ export default function PaginaPanel() {
             <p className={`${rotuloSeccion} truncate`}>
               {fechaLarga()}
             </p>
-            <h1 className="mt-1 font-display font-bold tracking-tight text-[24px] sm:text-[30px] leading-tight text-white truncate">
+            <h1 className="mt-1 font-display font-bold tracking-tight text-[26px] sm:text-[30px] leading-tight text-white">
               {saludo()}{primerNombre(usuario?.nombre_completo) ? `, ${primerNombre(usuario?.nombre_completo)}` : ''}
             </h1>
           </div>
           <div className="flex-1" />
-          <Link to="/plantas" className={btnPrimario}>
+          <Link to="/plantas" className={`${btnPrimario} flex-shrink-0`}>
             <Sprout aria-hidden className="w-3.5 h-3.5" /> Plantas
           </Link>
         </div>
@@ -300,11 +300,11 @@ export default function PaginaPanel() {
         {/* Vencimientos institucionales: con esto caido no se puede tramitar nada */}
         {vencONG.length > 0 && (
           <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease: EASE }}
-            className="rounded-xl border border-[#7a2820] bg-[#7a2820]/10 overflow-hidden">
+            className="rounded-3xl border border-[#7a2820]/60 bg-[#111118] overflow-hidden">
             <Link to="/ong" className="block px-4 lg:px-5 py-3.5 hover:bg-[#7a2820]/10 transition-colors">
               <div className="flex items-center gap-2 mb-1.5">
                 <AlertTriangle aria-hidden className="w-4 h-4 text-[#ff8a7a] flex-shrink-0" strokeWidth={1.8} />
-                <h3 className="font-display font-semibold text-[14px] tracking-[-0.01em] text-[#ff8a7a]">
+                <h3 className="font-display font-semibold text-[16px] tracking-[-0.01em] text-[#ff8a7a]">
                   {vencONG.length} vencimiento{vencONG.length === 1 ? '' : 's'} de la ONG
                 </h3>
               </div>
@@ -330,7 +330,7 @@ export default function PaginaPanel() {
               {/* Sin el pulso infinito: un aviso que titila siempre deja de
                   verse a la semana, y el ámbar ya dice que es urgente. */}
               <BellRing aria-hidden className="w-4 h-4 text-[#fbbf24] flex-shrink-0" strokeWidth={1.8} />
-              <h3 className="font-display font-semibold text-[14px] tracking-[-0.01em] text-[#fbbf24]">
+              <h3 className="font-display font-semibold text-[16px] tracking-[-0.01em] text-[#fbbf24]">
                 {alarmas.length} alarma{alarmas.length === 1 ? '' : 's'} de mantenimiento
               </h3>
               <span className="hidden sm:inline text-[12px] text-[#a6a6b5]">— para hoy, mañana o vencidas</span>
@@ -438,7 +438,7 @@ function TarjetaCredenciales({ cred }: { cred: CredencialesDelPadron | null }) {
       <Link to="/ong/pacientes" className="block px-4 lg:px-5 py-3.5 transition-colors hover:brightness-125">
         <div className="flex items-center gap-2 mb-1.5">
           <AlertTriangle aria-hidden className="w-4 h-4 flex-shrink-0" strokeWidth={1.8} style={{ color }} />
-          <h3 className="font-display font-semibold text-[14px] tracking-[-0.01em]" style={{ color }}>
+          <h3 className="font-display font-semibold text-[16px] tracking-[-0.01em]" style={{ color }}>
             {hayVencidas
               ? `${vencidas.length} credencial${vencidas.length === 1 ? '' : 'es'} REPROCANN vencida${vencidas.length === 1 ? '' : 's'}`
               : `${porVencer.length} credencial${porVencer.length === 1 ? '' : 'es'} vence${porVencer.length === 1 ? '' : 'n'} en ${DIAS_AVISO_CREDENCIAL} días`}

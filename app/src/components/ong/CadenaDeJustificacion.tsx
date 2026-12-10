@@ -37,7 +37,7 @@ export function CadenaDeJustificacion({ datos }: { datos: DatosCadena }) {
 
   return (
     <div className="rounded-3xl bg-[#111118] border border-white/[0.07] p-3 sm:p-4">
-      <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">
+      <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">
         La cadena que justifica el cultivo
       </h3>
       <p className="text-[13px] text-[#8a8a9c] mt-1 leading-relaxed">

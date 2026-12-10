@@ -153,17 +153,17 @@ export default function PaginaLineaTiempo() {
   return (
     <div className="flex-1 min-h-0 overflow-y-auto bg-[#0a0a0f] text-[#d4d4dd] font-sans">
       <div className={cabecera}>
-        <div className="flex items-center flex-wrap gap-2">
+        <div>
           <h1 className={tituloPantalla}>
             Línea de tiempo
           </h1>
-          <span className={bajadaPantalla}>
+          <div className={bajadaPantalla}>
             {perfiles.length} {perfiles.length === 1 ? 'tanda' : 'tandas'}
             {(() => { const v = new Set(perfiles.map(p => p.gen.id)).size
               return v !== perfiles.length ? ` · ${v} ${v === 1 ? 'variedad' : 'variedades'}` : '' })()}
-          </span>
+          </div>
         </div>
-        <div className="flex flex-wrap gap-x-4 gap-y-1.5 pb-2.5 text-[12px] text-[#a6a6b5]">
+        <div className="flex flex-wrap gap-x-4 gap-y-1.5 mt-4 text-[13px] text-[#a6a6b5]">
           <span className="inline-flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-[3px]" style={{ background: VERDE }} /> Vegetativo</span>
           <span className="inline-flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-[3px]" style={{ background: LILA }} /> Floración</span>
           <span className="inline-flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-[3px]" style={{ background: GRIS, opacity: .5 }} /> estimado (sin empezar)</span>
@@ -178,7 +178,7 @@ export default function PaginaLineaTiempo() {
       ) : perfiles.length === 0 ? (
         <div className="py-16 text-center">
           <div className="mx-auto w-11 h-11 rounded-full bg-[#1c1c27] border border-white/[0.09] flex items-center justify-center mb-3"><Sprout className="w-5 h-5 text-[#8a8a9c]" /></div>
-          <div className="font-display font-semibold text-[#d4d4dd] text-[14px]">Sin plantas activas</div>
+          <div className="font-display font-semibold text-[#ececf1] text-[17px]">Sin plantas activas</div>
           <div className="mt-1 text-[13px] text-[#8a8a9c]">Cargá plantas con fecha de germinación para ver su línea de tiempo.</div>
         </div>
       ) : (
@@ -197,31 +197,26 @@ export default function PaginaLineaTiempo() {
             // la floracion va "apagada" mientras la fem no arrancó flora
             const floraApagada = !p.auto && !p.enFlora
             return (
-              <div key={clave} className="rounded-3xl bg-[#111118] border border-white/[0.07] hover:border-[#a3e635]/30 transition-colors p-3 sm:p-3.5">
-                <div className="flex items-center gap-2 mb-2 flex-wrap">
-                  <span className="font-display font-semibold text-[13px] text-[#ececf1]">{p.gen.nombre}</span>
-                  <span className="px-1.5 py-0.5 rounded-lg text-[12px] font-medium border"
+              <div key={clave} className="rounded-3xl bg-[#111118] border border-white/[0.07] hover:border-[#a3e635]/30 transition-colors p-4 sm:p-5">
+                <div className="flex items-start gap-3 mb-3">
+                <div className="min-w-0 flex-1">
+                <h3 className="font-display font-semibold text-[17px] text-white">{p.gen.nombre}</h3>
+                <div className="mt-1.5 flex items-center gap-2 flex-wrap">
+                  <span className="px-2 py-0.5 rounded-full text-[12px] font-medium border"
                     style={p.auto ? { background: 'rgba(143,208,198,0.10)', borderColor: '#1e4a44', color: '#8ed0c6' } : { background: 'rgba(201,184,232,0.10)', borderColor: '#463a66', color: '#c9b8e8' }}>
                     {p.auto ? 'Automática' : 'Feminizada'}
                   </span>
                   {p.gen.genotipo && <span className="text-[12px] text-[#8a8a9c]">{p.gen.genotipo}</span>}
                   {variasTandas && (
-                    <span className="px-1.5 py-0.5 rounded-lg text-[12px] font-medium bg-[#1f1f2b] text-[#a6a6b5]">
+                    <span className="px-2 py-0.5 rounded-full text-[12px] font-medium bg-[#1f1f2b] text-[#a6a6b5]">
                       sembrada {fmt(p.germinacion)}
                     </span>
                   )}
-                  <span className="text-[12px] text-[#8a8a9c]">· {p.cantidad} pl.</span>
-                  {/* El espaciador SOLO en pantalla ancha.
-                      A 390 px esta cabecera no entra en una fila —nombre,
-                      badge, genotipo y cantidad ya se la llevan— y el
-                      espaciador se come el sobrante del primer renglón: los
-                      chips quedan separados por un hueco de 126 px y el estado
-                      con el lápiz bajan solos. Es el mismo caso del `ml-auto`,
-                      con otra clase. Sin él, todo fluye a la izquierda y las dos
-                      filas arrancan parejas. */}
-                  <div className="hidden sm:block flex-1" />
+                  <span className="text-[12px] text-[#8a8a9c]">{p.cantidad} {p.cantidad === 1 ? 'planta' : 'plantas'}</span>
                   <span className="text-[13px] font-medium" style={{ color: lista ? '#bef264' : (p.enFlora ? LILA : VERDE) }}>{p.estado}</span>
-                  <button onClick={() => setEdit(p)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1 text-[#8a8a9c] hover:text-[#d9f99d] hover:bg-white/[0.06] rounded-xl transition-colors" title="Editar / ver ficha"><Pencil className="w-3.5 h-3.5" /></button>
+                </div>
+                </div>
+                  <button onClick={() => setEdit(p)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#d9f99d] hover:bg-white/[0.06] rounded-xl transition-colors" title="Editar / ver ficha" aria-label="Editar"><Pencil className="w-4 h-4" /></button>
                 </div>
                 <div className="relative" style={{ width: `${anchoBarra}%`, minWidth: '200px' }}>
                   <div className="relative h-7 rounded-lg overflow-hidden flex">
@@ -250,7 +245,7 @@ export default function PaginaLineaTiempo() {
                 })}
                   className="mt-2 inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 sm:py-1 text-[13px] text-[#8f8f9f] hover:text-[#d4d4dd] transition-colors">
                   <ChevronDown className={`w-3.5 h-3.5 transition-transform ${abierta ? 'rotate-180' : ''}`} />
-                  {abierta ? 'Ocultar las plantas' : `Ver las ${p.cantidad} plantas`}
+                  {abierta ? 'Ocultar las plantas' : p.cantidad === 1 ? 'Ver la planta' : `Ver las ${p.cantidad} plantas`}
                 </button>
                 {abierta && (
                   <div className="mt-1.5 grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-1.5">
@@ -330,10 +325,10 @@ function ModalEditar({ perfil, onCerrar, onGuardado }: { perfil: Perfil; onCerra
       <div className="bg-[#111118] border border-white/[0.09] w-full sm:max-w-md sm:rounded-3xl rounded-t-3xl max-h-[92dvh] overflow-y-auto overscroll-contain" onClick={e => e.stopPropagation()}>
         <div className="sticky top-0 bg-[#111118] border-b border-white/[0.07] px-4 py-3 flex items-center justify-between">
           <div className="min-w-0">
-            <h2 className="font-display font-bold text-[15px] text-[#ececf1] truncate">{g.nombre}</h2>
+            <h2 className="font-display font-semibold text-[16px] text-[#ececf1] truncate">{g.nombre}</h2>
             <div className="text-[12px] text-[#8a8a9c]">{perfil.auto ? 'Automática' : 'Feminizada'}{g.genotipo ? ' · ' + g.genotipo : ''}{g.banco ? ' · ' + g.banco : ''}</div>
           </div>
-          <button onClick={onCerrar} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1 text-[#8a8a9c] hover:text-[#ececf1]" aria-label="Cerrar"><X className="w-5 h-5" /></button>
+          <button onClick={onCerrar} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ececf1]" aria-label="Cerrar"><X className="w-5 h-5" /></button>
         </div>
         <div className="p-4 space-y-3">
           <div><label className={etiquetaCampo}>Fecha de germinación</label><input type="date" className={inputFormulario} value={germ} onChange={e => setGerm(e.target.value)} /><p className="text-[12px] text-[#8a8a9c] mt-1">Se aplica a las {perfil.cantidad} plantas de esta variedad.</p></div>

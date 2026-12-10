@@ -871,31 +871,30 @@ export default function PaginaTablas() {
   return (
     <div className="flex-1 flex flex-col min-h-0 bg-[#0a0a0f] text-[#d4d4dd] font-sans overflow-hidden">
       <div className={`${cabecera} flex-shrink-0 mb-4`}>
-        <div className="flex items-center gap-2 sm:gap-4">
-          <div className="min-w-0">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="min-w-0 flex-1 basis-full sm:basis-0">
             <h1 className={tituloPantalla}>Tablas</h1>
             <div className={bajadaPantalla}>
-              {filas.length} filas · click en una celda para editar
+              {filas.length} filas · tocá una celda para editar
             </div>
           </div>
-          <div className="flex-1" />
           <button onClick={exportar}
             className={btnSutil}
             title="Copiar backup completo del cultivo (todas las tablas) al portapapeles">
-            <Download className="w-3.5 h-3.5" /> <span className="hidden sm:inline">Export</span>
+            <Download className="w-3.5 h-3.5" /> Exportar
           </button>
           <button onClick={() => setModalImport(true)}
             className={btnSutil}
             title="Pegar un backup para restaurar/mezclar">
-            <Upload className="w-3.5 h-3.5" /> <span className="hidden sm:inline">Import</span>
+            <Upload className="w-3.5 h-3.5" /> Importar
           </button>
           <button onClick={cargar}
-            className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1.5 rounded-xl border border-white/[0.08] bg-white/[0.04] hover:bg-white/[0.06] transition-colors text-[#a6a6b5]"
+            className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[40px] sm:min-w-[40px] p-1.5 rounded-xl border border-white/[0.08] bg-white/[0.04] hover:bg-white/[0.06] transition-colors text-[#a6a6b5]"
             title="Refrescar">
             <RefreshCw className={`w-3.5 h-3.5 ${cargando ? 'animate-spin' : ''}`} />
           </button>
           <button onClick={agregarFila}
-            className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[40px] rounded-xl border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[13px] font-medium text-[#d9f99d]">
+            className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[40px] rounded-2xl border border-transparent bg-gradient-to-b from-[#bef264] to-[#a3e635] hover:brightness-105 transition-colors text-[13px] font-semibold text-[#0a0a0f]">
             <Plus className="w-3.5 h-3.5" /> Fila
           </button>
         </div>
@@ -912,7 +911,7 @@ export default function PaginaTablas() {
         </div>
       </div>
 
-      <div className="flex-1 overflow-auto bg-[#111118]">
+      <div className="flex-1 min-h-0 overflow-auto mx-3 sm:mx-6 mb-4 rounded-3xl bg-[#111118] border border-white/[0.07]">
         {cargando ? (
           <div className="p-6 space-y-2">
             {Array.from({ length: 5 }).map((_, i) => (
@@ -924,7 +923,7 @@ export default function PaginaTablas() {
             <div className="mx-auto w-11 h-11 rounded-full bg-[#1c1c27] border border-white/[0.09] flex items-center justify-center mb-3">
               <Table2 className="w-5 h-5 text-[#8a8a9c]" />
             </div>
-            <div className="font-display font-semibold text-[#d4d4dd] text-[14px]">Tabla vacía</div>
+            <div className="font-display font-semibold text-[#ececf1] text-[17px]">Tabla vacía</div>
             <div className="mt-1 text-[13px] text-[#8a8a9c]">Agregá una fila o pedíselo al chat.</div>
           </div>
         ) : (
@@ -936,7 +935,7 @@ export default function PaginaTablas() {
              `min-w-full` la deja ocupar todo cuando entra, y crecer cuando no. */
           <div className="overflow-x-auto">
           <table className="border-collapse text-left min-w-full">
-            <thead className="sticky top-0 bg-[#0e0e15] z-10">
+            <thead className="sticky top-0 bg-[#1a1a22] z-10">
               <tr>
                 {CON_PLANTA.has(tabla.id) && (
                   <th className="px-2.5 py-2 text-[12px] text-[#8a8a9c] font-medium border-b border-r border-white/[0.07] whitespace-nowrap">Planta</th>
@@ -962,7 +961,7 @@ export default function PaginaTablas() {
                   {tabla.cols.map(c => renderCelda(fila, c))}
                   <td className="px-2 py-1.5 border-b border-white/[0.07]">
                     <button onClick={() => borrarFila(fila)}
-                      className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1 text-[#8a8a9c] opacity-0 group-hover:opacity-100 hover:text-[#ff8a7a] rounded transition"
+                      className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] opacity-0 group-hover:opacity-100 hover:text-[#ff8a7a] rounded transition"
                       title="Borrar fila">
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -980,8 +979,8 @@ export default function PaginaTablas() {
           <div className="absolute inset-0 bg-black/60" onClick={() => setModalImport(false)} />
           <div className="relative w-full max-w-lg rounded-3xl bg-[#111118] border border-white/[0.09] shadow-2xl">
             <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/[0.07]">
-              <h2 className="font-display font-semibold text-[14px] text-[#ececf1]">Importar backup</h2>
-              <button onClick={() => setModalImport(false)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1 text-[#8a8a9c] hover:text-[#ececf1]" aria-label="Cerrar">
+              <h2 className="font-display font-semibold text-[16px] text-[#ececf1]">Importar backup</h2>
+              <button onClick={() => setModalImport(false)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ececf1]" aria-label="Cerrar">
                 <X className="w-4 h-4" />
               </button>
             </div>

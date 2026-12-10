@@ -218,7 +218,7 @@ export function Seguimiento({ dispensas, feedbacks, pacientes, entidad = null, d
       <div className={`${tarjeta} ${tareaPrimero ? 'order-1' : 'order-2'}`}>
         <div className="flex items-center gap-2 flex-wrap">
           <Stethoscope className="w-4 h-4 text-[#38bdf8]" strokeWidth={1.8} />
-          <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">Seguimiento terapéutico</h3>
+          <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">Seguimiento terapéutico</h3>
           <span className="text-[13px] text-[#8a8a9c] tabular-nums ml-auto">
             {feedbacks.length} reporte{feedbacks.length === 1 ? '' : 's'}
           </span>
@@ -504,7 +504,7 @@ function PanelMedico({ pacientes, dispensas, feedbacks, entidad, directorMedico,
           suelta se lee como un error. */}
       <div className="flex items-center gap-2 flex-wrap">
         <Activity className="w-4 h-4 flex-shrink-0 text-[#f472b6]" strokeWidth={1.8} />
-        <h3 className="font-display font-semibold text-[14px] text-[#ececf1] flex-1 min-w-0 truncate">Panel del Director Médico</h3>
+        <h3 className="font-display font-semibold text-[16px] text-[#ececf1] flex-1 basis-[200px] min-w-0 truncate">Panel del Director Médico</h3>
         <select value={periodo} onChange={e => setPeriodo(e.target.value)}
           className="flex-shrink-0 px-2 py-1.5 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[14px] text-[#ececf1] min-h-[44px] sm:min-h-[40px]">
           {periodos.map(p => <option key={p} value={p}>{p}</option>)}

@@ -353,7 +353,7 @@ function RenderBloque({ b }: { b: Bloque }) {
         )
       }
       return (
-        <h3 id={b.id} className="font-display font-semibold text-[14px] sm:text-[15px] text-[#ececf1] mt-5 scroll-mt-24 flex items-baseline gap-2">
+        <h3 id={b.id} className="font-display font-semibold text-[16px] sm:text-[15px] text-[#ececf1] mt-5 scroll-mt-24 flex items-baseline gap-2">
           <span aria-hidden="true" className="w-1 h-1 rounded-full bg-[#a3e635] flex-shrink-0 translate-y-[-3px]" />
           {b.texto}
         </h3>

@@ -647,7 +647,7 @@ export default function PaginaONG() {
         )}
       </div>
 
-      <div className="px-4 sm:px-6 lg:px-8 py-4 pb-20 space-y-4">
+      <div className="px-3 sm:px-6 py-4 pb-20 space-y-4">
         {/* La tarea en curso, arriba de todo y en TODAS las pestañas.
             Va afuera del switch a proposito: un flujo cruza pantallas, asi que
             la barra tiene que seguir ahi cuando el paso siguiente esta en otra
@@ -714,8 +714,8 @@ export default function PaginaONG() {
             {/* Los tres links del circuito de alta, arriba de la lista: quien
                 atiende los necesita para mandarlos por WhatsApp, y hasta ahora
                 los tenia que ir a buscar a la bio de Instagram. */}
-            <details className="rounded-xl border border-white/[0.07] bg-white/[0.03] overflow-hidden">
-              <summary className="px-4 py-3 cursor-pointer select-none text-[13px] text-[#a6a6b5] hover:text-[#ececf1] transition-colors">
+            <details className="rounded-3xl border border-white/[0.07] bg-[#111118] overflow-hidden group">
+              <summary className="px-4 py-3 min-h-[52px] flex items-center cursor-pointer select-none text-[14px] font-medium text-[#d4d4dd] list-none hover:text-[#ececf1] transition-colors">
                 Cómo se suma alguien nuevo · los tres links para mandar
               </summary>
               <div className="px-4 pb-4">
@@ -730,8 +730,8 @@ export default function PaginaONG() {
               </div>
             </details>
 
-            <details className="rounded-xl border border-white/[0.07] bg-white/[0.03] overflow-hidden">
-              <summary className="px-4 py-3 cursor-pointer select-none text-[13px] text-[#a6a6b5] hover:text-[#ececf1] transition-colors">
+            <details className="rounded-3xl border border-white/[0.07] bg-[#111118] overflow-hidden group">
+              <summary className="px-4 py-3 min-h-[52px] flex items-center cursor-pointer select-none text-[14px] font-medium text-[#d4d4dd] list-none hover:text-[#ececf1] transition-colors">
                 Importar respuestas del formulario
               </summary>
               <div className="px-4 pb-4">
@@ -849,7 +849,7 @@ function Estado({ entidad, vencimientos, capacidad, requisitos, nPacientes, padr
         <div className="mx-auto w-11 h-11 rounded-full bg-[#1c1c27] border border-white/[0.09] flex items-center justify-center mb-3">
           <Building2 className="w-5 h-5 text-[#8a8a9c]" />
         </div>
-        <div className="font-display font-semibold text-[#d4d4dd] text-[14px]">Todavía no cargaste la entidad</div>
+        <div className="font-display font-semibold text-[#ececf1] text-[17px]">Todavía no cargaste la entidad</div>
         <p className="mt-1 text-[13px] text-[#8a8a9c] max-w-md mx-auto">
           Cargá los datos del estatuto en la pestaña <b className="text-[#a6a6b5]">La entidad</b> —
           sobre todo el cierre de ejercicio y la duración del mandato— y acá aparecen los vencimientos.
@@ -868,7 +868,7 @@ function Estado({ entidad, vencimientos, capacidad, requisitos, nPacientes, padr
         <div className="rounded-xl border p-3 sm:p-4" style={{ background: 'rgba(122,40,32,0.10)', borderColor: '#7a2820' }}>
           <div className="flex items-center gap-2 mb-1">
             <AlertTriangle className="w-4 h-4 text-[#ff8a7a]" />
-            <h3 className="font-display font-semibold text-[14px] text-[#ff8a7a]">
+            <h3 className="font-display font-semibold text-[16px] text-[#ff8a7a]">
               {alarmas.length} {alarmas.length === 1 ? 'plazo que necesita atención' : 'plazos que necesitan atención'}
             </h3>
           </div>
@@ -882,7 +882,7 @@ function Estado({ entidad, vencimientos, capacidad, requisitos, nPacientes, padr
       <div className={tarjeta}>
         <div className="flex items-center gap-2 mb-3">
           <CalendarClock className="w-4 h-4 text-[#f59e0b]" strokeWidth={1.8} />
-          <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">Vencimientos institucionales</h3>
+          <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">Vencimientos institucionales</h3>
         </div>
         <div className="space-y-2">
           {vencimientos.map(v => {
@@ -926,7 +926,7 @@ function Estado({ entidad, vencimientos, capacidad, requisitos, nPacientes, padr
       <div className={tarjeta}>
         <div className="flex items-center gap-2 mb-1">
           <Gauge className="w-4 h-4 text-[#a78bfa]" strokeWidth={1.8} />
-          <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">Capacidad habilitada</h3>
+          <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">Capacidad habilitada</h3>
         </div>
         <p className="text-[13px] text-[#8a8a9c] mb-3">
           Los topes de la Resolución 1780, cruzados contra lo que tenés cargado de verdad en la app.
@@ -995,7 +995,7 @@ function Requisitos1780({ requisitos, recargar }: {
     <div id="requisitos" className={tarjeta}>
       <div className="flex items-center gap-2 mb-1">
         <ShieldCheck className="w-4 h-4 text-[#a3e635]" strokeWidth={1.8} />
-        <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">Requisitos de la Resolución 1780</h3>
+        <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">Requisitos de la Resolución 1780</h3>
         <span className="ml-auto text-[13px] tabular-nums"
           style={{ color: cumplidos === requisitos.length ? '#bef264' : '#f59e0b' }}>
           {cumplidos}/{requisitos.length}
@@ -1055,7 +1055,7 @@ function FormEntidad({ entidad, onGuardado }: { entidad: Entidad | null; onGuard
     <div className="space-y-4">
       <GuiaDelFormulario id="entidad" />
       <div className={tarjeta}>
-        <h3 className="font-display font-semibold text-[14px] text-[#ececf1] mb-3">Identificación</h3>
+        <h3 className="font-display font-semibold text-[16px] text-[#ececf1] mb-3">Identificación</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <label><span className={etiquetaCampo}>Razón social</span>
             <input className={inputFormulario} value={f.razon_social ?? ''} onChange={e => set('razon_social')(e.target.value)} placeholder="Asociación Civil ..." />
@@ -1098,7 +1098,7 @@ function FormEntidad({ entidad, onGuardado }: { entidad: Entidad | null; onGuard
       </div>
 
       <div className={tarjeta}>
-        <h3 className="font-display font-semibold text-[14px] text-[#ececf1] mb-1">Sede social</h3>
+        <h3 className="font-display font-semibold text-[16px] text-[#ececf1] mb-1">Sede social</h3>
         <p className="text-[13px] text-[#8a8a9c] mb-3">
           Es declarativa, sirve para notificaciones. Puede estar en una jurisdicción distinta a la del cultivo.
         </p>
@@ -1113,7 +1113,7 @@ function FormEntidad({ entidad, onGuardado }: { entidad: Entidad | null; onGuard
       </div>
 
       <div className={tarjeta}>
-        <h3 className="font-display font-semibold text-[14px] text-[#ececf1] mb-1">Fechas que fija el estatuto</h3>
+        <h3 className="font-display font-semibold text-[16px] text-[#ececf1] mb-1">Fechas que fija el estatuto</h3>
         <p className="text-[13px] text-[#8a8a9c] mb-3">
           De acá salen los vencimientos. El cierre de ejercicio y la duración del mandato están en tu estatuto: no se eligen.
         </p>
@@ -1136,7 +1136,7 @@ function FormEntidad({ entidad, onGuardado }: { entidad: Entidad | null; onGuard
       </div>
 
       <div className={tarjeta}>
-        <h3 className="font-display font-semibold text-[14px] text-[#ececf1] mb-1">REPROCANN de la entidad</h3>
+        <h3 className="font-display font-semibold text-[16px] text-[#ececf1] mb-1">REPROCANN de la entidad</h3>
         <p className="text-[13px] text-[#8a8a9c] mb-3">
           Dura 1 año. Si no se reinscribe a tiempo no se vence: <b className="text-[#ff8a7a]">se cae</b> y hay que rehacer el trámite.
         </p>
@@ -1158,7 +1158,7 @@ function FormEntidad({ entidad, onGuardado }: { entidad: Entidad | null; onGuard
       </div>
 
       <div className={tarjeta}>
-        <h3 className="font-display font-semibold text-[14px] text-[#ececf1] mb-1">Topes</h3>
+        <h3 className="font-display font-semibold text-[16px] text-[#ececf1] mb-1">Topes</h3>
         <p className="text-[13px] text-[#8a8a9c] mb-3">
           Los de la 1780 vienen por defecto. El de pacientes es ampliable por solicitud, por eso se puede editar.
         </p>
@@ -1173,7 +1173,7 @@ function FormEntidad({ entidad, onGuardado }: { entidad: Entidad | null; onGuard
       </div>
 
       <div className={tarjeta}>
-        <h3 className="font-display font-semibold text-[14px] text-[#ececf1] mb-1">Dirección técnica del cultivo</h3>
+        <h3 className="font-display font-semibold text-[16px] text-[#ececf1] mb-1">Dirección técnica del cultivo</h3>
         <p className="text-[13px] text-[#8a8a9c] mb-3">
           Es otra figura que el Director Médico: el médico firma los informes clínicos de los
           pacientes, el técnico responde por el cultivo. De acá sale el rinde con el que
@@ -1235,7 +1235,7 @@ function Autoridades({ autoridades, entidad, onCambio }: {
       <div className={tarjeta}>
         <div className="flex items-center gap-2 flex-wrap">
           <Users className="w-4 h-4 text-[#38bdf8]" strokeWidth={1.8} />
-          <h3 className="font-display font-semibold text-[14px] text-[#ececf1] flex-1 min-w-0">Autoridades</h3>
+          <h3 className="font-display font-semibold text-[16px] text-[#ececf1] flex-1 min-w-0">Autoridades</h3>
           <button onClick={() => setForm({ organo: 'Comisión Directiva' })} className={`${btnPrimario} flex-shrink-0`}>
             <Plus className="w-3.5 h-3.5" /> Agregar
           </button>
@@ -1347,7 +1347,7 @@ function Predios({ predios, entidad, onCambio }: {
       <div className={tarjeta}>
         <div className="flex items-center gap-2 flex-wrap">
           <MapPin className="w-4 h-4 text-[#fb923c]" strokeWidth={1.8} />
-          <h3 className="font-display font-semibold text-[14px] text-[#ececf1] flex-1 min-w-0">Predios de cultivo</h3>
+          <h3 className="font-display font-semibold text-[16px] text-[#ececf1] flex-1 min-w-0">Predios de cultivo</h3>
           <span className="text-[13px] tabular-nums text-[#a6a6b5]">{predios.length} / {tope}</span>
           <button onClick={() => setForm({})} className={`${btnPrimario} flex-shrink-0`} disabled={predios.length >= tope}>
             <Plus className="w-3.5 h-3.5" /> Agregar
@@ -1420,7 +1420,7 @@ function Predios({ predios, entidad, onCambio }: {
 
 function Chip({ ok, txt }: { ok: boolean; txt: string }) {
   return (
-    <span className="text-[12px] px-1.5 py-0.5 rounded border inline-flex items-center gap-1"
+    <span className="text-[12px] px-2 py-0.5 rounded-full border inline-flex items-center gap-1"
       style={ok
         ? { color: '#bef264', background: 'rgba(163,230,53,0.12)', borderColor: '#404d20' }
         : { color: '#8f8f9f', background: 'rgba(180,180,200,0.06)', borderColor: '#2a2a3a' }}>

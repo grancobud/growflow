@@ -49,7 +49,7 @@ export function Libros({ libros, onCambio }: { libros: Libro[]; onCambio: () => 
       <div className={tarjeta}>
         <div className="flex items-center gap-2 flex-wrap">
           <BookMarked className="w-4 h-4 text-[#a78bfa]" strokeWidth={1.8} />
-          <h3 className="font-display font-semibold text-[14px] text-[#ececf1] flex-1 min-w-0">Libros</h3>
+          <h3 className="font-display font-semibold text-[16px] text-[#ececf1] flex-1 basis-[200px] min-w-0">Libros</h3>
           <span className="text-[13px] tabular-nums text-[#a6a6b5]">{libros.length} / {TIPOS_LIBRO.length}</span>
           <button onClick={() => setForm({ numero: 1, folios_usados: 0 })} className={`${btnPrimario} flex-shrink-0`}>
             <Plus className="w-3.5 h-3.5" /> Agregar
@@ -79,7 +79,7 @@ export function Libros({ libros, onCambio }: { libros: Libro[]; onCambio: () => 
                       {nombreLibro(l.tipo)} <span className="text-[#8a8a9c]">Nº {l.numero ?? 1}</span>
                     </p>
                     <div className="flex flex-wrap gap-2 mt-1.5">
-                      <span className="text-[12px] px-1.5 py-0.5 rounded border inline-flex items-center gap-1"
+                      <span className="text-[12px] px-2 py-0.5 rounded-full border inline-flex items-center gap-1"
                         style={l.rubricado
                           ? { color: '#bef264', background: 'rgba(163,230,53,0.12)', borderColor: '#404d20' }
                           : { color: '#ff8a7a', background: 'rgba(122,40,32,0.15)', borderColor: '#7a2820' }}>
@@ -219,7 +219,7 @@ export function Actas({ actas, libros, asociados = [], autoridades = [], entidad
       <div className={tarjeta}>
         <div className="flex items-center gap-2 flex-wrap">
           <FileText className="w-4 h-4 text-[#38bdf8]" strokeWidth={1.8} />
-          <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">Actas</h3>
+          <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">Actas</h3>
           <span className="text-[13px] tabular-nums text-[#a6a6b5]">{actas.length}</span>
         </div>
         <p className="text-[13px] text-[#8a8a9c] mt-2">
@@ -272,10 +272,10 @@ export function Actas({ actas, libros, asociados = [], autoridades = [], entidad
                     <span className="text-[#8a8a9c] font-normal"> · {fmtFecha(a.fecha)}</span>
                   </p>
                   <div className="flex flex-wrap gap-2 mt-1.5 text-[12px]">
-                    <span className="px-1.5 py-0.5 rounded border border-white/[0.09] bg-white/[0.04] text-[#a6a6b5]">{a.estado}</span>
-                    {a.asistentes != null && <span className="px-1.5 py-0.5 rounded border border-white/[0.09] bg-white/[0.04] text-[#a6a6b5]">{a.asistentes} asistentes</span>}
-                    {a.segunda_convocatoria && <span className="px-1.5 py-0.5 rounded border border-[#1e3a4a] bg-[#38bdf8]/10 text-[#38bdf8]">2ª convocatoria</span>}
-                    {!a.quorum_ok && <span className="px-1.5 py-0.5 rounded border border-[#7a2820] bg-[#7a2820]/20 text-[#ff8a7a]">sin quórum</span>}
+                    <span className="px-2 py-0.5 rounded-full border border-white/[0.09] bg-white/[0.04] text-[#a6a6b5]">{a.estado}</span>
+                    {a.asistentes != null && <span className="px-2 py-0.5 rounded-full border border-white/[0.09] bg-white/[0.04] text-[#a6a6b5]">{a.asistentes} asistentes</span>}
+                    {a.segunda_convocatoria && <span className="px-2 py-0.5 rounded-full border border-[#1e3a4a] bg-[#38bdf8]/10 text-[#38bdf8]">2ª convocatoria</span>}
+                    {!a.quorum_ok && <span className="px-2 py-0.5 rounded-full border border-[#7a2820] bg-[#7a2820]/20 text-[#ff8a7a]">sin quórum</span>}
                   </div>
                   {(a.orden_del_dia?.length ?? 0) > 0 && (
                     <ol className="mt-2 space-y-0.5 list-decimal list-inside">

@@ -767,8 +767,8 @@ export default function PaginaSala() {
           No se unifican los conceptos: una sala puede tener varias camas. Lo
           que faltaba era avisar. */}
       {salasSinArea.length > 0 && (
-        <div className="mx-3 sm:mx-6 mt-3 rounded-xl border border-[#1d3a5a] bg-[#38bdf8]/[0.06] p-3">
-          <p className="text-[13px] font-medium text-[#7dd3fc]">
+        <div className="mx-3 sm:mx-6 mt-4 rounded-3xl border border-white/[0.07] bg-[#111118] p-4 sm:p-5">
+          <p className="font-display text-[16px] font-semibold text-white">
             {salasSinArea.length === 1
               ? 'Tenés una sala en Ambiente sin área de cultivo'
               : `Tenés ${salasSinArea.length} salas en Ambiente sin área de cultivo`}
@@ -783,14 +783,14 @@ export default function PaginaSala() {
             {salasSinArea.map(sa => (
               <button key={sa.nombre} type="button"
                 onClick={() => { setNombreSugerido(sa.nombre); setModalArea('nueva') }}
-                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-xl border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[13px] font-medium text-[#d9f99d]">
+                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-2xl border border-transparent bg-gradient-to-b from-[#bef264] to-[#a3e635] hover:brightness-105 transition-colors text-[13px] font-semibold text-[#0a0a0f]">
                 <Plus className="w-3.5 h-3.5" /> Crear el área de «{sa.nombre}»
               </button>
             ))}
           </div>
         </div>
       )}
-      <div className={`${cabecera} mx-4! sm:mx-6! lg:mx-8!`}>
+      <div className={cabecera}>
         {/* Misma cabecera que el Panel: título en 19/24 con tracking negativo y
             el dato del día abajo, chico. Es la segunda pantalla que más se abre
             y tenía el título de 17 px que el Panel ya dejó atrás. */}
@@ -1017,7 +1017,7 @@ export default function PaginaSala() {
         )}
       </div>
 
-      <div className="px-4 sm:px-6 lg:px-8 py-6 pb-20">
+      <div className="px-3 sm:px-6 py-6 pb-20">
         {/* Sin areas todavia: no dibujamos un tablero inventado. */}
         {!cargando && areas.length === 0 ? (
           // Mismo ancho que la bandeja «Sin ubicar» de abajo (max-w-2xl): con
@@ -1069,7 +1069,7 @@ export default function PaginaSala() {
             const anchoCelda = parada ? 76 : 64
             return (
             <div key={carpa.id} style={{ maxWidth: colsVista * (anchoCelda + 5) + 20 }}
-              className="w-full lg:w-auto rounded-xl bg-[#111118] border-2 border-white/[0.07] p-2.5">
+              className="w-full lg:w-auto rounded-3xl bg-[#111118] border border-white/[0.07] p-3">
               <h2 className="flex items-center justify-between gap-2 text-[12px] font-semibold text-[#8a8a9c] mb-2 whitespace-nowrap">
                 <span className="truncate min-w-0">
                   {carpa.nombre}{' '}
@@ -1226,8 +1226,8 @@ export default function PaginaSala() {
           <div className="absolute inset-0 bg-black/60" onClick={() => setModalImport(false)} />
           <div className="relative w-full max-w-lg rounded-3xl bg-[#111118] border border-white/[0.09] shadow-2xl">
             <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/[0.07]">
-              <h2 className="font-display font-semibold text-[14px] text-[#ececf1]">Importar datos</h2>
-              <button onClick={() => setModalImport(false)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1 text-[#8a8a9c] hover:text-[#ececf1]" aria-label="Cerrar">
+              <h2 className="font-display font-semibold text-[16px] text-[#ececf1]">Importar datos</h2>
+              <button onClick={() => setModalImport(false)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ececf1]" aria-label="Cerrar">
                 <X className="w-4 h-4" />
               </button>
             </div>
@@ -1343,10 +1343,10 @@ function ModalArea({ area, orden, nombreInicial = '', onClose, onGuardado }: {
       <div className="absolute inset-0 bg-black/60" onClick={onClose} />
       <div className="relative w-full max-w-md rounded-3xl bg-[#111118] border border-white/[0.09] shadow-2xl max-h-[90dvh] overflow-y-auto overscroll-contain">
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/[0.07]">
-          <h2 className="font-display font-semibold text-[14px] text-[#ececf1]">
+          <h2 className="font-display font-semibold text-[16px] text-[#ececf1]">
             {area ? `Editar ${area.nombre}` : 'Nueva área'}
           </h2>
-          <button onClick={onClose} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1 text-[#8a8a9c] hover:text-[#ececf1]" aria-label="Cerrar">
+          <button onClick={onClose} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ececf1]" aria-label="Cerrar">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -1441,7 +1441,7 @@ function ModalArea({ area, orden, nombreInicial = '', onClose, onGuardado }: {
           )}
 
           <button onClick={guardar} disabled={!puedeGuardar}
-            className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[13px] font-medium text-[#d9f99d] disabled:opacity-50">
+            className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] rounded-2xl border border-transparent bg-gradient-to-b from-[#bef264] to-[#a3e635] hover:brightness-105 transition-colors text-[13px] font-semibold text-[#0a0a0f] disabled:opacity-50">
             {guardando ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Plus className="w-3.5 h-3.5" />}
             {area ? 'Guardar cambios' : 'Crear área'}
           </button>

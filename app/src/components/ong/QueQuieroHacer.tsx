@@ -66,7 +66,7 @@ export function QueQuieroHacer(datos: {
   return (
     <section className="rounded-2xl bg-[#111118] border border-white/[0.07] overflow-hidden">
       <div className="px-3 sm:px-4 py-3 border-b border-white/[0.07]">
-        <h2 className="font-display font-semibold text-[15px] tracking-[-0.01em] text-[#ececf1]">¿Qué querés hacer?</h2>
+        <h2 className="font-display font-semibold text-[16px] tracking-[-0.01em] text-[#ececf1]">¿Qué querés hacer?</h2>
         <p className="text-[13px] text-[#8a8a9c] mt-0.5 [text-wrap:pretty]">
           Cada una te abre la pantalla donde se hace. Si algo no se puede
           todavía, dice qué falta.

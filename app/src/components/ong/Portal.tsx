@@ -93,7 +93,7 @@ export function Portal({
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <Store className="w-4 h-4 text-[#a3e635]" strokeWidth={1.8} />
-              <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">Autodispensación</h3>
+              <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">Autodispensación</h3>
             </div>
             <p className="text-[13px] text-[#8a8a9c] mt-1.5 leading-relaxed max-w-prose">
               El paciente reserva del catálogo, tiene 72 horas para retirar y en la sede se valida y se

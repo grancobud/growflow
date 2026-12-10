@@ -270,7 +270,7 @@ export default function PaginaCosecha() {
               {sinPlantas.length > 8 ? ` y ${sinPlantas.length - 8} más` : ''}
             </p>
             <Link to="/plantas"
-              className="inline-flex items-center gap-1.5 mt-2.5 px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-xl border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[13px] font-medium text-[#d9f99d]">
+              className="inline-flex items-center gap-1.5 mt-2.5 px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-2xl border border-transparent bg-gradient-to-b from-[#bef264] to-[#a3e635] hover:brightness-105 transition-colors text-[13px] font-semibold text-[#0a0a0f]">
               Cargar las plantas que cosechaste
             </Link>
           </div>
@@ -282,7 +282,7 @@ export default function PaginaCosecha() {
             <div className="rounded-3xl bg-[#111118] border border-white/[0.07] overflow-hidden lg:sticky lg:top-[76px]">
               <div className="px-4 py-3 border-b border-white/[0.07] flex items-center gap-2">
                 <Scale className="w-3.5 h-3.5 text-[#bef264]" />
-                <h2 className="font-display font-semibold text-[14px] text-[#ececf1]">Ranking por gramos secos</h2>
+                <h2 className="font-display font-semibold text-[16px] text-[#ececf1]">Ranking por gramos secos</h2>
                 <span className="ml-auto text-[13px] text-[#8a8a9c] tabular-nums">{conRinde.length} de {filas.length}</span>
               </div>
               <ul className="divide-y divide-white/[0.07] max-h-[52dvh] lg:max-h-[calc(100vh-190px)] overflow-y-auto overscroll-contain ct-page-scroll">
@@ -517,7 +517,7 @@ function SelectorVariedad({ listas, aMedias, onElegir, onCerrar }: {
             <p className="text-[13px] text-[#8a8a9c] mt-0.5">Elegí una y después cargás el peso.</p>
           </div>
           <button onClick={onCerrar} aria-label="Cerrar"
-            className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1 text-[#8a8a9c] hover:text-[#ececf1]">
+            className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ececf1]">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -723,7 +723,7 @@ function ModalCarga({ fila, onCerrar, onGuardado }: { fila: FilaVariedad; onCerr
       <div className="absolute inset-0 bg-black/60" onClick={onCerrar} />
       <div className="relative w-full max-w-lg max-h-[90dvh] overflow-y-auto overscroll-contain rounded-3xl bg-[#111118] border border-white/[0.09] shadow-2xl">
         <div className="sticky top-0 bg-[#111118] flex items-center justify-between px-5 py-3.5 border-b border-white/[0.07]">
-          <h2 className="font-display font-semibold text-[15px] text-[#ececf1] flex items-center gap-2">
+          <h2 className="font-display font-semibold text-[16px] text-[#ececf1] flex items-center gap-2">
             <Scissors className="w-4 h-4 text-[#bef264]" /> Cosecha · {fila.genetica}
           </h2>
           <button onClick={onCerrar} aria-label="Cerrar"

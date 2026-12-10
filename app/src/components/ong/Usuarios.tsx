@@ -29,7 +29,7 @@ import {
   type Usuario,
 } from '../../lib/usuarios'
 import type { RolUsuario } from '../../types'
-import { btnPrimario, btnSutil, btnIcono, rotuloSeccion, etiquetaCampo } from '../../lib/ui'
+import { btnPrimario, btnSutil, btnIcono, rotuloSeccion, etiquetaCampo, tarjeta, tituloSeccion } from '../../lib/ui'
 import { confirmarAccion, confirmarBorrado } from '../../lib/confirmar'
 
 const campo = 'w-full min-h-[44px] px-3 rounded-xl bg-[#0c0c12] border border-white/[0.09] ' +
@@ -128,9 +128,9 @@ export function Usuarios({ miId }: { miId: string | null }) {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-start gap-2">
-        <div className="flex-1 min-w-0">
-          <h2 className="text-[15px] font-medium text-[#ececf1]">Usuarios</h2>
+      <div className={`${tarjeta} flex flex-wrap items-start gap-3`}>
+        <div className="flex-1 basis-[220px] min-w-0">
+          <h2 className={tituloSeccion}>Usuarios</h2>
           <p className="mt-1 text-[13px] leading-relaxed text-[#a6a6b5]">
             Quién puede entrar y qué ve cada uno. El rol decide las pantallas que se le
             muestran; lo que puede leer de verdad lo decide la base, con las mismas reglas.
@@ -142,7 +142,7 @@ export function Usuarios({ miId }: { miId: string | null }) {
       </div>
 
       {abierto && (
-        <form onSubmit={invitar} className="rounded-xl border border-white/[0.08] bg-white/[0.04] p-3 space-y-3">
+        <form onSubmit={invitar} className="rounded-3xl border border-white/[0.07] bg-[#111118] p-4 sm:p-5 space-y-3">
           <div>
             <label className={etiquetaCampo} htmlFor="u-nombre">Nombre y apellido</label>
             <input id="u-nombre" value={nombre} onChange={e => setNombre(e.target.value)}
@@ -180,7 +180,7 @@ export function Usuarios({ miId }: { miId: string | null }) {
       <div className="space-y-2">
         {lista.map(u => (
           <div key={u.id}
-            className={`rounded-xl border p-3 ${u.activo
+            className={`rounded-3xl border p-4 ${u.activo
               ? 'border-white/[0.09] bg-white/[0.04]' : 'border-[#2a2a3a]/60 bg-[#101017] opacity-60'}`}>
             <div className="flex flex-wrap items-start gap-2">
               <div className="flex-1 min-w-0">
@@ -218,7 +218,7 @@ export function Usuarios({ miId }: { miId: string | null }) {
                 <div className="w-full sm:w-auto sm:ml-auto flex gap-2">
                   <select value={u.rol} onChange={e => cambiarRol(u, e.target.value as RolUsuario)}
                     aria-label={`Rol de ${u.nombre_completo}`}
-                    className="flex-1 min-w-0 sm:flex-none min-h-[44px] px-2 rounded-xl bg-[#0f0f16] border border-white/[0.09] text-[13px] text-[#ececf1]">
+                    className="flex-1 min-w-0 sm:flex-none min-h-[44px] px-2 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[13px] text-[#ececf1]">
                     {ROLES_ASIGNABLES.map(r => <option key={r.id} value={r.id}>{r.label}</option>)}
                     {!ROLES_ASIGNABLES.some(r => r.id === u.rol) &&
                       <option value={u.rol}>{u.rol}</option>}

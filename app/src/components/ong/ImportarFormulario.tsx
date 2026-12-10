@@ -242,7 +242,7 @@ export function ImportarFormulario({ onImportado }: { onImportado: () => void })
           </div>
 
           <button onClick={importar} disabled={importando || aImportar.length === 0}
-            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 disabled:opacity-40 transition-colors text-[13px] font-medium text-[#d9f99d]">
+            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-2xl border border-transparent bg-gradient-to-b from-[#bef264] to-[#a3e635] hover:brightness-105 disabled:opacity-40 transition-colors text-[13px] font-semibold text-[#0a0a0f]">
             {importando ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
             Importar {aImportar.length > 0 ? aImportar.length : ''}
           </button>

@@ -181,11 +181,6 @@ label {
   .dark .bg-orange-50 { background-color: rgba(249, 115, 22, 0.1); }
   .dark .bg-amber-50 { background-color: rgba(245, 158, 11, 0.1); }
   .dark .bg-red-50 { background-color: rgba(239, 68, 68, 0.1); }
-
-  /* Login gradient */
-  .dark .bg-gradient-to-br {
-    background: linear-gradient(to bottom right, #020617, #0f172a, #14532d);
-  }
 }
 
 :root {
@@ -233,7 +228,6 @@ label {
 *:focus-visible {
   outline: 2px solid var(--color-ring);
   outline-offset: 2px;
-  border-radius: 4px;
 }
 
 @theme inline {
@@ -540,3 +534,16 @@ label {
 .cabecera-pantalla {
   background: radial-gradient(80% 120% at 0% 0%, rgba(163, 230, 53, 0.15), transparent 62%), #111118;
 }
+
+/* Dentro de la cabecera las pestañas no llevan el degradado de los costados. */
+.cabecera-pantalla .ct-tabs-fade::before,
+.cabecera-pantalla .ct-tabs-fade::after { display: none; }
+
+/* El ícono de un botón nunca se achica para hacerle lugar al texto. */
+button > svg, a > svg { flex-shrink: 0; }
+
+/* El «?» de ayuda va arriba a la derecha de su campo, en el renglón del rótulo. */
+label:has(> .ayuda-campo) { position: relative; }
+label > .ayuda-campo { position: absolute; top: -1px; right: 0; margin: 0; }
+label:has(> .ayuda-campo) > span:first-child { padding-right: 26px; }
+div > .ayuda-campo { margin: 0 0 0 8px; vertical-align: middle; }

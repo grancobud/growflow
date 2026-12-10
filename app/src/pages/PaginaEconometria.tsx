@@ -257,11 +257,11 @@ export default function PaginaEconometria() {
       </div>
 
       {cargando ? (
-        <div className="py-4 grid grid-cols-2 lg:grid-cols-3 gap-3">
+        <div className="px-3 sm:px-6 py-4 grid grid-cols-2 lg:grid-cols-3 gap-3">
           {Array.from({ length: 6 }).map((_, i) => <div key={i} className="rounded-3xl bg-[#111118] border border-white/[0.07] h-[92px] animate-pulse" />)}
         </div>
       ) : tab === 'resumen' ? (
-        <div className="py-4 pb-[calc(6rem+env(safe-area-inset-bottom))] space-y-4">
+        <div className="px-3 sm:px-6 py-4 pb-[calc(6rem+env(safe-area-inset-bottom))] space-y-4">
           {/* El número que importa */}
           <CostoPorGramo eco={eco} material={material} nCosechas={nCosechas} plantasActivas={plantasActivas} plantasEnFlora={plantasEnFlora} rindes={rindes} mesesCiclo={mesesCiclo} />
 
@@ -270,7 +270,7 @@ export default function PaginaEconometria() {
               dónde lleva: mostraba $56.146/g dividiendo por 100 g de cosechas
               cuando el material propio del ciclo son 795. */}
           {material && material.gramos > 0 && (
-            <div className={`${tarjeta} border-[#1d3a5a] bg-[#38bdf8]/[0.05]`}>
+            <div className={`${tarjeta}`}>
               <p className="text-[13px] text-[#a6a6b5] leading-relaxed">
                 Ese costo se reparte entre{' '}
                 <b className="text-[#ececf1]">{Math.round(material.gramos).toLocaleString('es-AR')} g</b>{' '}
@@ -299,9 +299,9 @@ export default function PaginaEconometria() {
               resignó. Hasta hoy no aparecía en ningún número: se estaba
               regalando sin que nada lo dijera. */}
           {retribucion && retribucion.gramos > 0 && (
-            <div className={`${tarjeta} border-[#3a3a1d] bg-[#facc15]/[0.04]`}>
+            <div className={`${tarjeta}`}>
               <div className="flex items-baseline justify-between gap-3 mb-1">
-                <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">Retribución en especie</h3>
+                <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">Retribución en especie</h3>
                 <span className="tabular-nums text-[15px] text-[#facc15]">{fmtPesos(retribucion.costo)}</span>
               </div>
               <p className="text-[13px] text-[#a6a6b5] leading-relaxed">
@@ -356,7 +356,7 @@ export default function PaginaEconometria() {
           {costos.length === 0 && (
             <div className="py-10 text-center">
               <div className="mx-auto w-11 h-11 rounded-full bg-[#1c1c27] border border-white/[0.09] flex items-center justify-center mb-3"><Calculator className="w-5 h-5 text-[#8a8a9c]" /></div>
-              <div className="font-display font-semibold text-[#d4d4dd] text-[14px]">Todavía no cargaste costos</div>
+              <div className="font-display font-semibold text-[#ececf1] text-[17px]">Todavía no cargaste costos</div>
               <div className="mt-1 text-[13px] text-[#8a8a9c]">Andá a la pestaña Costos y agregá tus costos fijos (alquiler, luz) y variables (nutrientes, sustrato).</div>
               <button onClick={() => setTab('costos')} className={`${btnPrimario} mt-3`}><Plus className="w-3.5 h-3.5" /> Cargar costos</button>
             </div>
@@ -380,9 +380,9 @@ export default function PaginaEconometria() {
         <div className="px-3 sm:px-6 py-4 pb-[calc(6rem+env(safe-area-inset-bottom))]">
           {/* El inventario completo, no una copia de sólo lectura: acá se carga,
               se edita y se borra, y el total alimenta el costo del ciclo. */}
-          {tab === 'inventario' && <div className="rounded-xl bg-gradient-to-br from-[#12160f] to-[#101016] border border-[#2c3a1a] px-4 py-3 mb-4 flex items-baseline justify-between gap-3 flex-wrap tabular-nums">
+          {tab === 'inventario' && <div className="rounded-3xl bg-[#111118] border border-white/[0.07] p-4 sm:p-5 mb-4 flex items-baseline justify-between gap-3 flex-wrap tabular-nums">
             <div>
-              <div className="text-[12px] text-[#7c8b5c] font-medium">Valor del inventario</div>
+              <div className="text-[14px] text-[#ececf1] font-medium">Valor del inventario</div>
               <div className="text-[13px] text-[#8a8a9c] mt-0.5">
                 {insumosConPrecio.length} de {insumos.length} insumos tienen precio cargado
               </div>
@@ -411,8 +411,8 @@ function ListaCostos({ titulo, subtitulo, icono: Ico, color, items, totalMensual
           <Ico className="w-3.5 h-3.5" style={{ color }} />
         </div>
         <div className="min-w-0 flex-1">
-          <h3 className="font-display font-semibold text-[13px] text-[#ececf1]">{titulo}</h3>
-          <div className="text-[12px] text-[#8a8a9c] truncate">{subtitulo}</div>
+          <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">{titulo}</h3>
+          <div className="text-[12px] text-[#8a8a9c]">{subtitulo}</div>
         </div>
         <div className="text-right">
           <div className="font-display font-bold text-[14px] tabular-nums" style={{ color }}>{fmt(totalMensual)}</div>
@@ -446,8 +446,8 @@ function ListaCostos({ titulo, subtitulo, icono: Ico, color, items, totalMensual
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-[13px] text-[#ececf1] truncate">{c.nombre}</span>
-                    {c.categoria && <span className="px-1.5 py-0.5 rounded-lg text-[12px] bg-white/[0.04] border border-white/[0.09] text-[#a6a6b5]">{c.categoria}</span>}
-                    <span className="px-1.5 py-0.5 rounded-lg text-[12px] bg-white/[0.04] border border-white/[0.09] text-[#8a8a9c]">{labelPeriodicidad(c.periodicidad)}</span>
+                    {c.categoria && <span className="px-2 py-0.5 rounded-full text-[12px] bg-white/[0.04] border border-white/[0.09] text-[#a6a6b5]">{c.categoria}</span>}
+                    <span className="px-2 py-0.5 rounded-full text-[12px] bg-white/[0.04] border border-white/[0.09] text-[#8a8a9c]">{labelPeriodicidad(c.periodicidad)}</span>
                   </div>
                   {c.notas && <div className="mt-0.5 text-[12px] text-[#8a8a9c] truncate">{c.notas}</div>}
                 </div>
@@ -459,8 +459,8 @@ function ListaCostos({ titulo, subtitulo, icono: Ico, color, items, totalMensual
                   {(c.cantidad ?? 1) !== 1 && <div className="text-[12px] text-[#8a8a9c]">{c.cantidad} × {fmt(Number(c.monto))}</div>}
                 </div>
                 <div className="flex gap-1 flex-shrink-0 -mt-1 sm:mt-0">
-                  <button onClick={() => onEdit(c)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1.5 text-[#8a8a9c] hover:text-[#d9f99d] hover:bg-white/[0.06] rounded-xl transition-colors" title="Editar"><Pencil className="w-3.5 h-3.5" /></button>
-                  <button onClick={() => onBorrar(c)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1.5 text-[#8a8a9c] hover:text-[#ff8a7a] hover:bg-white/[0.06] rounded-xl transition-colors" title="Borrar"><Trash2 className="w-3.5 h-3.5" /></button>
+                  <button onClick={() => onEdit(c)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#d9f99d] hover:bg-white/[0.06] rounded-xl transition-colors" title="Editar"><Pencil className="w-3.5 h-3.5" /></button>
+                  <button onClick={() => onBorrar(c)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ff8a7a] hover:bg-white/[0.06] rounded-xl transition-colors" title="Borrar"><Trash2 className="w-3.5 h-3.5" /></button>
                 </div>
               </li>
             )
@@ -500,8 +500,8 @@ function ModalCosto({ costo, tipoInicial, onCerrar, onGuardado }: { costo: Costo
     <div ref={refDialogo} className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm p-0 sm:p-4" onClick={onCerrar}>
       <div className="bg-[#111118] border border-white/[0.09] w-full sm:max-w-lg sm:rounded-3xl rounded-t-3xl max-h-[92dvh] overflow-y-auto overscroll-contain" onClick={e => e.stopPropagation()}>
         <div className="sticky top-0 bg-[#111118] border-b border-white/[0.07] px-4 py-3 flex items-center justify-between">
-          <h2 className="font-display font-bold text-[15px] text-[#ececf1]">{costo ? 'Editar costo' : 'Nuevo costo'}</h2>
-          <button onClick={onCerrar} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1 text-[#8a8a9c] hover:text-[#ececf1]" aria-label="Cerrar"><X className="w-5 h-5" /></button>
+          <h2 className="font-display font-semibold text-[16px] text-[#ececf1]">{costo ? 'Editar costo' : 'Nuevo costo'}</h2>
+          <button onClick={onCerrar} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ececf1]" aria-label="Cerrar"><X className="w-5 h-5" /></button>
         </div>
         <div className="p-4 space-y-3">
           <div className="grid grid-cols-2 gap-2">
@@ -578,7 +578,7 @@ function ConsumoDeLuz() {
     <div className="rounded-3xl bg-[#111118] border border-white/[0.07] p-3 sm:p-4">
       <div className="flex items-center gap-2 mb-1">
         <Zap className="w-4 h-4 text-[#fbbf24]" strokeWidth={1.8} />
-        <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">
+        <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">
           Consumo de iluminación
         </h3>
       </div>

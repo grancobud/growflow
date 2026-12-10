@@ -16,7 +16,7 @@
 // · Cada dato lleva su `<title>`: es el tooltip nativo del navegador, funciona
 //   con el dedo y no necesita estado ni JavaScript.
 
-import type { ReactNode } from 'react'
+import { useId, type ReactNode } from 'react'
 import { tarjeta } from '../../lib/ui'
 import { VERDE, CORAL, LILA, AMBAR, GRIS, REJILLA, fmtPesos, fmtCorto, fmtNum, fmtPct } from '../../lib/formatoGrafico'
 
@@ -31,7 +31,7 @@ export function Panel({ titulo, ayuda, extra, children, className = '' }: {
     <section className={`${tarjeta} p-3 sm:p-4 ${className}`}>
       <div className="flex items-start gap-2 mb-3">
         <div className="min-w-0">
-          <h3 className="font-display font-semibold text-[13px] text-[#ececf1]">{titulo}</h3>
+          <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">{titulo}</h3>
           {/* La ayuda dice cómo LEER el gráfico, no repite el título. */}
           {ayuda && <p className="text-[13px] text-[#8a8a9c] leading-relaxed mt-0.5">{ayuda}</p>}
         </div>
@@ -204,6 +204,7 @@ export function AreaAcumulada({ datos, color = LILA, formato = fmtCorto, alto = 
   datos: { clave: string; etiqueta: string; v: number }[]
   color?: string; formato?: (n: number) => string; alto?: number
 }) {
+  const idGrad = useId()
   if (datos.length < 2) return <Vacio>Hace falta más de un mes para ver una evolución.</Vacio>
 
   const vs = datos.map(d => d.v)
@@ -223,23 +224,23 @@ export function AreaAcumulada({ datos, color = LILA, formato = fmtCorto, alto = 
       <div className="relative" style={{ height: alto }}>
         <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 w-full h-full overflow-visible">
           <defs>
-            <linearGradient id="areaAcum" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id={idGrad} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor={color} stopOpacity="0.35" />
               <stop offset="100%" stopColor={color} stopOpacity="0.02" />
             </linearGradient>
           </defs>
-          <polygon points={`0,${cero} ${linea} ${W},${cero}`} fill="url(#areaAcum)" />
+          <polygon points={`0,${cero} ${linea} ${W},${cero}`} fill={`url(#${idGrad})`} />
           {/* El cero se marca aparte: es la línea que separa tener de deber. */}
           <line x1="0" y1={cero} x2={W} y2={cero} stroke={REJILLA} strokeWidth="0.5" strokeDasharray="2 2" vectorEffect="non-scaling-stroke" />
           <polyline points={linea} fill="none" stroke={color} strokeWidth="2"
             vectorEffect="non-scaling-stroke" strokeLinejoin="round" strokeLinecap="round" />
-          {datos.map((d, i) => (
-            <circle key={d.clave} cx={x(i)} cy={y(d.v)} r="2.5" fill="#0d0d12" stroke={color} strokeWidth="1.5"
-              vectorEffect="non-scaling-stroke">
-              <title>{`${d.etiqueta}: ${formato(d.v)}`}</title>
-            </circle>
-          ))}
         </svg>
+        {/* Los puntos van en HTML: en el SVG estirado salían ovalados. */}
+        {datos.map((d, i) => (
+          <span key={d.clave} title={`${d.etiqueta}: ${formato(d.v)}`}
+            className="absolute w-2 h-2 -ml-1 -mt-1 rounded-full border-[1.5px] bg-[#0d0d12]"
+            style={{ left: `${x(i)}%`, top: `${y(d.v)}%`, borderColor: color }} />
+        ))}
       </div>
       <EjeMeses datos={datos} />
     </div>
@@ -337,6 +338,7 @@ export function Dona({ datos, total, unidad = '', colores = [VERDE, LILA, AMBAR,
 export function CurvaConcentracion({ curva, alto = 150 }: {
   curva: { i: number; parteAcum: number }[]; alto?: number
 }) {
+  const idGrad = useId()
   if (curva.length < 3) return <Vacio>Hacen falta más personas con aporte para medir la concentración.</Vacio>
   const n = curva.length
   const pts = curva.map(p => `${(p.i / n) * 100},${100 - p.parteAcum * 100}`).join(' ')
@@ -345,12 +347,12 @@ export function CurvaConcentracion({ curva, alto = 150 }: {
     <div className="relative" style={{ height: alto }}>
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 w-full h-full">
         <defs>
-          <linearGradient id="conc" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id={idGrad} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor={AMBAR} stopOpacity="0.28" />
             <stop offset="100%" stopColor={AMBAR} stopOpacity="0.02" />
           </linearGradient>
         </defs>
-        <polygon points={`0,100 ${pts} 100,100`} fill="url(#conc)" />
+        <polygon points={`0,100 ${pts} 100,100`} fill={`url(#${idGrad})`} />
         <line x1="0" y1="100" x2="100" y2="0" stroke={REJILLA} strokeWidth="1" strokeDasharray="3 3" vectorEffect="non-scaling-stroke" />
         <polyline points={pts} fill="none" stroke={AMBAR} strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
       </svg>

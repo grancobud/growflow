@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Mail, Lock, Eye, EyeOff, LogIn, Sprout, Droplets, FileText, AlertTriangle } from 'lucide-react'
+import { btnPrimario } from '../lib/ui'
 import { EASE, DURACION } from '../lib/motion'
 import { Marca } from '../components/Marca'
 import { ENLACE_VENCIDO, ENLACE_FALLIDO, MOTIVO_DEL_ERROR } from '../lib/enlaceDeAcceso'
@@ -46,7 +47,7 @@ export default function PaginaLogin({ onLogin }: Props) {
       {/* === Panel branded (desktop) === */}
       <div className="hidden lg:flex relative overflow-hidden flex-col justify-between p-10 xl:p-14"
         style={{ background: 'linear-gradient(135deg, #0a0a0f 0%, #0e0e15 35%, #142a1f 70%, #1a2114 100%)' }}>
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#a78bfa]/8 rounded-full blur-[120px] -translate-y-1/3 translate-x-1/4" aria-hidden="true" />
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#a3e635]/8 rounded-full blur-[120px] -translate-y-1/3 translate-x-1/4" aria-hidden="true" />
         <div className="absolute bottom-0 left-0 w-[450px] h-[450px] bg-[#a3e635]/10 rounded-full blur-[110px] translate-y-1/3 -translate-x-1/4" aria-hidden="true" />
 
         {/* Top - Logo */}
@@ -95,7 +96,7 @@ export default function PaginaLogin({ onLogin }: Props) {
         style={{ background: 'linear-gradient(180deg, #0a0a0f 0%, #101016 100%)' }}>
         <div className="lg:hidden absolute top-0 inset-x-0 h-44 sm:h-52 -z-0 overflow-hidden"
           style={{ background: 'linear-gradient(135deg, #0a0a0f 0%, #0e0e15 50%, #142a1f 100%)' }}>
-          <div className="absolute top-0 right-0 w-64 h-64 bg-[#a78bfa]/12 rounded-full blur-[80px] -translate-y-1/2 translate-x-1/3" aria-hidden="true" />
+          <div className="absolute top-0 right-0 w-64 h-64 bg-[#a3e635]/12 rounded-full blur-[80px] -translate-y-1/2 translate-x-1/3" aria-hidden="true" />
           <div className="absolute bottom-0 left-0 w-48 h-48 bg-[#a3e635]/10 rounded-full blur-[60px] translate-y-1/2 -translate-x-1/3" aria-hidden="true" />
         </div>
 
@@ -147,36 +148,36 @@ export default function PaginaLogin({ onLogin }: Props) {
           )}
 
           {/* Card form */}
-          <div className="rounded-xl bg-[#101016] border border-white/[0.09] overflow-hidden">
-            <div className="px-5 sm:px-6 py-4 border-b border-white/[0.09]">
-              <p className="text-[12px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium">Bienvenido de vuelta</p>
-              <h2 className="font-display font-bold tracking-tight text-[18px] sm:text-[19px] text-[#ececf1] mt-1 leading-tight">Iniciar sesión</h2>
+          <div className="cabecera-pantalla rounded-3xl border border-white/[0.07] overflow-hidden">
+            <div className="px-5 sm:px-6 pt-6">
+              <p className="text-[13px] text-[#a6a6b5] font-medium">Bienvenido de vuelta</p>
+              <h2 className="font-display font-bold tracking-tight text-[26px] text-white mt-1 leading-tight">Iniciar sesión</h2>
             </div>
 
             <form onSubmit={handleSubmit} className="px-5 sm:px-6 py-5 space-y-4" noValidate>
               <div>
-                <label htmlFor="email" className="block text-[12px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium mb-1.5">Usuario</label>
+                <label htmlFor="email" className="block text-[13px] text-[#a6a6b5] font-medium mb-1.5">Usuario</label>
                 <div className="relative">
                   <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#8a8a9c] pointer-events-none" strokeWidth={1.8} />
                   <input
                     id="email" type="text" value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="admin"
-                    className="w-full pl-9 pr-3 py-2.5 sm:py-2 bg-[#0a0a0f] border border-white/[0.09] hover:border-white/[0.09] focus:border-[#a3e635]/30 rounded-lg text-[16px] sm:text-[14px] text-[#ececf1] placeholder:text-[#8a8a9c] focus:outline-none focus:ring-1 focus:ring-[#a3e635]/40 transition-colors"
+                    className="w-full pl-9 pr-3 py-2.5 min-h-[46px] bg-[#0c0c12] border border-white/[0.09] hover:border-white/[0.09] focus:border-[#a3e635]/60 rounded-xl text-[16px] sm:text-[14px] text-[#ececf1] placeholder:text-[#8a8a9c] focus:outline-none focus:ring-1 focus:ring-[#a3e635]/40 transition-colors"
                     required autoComplete="email" autoFocus
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="password" className="block text-[12px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium mb-1.5">Contraseña</label>
+                <label htmlFor="password" className="block text-[13px] text-[#a6a6b5] font-medium mb-1.5">Contraseña</label>
                 <div className="relative">
                   <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#8a8a9c] pointer-events-none" strokeWidth={1.8} />
                   <input
                     id="password" type={showPassword ? 'text' : 'password'} value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full pl-9 pr-12 sm:pr-10 py-2.5 sm:py-2 bg-[#0a0a0f] border border-white/[0.09] hover:border-white/[0.09] focus:border-[#a3e635]/30 rounded-lg text-[16px] sm:text-[14px] text-[#ececf1] placeholder:text-[#8a8a9c] focus:outline-none focus:ring-1 focus:ring-[#a3e635]/40 transition-colors"
+                    className="w-full pl-9 pr-12 sm:pr-10 py-2.5 min-h-[46px] bg-[#0c0c12] border border-white/[0.09] hover:border-white/[0.09] focus:border-[#a3e635]/60 rounded-xl text-[16px] sm:text-[14px] text-[#ececf1] placeholder:text-[#8a8a9c] focus:outline-none focus:ring-1 focus:ring-[#a3e635]/40 transition-colors"
                     required autoComplete="current-password"
                   />
                   <button
@@ -200,7 +201,7 @@ export default function PaginaLogin({ onLogin }: Props) {
 
               <button
                 type="submit" disabled={cargando || !email || !password}
-                className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-2 min-h-[44px] sm:min-h-[40px] rounded-lg border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 active:bg-[#a3e635]/15 transition-colors text-[13px] font-medium text-[#d9f99d] disabled:opacity-50 disabled:cursor-not-allowed"
+                className={`${btnPrimario} w-full`}
               >
                 <LogIn className="w-3.5 h-3.5" strokeWidth={1.8} />
                 {cargando ? 'Ingresando…' : 'Ingresar'}

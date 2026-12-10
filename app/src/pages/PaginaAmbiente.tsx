@@ -358,7 +358,7 @@ export default function PaginaAmbiente() {
                   )}
 
                   <button onClick={guardar} disabled={guardando || !salaId}
-                    className="mt-4 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 disabled:opacity-40 transition-colors text-[13px] font-medium text-[#d9f99d]">
+                    className="mt-4 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-2xl border border-transparent bg-gradient-to-b from-[#bef264] to-[#a3e635] hover:brightness-105 disabled:opacity-40 transition-colors text-[13px] font-semibold text-[#0a0a0f]">
                     {guardando ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />}
                     Guardar lectura
                   </button>
@@ -469,7 +469,7 @@ export default function PaginaAmbiente() {
                       <option value="floracion">Floración</option>
                     </select>
                     <button onClick={crearSala}
-                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[44px] rounded-xl border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[13px] font-medium text-[#d9f99d]">
+                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[44px] rounded-2xl border border-transparent bg-gradient-to-b from-[#bef264] to-[#a3e635] hover:brightness-105 transition-colors text-[13px] font-semibold text-[#0a0a0f]">
                       <Plus className="w-3.5 h-3.5" /> Agregar
                     </button>
                   </div>
@@ -569,9 +569,11 @@ function FilaSala({ sala, onEtapa, onRangos, onBorrar }: {
 
   return (
     <div className={cardCls}>
-      <div className="flex items-center gap-3">
-        <Building2 className="w-4 h-4 text-[#8a8a9c] shrink-0" />
-        <div className="min-w-0 flex-1">
+      <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+        <span aria-hidden className="ficha-3d w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border border-[#2c3a1a] bg-[#a3e635]/[0.08]">
+          <Building2 className="w-5 h-5 text-[#a3e635]" strokeWidth={1.8} />
+        </span>
+        <div className="min-w-0 flex-1 basis-[calc(100%-60px)] sm:basis-0">
           {/* EL NOMBRE SE PUEDE CORREGIR.
               Se podían cambiar la etapa y los seis rangos, pero no el nombre:
               una sala mal escrita al crearla había que borrarla —perdiendo sus
@@ -589,7 +591,7 @@ function FilaSala({ sala, onEtapa, onRangos, onBorrar }: {
               aria-label="Nombre de la sala" />
           ) : (
             <button onClick={() => setEditandoNombre(true)}
-              className="text-[13px] font-medium text-[#ececf1] truncate text-left hover:text-[#bef264] transition-colors w-full"
+              className="font-display text-[17px] font-semibold text-white truncate text-left hover:text-[#bef264] transition-colors w-full"
               title="Renombrar la sala">{sala.nombre}</button>
           )}
           <div className="text-[12px] text-[#8a8a9c]">
@@ -601,7 +603,7 @@ function FilaSala({ sala, onEtapa, onRangos, onBorrar }: {
           </div>
         </div>
         <select value={sala.etapa} onChange={e => onEtapa(e.target.value as Etapa)}
-          className="bg-white/[0.04] border border-white/[0.09] rounded-xl px-2 py-2 min-h-[44px] sm:min-h-[40px] text-[13px] text-[#d4d4dd] focus:outline-none focus:border-[#a3e635]/60">
+          className="flex-1 sm:flex-none bg-white/[0.04] border border-white/[0.09] rounded-xl px-3 py-2 min-h-[44px] sm:min-h-[40px] text-[14px] text-[#d4d4dd] focus:outline-none focus:border-[#a3e635]/60">
           <option value="vegetativo">Vegetativo</option>
           <option value="floracion">Floración</option>
         </select>
@@ -641,7 +643,7 @@ function FilaSala({ sala, onEtapa, onRangos, onBorrar }: {
           </div>
           <div className="flex flex-wrap gap-2 mt-3">
             <button onClick={guardar}
-              className="inline-flex items-center justify-center px-4 py-2 min-h-[44px] rounded-xl border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[13px] font-medium text-[#d9f99d]">
+              className="inline-flex items-center justify-center px-4 py-2 min-h-[44px] rounded-2xl border border-transparent bg-gradient-to-b from-[#bef264] to-[#a3e635] hover:brightness-105 transition-colors text-[13px] font-semibold text-[#0a0a0f]">
               Guardar
             </button>
             {propios && (
@@ -744,7 +746,7 @@ function UltimasLecturas({ lecturas, onBorrar, onGuardar, fmt }: {
 
   return (
     <div className={cardCls}>
-      <div className="text-[13px] font-medium text-[#a6a6b5] mb-2.5">Últimas lecturas</div>
+      <h3 className="font-display font-semibold text-[16px] text-white mb-2">Últimas lecturas</h3>
       <div className="space-y-1.5">
         {ultimas.map(l => editando === l.id ? (
           <div key={l.id} className="py-2 border-b border-white/[0.07] last:border-0 space-y-2">
@@ -759,7 +761,7 @@ function UltimasLecturas({ lecturas, onBorrar, onGuardar, fmt }: {
               value={b.nota} onChange={e => setB(x => ({ ...x, nota: e.target.value }))} />
             <div className="flex gap-1.5">
               <button onClick={() => guardar(l)}
-                className="flex-1 px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-xl border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[13px] font-medium text-[#d9f99d]">
+                className="flex-1 px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-2xl border border-transparent bg-gradient-to-b from-[#bef264] to-[#a3e635] hover:brightness-105 transition-colors text-[13px] font-semibold text-[#0a0a0f]">
                 Guardar
               </button>
               <button onClick={() => setEditando(null)}
@@ -769,8 +771,9 @@ function UltimasLecturas({ lecturas, onBorrar, onGuardar, fmt }: {
             </div>
           </div>
         ) : (
-          <div key={l.id} className="flex items-center gap-2 text-[13px] py-1.5 border-b border-white/[0.07] last:border-0">
-            <span className="text-[#8a8a9c] w-[92px] shrink-0 text-[12px]">{fmt(l.medido_en)}</span>
+          <div key={l.id} className="flex items-center gap-2 text-[14px] py-2 border-b border-white/[0.07] last:border-0">
+            <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-x-2">
             <span className="text-[#ececf1] tabular-nums">{Number(l.temp_c)} °C</span>
             <span className="text-[#8a8a9c]">·</span>
             <span className="text-[#ececf1] tabular-nums">{Number(l.humedad_pct)} %</span>
@@ -778,9 +781,11 @@ function UltimasLecturas({ lecturas, onBorrar, onGuardar, fmt }: {
             <span className="text-[#a3e635] tabular-nums">
               {vpd(Number(l.temp_c), Number(l.humedad_pct))}
             </span>
-            <span className="text-[12px] text-[#8a8a9c]">{TURNO_LABEL[turnoDe(l.medido_en)]}</span>
-            <div className="flex-1" />
-            {l.nota && <span className="text-[12px] text-[#8a8a9c] truncate max-w-[90px]" title={l.nota}>{l.nota}</span>}
+            </div>
+            <div className="mt-0.5 text-[12px] text-[#8a8a9c] truncate" title={l.nota ?? undefined}>
+              {fmt(l.medido_en)} · {TURNO_LABEL[turnoDe(l.medido_en)]}{l.nota ? ` · ${l.nota}` : ''}
+            </div>
+            </div>
             <button onClick={() => abrir(l)}
               className="p-2 sm:p-1.5 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 inline-flex items-center justify-center rounded text-[#8a8a9c] hover:text-[#d9f99d] transition-colors shrink-0"
               title="Corregir lectura">
@@ -804,7 +809,7 @@ function SinSalas({ onIr }: { onIr: () => void }) {
       <div className="mx-auto w-11 h-11 rounded-full bg-[#1c1c27] border border-white/[0.09] flex items-center justify-center mb-3">
         <CloudOff className="w-5 h-5 text-[#8a8a9c]" />
       </div>
-      <div className="font-display font-semibold text-[#d4d4dd] text-[14px]">
+      <div className="font-display font-semibold text-[#ececf1] text-[17px]">
         Todavía no hay ninguna sala
       </div>
       <p className="mt-2 text-[13px] text-[#8a8a9c] leading-relaxed">
@@ -813,7 +818,7 @@ function SinSalas({ onIr }: { onIr: () => void }) {
         y después cargás temperatura y humedad. El VPD lo calcula solo.
       </p>
       <button onClick={onIr}
-        className="mt-4 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[13px] font-medium text-[#d9f99d]">
+        className="mt-4 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-2xl border border-transparent bg-gradient-to-b from-[#bef264] to-[#a3e635] hover:brightness-105 transition-colors text-[13px] font-semibold text-[#0a0a0f]">
         <Plus className="w-4 h-4" /> Crear la primera sala
       </button>
     </div>

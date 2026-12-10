@@ -66,7 +66,7 @@ export function AdjuntarDocumento({
         : 'rounded-xl border border-[#a3e635]/30 bg-[#a3e635]/5 p-4'}>
         <div className="flex items-center gap-2">
           <Check aria-hidden className="w-4 h-4 text-[#bef264]" strokeWidth={1.8} />
-          <h3 className="font-display font-semibold text-[13px] text-[#ececf1]">
+          <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">
             {titulo} ya llegó
           </h3>
         </div>
@@ -83,7 +83,7 @@ export function AdjuntarDocumento({
     <div className={marco}>
       <div className="flex items-center gap-2">
         <Upload aria-hidden className="w-4 h-4 text-[#a3e635]" strokeWidth={1.8} />
-        <h3 className="font-display font-semibold text-[13px] text-[#ececf1]">{titulo}</h3>
+        <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">{titulo}</h3>
       </div>
       <p className="mt-1 text-[13px] text-[#a6a6b5] leading-relaxed">
         {esRepro

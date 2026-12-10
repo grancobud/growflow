@@ -15,7 +15,7 @@
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import { toast } from 'sonner'
 import {
-  BarChart3, RefreshCw, Scale, Trophy, Sprout, CalendarRange,
+  BarChart3, Scale, Trophy, Sprout, CalendarRange,
   Table2, LineChart, Target, AlertTriangle,
 } from 'lucide-react'
 import {
@@ -100,7 +100,7 @@ export function RendimientoDeCultivo() {
 
   if (cargando) {
     return (
-      <Marco onRefrescar={cargar} cargando>
+      <Marco>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           {Array.from({ length: 8 }).map((_, i) => <div key={i} className={`${tarjeta} h-[76px] animate-pulse`} />)}
         </div>
@@ -112,12 +112,12 @@ export function RendimientoDeCultivo() {
 
   if (r.cosechas === 0) {
     return (
-      <Marco onRefrescar={cargar}>
+      <Marco>
         <div className="py-20 text-center">
           <div className="mx-auto w-11 h-11 rounded-full bg-[#1c1c27] border border-white/[0.09] flex items-center justify-center mb-3">
             <BarChart3 className="w-5 h-5 text-[#8a8a9c]" />
           </div>
-          <div className="font-display font-semibold text-[#d4d4dd] text-[14px]">Todavía no hay cosechas con peso</div>
+          <div className="font-display font-semibold text-[#ececf1] text-[17px]">Todavía no hay cosechas con peso</div>
           <div className="mt-1 text-[13px] text-[#8a8a9c] max-w-sm mx-auto leading-relaxed">
             Registrá una cosecha con su peso seco y acá vas a ver el rendimiento por genética, la evolución
             en el tiempo y cuánto te está costando cada gramo.
@@ -133,7 +133,7 @@ export function RendimientoDeCultivo() {
   }
 
   return (
-    <Marco onRefrescar={cargar}>
+    <Marco>
       {/* Hero + tiles. El hero va con cifras proporcionales a propósito: a 48px
           las tabulares dejan huecos entre dígitos y el número se ve flojo. */}
       <section className={`${tarjeta} p-4 sm:p-5`}>
@@ -199,19 +199,9 @@ export function RendimientoDeCultivo() {
 // Sin encabezado propio: esto es una pestaña de Cosecha, que ya trae el suyo.
 // Dos títulos apilados diciendo casi lo mismo es la marca de una pantalla que
 // se pegó adentro de otra sin mirar.
-function Marco({ children, onRefrescar, cargando }: {
-  children: React.ReactNode; onRefrescar: () => void; cargando?: boolean
-}) {
+function Marco({ children }: { children: React.ReactNode }) {
   return (
     <div className="space-y-4">
-      <div className="flex items-center gap-2">
-        <p className="text-[13px] text-[#8a8a9c]">Rendimiento, eficiencia y qué conviene repetir</p>
-        <button onClick={onRefrescar}
-          className="ml-auto inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1.5 rounded-xl border border-white/[0.08] bg-white/[0.04] hover:bg-white/[0.06] transition-colors text-[#a6a6b5]"
-          title="Refrescar" aria-label="Refrescar">
-          <RefreshCw className={`w-3.5 h-3.5 ${cargando ? 'animate-spin' : ''}`} />
-        </button>
-      </div>
       {children}
     </div>
   )
@@ -286,9 +276,9 @@ function Encabezado({ Ic, titulo, nota, extra }: {
   Ic: typeof Scale; titulo: string; nota?: string; extra?: React.ReactNode
 }) {
   return (
-    <div className="flex items-center gap-2 flex-wrap px-4 sm:px-5 py-3 border-b border-white/[0.07]">
+    <div className="flex items-center gap-2 flex-wrap pb-3 border-b border-white/[0.07]">
       <Ic className="w-3.5 h-3.5 flex-shrink-0" style={{ color: ACENTO }} strokeWidth={1.8} />
-      <h2 className="font-display font-semibold text-[14px] text-[#ececf1]">{titulo}</h2>
+      <h2 className="font-display font-semibold text-[16px] text-[#ececf1]">{titulo}</h2>
       {nota && <span className="text-[13px] text-[#8a8a9c]">{nota}</span>}
       {extra && <div className="ml-auto">{extra}</div>}
     </div>
@@ -310,7 +300,7 @@ function ProduccionPorMes({ meses }: { meses: { mes: string; seco: number; cosec
     <section className={tarjeta}>
       <Encabezado Ic={LineChart} titulo="Producción por mes"
         nota={`${fmtG(total)} g en ${meses.length} mes${meses.length === 1 ? '' : 'es'}`} />
-      <div className="p-4 sm:p-5">
+      <div className="pt-4">
         {/* Ancho MÁXIMO por columna: con dos meses cargados, un flex-1 les daba
             media pantalla a cada una y el gráfico parecía otra cosa. Se alinean
             a la izquierda y crecen hasta 56px, como una serie temporal real. */}
@@ -458,7 +448,7 @@ function RindeVsCalidad({ gens }: { gens: MetricasGenetica[] }) {
   return (
     <section className={tarjeta}>
       <Encabezado Ic={Target} titulo="Rinde contra calidad" nota="arriba a la derecha, las que conviene repetir" />
-      <div className="p-4 sm:p-5">
+      <div className="pt-4">
         <div className="relative w-full aspect-[16/10] sm:aspect-[2/1] mb-5">
           <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 w-full h-full"
             role="img" aria-label={`Rendimiento contra valoración de ${conAmbos.length} genéticas`}>
@@ -666,7 +656,7 @@ function EstadoDelCultivo({ plantas }: { plantas: ResumenPlanta[] }) {
   return (
     <section className={tarjeta}>
       <Encabezado Ic={Sprout} titulo="El cultivo hoy" nota={`${plantas.length} planta${plantas.length === 1 ? '' : 's'} activa${plantas.length === 1 ? '' : 's'}`} />
-      <div className="p-4 sm:p-5">
+      <div className="pt-4">
         <div className="flex h-2.5 rounded-full overflow-hidden bg-white/[0.04] gap-[2px]">
           {conteo.map(c => (
             <div key={c.fase} style={{ width: `${(c.n / total) * 100}%`, background: c.color }}

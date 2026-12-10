@@ -114,7 +114,7 @@ function Estado({ e, copiado, onCopiar, token, onAdjunto }: {
       {/* Lo único que importa: qué le toca hacer AHORA. Un estado suelto
           —«pendiente»— no dice si hay que esperar o hacer algo, y esa
           diferencia es todo el problema que veníamos a resolver. */}
-      <section className="mt-3 rounded-xl border p-4"
+      <section className="mt-3 rounded-3xl border p-4"
         style={{
           borderColor: sigue.tuTurno ? '#404d20' : '#1f1f2b',
           background: sigue.tuTurno ? 'rgba(163,230,53,0.05)' : '#101016',
@@ -125,7 +125,7 @@ function Estado({ e, copiado, onCopiar, token, onAdjunto }: {
             : e.estado === 'aceptada'
               ? <Check aria-hidden className="w-4 h-4 text-[#bef264]" strokeWidth={1.8} />
               : <AlertTriangle aria-hidden className="w-4 h-4 text-[#ff8a7a]" strokeWidth={1.8} />}
-          <h2 className="font-display font-semibold text-[14px] text-[#ececf1]">{sigue.titulo}</h2>
+          <h2 className="font-display font-semibold text-[16px] text-[#ececf1]">{sigue.titulo}</h2>
         </div>
         <p className="text-[13px] text-[#d4d4dd] mt-2 leading-relaxed">{sigue.detalle}</p>
 

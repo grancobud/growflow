@@ -137,7 +137,7 @@ export function Reservas({
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <div className="flex items-center gap-2">
             <Ticket className="w-4 h-4 text-[#a3e635]" strokeWidth={1.8} />
-            <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">Reservas</h3>
+            <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">Reservas</h3>
           </div>
           {vencidasVivas > 0 && (
             <button onClick={expirar} className={btnSutil}>
@@ -291,7 +291,7 @@ export function Reservas({
 
 function Chip({ texto, color }: { texto: string; color: string }) {
   return (
-    <span className="text-[12px] px-1.5 py-0.5 rounded border"
+    <span className="text-[12px] px-2 py-0.5 rounded-full border"
       style={{ color, borderColor: `${color}55`, background: `${color}14` }}>
       {texto}
     </span>
@@ -403,7 +403,7 @@ function ModalEntrega({
       <div className="bg-[#111118] border border-white/[0.09] w-full sm:max-w-md sm:rounded-3xl rounded-t-3xl max-h-[92dvh] overflow-y-auto overscroll-contain"
         onClick={e => e.stopPropagation()}>
         <div className="px-4 py-3 border-b border-white/[0.07] flex items-center gap-2">
-          <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">
+          <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">
             Entregar {pedido.codigo_reserva}
           </h3>
           <button onClick={onCerrar} aria-label="Cerrar"

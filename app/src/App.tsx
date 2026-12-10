@@ -75,7 +75,14 @@ function App() {
   return (
     <ErrorBoundary>
     <ConfirmProvider>
-    <Toaster richColors position="top-right" closeButton theme="dark" />
+    <Toaster position="top-right" theme="dark" toastOptions={{
+      style: { background: '#1a1a22', border: '1px solid rgba(255,255,255,0.10)', color: '#ececf1', borderRadius: 16, fontFamily: 'inherit', fontSize: 14 },
+      classNames: {
+        success: '[&_[data-icon]]:text-[#a3e635]', error: '[&_[data-icon]]:text-[#ff8a7a]',
+        warning: '[&_[data-icon]]:text-[#fbbf24]', info: '[&_[data-icon]]:text-[#a6a6b5]',
+        description: '!text-[#a6a6b5]',
+      },
+    }} />
     <BrowserRouter>
       <Routes>
         <Route
