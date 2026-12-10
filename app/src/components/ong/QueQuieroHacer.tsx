@@ -64,10 +64,10 @@ export function QueQuieroHacer(datos: {
   const resto = todas.filter(a => !a.frecuente)
 
   return (
-    <section className="rounded-2xl bg-[#101016] border border-[#1f1f2b] overflow-hidden">
-      <div className="px-3 sm:px-4 py-3 border-b border-[#1f1f2b]">
+    <section className="rounded-2xl bg-[#111118] border border-white/[0.07] overflow-hidden">
+      <div className="px-3 sm:px-4 py-3 border-b border-white/[0.07]">
         <h2 className="font-display font-semibold text-[15px] tracking-[-0.01em] text-[#ececf1]">¿Qué querés hacer?</h2>
-        <p className="text-[11px] text-[#8a8a9c] mt-0.5 [text-wrap:pretty]">
+        <p className="text-[12px] text-[#8a8a9c] mt-0.5 [text-wrap:pretty]">
           Cada una te abre la pantalla donde se hace. Si algo no se puede
           todavía, dice qué falta.
         </p>
@@ -98,7 +98,7 @@ export function QueQuieroHacer(datos: {
                   En pantalla ancha no cuesta nada y sí ayuda, así que ahí queda.
                   Cuando la portada crezca, vuelve a valer en las dos. */}
               <div className="hidden sm:flex items-center gap-2 mb-1.5">
-                <span className="text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium whitespace-nowrap">
+                <span className="text-[11px] text-[#8a8a9c] font-medium whitespace-nowrap">
                   {TITULO_RITMO[ritmo]}
                 </span>
                 <span aria-hidden className="flex-1 h-px bg-[#1f1f2b]" />
@@ -122,7 +122,7 @@ export function QueQuieroHacer(datos: {
         <>
           <button onClick={() => setVerTodo(v => !v)}
             aria-expanded={verTodo}
-            className="w-full flex items-center justify-center gap-1.5 py-2.5 min-h-[44px] border-t border-[#1f1f2b] text-[12px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#15151d] transition-colors">
+            className="w-full flex items-center justify-center gap-1.5 py-2.5 min-h-[44px] border-t border-white/[0.07] text-[12px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#15151d] transition-colors">
             {verTodo ? 'Ver sólo lo de todos los días' : `Ver todo lo que se puede hacer (${resto.length} más)`}
             <ChevronDown aria-hidden className={`w-3.5 h-3.5 transition-transform ${verTodo ? 'rotate-180' : ''}`} />
           </button>
@@ -137,11 +137,11 @@ export function QueQuieroHacer(datos: {
                   entre los grupos institucionales, y el panel de la O.N.G.
                   terminaba ofreciendo regar una sala. */}
               {resto.some(a => GRUPOS_FUERA.includes(a.grupo)) && (
-                <div className="border-t-2 border-[#1f1f2b] px-3 sm:px-4 pt-3">
-                  <p className="text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium">
+                <div className="border-t-2 border-white/[0.07] px-3 sm:px-4 pt-3">
+                  <p className="text-[11px] text-[#8a8a9c] font-medium">
                     Fuera de la O.N.G.
                   </p>
-                  <p className="text-[10px] text-[#8a8a9c] mt-0.5 leading-snug">
+                  <p className="text-[11px] text-[#8a8a9c] mt-0.5 leading-snug">
                     Son parte del circuito —el material que entregás sale de acá— pero se hacen
                     en otra sección de la app.
                   </p>
@@ -161,8 +161,8 @@ export function QueQuieroHacer(datos: {
 function Grupo({ label, del }: { label: string; del: Accion[] }) {
   if (!del.length) return null
   return (
-    <div className="border-t border-[#1f1f2b]">
-      <p className="px-3 sm:px-4 pt-3 text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium">
+    <div className="border-t border-white/[0.07]">
+      <p className="px-3 sm:px-4 pt-3 text-[11px] text-[#8a8a9c] font-medium">
         {label}
       </p>
       <div className="p-3 sm:p-4 grid gap-1.5 sm:grid-cols-2 auto-rows-fr">

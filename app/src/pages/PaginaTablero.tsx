@@ -5,6 +5,7 @@ import { useDialogo } from '../lib/useDialogo'
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import { toast } from 'sonner'
 import { Zap, Plus, Trash2, Pencil, X, ShoppingCart, FileText, Cable, AlertTriangle } from 'lucide-react'
+import { cabecera, tituloPantalla, bajadaPantalla, pestanas, pestana } from '../lib/ui'
 import {
   tablerosService, resumenTablero, corrienteNominal, termicaSugerida,
   cableSugerido, necesitaContactor, TIPOS_CIRCUITO, TENSION_LINEA,
@@ -85,12 +86,11 @@ export default function PaginaTablero() {
   return (
     <div className="flex-1 overflow-y-auto overflow-x-hidden bg-[#0a0a0f] text-[#d4d4dd] font-sans ct-page-scroll">
       {/* TopBar */}
-      <div className="sticky top-0 z-40 bg-[#0a0a0f]/95 backdrop-blur-[2px] border-b border-[#1f1f2b]">
-        <div className="flex items-center gap-2 sm:gap-4 px-3 sm:px-6 py-3 w-full">
-          <Zap className="w-4 h-4 text-[#a3e635] flex-shrink-0" strokeWidth={1.8} />
+      <div className={cabecera}>
+        <div className="flex items-center gap-2 sm:gap-4 w-full">
           <div className="min-w-0">
-            <h1 className="font-display font-bold tracking-tight text-[15px] sm:text-[17px] text-[#ececf1]">Tablero eléctrico</h1>
-            <div className="mt-0.5 text-[10.5px] sm:text-[11px] text-[#8a8a9c]">
+            <h1 className={tituloPantalla}>Tablero eléctrico</h1>
+            <div className={bajadaPantalla}>
               Documentación de tableros del cultivo<span className="hidden sm:inline"><span className="text-[#30303e] mx-1">│</span>cargas · protecciones · contactores · unifilar</span>
             </div>
           </div>
@@ -99,10 +99,10 @@ export default function PaginaTablero() {
         {/* Tabs */}
         {/* Una sola fila que scrollea: en 375px «Guía & compras» se partía en
             dos renglones y quedaba separada de su ícono. */}
-        <div className="flex gap-1 px-3 sm:px-6 w-full overflow-x-auto ct-page-scroll [-webkit-overflow-scrolling:touch]">
+        <div className={`${pestanas} mt-4 sm:w-fit max-w-full`}>
           {([['doc', 'Documentación', FileText], ['unifilar', 'Unifilar', Cable], ['guia', 'Guía & compras', ShoppingCart]] as const).map(([id, label, Icon]) => (
             <button key={id} onClick={() => setTab(id)}
-              className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-2 min-h-[44px] sm:min-h-0 text-[12px] font-medium border-b-2 transition-colors shrink-0 whitespace-nowrap ${tab === id ? 'border-[#a3e635] text-[#ececf1]' : 'border-transparent text-[#8a8a9c] hover:text-[#9a9aad]'}`}>
+              className={pestana(tab === id)}>
               <Icon className="w-3.5 h-3.5" strokeWidth={1.8} />{label}
             </button>
           ))}
@@ -151,7 +151,7 @@ function DocTab(p: DocTabProps) {
   const { cargando, tableros, sel, selId, setSelId, circuitos, resumen,
     onNuevoTablero, onEditTablero, onBorrarTablero, onNuevoCircuito, onEditCircuito, onBorrarCircuito } = p
 
-  if (cargando) return <div className="space-y-2">{Array.from({ length: 3 }).map((_, i) => <div key={i} className="h-16 bg-[#101016] border border-[#1f1f2b] rounded-xl animate-pulse" />)}</div>
+  if (cargando) return <div className="space-y-2">{Array.from({ length: 3 }).map((_, i) => <div key={i} className="h-16 bg-[#111118] border border-white/[0.07] rounded-xl animate-pulse" />)}</div>
 
   if (!tableros.length) return (
     <div className="text-center py-16">
@@ -169,7 +169,7 @@ function DocTab(p: DocTabProps) {
       <div className="flex flex-wrap items-center gap-2">
         {tableros.map((t: Tablero) => (
           <button key={t.id} onClick={() => setSelId(t.id)}
-            className={`px-3 py-1.5 rounded-lg text-[12px] font-medium border ${selId === t.id ? 'bg-[#a3e635]/10 border-[#a3e635]/40 text-[#ececf1]' : 'bg-[#101016] border-[#1f1f2b] text-[#8a8a9a] hover:border-[#2f2f3d]'}`}>
+            className={`px-3 py-1.5 rounded-lg text-[12px] font-medium border ${selId === t.id ? 'bg-[#a3e635]/10 border-[#a3e635]/40 text-[#ececf1]' : 'bg-[#111118] border-white/[0.07] text-[#8a8a9a] hover:border-[#2f2f3d]'}`}>
             {t.nombre}
           </button>
         ))}
@@ -181,7 +181,7 @@ function DocTab(p: DocTabProps) {
       {sel && (
         <>
           {/* cabecera + resumen */}
-          <div className="bg-[#101016] border border-[#1f1f2b] rounded-xl p-4">
+          <div className="bg-[#111118] border border-white/[0.07] rounded-xl p-4">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h2 className="text-[15px] font-semibold text-[#ececf1]">{sel.nombre}</h2>
@@ -230,7 +230,7 @@ function DocTab(p: DocTabProps) {
                 const contactor = necesitaContactor({ tipo: c.tipo, contactor: c.contactor, inom })
                 const info = TIPOS_CIRCUITO.find(t => t.valor === c.tipo)
                 return (
-                  <div key={c.id} className="bg-[#101016] border border-[#1f1f2b] rounded-xl p-3">
+                  <div key={c.id} className="bg-[#111118] border border-white/[0.07] rounded-xl p-3">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
@@ -287,7 +287,7 @@ function UnifilarTab({ sel, circuitos, resumen }: { sel: Tablero | null; circuit
   const h = top + circuitos.length * rowH + 30
 
   return (
-    <div className="bg-[#101016] border border-[#1f1f2b] rounded-xl p-3 overflow-x-auto">
+    <div className="bg-[#111118] border border-white/[0.07] rounded-xl p-3 overflow-x-auto">
       <svg viewBox={`0 0 ${w} ${h}`} className="min-w-[720px] w-full" style={{ fontFamily: 'ui-monospace, monospace' }}>
         {/* acometida */}
         <text x={busX} y={26} fill="#ececf1" fontSize="14" fontWeight="700">{sel.nombre}</text>
@@ -395,7 +395,7 @@ function Aviso() {
 
 function Bloque({ titulo, children }: { titulo: string; children: React.ReactNode }) {
   return (
-    <div className="bg-[#101016] border border-[#1f1f2b] rounded-xl p-4">
+    <div className="bg-[#111118] border border-white/[0.07] rounded-xl p-4">
       <h3 className="text-[13px] font-semibold text-[#ececf1] mb-2.5">{titulo}</h3>
       {children}
     </div>
@@ -408,8 +408,8 @@ function ModalBase({ titulo, onCerrar, children }: { titulo: string; onCerrar: (
   const refDialogo = useDialogo(onCerrar)
   return (
     <div ref={refDialogo} className="fixed inset-0 z-50 bg-black/60 flex items-end sm:items-center justify-center p-0 sm:p-4" onClick={onCerrar}>
-      <div className="bg-[#101016] border border-[#1f1f2b] rounded-t-2xl sm:rounded-2xl w-full sm:max-w-md max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
-        <div className="sticky top-0 bg-[#101016] border-b border-[#1f1f2b] px-4 py-3 flex items-center justify-between">
+      <div className="bg-[#111118] border border-white/[0.07] rounded-t-2xl sm:rounded-2xl w-full sm:max-w-md max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
+        <div className="sticky top-0 bg-[#111118] border-b border-white/[0.07] px-4 py-3 flex items-center justify-between">
           <h3 className="text-[14px] font-semibold text-[#ececf1]">{titulo}</h3>
           <button onClick={onCerrar} aria-label="Cerrar" className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1 text-[#8a8a9c] hover:text-[#ececf1]"><X className="w-4 h-4" /></button>
         </div>
@@ -422,7 +422,7 @@ function ModalBase({ titulo, onCerrar, children }: { titulo: string; onCerrar: (
   )
 }
 
-const inputCls = "w-full bg-[#0d0d13] border border-[#1f1f2b] rounded-lg px-3 py-2 text-[16px] sm:text-[13px] text-[#ececf1] focus:border-[#a3e635]/50 focus:outline-none min-h-[44px] sm:min-h-0"
+const inputCls = "w-full bg-[#0d0d13] border border-white/[0.07] rounded-lg px-3 py-2 text-[16px] sm:text-[13px] text-[#ececf1] focus:border-[#a3e635]/50 focus:outline-none min-h-[44px] sm:min-h-0"
 const labelCls = "block text-[11px] text-[#8a8a9a] mb-1"
 
 function ModalTablero({ tablero, onGuardar, onCerrar }: { tablero: Tablero | null; onGuardar: (t: Partial<Tablero>) => void; onCerrar: () => void }) {

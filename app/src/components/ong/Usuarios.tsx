@@ -32,7 +32,7 @@ import type { RolUsuario } from '../../types'
 import { btnPrimario, btnSutil, btnIcono, rotuloSeccion, etiquetaCampo } from '../../lib/ui'
 import { confirmarAccion, confirmarBorrado } from '../../lib/confirmar'
 
-const campo = 'w-full min-h-[44px] px-3 rounded-lg bg-[#15151d] border border-[#2a2a3a] ' +
+const campo = 'w-full min-h-[44px] px-3 rounded-xl bg-[#0c0c12] border border-white/[0.09] ' +
   'text-[13px] text-[#ececf1] placeholder:text-[#8a8a9c] focus:border-[#404d20] focus:outline-none'
 
 export function Usuarios({ miId }: { miId: string | null }) {
@@ -142,7 +142,7 @@ export function Usuarios({ miId }: { miId: string | null }) {
       </div>
 
       {abierto && (
-        <form onSubmit={invitar} className="rounded-lg border border-[#2a2a3a] bg-[#15151d] p-3 space-y-3">
+        <form onSubmit={invitar} className="rounded-xl border border-white/[0.08] bg-white/[0.04] p-3 space-y-3">
           <div>
             <label className={etiquetaCampo} htmlFor="u-nombre">Nombre y apellido</label>
             <input id="u-nombre" value={nombre} onChange={e => setNombre(e.target.value)}
@@ -159,7 +159,7 @@ export function Usuarios({ miId }: { miId: string | null }) {
               className={campo}>
               {ROLES_ASIGNABLES.map(r => <option key={r.id} value={r.id}>{r.label}</option>)}
             </select>
-            <p className="mt-1.5 text-[11px] leading-relaxed text-[#8a8a9c]">
+            <p className="mt-1.5 text-[12px] leading-relaxed text-[#8a8a9c]">
               {ROLES_ASIGNABLES.find(r => r.id === rol)?.que}
             </p>
           </div>
@@ -171,7 +171,7 @@ export function Usuarios({ miId }: { miId: string | null }) {
               Cancelar
             </button>
           </div>
-          <p className="text-[11px] leading-relaxed text-[#8a8a9c]">
+          <p className="text-[12px] leading-relaxed text-[#8a8a9c]">
             Le llega un mail con un enlace donde elige su contraseña. Vos no la ves ni la fijás.
           </p>
         </form>
@@ -186,12 +186,12 @@ export function Usuarios({ miId }: { miId: string | null }) {
               <div className="flex-1 min-w-0">
                 <p className="text-[13px] font-medium text-[#ececf1] break-words">
                   {u.nombre_completo}
-                  {u.id === miId && <span className="ml-1.5 text-[11px] text-[#a3e635]">· vos</span>}
+                  {u.id === miId && <span className="ml-1.5 text-[12px] text-[#a3e635]">· vos</span>}
                 </p>
-                <p className="mt-0.5 flex items-center gap-1 text-[11px] text-[#8a8a9c] break-all">
+                <p className="mt-0.5 flex items-center gap-1 text-[12px] text-[#8a8a9c] break-all">
                   <Mail className="w-3 h-3 flex-shrink-0" /> {u.email ?? '—'}
                 </p>
-                <p className="mt-0.5 flex items-center gap-1 text-[11px] text-[#8a8a9c]">
+                <p className="mt-0.5 flex items-center gap-1 text-[12px] text-[#8a8a9c]">
                   <Clock className="w-3 h-3 flex-shrink-0" /> {cuandoEntro(u.ultimo_acceso)}
                   {!u.activo && <span className="text-[#f0a5a5]">· desactivado</span>}
                 </p>

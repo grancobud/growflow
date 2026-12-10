@@ -71,8 +71,8 @@ export function BarraFlujo({ flujoId, pasoCrudo, datos }: {
 
   return (
     <section aria-label={`Tarea en curso: ${flujo.label}`}
-      className="rounded-xl bg-[#101016] border border-[#a3e635]/30 overflow-hidden">
-      <div className="px-3.5 py-2.5 border-b border-[#1f1f2b] flex items-center gap-2 flex-wrap">
+      className="rounded-xl bg-[#111118] border border-[#a3e635]/30 overflow-hidden">
+      <div className="px-3.5 py-2.5 border-b border-white/[0.07] flex items-center gap-2 flex-wrap">
         <span className="font-display font-semibold text-[13px] text-[#ececf1]">{flujo.label}</span>
 
         <ol className="flex items-center gap-1 list-none m-0 p-0" aria-label="Pasos">
@@ -88,7 +88,7 @@ export function BarraFlujo({ flujoId, pasoCrudo, datos }: {
                 {i > 0 && <span aria-hidden className="w-3 h-px bg-[#2a2a3a]" />}
                 <span aria-current={aca ? 'step' : undefined}
                   title={p.titulo}
-                  className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-mono tabular-nums ${
+                  className={`w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-mono tabular-nums ${
                     hecho ? 'bg-[#a3e635]/20 text-[#a3e635]'
                       : aca ? 'bg-[#a3e635]/15 text-[#d9f99d] border border-[#a3e635]/50'
                         : 'border border-[#2a2a3a] text-[#8a8a9c]'}`}>
@@ -101,7 +101,7 @@ export function BarraFlujo({ flujoId, pasoCrudo, datos }: {
           })}
         </ol>
 
-        <span className="text-[11px] text-[#8a8a9c] ml-auto">
+        <span className="text-[12px] text-[#8a8a9c] ml-auto">
           paso {paso} de {flujo.pasos.length}
         </span>
         <button onClick={() => navegar('/ong')}
@@ -115,14 +115,14 @@ export function BarraFlujo({ flujoId, pasoCrudo, datos }: {
         <p className="font-display font-semibold text-[13px] text-[#ececf1]">
           {paso}. {actual.titulo}
         </p>
-        <p className="text-[11px] text-[#a6a6b5] mt-1 leading-relaxed">{actual.porQue}</p>
+        <p className="text-[12px] text-[#a6a6b5] mt-1 leading-relaxed">{actual.porQue}</p>
 
         {/* Lo que el sistema ve ahora mismo.
             No dice si ESTA compra tiene su lote —eso no se puede saber— pero sí
             cuántas cosas de ese tipo quedan sin hacer, que muchas veces es más
             util que un tilde. */}
         {estadoActual?.nota && (
-          <p className="inline-flex items-center gap-1.5 mt-2 px-2 py-1 rounded-lg text-[11px]"
+          <p className="inline-flex items-center gap-1.5 mt-2 px-2 py-1 rounded-lg text-[12px]"
             style={(estadoActual.tono ?? (estadoActual.hecho ? 'bueno' : 'aviso')) === 'bueno'
               ? { background: 'rgba(163,230,53,0.10)', color: '#d9f99d' }
               : { background: 'rgba(245,158,11,0.10)', color: '#f59e0b' }}>
@@ -135,13 +135,13 @@ export function BarraFlujo({ flujoId, pasoCrudo, datos }: {
             Llegar al formulario y recien ahi darse cuenta de que falta el papel
             obliga a salir, buscarlo y volver a empezar. */}
         {actual.teneAMano && actual.teneAMano.length > 0 && (
-          <div className="mt-3 rounded-lg bg-[#15151d] border border-[#2a2a3a] px-3 py-2.5">
-            <p className="text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium mb-1.5">
+          <div className="mt-3 rounded-xl bg-[#0c0c12] border border-white/[0.09] px-3 py-2.5">
+            <p className="text-[11px] text-[#8a8a9c] font-medium mb-1.5">
               Tené a mano
             </p>
             <ul className="space-y-1 list-none m-0 p-0">
               {actual.teneAMano.map(x => (
-                <li key={x} className="flex items-start gap-2 text-[11px] text-[#d4d4dd]">
+                <li key={x} className="flex items-start gap-2 text-[12px] text-[#d4d4dd]">
                   <span aria-hidden
                     className="mt-[3px] w-3 h-3 flex-shrink-0 rounded-[3px] border border-[#404d20]" />
                   <span>{x}</span>
@@ -154,19 +154,19 @@ export function BarraFlujo({ flujoId, pasoCrudo, datos }: {
         <div className="flex flex-wrap gap-2 mt-3">
           {esUltimo ? (
             <button onClick={() => navegar('/ong')}
-              className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-0 rounded-lg border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[12px] font-medium text-[#d9f99d]">
+              className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-0 rounded-xl border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[12px] font-medium text-[#d9f99d]">
               Terminé
             </button>
           ) : (
             <Link to={rutaDePaso(flujo, paso + 1, extras)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-0 rounded-lg border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[12px] font-medium text-[#d9f99d]">
+              className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-0 rounded-xl border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[12px] font-medium text-[#d9f99d]">
               {flujo.pasos[paso].titulo}
               <ArrowRight aria-hidden className="w-3.5 h-3.5" />
             </Link>
           )}
           {!esUltimo && (
             <button onClick={() => navegar('/ong')}
-              className="inline-flex items-center px-3 py-2 min-h-[44px] sm:min-h-0 rounded-lg border border-[#2a2a3a] bg-[#15151d] hover:bg-[#1c1c27] transition-colors text-[12px] text-[#a6a6b5]">
+              className="inline-flex items-center px-3 py-2 min-h-[44px] sm:min-h-0 rounded-xl border border-white/[0.08] bg-white/[0.04] hover:bg-[#1c1c27] transition-colors text-[12px] text-[#a6a6b5]">
               Después lo hago
             </button>
           )}
@@ -181,8 +181,8 @@ export function BarraFlujo({ flujoId, pasoCrudo, datos }: {
             la barra sigue sirviendo: dice que paso es, por que, y como seguir.
             Lo unico que falta es el «ya esta hecho» de cada paso. */}
         {resumen && (
-        <div className="mt-3 pt-3 border-t border-[#1f1f2b]">
-          <p className="text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium mb-1.5">
+        <div className="mt-3 pt-3 border-t border-white/[0.07]">
+          <p className="text-[11px] text-[#8a8a9c] font-medium mb-1.5">
             Cómo viene la tarea
           </p>
           <ol className="space-y-1 list-none m-0 p-0">
@@ -190,20 +190,20 @@ export function BarraFlujo({ flujoId, pasoCrudo, datos }: {
               <li key={l.titulo} className="flex items-start gap-2">
                 <span aria-hidden
                   className={`mt-[2px] w-4 h-4 flex-shrink-0 rounded-full flex items-center
-                    justify-center text-[10px] font-mono tabular-nums ${
+                    justify-center text-[11px] font-mono tabular-nums ${
                     l.hecho ? 'bg-[#a3e635]/20 text-[#a3e635]'
                       : l.aca ? 'bg-[#a3e635]/15 text-[#d9f99d] border border-[#a3e635]/50'
                         : 'border border-[#2a2a3a] text-[#8a8a9c]'}`}>
                   {l.hecho ? <Check aria-hidden className="w-2.5 h-2.5" strokeWidth={3} /> : i + 1}
                 </span>
                 <span className="min-w-0">
-                  <span className={`text-[11px] ${l.aca ? 'text-[#ececf1]' : 'text-[#a6a6b5]'}`}>
+                  <span className={`text-[12px] ${l.aca ? 'text-[#ececf1]' : 'text-[#a6a6b5]'}`}>
                     {l.titulo}
                   </span>
                   {/* Donde el sistema no puede saber no hay nota, y no se
                       inventa un tilde: es preferible no decir nada. */}
                   {l.nota && (
-                    <span className="block text-[10px] mt-0.5"
+                    <span className="block text-[11px] mt-0.5"
                       style={{ color: l.tono === 'bueno' ? '#d9f99d' : '#f59e0b' }}>
                       {l.nota}
                     </span>

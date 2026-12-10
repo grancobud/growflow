@@ -17,8 +17,8 @@ import {
 } from '../../lib/fichas'
 import { ELEMENTOS, type ElementKey, type Perfil } from '../../lib/nutrientes'
 
-const card = 'rounded-xl bg-[#101016] border border-[#1f1f2b]'
-const inp = 'w-full bg-[#15151d] border border-[#1f1f2b] rounded-md px-2.5 py-2 min-h-[42px] text-[16px] sm:text-[14px] text-[#ececf1] placeholder:text-[#4a4a58] focus:border-[#404d20] outline-none'
+const card = 'rounded-3xl bg-[#111118] border border-white/[0.07]'
+const inp = 'w-full bg-[#15151d] border border-white/[0.07] rounded-md px-2.5 py-2 min-h-[42px] text-[16px] sm:text-[14px] text-[#ececf1] placeholder:text-[#4a4a58] focus:border-[#404d20] outline-none'
 const lbl = 'block text-[12.5px] text-[#8f8f9f] mb-1'
 
 const FICHA_VACIA: FichaNueva = {
@@ -188,7 +188,7 @@ function TarjetaFicha({ f, onEditar, onBorrar, onClonar }: {
       {Object.keys(f.composicion).length > 0 && (
         <div className="flex flex-wrap gap-1">
           {ELEMENTOS.filter(e => (f.composicion[e.key] ?? 0) > 0).map(e => (
-            <span key={e.key} className="text-[12.5px] font-mono tabular-nums px-1.5 py-0.5 rounded bg-[#15151d] border border-[#1f1f2b] text-[#a6a6b5]">
+            <span key={e.key} className="text-[12.5px] font-mono tabular-nums px-1.5 py-0.5 rounded bg-[#15151d] border border-white/[0.07] text-[#a6a6b5]">
               <span className="text-[#8a8a9c]">{e.key}</span> {f.composicion[e.key]}
             </span>
           ))}
@@ -197,7 +197,7 @@ function TarjetaFicha({ f, onEditar, onBorrar, onClonar }: {
 
       {f.sales_origen.length > 0 && (
         <div>
-          <p className="text-[12px] uppercase tracking-[0.1em] text-[#8a8a9c] mb-1">Sale de</p>
+          <p className="text-[12px] text-[#8a8a9c] mb-1">Sale de</p>
           <p className="text-[13.5px] text-[#a6a6b5] leading-relaxed">{f.sales_origen.join(' · ')}</p>
         </div>
       )}
@@ -207,7 +207,7 @@ function TarjetaFicha({ f, onEditar, onBorrar, onClonar }: {
       <div className="flex items-center gap-1.5 flex-wrap mt-auto pt-1">
         {f.pdf_path ? (
           <button onClick={verPdf} disabled={abriendo}
-            className="flex items-center gap-1.5 text-[13.5px] px-2.5 py-2 min-h-[44px] rounded-md bg-[#15151d] border border-[#1f1f2b] text-[#a6a6b5] hover:text-[#c4b5fd] hover:border-[#463a66] transition-colors disabled:opacity-50">
+            className="flex items-center gap-1.5 text-[13.5px] px-2.5 py-2 min-h-[44px] rounded-md bg-[#15151d] border border-white/[0.07] text-[#a6a6b5] hover:text-[#c4b5fd] hover:border-[#463a66] transition-colors disabled:opacity-50">
             {abriendo ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.8} />}
             Ver ficha <span className="text-[#8a8a9c]">{pesoLegible(f.pdf_tam)}</span>
           </button>
@@ -296,8 +296,8 @@ function ModalFicha({ inicial, onCerrar, onGuardado }: {
   return (
     <div ref={refDialogo} className="fixed inset-0 z-50 bg-black/70 flex items-end sm:items-center justify-center p-0 sm:p-4" onClick={onCerrar}>
       <div onClick={e => e.stopPropagation()}
-        className="w-full sm:max-w-2xl bg-[#0d0d12] border border-[#1f1f2b] rounded-t-2xl sm:rounded-2xl max-h-[92vh] max-h-[92dvh] overflow-y-auto overscroll-contain">
-        <div className="sticky top-0 bg-[#0d0d12] border-b border-[#1f1f2b] px-4 py-3 flex items-center gap-2 z-10">
+        className="w-full sm:max-w-2xl bg-[#0d0d12] border border-white/[0.07] rounded-t-2xl sm:rounded-2xl max-h-[92vh] max-h-[92dvh] overflow-y-auto overscroll-contain">
+        <div className="sticky top-0 bg-[#0d0d12] border-b border-white/[0.07] px-4 py-3 flex items-center gap-2 z-10">
           <FileText className="w-4 h-4 text-[#a78bfa]" strokeWidth={1.8} />
           <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">
             {inicial ? `${inicial.marca} · ${inicial.producto}` : 'Nueva ficha técnica'}
@@ -338,7 +338,7 @@ function ModalFicha({ inicial, onCerrar, onGuardado }: {
 
           <div>
             <div className="flex items-baseline gap-2 mb-2">
-              <p className="text-[12.5px] uppercase tracking-[0.12em] text-[#8a8a9c] font-medium">Composición</p>
+              <p className="text-[12.5px] text-[#8a8a9c] font-medium">Composición</p>
               <span className="text-[13px] text-[#8a8a9c]">en % p/p, como lo dice la etiqueta</span>
               <span className="ml-auto text-[13.5px] font-mono tabular-nums text-[#a3e635]/70">
                 {Object.values(f.composicion).reduce((a, b) => a + (b || 0), 0).toFixed(3)}%
@@ -351,7 +351,7 @@ function ModalFicha({ inicial, onCerrar, onGuardado }: {
                   <input type="number" step="0.0001" min={0}
                     value={f.composicion[e.key] ?? ''}
                     onChange={ev => setComp(e.key, ev.target.value === '' ? 0 : +ev.target.value)}
-                    className="w-full bg-[#15151d] border border-[#1f1f2b] rounded-md px-2 py-2 min-h-[40px] text-[16px] sm:text-[12.5px] text-[#ececf1] font-mono tabular-nums focus:border-[#404d20] outline-none" />
+                    className="w-full bg-[#15151d] border border-white/[0.07] rounded-md px-2 py-2 min-h-[40px] text-[16px] sm:text-[12.5px] text-[#ececf1] font-mono tabular-nums focus:border-[#404d20] outline-none" />
                 </label>
               ))}
             </div>
@@ -377,7 +377,7 @@ function ModalFicha({ inicial, onCerrar, onGuardado }: {
             <p className={lbl}>Ficha / etiqueta <span className="text-[#8a8a9c]">— PDF o foto, hasta {PDF_MAX_MB} MB</span></p>
             <div className="flex items-center gap-2 flex-wrap">
               <button onClick={() => fileRef.current?.click()}
-                className="flex items-center gap-1.5 px-3 py-2 min-h-[42px] rounded-md text-[14px] bg-[#15151d] border border-[#1f1f2b] text-[#a6a6b5] hover:text-[#c4b5fd] hover:border-[#463a66] transition-colors">
+                className="flex items-center gap-1.5 px-3 py-2 min-h-[42px] rounded-md text-[14px] bg-[#15151d] border border-white/[0.07] text-[#a6a6b5] hover:text-[#c4b5fd] hover:border-[#463a66] transition-colors">
                 <Upload className="w-4 h-4" strokeWidth={1.8} /> {inicial?.pdf_path ? 'Reemplazar' : 'Subir'}
               </button>
               <input ref={fileRef} type="file" accept="application/pdf,image/*" className="hidden"
@@ -392,7 +392,7 @@ function ModalFicha({ inicial, onCerrar, onGuardado }: {
 
           <div className="flex gap-2 pt-1">
             <button onClick={onCerrar}
-              className="flex-1 px-3 py-2.5 min-h-[44px] rounded-md text-[14px] bg-[#15151d] border border-[#1f1f2b] text-[#a6a6b5] hover:text-[#ececf1] transition-colors">
+              className="flex-1 px-3 py-2.5 min-h-[44px] rounded-md text-[14px] bg-[#15151d] border border-white/[0.07] text-[#a6a6b5] hover:text-[#ececf1] transition-colors">
               Cancelar
             </button>
             <button onClick={guardar} disabled={guardando}

@@ -15,14 +15,14 @@ import { Plus, X, Loader2, Trash2, Pencil, ChevronLeft, ChevronRight, SlidersHor
 import {
   calendarioService, COLOR_CAL, TIPOS_CAL, REPETICIONES, LABEL_CAL, ICONO_CAL,
   type EventoCal, type TipoCal, type Recordatorio, type Repeticion, iconoCal } from '../lib/calendario'
-import { btnPrimario, btnSutil, tarjetaLimpia } from '../lib/ui'
+import { btnPrimario, btnSutil, tarjetaLimpia, cabecera, tituloPantalla, bajadaPantalla } from '../lib/ui'
 import { hoyLocal } from '../lib/fechaLocal'
 import { useAnchoDesde, SM } from '../lib/useAnchoDesde'
 
 // text-[16px] en celular: iOS Safari hace zoom sobre cualquier campo con letra
 // menor y deja el formulario descuadrado. En desktop vuelve al tamaño real.
-const inputCls = 'w-full px-3 py-2.5 sm:py-2 rounded-lg bg-[#15151d] border border-[#2a2a3a] text-[16px] sm:text-[12.5px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#a3e635]/60 transition-colors'
-const labelCls = 'block text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium mb-1'
+const inputCls = 'w-full px-3 py-2.5 sm:py-2 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[12.5px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#a3e635]/60 transition-colors'
+const labelCls = 'block text-[10px] text-[#8a8a9c] font-medium mb-1'
 
 const hoyISO = () => hoyLocal()
 
@@ -197,24 +197,24 @@ export default function PaginaCalendarioCultivo() {
   return (
     <div className="flex-1 overflow-y-auto bg-[#0a0a0f] text-[#d4d4dd] font-sans">
       <style>{CAL_CSS}</style>
-      <div className="sticky top-0 z-40 bg-[#0a0a0f]/90 backdrop-blur supports-[backdrop-filter]:bg-[#0a0a0f]/75 border-b border-[#1f1f2b]">
+      <div className={`${cabecera} sm:mx-[max(1.5rem,calc((100%-1072px)/2))]!`}>
         {/* La misma cabecera que el Panel y la Sala: título grande, el dato del
             mes abajo y la acción principal a la derecha. */}
-        <div className="mx-auto max-w-[1120px] flex items-center gap-3 sm:gap-4 px-4 sm:px-6 lg:px-8 py-3 sm:py-4">
+        <div className="flex items-center gap-3 sm:gap-4">
           <div className="min-w-0">
-            <h1 className="font-display font-bold tracking-[-0.02em] text-[19px] sm:text-[24px] leading-tight text-[#ececf1]">Calendario</h1>
-            <p className="mt-1 text-[11px] sm:text-[12px] text-[#8a8a9c]">
+            <h1 className={tituloPantalla}>Calendario</h1>
+            <p className={bajadaPantalla}>
               <span className="text-[#ececf1] font-medium tabular-nums">{eventos.length}</span> {eventos.length === 1 ? 'evento' : 'eventos'} en este mes
             </p>
           </div>
           <div className="flex-1" />
           <button onClick={() => { setEditRec(null); setFechaPre(hoyISO()); setModal(true) }} className={btnPrimario}>
-            <Plus aria-hidden className="w-4 h-4" /> <span className="hidden sm:inline">Recordatorio</span>
+            <Plus aria-hidden className="w-4 h-4" /> <span>Recordatorio</span>
           </button>
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1120px] px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-24 space-y-4">
+      <div className="mx-auto max-w-[1120px] px-3 sm:px-6 pt-4 sm:pt-6 pb-24 space-y-4">
         {/* Filtros por tipo: chips con el ícono en el color del tipo. Tocar uno
             lo oculta; el chip queda apagado para que se vea qué falta.
             EN EL CELULAR VAN DETRÁS DE UN BOTÓN: los nueve chips eran cuatro
@@ -307,8 +307,8 @@ export default function PaginaCalendarioCultivo() {
 
       {dia && (
         <div ref={refDia} className="fixed inset-0 z-[60] flex items-end justify-center bg-black/60" onClick={() => setDia(null)}>
-          <div className="bg-[#0d0d12] border border-[#1f1f2b] w-full rounded-t-2xl max-h-[80dvh] flex flex-col" onClick={e => e.stopPropagation()}>
-            <div className="px-4 py-3 border-b border-[#1f1f2b] flex items-center gap-2">
+          <div className="bg-[#0d0d12] border border-white/[0.07] w-full rounded-t-2xl max-h-[80dvh] flex flex-col" onClick={e => e.stopPropagation()}>
+            <div className="px-4 py-3 border-b border-white/[0.07] flex items-center gap-2">
               <h2 className="font-display font-semibold text-[14px] text-[#ececf1] flex-1 first-letter:uppercase">
                 {new Date(dia + 'T00:00:00').toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' })}
               </h2>
@@ -317,7 +317,7 @@ export default function PaginaCalendarioCultivo() {
             <div className="overflow-y-auto overscroll-contain">
               {eventosDelDia.length === 0
                 ? <p className="px-4 py-6 text-center text-[12px] text-[#8a8a9c]">No hay nada cargado este día.</p>
-                : <ul className="divide-y divide-[#1f1f2b]">
+                : <ul className="divide-y divide-white/[0.07]">
                     {eventosDelDia.map(e => {
                       const Ic = iconoCal(e.tipo)
                       return (
@@ -338,7 +338,7 @@ export default function PaginaCalendarioCultivo() {
                     })}
                   </ul>}
             </div>
-            <div className="px-4 py-3 border-t border-[#1f1f2b] pb-[calc(0.75rem+env(safe-area-inset-bottom))] flex gap-2">
+            <div className="px-4 py-3 border-t border-white/[0.07] pb-[calc(0.75rem+env(safe-area-inset-bottom))] flex gap-2">
               <button onClick={() => setDia(null)} className={`${btnSutil} min-h-[44px] px-4`}>Cerrar</button>
               <button onClick={() => { const f = dia; setDia(null); setEditRec(null); setFechaPre(f); setModal(true) }}
                 className={`${btnPrimario} flex-1 justify-center min-h-[44px]`}>
@@ -351,8 +351,8 @@ export default function PaginaCalendarioCultivo() {
 
       {detalle && (
         <div ref={refDetalle} className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4" onClick={() => setDetalle(null)}>
-          <div className="bg-[#0d0d12] border border-[#1f1f2b] w-full sm:max-w-sm sm:rounded-2xl rounded-t-2xl" onClick={e => e.stopPropagation()}>
-            <div className="px-4 py-3 border-b border-[#1f1f2b] flex items-center gap-2.5">
+          <div className="bg-[#0d0d12] border border-white/[0.07] w-full sm:max-w-sm sm:rounded-2xl rounded-t-2xl" onClick={e => e.stopPropagation()}>
+            <div className="px-4 py-3 border-b border-white/[0.07] flex items-center gap-2.5">
               {(() => { const Ic = iconoCal(detalle.tipo); return (
                 <span className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 border"
                   style={{ background: detalle.color + '1a', borderColor: detalle.color + '40' }}>
@@ -369,7 +369,7 @@ export default function PaginaCalendarioCultivo() {
               {detalle.detalle && <p className="text-[12.5px] text-[#d4d4dd] leading-relaxed">{detalle.detalle}</p>}
               <p className="text-[10.5px] text-[#8a8a9c]">Origen: {({ evento: 'Evento de planta', riego: 'Riego / escorrentía', aplicacion: 'Aplicación', cosecha: 'Cosecha', mantenimiento: 'Mantenimiento (Stock)', recordatorio: 'Recordatorio propio', planta: 'Ficha de planta (germinación / cosecha)' })[detalle.fuente]}</p>
             </div>
-            <div className="px-4 py-3 border-t border-[#1f1f2b] flex justify-between gap-2">
+            <div className="px-4 py-3 border-t border-white/[0.07] flex justify-between gap-2">
               {detalle.fuente === 'planta'
                 ? <span className="text-[10.5px] text-[#8a8a9c] self-center">Se edita desde la ficha de la planta</span>
                 : <button onClick={borrarDetalle} className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#5a2a26] bg-[#ff8a7a]/10 hover:bg-[#ff8a7a]/20 transition-colors text-[11px] text-[#ff8a7a]"><Trash2 className="w-3.5 h-3.5" /> Borrar</button>}
@@ -415,8 +415,8 @@ function ModalRecordatorio({ rec, fechaPre, onCerrar, onGuardado }: { rec: Recor
 
   return (
     <div ref={refDialogo} className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4" onClick={onCerrar}>
-      <div className="bg-[#0d0d12] border border-[#1f1f2b] w-full sm:max-w-md sm:rounded-2xl rounded-t-2xl max-h-[92vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
-        <div className="sticky top-0 bg-[#0d0d12] border-b border-[#1f1f2b] px-4 py-3 flex items-center justify-between">
+      <div className="bg-[#0d0d12] border border-white/[0.07] w-full sm:max-w-md sm:rounded-2xl rounded-t-2xl max-h-[92vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
+        <div className="sticky top-0 bg-[#0d0d12] border-b border-white/[0.07] px-4 py-3 flex items-center justify-between">
           <h2 className="font-display font-bold text-[15px] text-[#ececf1]">{rec ? 'Editar recordatorio' : 'Nuevo recordatorio'}</h2>
           <button onClick={onCerrar} aria-label="Cerrar" className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1 text-[#8a8a9c] hover:text-[#ececf1]"><X className="w-5 h-5" /></button>
         </div>
@@ -447,7 +447,7 @@ function ModalRecordatorio({ rec, fechaPre, onCerrar, onGuardado }: { rec: Recor
           )}
           <div><label className={labelCls}>Notas</label><textarea rows={2} className={inputCls + ' resize-none'} value={f.notas ?? ''} onChange={e => set('notas', e.target.value)} /></div>
         </div>
-        <div className="sticky bottom-0 bg-[#0d0d12] border-t border-[#1f1f2b] px-4 py-3 flex justify-between gap-2">
+        <div className="sticky bottom-0 bg-[#0d0d12] border-t border-white/[0.07] px-4 py-3 flex justify-between gap-2">
           <div>{rec && <button onClick={borrar} className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#5a2a26] bg-[#ff8a7a]/10 hover:bg-[#ff8a7a]/20 transition-colors text-[11px] text-[#ff8a7a]"><Trash2 className="w-3.5 h-3.5" /> Borrar</button>}</div>
           <div className="flex gap-2">
             <button onClick={onCerrar} className={btnSutil}>Cancelar</button>

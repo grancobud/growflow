@@ -11,7 +11,7 @@ import {
 } from '../../lib/nutrientes'
 
 const money = (n: number) => '$' + Math.round(n).toLocaleString('es-AR')
-const card = 'rounded-xl bg-[#101016] border border-[#1f1f2b]'
+const card = 'rounded-3xl bg-[#111118] border border-white/[0.07]'
 
 /** Precio por mL de cada comercial, tomado del proveedor marcado como referencia. */
 function preciosComerciales(proveedores: Proveedor[]) {
@@ -120,7 +120,7 @@ export default function PlanTab({ salesTodas, proveedores, onUsarPreset }: {
 
       {/* Calendario: tabla en desktop, tarjetas en celular */}
       <section className={`${card} overflow-hidden`}>
-        <div className="px-4 py-3 border-b border-[#1f1f2b] flex items-center gap-2">
+        <div className="px-4 py-3 border-b border-white/[0.07] flex items-center gap-2">
           <Beaker className="w-3.5 h-3.5 text-[#a78bfa]" strokeWidth={1.8} />
           <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">Calendario</h3>
           <span className="ml-auto text-[11.5px] text-[#8a8a9c]">tocá una etapa para cargarla</span>
@@ -130,7 +130,7 @@ export default function PlanTab({ salesTodas, proveedores, onUsarPreset }: {
         <div className="hidden lg:block overflow-x-auto">
           <table className="w-full text-[13px]">
             <thead>
-              <tr className="text-[11px] uppercase tracking-wide text-[#8a8a9c] border-b border-[#1f1f2b]">
+              <tr className="text-[11px] uppercase tracking-wide text-[#8a8a9c] border-b border-white/[0.07]">
                 <th className="text-left font-medium px-4 py-2">Etapa</th>
                 <th className="text-center font-medium px-2 py-2">Sem</th>
                 <th className="text-center font-medium px-2 py-2">EC</th>
@@ -219,7 +219,7 @@ export default function PlanTab({ salesTodas, proveedores, onUsarPreset }: {
 
       {/* Lista de compras */}
       <section className={`${card} overflow-hidden`}>
-        <div className="px-4 py-3 border-b border-[#1f1f2b] flex items-center gap-2">
+        <div className="px-4 py-3 border-b border-white/[0.07] flex items-center gap-2">
           <ShoppingCart className="w-3.5 h-3.5 text-[#fbbf24]" strokeWidth={1.8} />
           <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">Si comprás Ryanodine</h3>
           <span className="ml-auto text-[12.5px] text-[#a6a6b5] tabular-nums">{money(totalCompra)}</span>
@@ -253,7 +253,7 @@ export default function PlanTab({ salesTodas, proveedores, onUsarPreset }: {
 function Dato({ label, valor, sub, color }: { label: string; valor: string; sub: string; color?: string }) {
   return (
     <div className="rounded-lg bg-[#0d0d13] border border-[#1a1a24] px-3 py-2.5">
-      <div className="text-[11px] uppercase tracking-[0.12em] text-[#8a8a9c] font-medium truncate">{label}</div>
+      <div className="text-[11px] text-[#8a8a9c] font-medium truncate">{label}</div>
       <div className="mt-1 text-[16px] sm:text-[16px] font-semibold tabular-nums leading-none" style={{ color: color ?? '#ececf1' }}>{valor}</div>
       <div className="text-[11.5px] text-[#8a8a9c] mt-1 truncate">{sub}</div>
     </div>

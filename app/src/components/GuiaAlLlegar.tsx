@@ -37,21 +37,21 @@ export function GuiaAlLlegar() {
 
   return (
     <section aria-label={`Guía: ${g.titulo}`}
-      className="mx-3 sm:mx-4 mt-3 rounded-xl bg-[#101016] border border-[#a3e635]/30 overflow-hidden">
+      className="mx-3 sm:mx-4 mt-3 rounded-xl bg-[#111118] border border-[#a3e635]/30 overflow-hidden">
       <div className="px-3.5 py-2.5 flex items-start gap-2">
         <Lightbulb aria-hidden className="w-4 h-4 text-[#a3e635] flex-shrink-0 mt-0.5" strokeWidth={1.8} />
         <div className="min-w-0 flex-1">
           <h2 className="font-display font-semibold text-[13px] text-[#ececf1]">{g.titulo}</h2>
-          <p className="text-[11px] text-[#a6a6b5] leading-snug mt-0.5">{g.porQue}</p>
+          <p className="text-[12px] text-[#a6a6b5] leading-snug mt-0.5">{g.porQue}</p>
 
           {g.necesitas.length > 0 && (
             <>
-              <p className="text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium mt-2.5">
+              <p className="text-[11px] text-[#8a8a9c] font-medium mt-2.5">
                 Vas a necesitar
               </p>
               <ul className="mt-1 space-y-0.5">
                 {g.necesitas.map(n => (
-                  <li key={n} className="text-[11px] text-[#d4d4dd] leading-snug flex gap-1.5">
+                  <li key={n} className="text-[12px] text-[#d4d4dd] leading-snug flex gap-1.5">
                     <span aria-hidden className="text-[#8a8a9c]">·</span>{n}
                   </li>
                 ))}
@@ -60,7 +60,7 @@ export function GuiaAlLlegar() {
           )}
 
           {g.ojo && (
-            <p className="text-[11px] leading-snug mt-2 text-[#f59e0b]">
+            <p className="text-[12px] leading-snug mt-2 text-[#f59e0b]">
               <span className="font-medium">Ojo: </span>{g.ojo}
             </p>
           )}

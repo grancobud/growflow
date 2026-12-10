@@ -12,8 +12,8 @@ import {
 } from '../../lib/instalaciones'
 
 const SISTEMA = 'Riego'
-const card = 'rounded-xl bg-[#111119] border border-[#1f1f2b] p-4 sm:p-5'
-const inp = 'w-full bg-[#15151d] border border-[#1f1f2b] rounded-md px-2 py-1.5 text-[16px] sm:text-[12px] text-[#ececf1] focus:border-[#404d20] outline-none'
+const card = 'rounded-xl bg-[#111119] border border-white/[0.07] p-4 sm:p-5'
+const inp = 'w-full bg-[#15151d] border border-white/[0.07] rounded-md px-2 py-1.5 text-[16px] sm:text-[12px] text-[#ececf1] focus:border-[#404d20] outline-none'
 const btnIcono = 'flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 rounded-lg hover:bg-[#1f1f2b] transition-colors'
 
 // Reescala una imagen a max 1000px y devuelve data URL JPEG (base64 liviano).
@@ -119,7 +119,7 @@ export default function InsumosRiego() {
           </div>
 
           {abierto === it.id && (
-            <div className="mt-3 pt-3 border-t border-[#1f1f2b] space-y-2">
+            <div className="mt-3 pt-3 border-t border-white/[0.07] space-y-2">
               {editItem === it.id
                 ? <FormItem item={it} onListo={() => { setEditItem(null); cargar() }} onCancelar={() => setEditItem(null)} />
                 : (ofertas[it.id] ?? []).map(o => (
@@ -127,10 +127,10 @@ export default function InsumosRiego() {
                     <FormOferta key={o.id} itemId={it.id} provs={provs} oferta={o} onCancelar={() => setEditOferta(null)}
                       onListo={async () => { setEditOferta(null); await refrescarOfertas(it.id); cargar() }} />
                   ) : (
-                    <div key={o.id} className="flex items-center gap-2 bg-[#15151d] border border-[#1f1f2b] rounded-lg p-2">
+                    <div key={o.id} className="flex items-center gap-2 bg-[#15151d] border border-white/[0.07] rounded-lg p-2">
                       {o.imagen
                         ? <button onClick={() => setVerImg(o.imagen!)} className="flex-shrink-0"><img src={o.imagen} alt="" className="w-12 h-12 rounded-lg object-cover border border-[#2a2a3a]" /></button>
-                        : <div className="w-12 h-12 rounded-lg bg-[#101016] border border-[#2a2a3a] flex items-center justify-center flex-shrink-0"><Store className="w-4 h-4 text-[#3a3a4a]" /></div>}
+                        : <div className="w-12 h-12 rounded-lg bg-[#111118] border border-[#2a2a3a] flex items-center justify-center flex-shrink-0"><Store className="w-4 h-4 text-[#3a3a4a]" /></div>}
                       <div className="min-w-0 flex-1">
                         <p className="text-[12px] text-[#d4d4dd] truncate">{o.proveedor_id ? provNombre[o.proveedor_id] ?? 'Proveedor' : 'Proveedor'}</p>
                         <p className="text-[10.5px] text-[#8a8a9c] truncate">{[o.presentacion, o.nota].filter(Boolean).join(' · ')}</p>
@@ -265,7 +265,7 @@ function FormOferta({ itemId, provs, oferta, onListo, onCancelar }: {
     } catch (e) { toast.error(String(e)) }
   }
   return (
-    <div className="rounded-lg bg-[#101016] border border-[#1f1f2b] p-2.5">
+    <div className="rounded-lg bg-[#111118] border border-white/[0.07] p-2.5">
       <div className="flex items-start gap-2">
         {f.imagen
           ? <img src={f.imagen} alt="" className="w-16 h-16 rounded-lg object-cover border border-[#2a2a3a] flex-shrink-0" />

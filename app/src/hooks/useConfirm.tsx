@@ -136,7 +136,7 @@ function FormularioPedido({ opts, onResolver, refDialogo }: {
       <div className="mt-3 space-y-3">
         {opts.campos.map((c, i) => (
           <label key={c.nombre} className="block">
-            <span className="text-[11px] uppercase tracking-[0.14em] text-surface-500 dark:text-surface-400 font-medium">
+            <span className="text-[12px] text-surface-500 dark:text-surface-400 font-medium">
               {c.etiqueta}{c.requerido === false ? ' (opcional)' : ''}
             </span>
             {c.multilinea ? (

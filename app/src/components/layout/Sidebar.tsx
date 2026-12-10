@@ -170,7 +170,7 @@ export default function Sidebar({ colapsado: colapsadoProp }: { colapsado?: bool
       </nav>
 
       {/* Footer usuario */}
-      <div className={`px-3 py-3 border-t border-[#1f1f2b] flex-shrink-0 flex items-center ${colapsado ? 'justify-center' : 'gap-2.5'}`}>
+      <div className={`px-3 py-3 border-t border-white/[0.07] flex-shrink-0 flex items-center ${colapsado ? 'justify-center' : 'gap-2.5'}`}>
         <div className="w-9 h-9 rounded-full bg-[#a3e635]/15 border border-[#404d20] flex items-center justify-center flex-shrink-0 text-[13px] font-display font-bold text-[#d9f99d]">
           {inicial}
         </div>

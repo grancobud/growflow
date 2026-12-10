@@ -43,9 +43,9 @@ import { PASOS_ALTA } from '../../lib/altaSocios'
 // El estilo del campo SIN ancho. Existe separado porque la fila de
 // «cantidad + unidad» necesita repartir el ancho entre los dos, y para eso hay
 // que poder NO poner `w-full`.
-const campoCls = 'px-3 py-2.5 rounded-lg bg-[#15151d] border border-[#2a2a3a] text-[16px] sm:text-[13px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#a3e635]/60 transition-colors'
+const campoCls = 'px-3 py-2.5 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[13px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#a3e635]/60 transition-colors'
 const inputCls = `w-full ${campoCls}`
-const seccionCls = 'rounded-xl border border-[#1f1f2b] bg-[#101016] p-4'
+const seccionCls = 'rounded-3xl bg-[#111118] border border-white/[0.07] p-4'
 const tituloCls = 'font-display font-semibold text-[14px] text-[#ececf1]'
 
 /** Un bloque de texto que se acepta con una casilla. */
@@ -83,7 +83,7 @@ function ComoSacarlo() {
   return (
     <div className="mt-3 rounded-lg border border-[#1d3a5a] bg-[#38bdf8]/[0.06] p-3">
       <p className="text-[12px] font-medium text-[#7dd3fc] mb-1.5">¿Cómo saco el REPROCANN?</p>
-      <p className="text-[11px] text-[#a6a6b5] leading-relaxed">
+      <p className="text-[12px] text-[#a6a6b5] leading-relaxed">
         El trámite lo aprueba el Ministerio de Salud, pero antes <b className="font-medium text-[#c9cabf]">un
         médico tiene que indicártelo</b>.
       </p>
@@ -91,7 +91,7 @@ function ComoSacarlo() {
       <div className="mt-2.5 space-y-2.5">
         {oficial && (
           <div>
-            <p className="text-[11px] text-[#c9cabf]">
+            <p className="text-[12px] text-[#c9cabf]">
               <b className="font-medium">El primer paso es obtener el código de vinculación</b> — es
               gratuito y lo hacés vos.
             </p>
@@ -101,29 +101,12 @@ function ComoSacarlo() {
             </a>
           </div>
         )}
-        {/* «opcional · pago» se mantiene aunque el texto nuevo no lo diga.
-            Es un servicio de terceros con el referido de la asociacion, y sin la
-            aclaracion la pantalla se lee como que hay que pagar para sacar el
-            REPROCANN, que es gratis. La aclaracion va corta y al costado del
-            boton para no pelearse con la redaccion de Cristian. */}
-        {atajo && (
-          <div>
-            <p className="text-[11px] text-[#c9cabf]">
-              Una vez que tenés el código de vinculación, contactá a un médico. Si no tenés,
-              acá podés hacer la consulta 100% online:
-            </p>
-            <div className="flex items-center gap-2 flex-wrap mt-1.5">
-              <a href={atajo.url} target="_blank" rel="noopener noreferrer"
-                className={`${boton} border-[#2a2a3a] bg-[#15151d] hover:bg-[#1c1c27] text-[#a6a6b5]`}>
-                {atajo.accion}
-              </a>
-              <span className="text-[10px] text-[#8a8a9c]">servicio particular, pago · no es requisito</span>
-            </div>
-          </div>
-        )}
+        <p className="text-[12px] text-[#c9cabf]">
+          Una vez que tenés el código de vinculación, contactá a un médico.
+        </p>
       </div>
 
-      <p className="mt-2.5 text-[11px] text-[#a6a6b5] leading-relaxed">
+      <p className="mt-2.5 text-[12px] text-[#a6a6b5] leading-relaxed">
         Mandanos el formulario y te acompañamos en el proceso.
       </p>
     </div>
@@ -135,16 +118,16 @@ function Casilla({ marcada, onCambio, titulo, texto }: {
   marcada: boolean; onCambio: (v: boolean) => void; titulo?: string; texto: string
 }) {
   return (
-    <label className="flex items-start gap-2.5 cursor-pointer rounded-lg border border-[#2a2a3a] bg-[#15151d] p-3">
+    <label className="flex items-start gap-2.5 cursor-pointer rounded-xl border border-white/[0.08] bg-white/[0.04] p-3">
       <input type="checkbox" checked={marcada} onChange={e => onCambio(e.target.checked)}
         className="mt-0.5 w-4 h-4 flex-shrink-0 accent-[#a3e635]" />
       <span className="min-w-0">
         {titulo && (
-          <span className="block text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium mb-1">
+          <span className="block text-[11px] text-[#8a8a9c] font-medium mb-1">
             {titulo}
           </span>
         )}
-        <span className="block text-[11px] text-[#a6a6b5] leading-relaxed">{texto}</span>
+        <span className="block text-[12px] text-[#a6a6b5] leading-relaxed">{texto}</span>
       </span>
     </label>
   )
@@ -283,7 +266,7 @@ export function FormularioSolicitud() {
 
         <div className="mt-3 rounded-lg border border-[#2a2a3a] bg-[#0d0d12] p-3">
           <p className={etiquetaCampo}>Tu link</p>
-          <code className="block text-[11px] font-mono text-[#d9f99d] break-all leading-relaxed">{url}</code>
+          <code className="block text-[12px] font-mono text-[#d9f99d] break-all leading-relaxed">{url}</code>
           <button onClick={copiar}
             className="mt-2 inline-flex items-center gap-1.5 text-[12px] text-[#07070b] bg-[#a3e635] hover:bg-[#bef264] rounded-lg px-3 py-2.5 min-h-[44px] font-medium transition-colors">
             {copiado ? <><Check className="w-3.5 h-3.5" /> Copiado</> : <><Copy className="w-3.5 h-3.5" /> Copiar el link</>}
@@ -292,7 +275,7 @@ export function FormularioSolicitud() {
 
         {/* Los adjuntos van acá y no arriba: para subir hace falta el token, y
             el token recién existe ahora. */}
-        <p className="mt-4 text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium">
+        <p className="mt-4 text-[11px] text-[#8a8a9c] font-medium">
           Ya que estás, adjuntá tus documentos
         </p>
         <div className="mt-2 space-y-2">
@@ -326,7 +309,7 @@ export function FormularioSolicitud() {
             <label><span className={etiquetaCampo}>DNI *</span>
               <input className={inputCls} value={f.dni} inputMode="numeric"
                 onChange={e => set('dni')(e.target.value)} placeholder="Sólo números" />
-              <span className="block text-[10px] text-[#8a8a9c] mt-1 leading-snug">
+              <span className="block text-[11px] text-[#8a8a9c] mt-1 leading-snug">
                 Sirve para no cargarte dos veces si ya estabas.
               </span></label>
             <label><span className={etiquetaCampo}>Fecha de nacimiento</span>
@@ -338,7 +321,7 @@ export function FormularioSolicitud() {
             <input className={inputCls} value={f.domicilio} autoComplete="street-address"
               onChange={e => set('domicilio')(e.target.value)} placeholder="Calle y número" />
             {/* Dos personas cargaron acá la dirección del cultivo. */}
-            <span className="block text-[10px] text-[#8a8a9c] mt-1 leading-snug">
+            <span className="block text-[11px] text-[#8a8a9c] mt-1 leading-snug">
               Dónde vivís vos, no la dirección del cultivo.
             </span></label>
 
@@ -365,7 +348,7 @@ export function FormularioSolicitud() {
       {/* 2. REPROCANN — la rama */}
       <section className={seccionCls}>
         <h2 className={tituloCls}>Tu REPROCANN</h2>
-        <p className="text-[11px] text-[#8a8a9c] mt-1 leading-relaxed">
+        <p className="text-[12px] text-[#8a8a9c] mt-1 leading-relaxed">
           Es el registro del Ministerio de Salud que ampara el acceso. Es gratuito.
         </p>
 
@@ -396,7 +379,7 @@ export function FormularioSolicitud() {
                   onChange={e => set('reprocann_vencimiento')(e.target.value)} /></label>
             </div>
 
-            <p className="text-[11px] text-[#8a8a9c] leading-relaxed">
+            <p className="text-[12px] text-[#8a8a9c] leading-relaxed">
               La constancia la vas a poder subir apenas termines de enviar esto.
             </p>
           </div>
@@ -477,7 +460,7 @@ export function FormularioSolicitud() {
                 {UNIDADES.map(u => <option key={u.valor} value={u.valor}>{u.label}</option>)}
               </select>
             </div>
-            <span className="block text-[10px] text-[#8a8a9c] mt-1 leading-snug">
+            <span className="block text-[11px] text-[#8a8a9c] mt-1 leading-snug">
               Es una estimación para que la asociación se organice, no un cupo asignado.
             </span>
           </div>
@@ -522,9 +505,9 @@ export function FormularioSolicitud() {
         <div className="flex items-center gap-2">
           <ShieldCheck aria-hidden className="w-4 h-4 text-[#a3e635]" strokeWidth={1.8} />
           <h2 className={tituloCls}>Términos y condiciones</h2>
-          <span className="ml-auto text-[10px] text-[#8a8a9c]">versión {VERSION_CONSENTIMIENTOS}</span>
+          <span className="ml-auto text-[11px] text-[#8a8a9c]">versión {VERSION_CONSENTIMIENTOS}</span>
         </div>
-        <p className="text-[11px] text-[#8a8a9c] mt-1 leading-relaxed">
+        <p className="text-[12px] text-[#8a8a9c] mt-1 leading-relaxed">
           Tienen carácter de declaración jurada. Son tu respaldo y el de la comunidad.
         </p>
 
@@ -534,8 +517,8 @@ export function FormularioSolicitud() {
         <div className="mt-3 max-h-56 overflow-y-auto rounded-lg border border-[#2a2a3a] bg-[#0d0d12] p-3 space-y-3">
           {CONSENTIMIENTOS.map(c => (
             <div key={c.campo}>
-              <p className="text-[11px] font-medium text-[#ececf1] leading-snug">{c.titulo}</p>
-              <p className="text-[11px] text-[#a6a6b5] leading-relaxed mt-0.5">{c.texto}</p>
+              <p className="text-[12px] font-medium text-[#ececf1] leading-snug">{c.titulo}</p>
+              <p className="text-[12px] text-[#a6a6b5] leading-relaxed mt-0.5">{c.texto}</p>
             </div>
           ))}
         </div>
@@ -564,7 +547,7 @@ export function FormularioSolicitud() {
       {/* Decir QUÉ falta, no sólo que falta algo: un botón gris sin explicación
           deja a la persona buscando por la pantalla. */}
       {!puedeEnviar && (
-        <p className="text-[11px] text-[#8a8a9c] text-center leading-relaxed -mt-1">
+        <p className="text-[12px] text-[#8a8a9c] text-center leading-relaxed -mt-1">
           Falta: {[
             f.nombre.trim().length < 3 && 'tu nombre',
             !f.dni.trim() && 'tu DNI',

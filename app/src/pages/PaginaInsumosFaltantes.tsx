@@ -13,13 +13,13 @@ import {
   type InsumoFaltante, type Prioridad,
 } from '../lib/nutrientes'
 import { procesarImagen, thumbDesdeDataUrl } from '../lib/imagen'
-import { btnPrimario } from '../lib/ui'
+import { btnPrimario, cabecera, tituloPantalla, bajadaPantalla } from '../lib/ui'
 
 // text-[16px] en mobile: evita el zoom automático de iOS Safari al enfocar un input.
 // Alto fijo en celular: input y select tienen alturas nativas distintas, y
 // «Cantidad» y «Unidad» van lado a lado — quedaban desparejos por 3 px.
-const inputCls = 'w-full h-[46px] sm:h-auto px-3 py-2.5 sm:py-2 rounded-lg bg-[#15151d] border border-[#2a2a3a] text-[16px] sm:text-[12.5px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#a3e635]/60 transition-colors'
-const labelCls = 'block text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium mb-1'
+const inputCls = 'w-full h-[46px] sm:h-auto px-3 py-2.5 sm:py-2 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[12.5px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#a3e635]/60 transition-colors'
+const labelCls = 'block text-[11px] text-[#8a8a9c] font-medium mb-1'
 
 const UNIDADES = ['kg', 'g', 'L', 'mL', 'u'] as const
 
@@ -195,11 +195,11 @@ export default function PaginaInsumosFaltantes() {
 
   return (
     <div className="flex-1 overflow-y-auto bg-[#0a0a0f] text-[#d4d4dd] font-sans">
-      <div className="sticky top-0 z-40 bg-[#0a0a0f]/95 backdrop-blur-[2px] border-b border-[#1f1f2b]">
-        <div className="flex items-center gap-2 sm:gap-4 px-3 sm:px-6 py-3">
+      <div className={cabecera}>
+        <div className="flex items-center gap-2 sm:gap-4">
           <div className="min-w-0">
-            <h1 className="font-display font-bold tracking-tight text-[15px] sm:text-[17px] text-[#ececf1]">Insumos faltantes</h1>
-            <div className="mt-0.5 text-[10.5px] sm:text-[11px] text-[#8a8a9c]">
+            <h1 className={tituloPantalla}>Insumos faltantes</h1>
+            <div className={bajadaPantalla}>
               {pendientes} pendiente{pendientes !== 1 ? 's' : ''}
               {totalComprado > 0 && <span className="text-[#8a8a9c]"> · comprado ${totalComprado.toLocaleString('es-AR')}</span>}
             </div>
@@ -208,11 +208,11 @@ export default function PaginaInsumosFaltantes() {
           <div className="flex items-center gap-1.5 sm:gap-2 rounded-lg border border-[#404d20] bg-[#a3e635]/10 px-2 sm:px-3 py-1.5 min-w-0" title="Presupuesto de lo que falta comprar (precio × cantidad)">
             <Wallet className="w-4 h-4 text-[#bef264] flex-shrink-0" />
             <div className="leading-none text-right min-w-0">
-              <div className="text-[8.5px] uppercase tracking-[0.14em] text-[#8a8a9c]">Presupuesto</div>
+              <div className="text-[8.5px] text-[#8a8a9c]">Presupuesto</div>
               <div className="text-[13px] sm:text-[15px] font-display font-bold text-[#d9f99d] tabular-nums mt-0.5 truncate">${totalPendiente.toLocaleString('es-AR')}</div>
             </div>
           </div>
-          <button onClick={cargar} className="p-2 sm:p-1.5 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 inline-flex items-center justify-center rounded-lg border border-[#2a2a3a] bg-[#15151d] hover:bg-[#1c1c27] transition-colors text-[#a6a6b5] flex-shrink-0" title="Refrescar" aria-label="Refrescar">
+          <button onClick={cargar} className="p-2 sm:p-1.5 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 inline-flex items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] hover:bg-[#1c1c27] transition-colors text-[#a6a6b5] flex-shrink-0" title="Refrescar" aria-label="Refrescar">
             <RefreshCw className={`w-4 h-4 sm:w-3.5 sm:h-3.5 ${cargando ? 'animate-spin' : ''}`} />
           </button>
         </div>
@@ -220,11 +220,11 @@ export default function PaginaInsumosFaltantes() {
 
       <div className="px-3 sm:px-6 py-4 sm:py-5 pb-20 space-y-4">
         {/* Form de alta — arriba de todo */}
-        <div className="rounded-xl bg-[#101016] border border-[#1f1f2b] p-3 sm:p-4">
+        <div className="rounded-3xl bg-[#111118] border border-white/[0.07] p-3 sm:p-4">
           <div className="flex items-center gap-2 mb-3">
             {editId ? <Pencil className="w-3.5 h-3.5 text-[#bef264]" /> : <ShoppingCart className="w-3.5 h-3.5 text-[#bef264]" />}
             <h3 className="font-display font-semibold text-[13px] text-[#ececf1]">{editId ? 'Editar insumo' : 'Agregar insumo faltante'}</h3>
-            {editId && <button onClick={resetForm} className="ml-auto text-[10.5px] text-[#a6a6b5] hover:text-[#ececf1] underline">Cancelar</button>}
+            {editId && <button onClick={resetForm} className="ml-auto text-[11.5px] text-[#a6a6b5] hover:text-[#ececf1] underline">Cancelar</button>}
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="sm:col-span-2">
@@ -279,12 +279,12 @@ export default function PaginaInsumosFaltantes() {
             <div className="sm:col-span-2">
               <label className={labelCls}>Foto (etiqueta / precio)</label>
               <div className="flex items-center gap-3">
-                <label className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#2a2a3a] bg-[#15151d] hover:bg-[#1c1c27] hover:border-[#404d20] transition-colors text-[11px] text-[#a6a6b5] hover:text-[#ececf1] cursor-pointer">
+                <label className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-white/[0.08] bg-white/[0.04] hover:bg-[#1c1c27] hover:border-[#404d20] transition-colors text-[12px] text-[#a6a6b5] hover:text-[#ececf1] cursor-pointer">
                   <Upload className="w-3.5 h-3.5" /> {preview ? 'Cambiar foto' : 'Subir'}
                   <input type="file" accept="image/*" onChange={onImagen} className="hidden" />
                 </label>
-                {preview && <img src={preview} alt="" className="w-9 h-9 rounded object-cover border border-[#1f1f2b]" />}
-                {preview && <button type="button" onClick={() => { setFoto(null); setPreview('') }} className="text-[10.5px] text-[#8a8a9c] hover:text-[#ff8a7a] underline">quitar</button>}
+                {preview && <img src={preview} alt="" className="w-9 h-9 rounded object-cover border border-white/[0.07]" />}
+                {preview && <button type="button" onClick={() => { setFoto(null); setPreview('') }} className="text-[11.5px] text-[#8a8a9c] hover:text-[#ff8a7a] underline">quitar</button>}
               </div>
             </div>
           </div>
@@ -298,8 +298,8 @@ export default function PaginaInsumosFaltantes() {
 
         {/* Desglose del presupuesto — % que representa cada insumo del total */}
         {totalPendiente > 0 && (
-          <div className="ct-page-scroll order-2 lg:order-1 lg:sticky lg:top-20 rounded-xl bg-[#101016] border border-[#1f1f2b] overflow-hidden lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
-            <div className="sticky top-0 bg-[#101016] px-4 py-3 border-b border-[#1f1f2b] flex items-center gap-2">
+          <div className="ct-page-scroll order-2 lg:order-1 lg:sticky lg:top-20 rounded-3xl bg-[#111118] border border-white/[0.07] overflow-hidden lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
+            <div className="sticky top-0 bg-[#111118] px-4 py-3 border-b border-white/[0.07] flex items-center gap-2">
               <Wallet className="w-3.5 h-3.5 text-[#bef264]" />
               <h3 className="font-display font-semibold text-[12.5px] text-[#ececf1]">Desglose</h3>
               <span className="ml-auto text-[12px] font-bold text-[#d9f99d] tabular-nums">${totalPendiente.toLocaleString('es-AR')}</span>
@@ -313,9 +313,9 @@ export default function PaginaInsumosFaltantes() {
                   return (
                     <li key={f.id} className="px-4 py-2.5 cursor-pointer hover:bg-[#15151d]" onClick={() => setDetalle(f)}>
                       <div className="flex items-baseline gap-2">
-                        <span className="text-[11.5px] text-[#ececf1] truncate flex-1">{f.nombre}</span>
-                        <span className="text-[11.5px] font-semibold text-[#d9f99d] tabular-nums flex-shrink-0">${st.toLocaleString('es-AR')}</span>
-                        <span className="text-[10.5px] font-medium text-[#c4b5fd] tabular-nums w-10 text-right flex-shrink-0">{pct.toFixed(1)}%</span>
+                        <span className="text-[12.5px] text-[#ececf1] truncate flex-1">{f.nombre}</span>
+                        <span className="text-[12.5px] font-semibold text-[#d9f99d] tabular-nums flex-shrink-0">${st.toLocaleString('es-AR')}</span>
+                        <span className="text-[11.5px] font-medium text-[#c4b5fd] tabular-nums w-10 text-right flex-shrink-0">{pct.toFixed(1)}%</span>
                       </div>
                       <div className="h-1.5 rounded-full bg-[#1c1c27] overflow-hidden mt-1.5">
                         <div className="h-full rounded-full bg-gradient-to-r from-[#4d7c0f] to-[#a3e635]" style={{ width: `${pct}%` }} />
@@ -335,12 +335,12 @@ export default function PaginaInsumosFaltantes() {
         {/* Lista */}
         <div className={`order-1 lg:order-2 min-w-0 ${totalPendiente > 0 ? '' : 'lg:col-span-2'}`}>
         {cargando ? (
-          <div className="space-y-2">{Array.from({ length: 3 }).map((_, i) => <div key={i} className="h-14 bg-[#101016] border border-[#1f1f2b] rounded-xl animate-pulse" />)}</div>
+          <div className="space-y-2">{Array.from({ length: 3 }).map((_, i) => <div key={i} className="h-14 bg-[#111118] border border-white/[0.07] rounded-xl animate-pulse" />)}</div>
         ) : ordenados.length === 0 ? (
           <div className="py-16 text-center">
             <div className="mx-auto w-11 h-11 rounded-full bg-[#1c1c27] border border-[#20202c] flex items-center justify-center mb-3"><PackageX className="w-5 h-5 text-[#8a8a9c]" /></div>
             <div className="font-display font-semibold text-[#d4d4dd] text-[14px]">Sin insumos faltantes</div>
-            <div className="mt-1 text-[11.5px] text-[#8a8a9c]">Cargá lo que necesites reponer y te queda la lista de compras.</div>
+            <div className="mt-1 text-[12.5px] text-[#8a8a9c]">Cargá lo que necesites reponer y te queda la lista de compras.</div>
           </div>
         ) : (
           <ul className="space-y-2">
@@ -349,7 +349,7 @@ export default function PaginaInsumosFaltantes() {
               // romper el listado completo.
               const cp = COLOR_PRIORIDAD[f.prioridad] ?? COLOR_PRIORIDAD.media
               return (
-                <li key={f.id} className={`rounded-xl border px-4 py-3 flex items-start gap-3 transition-colors sm:min-h-[130px] ${f.comprado ? 'bg-[#0d0d12] border-[#1a1a24] opacity-60' : 'bg-[#101016] border-[#1f1f2b] hover:border-[#404d20]'}`}>
+                <li key={f.id} className={`rounded-xl border px-4 py-3 flex items-start gap-3 transition-colors sm:min-h-[130px] ${f.comprado ? 'bg-[#0d0d12] border-[#1a1a24] opacity-60' : 'bg-[#111118] border-white/[0.07] hover:border-[#404d20]'}`}>
                   {/* El cuadrito sigue midiendo 24 px, pero el área que responde
                       al dedo es de 44: el padding la agranda y el margen negativo
                       lo compensa para que no empuje al resto de la fila. */}
@@ -360,7 +360,7 @@ export default function PaginaInsumosFaltantes() {
                       <Check className="w-3.5 h-3.5" />
                     </span>
                   </button>
-                  {f.imagen_thumb && <img src={f.imagen_thumb} alt="" onClick={() => setDetalle(f)} className="w-11 h-11 rounded object-cover border border-[#1f1f2b] flex-shrink-0 self-start cursor-pointer hover:border-[#404d20]" title="Ver ficha" />}
+                  {f.imagen_thumb && <img src={f.imagen_thumb} alt="" onClick={() => setDetalle(f)} className="w-11 h-11 rounded object-cover border border-white/[0.07] flex-shrink-0 self-start cursor-pointer hover:border-[#404d20]" title="Ver ficha" />}
                   <div className="min-w-0 flex-1">
                     {/* Línea 1: nombre + prioridad */}
                     <div className="flex items-center gap-2 min-w-0">
@@ -370,18 +370,18 @@ export default function PaginaInsumosFaltantes() {
                     {/* Línea 2 (RESALTADA): cantidad · precio · link */}
                     <div className="flex items-center gap-2 flex-wrap mt-1">
                       {f.cantidad != null && (
-                        <span className="text-[10.5px] font-medium text-[#c4b5fd] bg-[#8b5cf6]/10 border border-[#463a66] rounded px-1.5 py-0.5 tabular-nums">
+                        <span className="text-[11.5px] font-medium text-[#c4b5fd] bg-[#8b5cf6]/10 border border-[#463a66] rounded px-1.5 py-0.5 tabular-nums">
                           {f.cantidad.toLocaleString('es-AR')} {f.unidad ?? ''}
                         </span>
                       )}
                       {f.precio != null && (
-                        <span className="text-[11.5px] font-bold text-[#d9f99d] bg-[#a3e635]/10 border border-[#404d20] rounded px-1.5 py-0.5 tabular-nums">
+                        <span className="text-[12.5px] font-bold text-[#d9f99d] bg-[#a3e635]/10 border border-[#404d20] rounded px-1.5 py-0.5 tabular-nums">
                           ${f.precio.toLocaleString('es-AR')}
                         </span>
                       )}
                       {f.link && (
                         <a href={/^https?:\/\//.test(f.link) ? f.link : `https://${f.link}`} target="_blank" rel="noreferrer"
-                          className="inline-flex items-center gap-1 text-[10.5px] font-medium text-[#38bdf8] hover:text-[#7dd3fc] bg-[#38bdf8]/10 border border-[#1e3a4a] rounded px-1.5 py-0.5">
+                          className="inline-flex items-center gap-1 text-[11.5px] font-medium text-[#38bdf8] hover:text-[#7dd3fc] bg-[#38bdf8]/10 border border-[#1e3a4a] rounded px-1.5 py-0.5">
                           <ExternalLink className="w-3 h-3" /> Comprar
                         </a>
                       )}
@@ -389,8 +389,8 @@ export default function PaginaInsumosFaltantes() {
                     {/* Descripción (segundo plano, resumida — ficha completa en el modal) */}
                     {f.nota && (
                       <div className="mt-1">
-                        <p className="text-[10.5px] text-[#6a6a78] leading-snug line-clamp-2 break-words">{f.nota}</p>
-                        <button onClick={() => setDetalle(f)} className="text-[10px] text-[#38bdf8] hover:text-[#7dd3fc] mt-0.5">ver ficha</button>
+                        <p className="text-[11.5px] text-[#6a6a78] leading-snug line-clamp-2 break-words">{f.nota}</p>
+                        <button onClick={() => setDetalle(f)} className="text-[11px] text-[#38bdf8] hover:text-[#7dd3fc] mt-0.5">ver ficha</button>
                       </div>
                     )}
                   </div>
@@ -414,8 +414,8 @@ export default function PaginaInsumosFaltantes() {
       {detalle && (
         <div ref={refDetalle} className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/70" onClick={() => setDetalle(null)} />
-          <div className="ct-page-scroll relative w-full max-w-lg max-h-[90vh] max-h-[90dvh] overflow-y-auto overscroll-contain rounded-xl bg-[#101016] border border-[#2a2a3a] shadow-2xl">
-            <div className="sticky top-0 bg-[#101016] flex items-center justify-between px-5 py-3.5 border-b border-[#1f1f2b]">
+          <div className="ct-page-scroll relative w-full max-w-lg max-h-[90vh] max-h-[90dvh] overflow-y-auto overscroll-contain rounded-xl bg-[#111118] border border-[#2a2a3a] shadow-2xl">
+            <div className="sticky top-0 bg-[#111118] flex items-center justify-between px-5 py-3.5 border-b border-white/[0.07]">
               <h2 className="font-display font-semibold text-[14px] text-[#ececf1] truncate pr-2">{detalle.nombre}</h2>
               <button onClick={() => setDetalle(null)} className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1 text-[#8a8a9c] hover:text-[#ececf1] flex-shrink-0" aria-label="Cerrar"><XIcon className="w-4 h-4" /></button>
             </div>
@@ -424,7 +424,7 @@ export default function PaginaInsumosFaltantes() {
               {(detalleImg || detalle.imagen_thumb) && (
                 <div className="relative">
                   <img src={detalleImg ?? detalle.imagen_thumb ?? ''} alt=""
-                    className={`w-full max-h-72 object-contain rounded-lg border border-[#1f1f2b] bg-[#0a0a0f] transition-[filter] ${detalleImg ? '' : 'blur-sm'}`} />
+                    className={`w-full max-h-72 object-contain rounded-lg border border-white/[0.07] bg-[#0a0a0f] transition-[filter] ${detalleImg ? '' : 'blur-sm'}`} />
                   {cargandoImg && (
                     <div className="absolute inset-0 flex items-center justify-center">
                       <Loader2 className="w-5 h-5 animate-spin text-[#a3e635]" />
@@ -434,7 +434,7 @@ export default function PaginaInsumosFaltantes() {
               )}
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="text-[9px] font-semibold tracking-wide rounded px-1.5 py-0.5 border" style={{ color: (COLOR_PRIORIDAD[detalle.prioridad] ?? COLOR_PRIORIDAD.media).text, background: (COLOR_PRIORIDAD[detalle.prioridad] ?? COLOR_PRIORIDAD.media).bg, borderColor: (COLOR_PRIORIDAD[detalle.prioridad] ?? COLOR_PRIORIDAD.media).border }}>{(COLOR_PRIORIDAD[detalle.prioridad] ?? COLOR_PRIORIDAD.media).label}</span>
-                {detalle.cantidad != null && <span className="text-[11px] font-medium text-[#c4b5fd] bg-[#8b5cf6]/10 border border-[#463a66] rounded px-1.5 py-0.5 tabular-nums">{detalle.cantidad.toLocaleString('es-AR')} {detalle.unidad ?? ''}</span>}
+                {detalle.cantidad != null && <span className="text-[12px] font-medium text-[#c4b5fd] bg-[#8b5cf6]/10 border border-[#463a66] rounded px-1.5 py-0.5 tabular-nums">{detalle.cantidad.toLocaleString('es-AR')} {detalle.unidad ?? ''}</span>}
                 {detalle.precio != null && <span className="text-[13px] font-bold text-[#d9f99d] bg-[#a3e635]/10 border border-[#404d20] rounded px-2 py-0.5 tabular-nums">${detalle.precio.toLocaleString('es-AR')}</span>}
               </div>
               {detalle.link && (
@@ -445,7 +445,7 @@ export default function PaginaInsumosFaltantes() {
               )}
               {detalle.nota && (
                 <div>
-                  <div className="text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] mb-1">Descripción / ficha</div>
+                  <div className="text-[11px] text-[#8a8a9c] mb-1">Descripción / ficha</div>
                   <p className="text-[12px] text-[#c9c9d4] leading-relaxed whitespace-pre-wrap break-words">{detalle.nota}</p>
                 </div>
               )}
@@ -453,7 +453,7 @@ export default function PaginaInsumosFaltantes() {
                 <button onClick={() => { const f = detalle; setDetalle(null); editar(f) }} className={`${btnPrimario} flex-1 justify-center`}>
                   <Pencil className="w-3.5 h-3.5" /> Editar
                 </button>
-                <button onClick={() => setDetalle(null)} className="flex-1 justify-center inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#2a2a3a] bg-[#15151d] hover:bg-[#1c1c27] transition-colors text-[12px] text-[#a6a6b5]">Cerrar</button>
+                <button onClick={() => setDetalle(null)} className="flex-1 justify-center inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-white/[0.08] bg-white/[0.04] hover:bg-[#1c1c27] transition-colors text-[12px] text-[#a6a6b5]">Cerrar</button>
               </div>
             </div>
           </div>

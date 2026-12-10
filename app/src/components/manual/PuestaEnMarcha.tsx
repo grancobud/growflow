@@ -140,7 +140,7 @@ export function PuestaEnMarcha({
 
   if (error) {
     return (
-      <div className="rounded-xl bg-[#101016] border border-[#1f1f2b] p-3 sm:p-4">
+      <div className="rounded-3xl bg-[#111118] border border-white/[0.07] p-3 sm:p-4">
         <p className="text-[12px] text-[#8a8a9c]">
           No se pudo leer el estado de la puesta en marcha: {error}
         </p>
@@ -150,7 +150,7 @@ export function PuestaEnMarcha({
 
   if (!pasos) {
     return (
-      <div className="rounded-xl bg-[#101016] border border-[#1f1f2b] p-3 sm:p-4 flex items-center gap-2">
+      <div className="rounded-3xl bg-[#111118] border border-white/[0.07] p-3 sm:p-4 flex items-center gap-2">
         <Loader2 className="w-3.5 h-3.5 animate-spin text-[#8a8a9c]" />
         <span className="text-[12px] text-[#8a8a9c]">Viendo qué tenés cargado…</span>
       </div>
@@ -161,11 +161,11 @@ export function PuestaEnMarcha({
   if (ocultarSiCompleto && hechos === pasos.length) return null
 
   return (
-    <div className="rounded-xl bg-[#101016] border border-[#1f1f2b] overflow-hidden">
-      <div className="px-3.5 py-3 border-b border-[#1f1f2b] flex items-center justify-between gap-3 flex-wrap">
+    <div className="rounded-3xl bg-[#111118] border border-white/[0.07] overflow-hidden">
+      <div className="px-3.5 py-3 border-b border-white/[0.07] flex items-center justify-between gap-3 flex-wrap">
         <div>
           <p className="text-[12px] text-[#ececf1] font-medium">{titulo}</p>
-          <p className="text-[11px] text-[#8a8a9c] mt-0.5">{bajada}</p>
+          <p className="text-[12px] text-[#8a8a9c] mt-0.5">{bajada}</p>
         </div>
         <div className="flex items-center gap-2">
           <div className="h-1.5 w-24 rounded-full bg-[#15151d] overflow-hidden">
@@ -178,7 +178,7 @@ export function PuestaEnMarcha({
         </div>
       </div>
 
-      <ul className="divide-y divide-[#1f1f2b] list-none m-0 p-0">
+      <ul className="divide-y divide-white/[0.07] list-none m-0 p-0">
         {pasos.map(p => (
           <li key={p.que}>
             <Link to={p.ruta}
@@ -190,7 +190,7 @@ export function PuestaEnMarcha({
                 style={{ color: p.listo ? '#a6a6b5' : '#ececf1' }}>
                 {p.que}
               </span>
-              <span className="text-[11px] text-[#8a8a9c] truncate ml-auto text-right">
+              <span className="text-[12px] text-[#8a8a9c] truncate ml-auto text-right">
                 {p.detalle}
               </span>
               <ArrowUpRight className="w-3.5 h-3.5 text-[#6e6e80] group-hover:text-[#a3e635] flex-shrink-0 transition-colors" />

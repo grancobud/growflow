@@ -61,7 +61,7 @@ export default function PaginaMiSolicitud() {
         ) : !estado ? (
           // Un token que no abre nada no dice si existió o no: dice nada. Si
           // dijera «esa solicitud no existe» sería una forma de ir probando.
-          <section className="mt-8 rounded-xl border border-[#1f1f2b] bg-[#101016] p-4 text-center">
+          <section className="mt-8 rounded-3xl bg-[#111118] border border-white/[0.07] p-4 text-center">
             <X aria-hidden className="w-7 h-7 text-[#2a2a3a] mx-auto" strokeWidth={1.5} />
             <h1 className="mt-2 font-display font-semibold text-[15px] text-[#ececf1]">
               Este link no muestra nada
@@ -80,8 +80,8 @@ export default function PaginaMiSolicitud() {
             token={token} onAdjunto={() => setRefresco(n => n + 1)} />
         )}
 
-        <footer className="mt-8 text-center text-[10px] text-[#8a8a9c]">
-          GrowFlow · trazabilidad de cultivo
+        <footer className="mt-8 text-center text-[11px] text-[#8a8a9c]">
+          Florever Seeds Bank · trazabilidad de cultivo
         </footer>
       </div>
     </div>
@@ -97,15 +97,15 @@ function Estado({ e, copiado, onCopiar, token, onAdjunto }: {
 
   return (
     <>
-      <section className="mt-8 rounded-xl border border-[#1f1f2b] bg-[#101016] p-4">
+      <section className="mt-8 rounded-3xl bg-[#111118] border border-white/[0.07] p-4">
         <div className="flex items-baseline gap-2 flex-wrap">
           <h1 className="font-display font-bold text-[17px] text-[#ececf1]">{e.nombre}</h1>
-          <span className="ml-auto text-[11px] font-medium px-2 py-1 rounded-lg border"
+          <span className="ml-auto text-[12px] font-medium px-2 py-1 rounded-lg border"
             style={{ color, borderColor: `${color}55`, background: `${color}14` }}>
             {etiquetaEstado(e.estado)}
           </span>
         </div>
-        <p className="text-[11px] text-[#8a8a9c] mt-1">
+        <p className="text-[12px] text-[#8a8a9c] mt-1">
           Nos dejaste tus datos el {new Date(e.creada_en).toLocaleDateString('es-AR')}
           {e.entidad ? ` · ${e.entidad}` : ''}
         </p>
@@ -133,7 +133,7 @@ function Estado({ e, copiado, onCopiar, token, onAdjunto }: {
           <div className="mt-3 rounded-lg border border-[#2a2a3a] bg-[#0d0d12] p-3">
             <div className="flex items-center gap-1.5">
               <KeyRound aria-hidden className="w-3.5 h-3.5 text-[#a3e635]" strokeWidth={1.8} />
-              <span className="text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium">
+              <span className="text-[11px] text-[#8a8a9c] font-medium">
                 Código de vinculación
               </span>
             </div>
@@ -142,7 +142,7 @@ function Estado({ e, copiado, onCopiar, token, onAdjunto }: {
                 {e.codigo_vinculacion}
               </code>
               <button onClick={onCopiar}
-                className="ml-auto inline-flex items-center gap-1.5 text-[12px] text-[#a6a6b5] hover:text-[#ececf1] rounded-lg border border-[#2a2a3a] bg-[#15151d] px-2.5 py-2 min-h-[44px] transition-colors"
+                className="ml-auto inline-flex items-center gap-1.5 text-[12px] text-[#a6a6b5] hover:text-[#ececf1] rounded-xl border border-white/[0.08] bg-white/[0.04] px-2.5 py-2 min-h-[44px] transition-colors"
                 aria-label="Copiar el código de vinculación">
                 {copiado
                   ? <><Check className="w-3.5 h-3.5 text-[#bef264]" /> Copiado</>
@@ -161,7 +161,7 @@ function Estado({ e, copiado, onCopiar, token, onAdjunto }: {
         </div>
       )}
 
-      <p className="mt-4 text-center text-[11px] text-[#8a8a9c] leading-relaxed">
+      <p className="mt-4 text-center text-[12px] text-[#8a8a9c] leading-relaxed">
         Esta página se actualiza sola: volvé a entrar por el mismo link cuando quieras.
       </p>
     </>

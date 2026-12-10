@@ -5,8 +5,8 @@
 import { Cpu, Thermometer, Zap, Boxes, Radio, Wrench, Wallet, FileCode, ChevronRight, Hammer, Monitor, ListChecks, Cable, Users, Rocket, Network, Droplets, ShieldAlert, ToggleLeft } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
-const card = 'rounded-xl bg-[#111119] border border-[#1f1f2b] p-4 sm:p-5'
-const th = 'text-left font-medium py-1.5 px-2 text-[10px] uppercase tracking-[0.08em] text-[#8a8a9c] border-b border-[#1f1f2b]'
+const card = 'rounded-xl bg-[#111119] border border-white/[0.07] p-4 sm:p-5'
+const th = 'text-left font-medium py-1.5 px-2 text-[10px] text-[#8a8a9c] border-b border-white/[0.07]'
 const td = 'py-1.5 px-2 text-[12px] text-[#d4d4dd] border-b border-[#17171f] align-top'
 
 function Seccion({ icon: Icon, titulo, sub, children }: { icon: LucideIcon; titulo: string; sub?: string; children: React.ReactNode }) {
@@ -54,7 +54,7 @@ export default function GuiaHardware() {
         <div className="flex flex-wrap gap-1.5 mt-3">
           {chip('ESP32')}{chip('ESPHome')}{chip('I²C + 1-Wire')}{chip('220V con contactores', '#f0a35e')}{chip('sin cloud AWS', '#7dd3fc')}{chip('VPD real', '#a78bfa')}
         </div>
-        <p className="text-[11px] text-[#7dd3fc] mt-3 border-t border-[#1f1f2b] pt-2.5">
+        <p className="text-[11px] text-[#7dd3fc] mt-3 border-t border-white/[0.07] pt-2.5">
           ✓ <b>Diseño validado en foros</b> (Home Assistant, espboards): la arquitectura ESP32 clásico + ESPHome + relés/contactores + SCD41 es el estándar de la comunidad que hace esto. Los detalles de la comunidad (relés a 5V, SCD41 a 3.3V, derate 50%) están incorporados abajo.
         </p>
       </div>
@@ -120,7 +120,7 @@ export default function GuiaHardware() {
 
       {/* Sensor principal SCD41 */}
       <Seccion icon={Thermometer} titulo="3 · Sensor principal — el «THC» de Growcast" sub="Un solo chip = CO₂ + Temperatura + Humedad + VPD">
-        <div className="rounded-lg bg-[#101016] border border-[#404d20] p-3 mb-3">
+        <div className="rounded-lg bg-[#111118] border border-[#404d20] p-3 mb-3">
           <div className="flex items-center gap-2 mb-1.5">
             <span className="font-display font-semibold text-[13px] text-[#d9f99d]">Sensirion SCD41</span>
             {chip('elegido')}
@@ -175,7 +175,7 @@ export default function GuiaHardware() {
 
       {/* Versión fiel a Growcast — RS485 */}
       <Seccion icon={Network} titulo="4b · Versión FIEL a Growcast — bus RS485 (sensores por cable, varios)" sub="La arquitectura probada de Growcast: sensor(es) remotos por cable en un bus, hasta cientos de metros">
-        <pre className="text-[10.5px] font-mono bg-[#0a0a0f] border border-[#1f1f2b] rounded-lg p-3 overflow-x-auto text-[#7dd3fc] leading-relaxed">{`[ESP32 CONTROLADOR + MAX485]              [MAX485 + micro + SCD41]  ← nodo sensor 1
+        <pre className="text-[10.5px] font-mono bg-[#0a0a0f] border border-white/[0.07] rounded-lg p-3 overflow-x-auto text-[#7dd3fc] leading-relaxed">{`[ESP32 CONTROLADOR + MAX485]              [MAX485 + micro + SCD41]  ← nodo sensor 1
   relés/contactores  ── A/B/GND (par trenzado, cientos de m) ──→  [nodo sensor 2]
   (en el tablero)                                            ──→  [nodo sensor 3] ...`}</pre>
         <ul className="space-y-1 text-[12.5px] text-[#d4d4dd] mt-3">
@@ -309,7 +309,7 @@ export default function GuiaHardware() {
         <p className="text-[12.5px] text-[#d4d4dd] leading-relaxed mb-2">
           En vez de escribir firmware desde cero, usás <b className="text-[#a3e635]">ESPHome</b>: definís sensores y reglas en un archivo YAML simple, corre on-device, y se integra con Home Assistant y growflow. Ejemplo de una regla de ambiente:
         </p>
-        <pre className="text-[11px] font-mono bg-[#0a0a0f] border border-[#1f1f2b] rounded-lg p-3 overflow-x-auto text-[#a3e635]">{`sensor:
+        <pre className="text-[11px] font-mono bg-[#0a0a0f] border border-white/[0.07] rounded-lg p-3 overflow-x-auto text-[#a3e635]">{`sensor:
   - platform: scd4x        # CO2 + temp + humedad (1 chip)
     co2:  { name: "CO2 sala" }
     temperature: { name: "Temp sala" }
@@ -382,7 +382,7 @@ climate: ...`}</pre>
               'Cargá las automatizaciones (luces por horario, AC por temp, CO₂ a pulsos). Conectá a growflow / Home Assistant.',
             ]},
           ].map((fase, i) => (
-            <div key={i} className="rounded-lg bg-[#101016] border border-[#1f1f2b] p-3">
+            <div key={i} className="rounded-lg bg-[#111118] border border-white/[0.07] p-3">
               <p className="font-display font-semibold text-[12px] text-[#d9f99d] mb-2">{fase.f}</p>
               <ol className="space-y-1.5">
                 {fase.pasos.map((p, j) => (
@@ -402,7 +402,7 @@ climate: ...`}</pre>
 
         {/* Fig 1 — cadena de control */}
         <p className="text-[11.5px] text-[#a6a6b5] mb-1 font-semibold">1 · La cadena de control — cómo el ESP32 prende un equipo de 220V</p>
-        <div className="overflow-x-auto rounded-lg bg-[#0a0a0f] border border-[#1f1f2b] p-3 mb-1">
+        <div className="overflow-x-auto rounded-lg bg-[#0a0a0f] border border-white/[0.07] p-3 mb-1">
           <svg viewBox="0 0 920 210" className="w-full min-w-[660px]" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <marker id="arA" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#8f8f9f" /></marker>
@@ -443,7 +443,7 @@ climate: ...`}</pre>
 
         {/* Fig 2 — tablero por dentro */}
         <p className="text-[11.5px] text-[#a6a6b5] mb-1 font-semibold">2 · El tablero por dentro — cómo ordenar el gabinete</p>
-        <div className="overflow-x-auto rounded-lg bg-[#0a0a0f] border border-[#1f1f2b] p-3 mb-1">
+        <div className="overflow-x-auto rounded-lg bg-[#0a0a0f] border border-white/[0.07] p-3 mb-1">
           <svg viewBox="0 0 740 560" className="w-full min-w-[560px]" xmlns="http://www.w3.org/2000/svg">
             {/* gabinete */}
             <rect x="8" y="8" width="724" height="544" rx="12" fill="#0d0d13" stroke="#5c5c6b" strokeWidth="1.5" />
@@ -535,7 +535,7 @@ climate: ...`}</pre>
         </div>
 
         <p className="text-[11.5px] text-[#a6a6b5] mt-4 mb-2 font-semibold">Tablero 220V (⚠️ con la llave general BAJA)</p>
-        <pre className="text-[10.5px] font-mono bg-[#0a0a0f] border border-[#1f1f2b] rounded-lg p-3 overflow-x-auto text-[#d4a89f] leading-relaxed">{`RED 220V MONOFÁSICA ── [Térmica gral 63A + Disyuntor] ──┬── [Fuente 5V] → ESP32 + placa relés
+        <pre className="text-[10.5px] font-mono bg-[#0a0a0f] border border-white/[0.07] rounded-lg p-3 overflow-x-auto text-[#d4a89f] leading-relaxed">{`RED 220V MONOFÁSICA ── [Térmica gral 63A + Disyuntor] ──┬── [Fuente 5V] → ESP32 + placa relés
                                                         │
                                                         ├── Fase (L) ──┐
                                                         └── Neutro (N) ─┼──────────┐
@@ -556,7 +556,7 @@ Snubber/varistor en paralelo a las cargas inductivas (AC, bomba)`}</pre>
 
       {/* ESPHome completo */}
       <Seccion icon={FileCode} titulo="Configuración ESPHome completa" sub="Lista para flashear. Ajustá WiFi, addresses de DS18B20 y la marca del AC.">
-        <pre className="text-[10.5px] font-mono bg-[#0a0a0f] border border-[#1f1f2b] rounded-lg p-3 overflow-x-auto text-[#a3e635] leading-relaxed">{`esphome:
+        <pre className="text-[10.5px] font-mono bg-[#0a0a0f] border border-white/[0.07] rounded-lg p-3 overflow-x-auto text-[#a3e635] leading-relaxed">{`esphome:
   name: growcast-diy
 
 esp32:
@@ -761,7 +761,7 @@ climate:
               'VPD de hoja (MLX90614) + IR para el AC + override manual + (futuro) EC/pH con ADS1115.',
             ]},
           ].map((f, i) => (
-            <div key={i} className="rounded-lg bg-[#101016] border border-[#1f1f2b] p-3">
+            <div key={i} className="rounded-lg bg-[#111118] border border-white/[0.07] p-3">
               <p className="font-display font-semibold text-[12px] mb-1.5" style={{ color: f.c }}>{f.v}</p>
               <ul className="space-y-1">
                 {f.items.map((it, j) => <li key={j} className="text-[12px] text-[#d4d4dd] pl-2">• {it}</li>)}
@@ -785,7 +785,7 @@ climate:
       {/* Cómo se prende y apaga — fácil */}
       <Seccion icon={ToggleLeft} titulo="Cómo prende y apaga cada cosa (fácil)" sub="El relé es como un interruptor de luz que el ESP32 aprieta solo">
         <p className="text-[12.5px] text-[#d4d4dd] mb-2">Cada salida es un «switch» en ESPHome. <b>Prender = el relé cierra = el equipo recibe corriente.</b> Se controla de 4 formas:</p>
-        <pre className="text-[10.5px] font-mono bg-[#0a0a0f] border border-[#1f1f2b] rounded-lg p-3 overflow-x-auto text-[#a3e635] leading-relaxed">{`# 1) Definir la salida (te crea un boton en el celu/growflow)
+        <pre className="text-[10.5px] font-mono bg-[#0a0a0f] border border-white/[0.07] rounded-lg p-3 overflow-x-auto text-[#a3e635] leading-relaxed">{`# 1) Definir la salida (te crea un boton en el celu/growflow)
 switch:
   - platform: gpio
     pin: GPIO13
@@ -822,7 +822,7 @@ interval:
         <p className="text-[11px] text-[#8a8a9c] mt-2">A mano lo prendés desde el celu/growflow/Home Assistant (el botón que crea el <span className="font-mono">switch</span>). Los otros 3 son automáticos.</p>
 
         <p className="text-[12px] text-[#d4d4dd] mt-4 mb-2 font-semibold">Riego por fases (crop steering P0/P1/P2) — como Growcast:</p>
-        <pre className="text-[10.5px] font-mono bg-[#0a0a0f] border border-[#1f1f2b] rounded-lg p-3 overflow-x-auto text-[#7dd3fc] leading-relaxed">{`switch:
+        <pre className="text-[10.5px] font-mono bg-[#0a0a0f] border border-white/[0.07] rounded-lg p-3 overflow-x-auto text-[#7dd3fc] leading-relaxed">{`switch:
   - platform: gpio
     pin: GPIO27              # K7 del pinout (electrovalvula riego)
     id: valvula_riego

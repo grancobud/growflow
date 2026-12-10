@@ -138,10 +138,10 @@ export function NuevaReserva({
           <p className="text-[12px] text-[#a6a6b5] mt-1">
             {creada.gramos} g de {lote?.codigo} · ${monto.toLocaleString('es-AR')}
           </p>
-          <p className="text-[11px] text-[#fbbf24] mt-2">
+          <p className="text-[12px] text-[#fbbf24] mt-2">
             Vence el {new Date(creada.fecha_expiracion).toLocaleString('es-AR')}
           </p>
-          <p className="text-[11px] text-[#8a8a9c] mt-3 leading-relaxed">
+          <p className="text-[12px] text-[#8a8a9c] mt-3 leading-relaxed">
             Mostrá este código en la sede junto con el DNI. Pasadas las 72 horas la reserva expira
             y el material vuelve al inventario.
           </p>
@@ -156,7 +156,7 @@ export function NuevaReserva({
         pie={
           <>
             {hayError && entidad?.modo_beta && (
-              <p className="text-[11px] text-[#fbbf24] leading-relaxed mb-2">
+              <p className="text-[12px] text-[#fbbf24] leading-relaxed mb-2">
                 Hay bloqueos activos, pero el <b>modo beta</b> está prendido y no frenan.
                 Se registra igual y queda constancia de lo que faltaba.
               </p>
@@ -178,8 +178,8 @@ export function NuevaReserva({
             <FichaHabilitacion estado={estado} />
 
             {estado.mandatoPendiente && estado.asociado && (
-              <div className="rounded-lg bg-[#15151d] border border-[#2a2a3a] p-3 space-y-2">
-                <p className="text-[11px] text-[#d4d4dd] leading-relaxed">
+              <div className="rounded-xl bg-[#0c0c12] border border-white/[0.09] p-3 space-y-2">
+                <p className="text-[12px] text-[#d4d4dd] leading-relaxed">
                   <FileSignature className="w-3.5 h-3.5 inline text-[#a3e635] mr-1" />
                   Hace falta la Declaración Jurada de Vinculación Exclusiva y Mandato de Gestión
                   Operativa. Es lo que sostiene que la entrega no es una compraventa.
@@ -196,8 +196,8 @@ export function NuevaReserva({
 
             {estado.dispensaSinReporte && (
               <button onClick={() => setEncuesta(estado.dispensaSinReporte)}
-                className="w-full text-left rounded-lg bg-[#15151d] border border-[#2a2a3a] hover:border-[#404d20] p-3 min-h-[44px] transition-colors">
-                <p className="text-[11px] text-[#d4d4dd] leading-relaxed">
+                className="w-full text-left rounded-xl bg-[#0c0c12] border border-white/[0.09] hover:border-[#404d20] p-3 min-h-[44px] transition-colors">
+                <p className="text-[12px] text-[#d4d4dd] leading-relaxed">
                   <ClipboardList className="w-3.5 h-3.5 inline text-[#a3e635] mr-1" />
                   Completar la Encuesta de Seguimiento Terapéutico de la entrega del{' '}
                   {estado.dispensaSinReporte.fecha} para destrabar el catálogo.
@@ -209,7 +209,7 @@ export function NuevaReserva({
 
         {estado?.puedeReservar && (
           <>
-            <div className="pt-2 border-t border-[#1f1f2b]">
+            <div className="pt-2 border-t border-white/[0.07]">
               <label><span className={etiquetaCampo}>2 · De qué lote</span>
                 <select className={inputFormulario} value={loteId} onChange={e => setLoteId(e.target.value)}>
                   <option value="">Elegir lote…</option>
@@ -224,7 +224,7 @@ export function NuevaReserva({
                 </select>
               </label>
               {disponibles.length === 0 && (
-                <p className="text-[11px] text-[#fbbf24] mt-1.5">
+                <p className="text-[12px] text-[#fbbf24] mt-1.5">
                   No hay lotes con material disponible. Cargá uno en el catálogo.
                 </p>
               )}
@@ -236,7 +236,7 @@ export function NuevaReserva({
                   onChange={e => setGramos(e.target.value)} placeholder="0" /></label>
               <div>
                 <span className={etiquetaCampo}>Reembolso</span>
-                <div className="px-3 py-2.5 sm:py-2 rounded-lg bg-[#15151d] border border-[#2a2a3a] min-h-[44px] sm:min-h-0 flex items-center">
+                <div className="px-3 py-2.5 sm:py-2 rounded-xl bg-[#0c0c12] border border-white/[0.09] min-h-[44px] sm:min-h-0 flex items-center">
                   <span className="font-display font-semibold text-[15px] text-[#a3e635]">
                     ${monto.toLocaleString('es-AR')}
                   </span>
@@ -256,7 +256,7 @@ export function NuevaReserva({
                     <p className="text-[12px]" style={{ color: metodo === m.valor ? '#d9f99d' : '#ececf1' }}>
                       {m.label}
                     </p>
-                    <p className="text-[10px] text-[#8a8a9c] mt-0.5">{m.detalle}</p>
+                    <p className="text-[11px] text-[#8a8a9c] mt-0.5">{m.detalle}</p>
                   </button>
                 ))}
               </div>
@@ -265,9 +265,9 @@ export function NuevaReserva({
             {metodo === 'Transferencia_Billetera' && (
               <label className="block">
                 <span className={etiquetaCampo}>Comprobante</span>
-                <div className="flex items-center gap-2 px-3 py-2.5 rounded-lg bg-[#15151d] border border-[#2a2a3a] min-h-[44px]">
+                <div className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-[#0c0c12] border border-white/[0.09] min-h-[44px]">
                   <Upload className="w-3.5 h-3.5 text-[#8a8a9c] flex-shrink-0" />
-                  <span className="text-[11px] text-[#a6a6b5] truncate">
+                  <span className="text-[12px] text-[#a6a6b5] truncate">
                     {comprobante?.name ?? 'Adjuntar (opcional ahora, obligatorio para acreditar)'}
                   </span>
                 </div>
@@ -305,7 +305,7 @@ export function NuevaReserva({
 function FichaHabilitacion({ estado }: { estado: ReturnType<typeof evaluarPaciente> }) {
   const { cupo } = estado
   return (
-    <div className="rounded-lg bg-[#15151d] border border-[#1f1f2b] p-3">
+    <div className="rounded-lg bg-[#15151d] border border-white/[0.07] p-3">
       <div className="flex items-center gap-2">
         {estado.puedeReservar
           ? <ShieldCheck className="w-4 h-4 text-[#a3e635]" strokeWidth={1.8} />
@@ -323,7 +323,7 @@ function FichaHabilitacion({ estado }: { estado: ReturnType<typeof evaluarPacien
             c: cupo.remanente === 0 ? '#ff8a7a' : '#a3e635' },
         ].map(k => (
           <div key={k.l}>
-            <p className="text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium">{k.l}</p>
+            <p className="text-[11px] text-[#8a8a9c] font-medium">{k.l}</p>
             <p className="font-display font-semibold text-[14px] mt-0.5" style={{ color: k.c ?? '#ececf1' }}>{k.v}</p>
           </div>
         ))}
@@ -347,12 +347,12 @@ function Aviso({ a }: { a: Bloqueo }) {
         : { background: 'rgba(251,191,36,0.08)', borderColor: 'rgba(251,191,36,0.30)' }}>
       <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0 mt-px" style={{ color: err ? '#ff8a7a' : '#fbbf24' }} />
       <div className="min-w-0">
-        <p className="text-[11px] text-[#d4d4dd] leading-snug">
-          <span className="text-[#8a8a9c] font-mono text-[10px] mr-1">{a.regla}</span>
+        <p className="text-[12px] text-[#d4d4dd] leading-snug">
+          <span className="text-[#8a8a9c] font-mono text-[11px] mr-1">{a.regla}</span>
           {a.texto}
         </p>
         {a.comoSeResuelve && (
-          <p className="text-[10px] text-[#8a8a9c] mt-0.5 leading-snug">{a.comoSeResuelve}</p>
+          <p className="text-[11px] text-[#8a8a9c] mt-0.5 leading-snug">{a.comoSeResuelve}</p>
         )}
       </div>
     </div>
@@ -365,9 +365,9 @@ function Marco({ titulo, onCerrar, pie, children }: {
   const refDialogo = useDialogo(onCerrar)
   return (
     <div ref={refDialogo} className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4" onClick={onCerrar}>
-      <div className="bg-[#0d0d12] border border-[#1f1f2b] w-full sm:max-w-lg sm:rounded-2xl rounded-t-2xl max-h-[92dvh] overflow-y-auto overscroll-contain"
+      <div className="bg-[#0d0d12] border border-white/[0.07] w-full sm:max-w-lg sm:rounded-2xl rounded-t-2xl max-h-[92dvh] overflow-y-auto overscroll-contain"
         onClick={e => e.stopPropagation()}>
-        <div className="px-4 py-3 border-b border-[#1f1f2b] sticky top-0 bg-[#0d0d12] z-10 flex items-center gap-2">
+        <div className="px-4 py-3 border-b border-white/[0.07] sticky top-0 bg-[#0d0d12] z-10 flex items-center gap-2">
           <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">{titulo}</h3>
           {/* La X vive en el marco, no en el pie: el pie lo arma cada uso y
               puede no traer ningun boton que cierre. */}
@@ -377,7 +377,7 @@ function Marco({ titulo, onCerrar, pie, children }: {
           </button>
         </div>
         <div className="p-4 space-y-3">{children}</div>
-        <div className="px-4 py-3 border-t border-[#1f1f2b] flex gap-2 sticky bottom-0 bg-[#0d0d12]">
+        <div className="px-4 py-3 border-t border-white/[0.07] flex gap-2 sticky bottom-0 bg-[#0d0d12]">
           <button onClick={onCerrar} className={btnSutil}>Cancelar</button>
           {pie}
         </div>

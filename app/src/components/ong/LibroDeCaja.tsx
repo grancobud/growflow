@@ -108,7 +108,7 @@ export function LibroDeCaja({ caja, onCambio }: {
             </button>
           </div>
         </div>
-        <p className="text-[11px] text-[#8a8a9c] mt-2">
+        <p className="text-[12px] text-[#8a8a9c] mt-2">
           Es uno de los cinco libros obligatorios: acá se asienta cada peso que entra y sale, y de esto
           sale el balance. Los reembolsos de las entregas <b className="text-[#a6a6b5]">entran solos</b>:
           se asientan al registrar la entrega, así que no hay que cargarlos de nuevo acá.
@@ -123,7 +123,7 @@ export function LibroDeCaja({ caja, onCambio }: {
             El SALDO ocupa el ancho completo abajo, que ademas es la jerarquia
             correcta: ingresos y egresos son el detalle, el saldo es el numero
             que se viene a mirar. */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-3 pt-3 border-t border-[#1f1f2b] auto-rows-fr">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-3 pt-3 border-t border-white/[0.07] auto-rows-fr">
           <Kpi t="Ingresos" v={fmtPesos(ingresos)} c="#bef264" />
           <Kpi t="Egresos" v={fmtPesos(egresos)} c="#ff8a7a" />
           <Kpi t="Saldo" v={fmtPesos(ingresos - egresos)}
@@ -132,7 +132,7 @@ export function LibroDeCaja({ caja, onCambio }: {
         </div>
 
         {caja.length > 0 && (
-          <p className="text-[11px] text-[#8a8a9c] mt-2">
+          <p className="text-[12px] text-[#8a8a9c] mt-2">
             De ese saldo, <span className="text-[#ececf1] tabular-nums">{fmtPesos(porMedio.netoEfectivo)}</span> en
             efectivo y <span className="text-[#ececf1] tabular-nums">{fmtPesos(porMedio.netoTransferencia)}</span> en
             transferencia
@@ -151,12 +151,12 @@ export function LibroDeCaja({ caja, onCambio }: {
         ) : (
           <div className="mt-3 space-y-1.5">
             {caja.slice(0, 15).map(a => (
-              <div key={a.id} className="flex items-center gap-2 rounded-lg bg-[#15151d] border border-[#1f1f2b] px-3 py-2 min-h-[44px]">
+              <div key={a.id} className="flex items-center gap-2 rounded-lg bg-[#15151d] border border-white/[0.07] px-3 py-2 min-h-[44px]">
                 <span className="w-1 h-8 rounded-full flex-shrink-0"
                   style={{ background: a.tipo === 'ingreso' ? '#a3e635' : '#ff8a7a' }} />
                 <div className="min-w-0 flex-1">
                   <p className="text-[12px] text-[#ececf1] truncate">{a.concepto}</p>
-                  <p className="text-[10px] text-[#8a8a9c] tabular-nums truncate">
+                  <p className="text-[11px] text-[#8a8a9c] tabular-nums truncate">
                     {a.fecha}{a.detalle ? ` · ${a.detalle}` : ''}{a.medio ? ` · ${a.medio}` : ''}
                   </p>
                 </div>
@@ -307,7 +307,7 @@ function ModalAsiento({ form, setForm, onCambio }: {
             ))}
           </div>
           {modo === 'proveedor' && (
-            <p className="text-[10px] text-[#8a8a9c] mt-1.5 leading-relaxed">
+            <p className="text-[11px] text-[#8a8a9c] mt-1.5 leading-relaxed">
               Descuenta de lo que se le debe <b className="text-[#a6a6b5]">y</b> sale de la caja.
               Antes eran dos cargas en dos pantallas.
             </p>
@@ -338,7 +338,7 @@ function ModalAsiento({ form, setForm, onCambio }: {
                 por qué y se le deja el otro camino, en vez de un desplegable
                 vacío que parece roto. */}
             {ordenes.length === 0 && (
-              <p className="text-[10px] text-[#fbbf24] mt-1.5 leading-relaxed">
+              <p className="text-[11px] text-[#fbbf24] mt-1.5 leading-relaxed">
                 No hay órdenes con saldo pendiente. Si igual salió plata, anotala
                 como <b>gasto operativo</b> acá arriba.
               </p>
@@ -347,7 +347,7 @@ function ModalAsiento({ form, setForm, onCambio }: {
             <input type="number" inputMode="decimal" className={inputFormulario} value={form.monto ?? ''}
               onChange={e => setForm({ ...form, monto: e.target.value === '' ? undefined : +e.target.value })} />
             {orden && Number(form.monto) < Number(orden.saldo) && (
-              <span className="block text-[10px] text-[#8a8a9c] mt-1">
+              <span className="block text-[11px] text-[#8a8a9c] mt-1">
                 Queda debiendo ${Math.round(Number(orden.saldo) - Number(form.monto ?? 0)).toLocaleString('es-AR')}
               </span>
             )}</label>
@@ -360,7 +360,7 @@ function ModalAsiento({ form, setForm, onCambio }: {
               <option value="">Elegir…</option>
               {MEDIOS_PAGO.map(m => <option key={m} value={m}>{m}</option>)}
             </select></label>
-          {guardandoPago && <p className="col-span-2 text-[11px] text-[#8a8a9c]">Guardando…</p>}
+          {guardandoPago && <p className="col-span-2 text-[12px] text-[#8a8a9c]">Guardando…</p>}
         </div>
       ) : (
       <div className="grid grid-cols-2 gap-3">
@@ -458,9 +458,9 @@ function ModalMovimientoInterno({ onCerrar, onGuardado }: {
 
   return (
     <div ref={refDialogo} className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4" onClick={onCerrar}>
-      <div className="bg-[#0d0d12] border border-[#1f1f2b] w-full sm:max-w-md sm:rounded-2xl rounded-t-2xl max-h-[92dvh] flex flex-col"
+      <div className="bg-[#0d0d12] border border-white/[0.07] w-full sm:max-w-md sm:rounded-2xl rounded-t-2xl max-h-[92dvh] flex flex-col"
         onClick={e => e.stopPropagation()}>
-        <div className="px-4 py-3 border-b border-[#1f1f2b] flex items-center gap-2 flex-shrink-0">
+        <div className="px-4 py-3 border-b border-white/[0.07] flex items-center gap-2 flex-shrink-0">
           <h3 className="font-display font-semibold text-[14px] text-[#ececf1] flex-1 min-w-0">Movimiento interno</h3>
           <button onClick={onCerrar} aria-label="Cerrar"
             className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center rounded-lg text-[#8a8a9c] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">
@@ -469,7 +469,7 @@ function ModalMovimientoInterno({ onCerrar, onGuardado }: {
         </div>
 
         <div className="p-4 space-y-3 overflow-y-auto">
-          <p className="text-[11px] text-[#8a8a9c] leading-relaxed">
+          <p className="text-[12px] text-[#8a8a9c] leading-relaxed">
             La misma plata cambia de lugar: sale de un medio y entra en el otro.
             <b className="text-[#a6a6b5]"> El saldo total no se mueve</b> — es lo que anota una
             extracción del banco para pagar en efectivo.
@@ -483,7 +483,7 @@ function ModalMovimientoInterno({ onCerrar, onGuardado }: {
                 <option value="Efectivo">Efectivo</option>
               </select></label>
             <button type="button" onClick={invertir} title="Invertir" aria-label="Invertir"
-              className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg border border-[#2a2a3a] bg-[#15151d] text-[#8a8a9c] hover:text-[#d9f99d] transition-colors flex-shrink-0">
+              className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-[#8a8a9c] hover:text-[#d9f99d] transition-colors flex-shrink-0">
               <ArrowLeftRight className="w-4 h-4" />
             </button>
             <label className="flex-1 min-w-0"><span className={etiquetaCampo}>Entra en</span>
@@ -508,7 +508,7 @@ function ModalMovimientoInterno({ onCerrar, onGuardado }: {
               value={f.detalle ?? ''} onChange={e => setF(x => ({ ...x, detalle: e.target.value }))} /></label>
         </div>
 
-        <div className="px-4 py-3 border-t border-[#1f1f2b] flex items-center gap-2 flex-shrink-0">
+        <div className="px-4 py-3 border-t border-white/[0.07] flex items-center gap-2 flex-shrink-0">
           <button onClick={onCerrar} className={btnSutil}>Cancelar</button>
           <button onClick={guardar} disabled={guardando || problema != null}
             className={`${btnPrimario} ml-auto disabled:opacity-50`}>

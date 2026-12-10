@@ -160,13 +160,13 @@ label {
   .dark input,
   .dark textarea,
   .dark select {
-    background-color: var(--color-surface-800);
-    border-color: var(--color-surface-700);
-    color: var(--color-surface-200);
+    background-color: #0c0c12;
+    border-color: rgba(255, 255, 255, 0.09);
+    color: #ececf1;
   }
   .dark input::placeholder,
   .dark textarea::placeholder {
-    color: var(--color-surface-500);
+    color: #8a8a9c;
   }
 
   /* Hovers heredados */
@@ -535,3 +535,8 @@ label {
 }
 
 
+
+/* La tarjeta que encabeza cada pantalla (lib/ui.ts, `cabecera`). */
+.cabecera-pantalla {
+  background: radial-gradient(80% 120% at 0% 0%, rgba(163, 230, 53, 0.15), transparent 62%), #111118;
+}

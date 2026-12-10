@@ -95,9 +95,9 @@ export function NominaMinisterio({ datos, geneticas, onCambio }: {
                   {r.titulo}{' '}
                   <span className="font-mono text-[12px]" style={{ color: colorDe(r.estado) }}>{r.valor}</span>
                 </p>
-                <p className="text-[11px] text-[#8a8a9c] leading-relaxed mt-0.5">{r.detalle}</p>
+                <p className="text-[12px] text-[#8a8a9c] leading-relaxed mt-0.5">{r.detalle}</p>
                 {r.quienes && (
-                  <p className="text-[11px] text-[#a6a6b5] mt-1">
+                  <p className="text-[12px] text-[#a6a6b5] mt-1">
                     Les falta a: <span className="text-[#c9cabf]">{r.quienes}</span>
                   </p>
                 )}
@@ -134,7 +134,7 @@ export function NominaMinisterio({ datos, geneticas, onCambio }: {
             DDJJ semestral
           </button>
         </div>
-        <p className="text-[11px] text-[#8a8a9c] mt-3">
+        <p className="text-[12px] text-[#8a8a9c] mt-3">
           El <b className="text-[#a6a6b5]">informe del Director Médico</b> se arma en Seguimiento, con la
           evolución de cada paciente. Las <b className="text-[#a6a6b5]">cromatografías</b> las emite el
           laboratorio y se adjuntan a cada lote.
@@ -150,12 +150,12 @@ export function NominaMinisterio({ datos, geneticas, onCambio }: {
         <ol className="space-y-3">
           {PASOS_PRESENTACION.map((p, i) => (
             <li key={p.titulo} className="flex gap-3">
-              <span className="shrink-0 w-6 h-6 rounded-full border border-[#2a2a3a] bg-[#15151d] grid place-items-center font-mono text-[11px] text-[#a6a6b5]">
+              <span className="shrink-0 w-6 h-6 rounded-full border border-[#2a2a3a] bg-[#15151d] grid place-items-center font-mono text-[12px] text-[#a6a6b5]">
                 {i + 1}
               </span>
               <div className="min-w-0">
                 <p className="text-[13px] text-[#ececf1]">{p.titulo}</p>
-                <p className="text-[11px] text-[#8a8a9c] leading-relaxed">{p.detalle}</p>
+                <p className="text-[12px] text-[#8a8a9c] leading-relaxed">{p.detalle}</p>
               </div>
             </li>
           ))}

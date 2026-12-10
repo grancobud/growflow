@@ -35,6 +35,7 @@ import {
 } from '../components/estadisticas/Graficos'
 import { fmtPesos, fmtCorto, fmtNum, fmtPct, VERDE, CORAL, LILA, AMBAR } from '../lib/formatoGrafico'
 import { hoyLocal } from '../lib/fechaLocal'
+import { cabecera, tituloPantalla, bajadaPantalla, pestana } from '../lib/ui'
 
 const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
 const rotuloMes = (clave: string) => {
@@ -108,28 +109,27 @@ export default function PaginaEstadisticas() {
 
   return (
     <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden ct-page-scroll bg-[#0a0a0f] text-[#d4d4dd] font-sans">
-      <div className="sticky top-0 z-40 bg-[#0a0a0f] border-b border-[#1f1f2b]">
+      <div className={`${cabecera} sm:mx-[max(1.5rem,calc((100%-1104px)/2))]!`}>
         {/* En el telefono el titulo va en su renglon y el selector abajo, a lo
             ancho: compartiendo fila, el subtitulo quedaba en «La asociación: la …». */}
-        <div className="flex flex-wrap items-center gap-2 sm:gap-4 px-3 sm:px-6 py-3">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-4">
           <div className="min-w-0 basis-full sm:basis-auto">
-            <h1 className="font-display font-bold tracking-tight text-[15px] sm:text-[17px] text-[#ececf1]">Estadísticas</h1>
-            <div className="mt-0.5 text-[10px] sm:text-[11px] text-[#8a8a9c] truncate">
+            <h1 className={tituloPantalla}>Estadísticas</h1>
+            <div className={bajadaPantalla}>
               La asociación: la gente, la plata y las entregas
             </div>
           </div>
           <div className="hidden sm:block flex-1" />
-          <div className="flex flex-1 sm:flex-none items-center gap-1 rounded-lg border border-[#2a2a3a] bg-[#15151d] p-0.5">
+          <div className="mt-2 sm:mt-0 flex flex-1 sm:flex-none items-center gap-1 rounded-2xl bg-black/30 p-1">
             {VENTANAS.map(v => (
               <button key={v.id} onClick={() => setVentana(v.id)}
-                className={`flex-1 sm:flex-none px-2.5 py-1.5 min-h-[44px] sm:min-h-0 rounded-md text-[11px] transition-colors whitespace-nowrap ${
-                  ventana === v.id ? 'bg-[#a3e635]/15 text-[#d9f99d]' : 'text-[#8a8a9c] hover:text-[#d4d4dd]'}`}>
+                className={pestana(ventana === v.id)}>
                 {v.label}
               </button>
             ))}
           </div>
           <button onClick={cargar} title="Refrescar" aria-label="Refrescar"
-            className="p-2.5 sm:p-1.5 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center rounded-lg border border-[#2a2a3a] bg-[#15151d] hover:bg-[#1c1c27] transition-colors text-[#a6a6b5]">
+            className="p-2.5 sm:p-1.5 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] hover:bg-[#1c1c27] transition-colors text-[#a6a6b5]">
             <RefreshCw className={`w-3.5 h-3.5 ${cargando ? 'animate-spin' : ''}`} />
           </button>
         </div>
@@ -138,14 +138,14 @@ export default function PaginaEstadisticas() {
       <div className="px-3 sm:px-6 py-4 pb-[calc(6rem+env(safe-area-inset-bottom))] space-y-3 sm:space-y-4 max-w-6xl mx-auto">
 
         {!hayDatos && !cargando && (
-          <section className="rounded-xl bg-[#101016] border border-[#1f1f2b] p-8 text-center">
+          <section className="rounded-3xl bg-[#111118] border border-white/[0.07] p-8 text-center">
             <BarChart3 className="w-8 h-8 mx-auto text-[#4a4a58]" strokeWidth={1.5} />
             <h2 className="font-display font-semibold text-[15px] text-[#ececf1] mt-3">Todavía no hay nada que medir</h2>
             <p className="text-[12px] text-[#8a8a9c] mt-1.5 max-w-md mx-auto leading-relaxed">
               Estas cuentas salen del libro de caja, de las entregas y del padrón. En cuanto cargues
               el primer movimiento, acá vas a ver la evolución mes a mes.
             </p>
-            <Link to="/ong/economia" className="inline-flex items-center gap-1.5 mt-4 px-3 py-2 min-h-[44px] sm:min-h-0 rounded-lg border border-[#a3e635]/40 bg-[#a3e635]/10 text-[12px] text-[#d9f99d]">
+            <Link to="/ong/economia" className="inline-flex items-center gap-1.5 mt-4 px-3 py-2 min-h-[44px] sm:min-h-0 rounded-xl border border-[#a3e635]/40 bg-[#a3e635]/10 text-[12px] text-[#d9f99d]">
               Ir al libro de caja <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </section>
@@ -202,13 +202,13 @@ export default function PaginaEstadisticas() {
           <div className="grid lg:grid-cols-2 gap-3 sm:gap-4">
             <Panel titulo="De dónde viene"
               ayuda="Los conceptos se agrupan por rubro: las entregas van juntas en vez de figurar una por persona."
-              extra={<span className="text-[11px] text-[#8a8a9c] tabular-nums">{fmtPesos(total.ingresos)}</span>}>
+              extra={<span className="text-[12px] text-[#8a8a9c] tabular-nums">{fmtPesos(total.ingresos)}</span>}>
               <BarrasHorizontales datos={ingresos.map(r => ({ etiqueta: r.etiqueta, valor: r.total, nota: `${r.n}×` }))} color={VERDE} />
             </Panel>
 
             <Panel titulo="En qué se va"
               ayuda="Lo mismo del otro lado. Es la lista que hay que poder defender ante quien pregunte."
-              extra={<span className="text-[11px] text-[#8a8a9c] tabular-nums">{fmtPesos(total.egresos)}</span>}>
+              extra={<span className="text-[12px] text-[#8a8a9c] tabular-nums">{fmtPesos(total.egresos)}</span>}>
               <BarrasHorizontales datos={egresos.map(r => ({ etiqueta: r.etiqueta, valor: r.total, nota: `${r.n}×` }))} color={CORAL} />
             </Panel>
           </div>
@@ -230,11 +230,11 @@ export default function PaginaEstadisticas() {
             <Panel titulo="De cuánta gente depende"
               ayuda="Cada punto es una persona más, de la que más aporta a la que menos. La diagonal sería el reparto perfectamente parejo."
               extra={conc.parteTop10 != null
-                ? <span className="text-[11px] text-[#fbbf24] tabular-nums">top 10 = {fmtPct(conc.parteTop10)}</span>
+                ? <span className="text-[12px] text-[#fbbf24] tabular-nums">top 10 = {fmtPct(conc.parteTop10)}</span>
                 : undefined}>
               <CurvaConcentracion curva={conc.curva} />
               {conc.parteTop10 != null && (
-                <p className="text-[11px] text-[#a6a6b5] mt-2 leading-relaxed">
+                <p className="text-[12px] text-[#a6a6b5] mt-2 leading-relaxed">
                   Diez personas de {conc.personas} explican el <b className="text-[#fbbf24]">{fmtPct(conc.parteTop10)}</b> del
                   aporte. Cuanto más alto ese número, más se siente en la caja que se vaya una sola.
                 </p>
@@ -262,7 +262,7 @@ export default function PaginaEstadisticas() {
           <div className="grid lg:grid-cols-2 gap-3 sm:gap-4">
             <Panel titulo="Qué se entrega"
               ayuda="Los ocho productos que más gramos movieron en el período."
-              extra={<span className="text-[11px] text-[#8a8a9c] tabular-nums">{fmtNum(total.gramos)} g</span>}>
+              extra={<span className="text-[12px] text-[#8a8a9c] tabular-nums">{fmtNum(total.gramos)} g</span>}>
               <BarrasHorizontales color={AMBAR} formato={n => `${fmtNum(n)} g`}
                 datos={productos.map(p => ({ etiqueta: p.producto, valor: p.gramos, nota: `${p.n}×` }))} />
             </Panel>
@@ -290,8 +290,8 @@ export default function PaginaEstadisticas() {
                 <Cifra n={personas.reprocannVencido} t="Vencidos" color={CORAL} icono={<AlertTriangle className="w-3 h-3" />} />
                 <Cifra n={personas.reprocannSinRegistro} t="Sin registro" color="#8a8a9c" />
               </div>
-              <div className="mt-3 pt-3 border-t border-[#1f1f2b]">
-                <div className="flex items-baseline gap-2 text-[11px]">
+              <div className="mt-3 pt-3 border-t border-white/[0.07]">
+                <div className="flex items-baseline gap-2 text-[12px]">
                   <span className="text-[#a6a6b5]">Mandato de gestión firmado</span>
                   <span className="ml-auto text-[#ececf1] tabular-nums">{mandatos.con} de {mandatos.total}</span>
                 </div>
@@ -299,7 +299,7 @@ export default function PaginaEstadisticas() {
                   <div className="h-full rounded-full bg-[#a3e635]"
                     style={{ width: `${(mandatos.total > 0 ? mandatos.con / mandatos.total : 0) * 100}%` }} />
                 </div>
-                <p className="text-[11px] text-[#8a8a9c] mt-1.5 leading-relaxed">
+                <p className="text-[12px] text-[#8a8a9c] mt-1.5 leading-relaxed">
                   Es el papel que sostiene que la entrega no es una compraventa.
                 </p>
               </div>
@@ -316,7 +316,7 @@ export default function PaginaEstadisticas() {
         {cargando && !hayDatos && (
           <div className="grid grid-cols-2 lg:grid-cols-6 gap-2.5">
             {Array.from({ length: 6 }, (_, i) => (
-              <div key={i} className="h-[74px] rounded-xl bg-[#101016] border border-[#1f1f2b] animate-pulse" />
+              <div key={i} className="h-[74px] rounded-3xl bg-[#111118] border border-white/[0.07] animate-pulse" />
             ))}
           </div>
         )}
@@ -327,8 +327,8 @@ export default function PaginaEstadisticas() {
 
 function Cifra({ n, t, color, icono }: { n: number; t: string; color: string; icono?: React.ReactNode }) {
   return (
-    <div className="rounded-lg bg-[#15151d] border border-[#1f1f2b] p-2.5">
-      <div className="flex items-center gap-1 text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium">
+    <div className="rounded-lg bg-[#15151d] border border-white/[0.07] p-2.5">
+      <div className="flex items-center gap-1 text-[11px] text-[#8a8a9c] font-medium">
         {icono}<span className="truncate">{t}</span>
       </div>
       <div className="font-display font-bold text-[18px] leading-none mt-1 tabular-nums" style={{ color }}>{n}</div>

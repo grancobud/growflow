@@ -69,7 +69,7 @@ export function SelectorPersona<T extends PersonaBuscable & { apellido?: string 
   if (elegida && !abierto) {
     return (
       <div className="flex items-center gap-2">
-        <div className="flex-1 min-w-0 rounded-lg border border-[#2a2a3a] bg-[#15151d] px-3 min-h-[44px] flex items-center gap-2">
+        <div className="flex-1 min-w-0 rounded-xl border border-white/[0.08] bg-white/[0.04] px-3 min-h-[44px] flex items-center gap-2">
           <Check className="w-4 h-4 shrink-0 text-[#a3e635]" strokeWidth={2} />
           <span className="text-[13px] text-[#ececf1] truncate">
             {nombreParaMostrar(elegida)}
@@ -138,7 +138,7 @@ export function SelectorPersona<T extends PersonaBuscable & { apellido?: string 
       )}
 
       {abierto && (
-        <div className="absolute z-20 mt-1 w-full max-h-64 overflow-y-auto rounded-lg border border-[#2a2a3a] bg-[#15151d] shadow-xl">
+        <div className="absolute z-20 mt-1 w-full max-h-64 overflow-y-auto rounded-xl border border-white/[0.08] bg-white/[0.04] shadow-xl">
           {filtradas.length === 0 ? (
             <p className="px-3 py-3 text-[12px] text-[#8a8a9c]">
               Nadie con «{q}». Puede estar cargado con el apellido primero, o con otra grafía.
@@ -146,7 +146,7 @@ export function SelectorPersona<T extends PersonaBuscable & { apellido?: string 
           ) : (
             <>
               {/* Cuántos hay, para saber si vale la pena seguir escribiendo. */}
-              <p className="px-3 pt-2 pb-1 text-[10px] text-[#6e6e80]">
+              <p className="px-3 pt-2 pb-1 text-[11px] text-[#6e6e80]">
                 {filtradas.length === personas.length
                   ? `${personas.length} personas`
                   : `${filtradas.length} de ${personas.length}`}
@@ -156,17 +156,17 @@ export function SelectorPersona<T extends PersonaBuscable & { apellido?: string 
                 return (
                   <button type="button" key={p.id}
                     onClick={() => { onElegir(p.id); setAbierto(false); setQ('') }}
-                    className="w-full text-left px-3 min-h-[44px] py-2 hover:bg-[#1f1f2b] border-t border-[#1f1f2b] first:border-t-0">
+                    className="w-full text-left px-3 min-h-[44px] py-2 hover:bg-[#1f1f2b] border-t border-white/[0.07] first:border-t-0">
                     <span className="text-[13px] text-[#ececf1]">{nombreParaMostrar(p)}</span>
                     {repetidos.has(normalizar(p.nombre_completo ?? '')) && p.codigo && (
-                      <span className="text-[11px] text-[#facc15]"> · {p.codigo}</span>
+                      <span className="text-[12px] text-[#facc15]"> · {p.codigo}</span>
                     )}
-                    {extra && <span className="text-[11px] text-[#8a8a9c]"> — {extra}</span>}
+                    {extra && <span className="text-[12px] text-[#8a8a9c]"> — {extra}</span>}
                   </button>
                 )
               })}
               {filtradas.length > 60 && (
-                <p className="px-3 py-2 text-[11px] text-[#8a8a9c] border-t border-[#1f1f2b]">
+                <p className="px-3 py-2 text-[12px] text-[#8a8a9c] border-t border-white/[0.07]">
                   y {filtradas.length - 60} más. Escribí un poco más para achicar la lista.
                 </p>
               )}

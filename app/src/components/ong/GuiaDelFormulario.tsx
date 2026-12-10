@@ -19,7 +19,7 @@ export function GuiaDelFormulario({ id }: { id: string }) {
   if (!g) return null
 
   return (
-    <div className="rounded-lg bg-[#15151d] border border-[#2a2a3a] p-3 mb-4">
+    <div className="rounded-xl bg-[#0c0c12] border border-white/[0.09] p-3 mb-4">
       <div className="flex items-start gap-2">
         <Info aria-hidden className="w-3.5 h-3.5 text-[#a3e635] flex-shrink-0 mt-0.5" />
         <div className="min-w-0">
@@ -27,10 +27,10 @@ export function GuiaDelFormulario({ id }: { id: string }) {
 
           {g.necesitas.length > 0 && (
             <>
-              <p className="text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium mt-2.5 mb-1">
+              <p className="text-[11px] text-[#8a8a9c] font-medium mt-2.5 mb-1">
                 Vas a necesitar
               </p>
-              <ul className="text-[11px] text-[#a6a6b5] space-y-0.5 list-none m-0 p-0">
+              <ul className="text-[12px] text-[#a6a6b5] space-y-0.5 list-none m-0 p-0">
                 {g.necesitas.map(n => (
                   <li key={n} className="flex items-start gap-1.5">
                     <span aria-hidden className="text-[#8a8a9c] mt-px">·</span>
@@ -82,14 +82,14 @@ export function AyudaCampo({ id, campo }: { id: string; campo: string }) {
       <button type="button" onClick={() => setAbierta(v => !v)}
         aria-expanded={abierta} aria-controls={idTexto}
         aria-label={abierta ? `Ocultar la ayuda de ${campo}` : `Qué va en ${campo}`}
-        className="relative mt-1 inline-flex items-center justify-center w-4 h-4 rounded-full border text-[10px] font-semibold leading-none
+        className="relative mt-1 inline-flex items-center justify-center w-4 h-4 rounded-full border text-[11px] font-semibold leading-none
           after:absolute after:-inset-3 after:content-[''] sm:after:hidden transition-colors
           border-[#2a2a3a] bg-[#15151d] text-[#8a8a9c] hover:text-[#ececf1] hover:border-[#404d20]
           aria-expanded:border-[#404d20] aria-expanded:text-[#d9f99d]">
         ?
       </button>
       {abierta && (
-        <p id={idTexto} className="text-[11px] text-[#8a8a9c] mt-1 leading-relaxed">{texto}</p>
+        <p id={idTexto} className="text-[12px] text-[#8a8a9c] mt-1 leading-relaxed">{texto}</p>
       )}
     </>
   )
@@ -102,7 +102,7 @@ export function OjoDelFormulario({ id }: { id: string }) {
   return (
     <div className="flex items-start gap-2 rounded-lg bg-[#f59e0b]/8 border border-[#f59e0b]/25 p-2.5 mt-1">
       <AlertTriangle aria-hidden className="w-3.5 h-3.5 text-[#f59e0b] flex-shrink-0 mt-0.5" />
-      <p className="text-[11px] text-[#d4d4dd] leading-relaxed">{ojo}</p>
+      <p className="text-[12px] text-[#d4d4dd] leading-relaxed">{ojo}</p>
     </div>
   )
 }

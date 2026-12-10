@@ -47,7 +47,7 @@ export default function PaginaClave({ onListo }: { onListo: () => void }) {
     }
   }
 
-  const campo = 'w-full min-h-[44px] pl-9 pr-10 rounded-lg bg-[#15151d] border border-[#2a2a3a] ' +
+  const campo = 'w-full min-h-[44px] pl-9 pr-10 rounded-xl bg-[#0c0c12] border border-white/[0.09] ' +
     'text-[13px] text-[#ececf1] placeholder:text-[#8a8a9c] focus:border-[#404d20] focus:outline-none'
 
   return (
@@ -91,7 +91,7 @@ export default function PaginaClave({ onListo }: { onListo: () => void }) {
             />
           </div>
 
-          {aviso && <p className="text-[11px] text-[#f0a5a5]">{aviso}</p>}
+          {aviso && <p className="text-[12px] text-[#f0a5a5]">{aviso}</p>}
 
           <button type="submit" disabled={!!falta || guardando} className={`${btnPrimario} w-full`}>
             {guardando ? 'Guardando…' : 'Guardar y entrar'}

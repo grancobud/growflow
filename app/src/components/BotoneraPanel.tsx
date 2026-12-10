@@ -84,7 +84,7 @@ export function BotoneraPanel({ acciones }: { acciones: Accion[] }) {
       transition={{ duration: 0.2, ease: EASE }}
       className={`${tarjetaLimpia} overflow-hidden`}>
 
-      <div className="px-4 lg:px-5 py-3.5 border-b border-[#1f1f2b]">
+      <div className="px-4 lg:px-5 py-3.5 border-b border-white/[0.07]">
         <h2 className={tituloSeccion}>¿Qué querés hacer?</h2>
         <p className="text-[12px] text-[#8a8a9c] mt-0.5">
           Lo de todos los días. Cada sección tiene el resto de lo suyo.
@@ -211,7 +211,7 @@ function FilaChica({ a }: { a: Accion }) {
       {bloqueada
         ? <Lock aria-hidden className="w-3.5 h-3.5 text-[#6e6e80] flex-shrink-0" strokeWidth={2} />
         : <Icono nombre={a.icono} className="w-4 h-4 text-[#a3e635] flex-shrink-0" />}
-      <span className="min-w-0 flex-1 text-[11px] leading-snug"
+      <span className="min-w-0 flex-1 text-[12px] leading-snug"
         style={{ color: bloqueada ? '#8f8f9f' : '#d4d4dd' }}>
         {a.label}
       </span>

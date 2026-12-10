@@ -61,7 +61,7 @@ export function FilaAccion({ a, detalle = false, sale }: {
           renglón Y en la de dos. Sin eso, alinear arriba dejaba el icono
           pegado al borde superior. */}
       <span aria-hidden className={`ficha-3d flex-shrink-0 w-[30px] h-[30px] rounded-lg flex items-center justify-center border ${
-        bloqueada ? 'bg-[#15151d] border-[#1f1f2b]' : 'bg-[#a3e635]/[0.08] border-[#2c3a1a]'}`}>
+        bloqueada ? 'bg-[#15151d] border-white/[0.07]' : 'bg-[#a3e635]/[0.08] border-[#2c3a1a]'}`}>
         {bloqueada
           ? <Lock className="w-4 h-4 text-[#6e6e80]" />
           : createElement(iconoDeAccion(a.icono), { className: 'w-4 h-4 text-[#a3e635]', strokeWidth: 1.8 })}
@@ -83,10 +83,10 @@ export function FilaAccion({ a, detalle = false, sale }: {
             tarjetas, es la diferencia entre ver la portada entera o tener que
             scrollear. */}
         {detalle && a.detalle && (
-          <span className="block text-[11px] text-[#8a8a9c] leading-snug mt-0.5 [text-wrap:pretty]">{a.detalle}</span>
+          <span className="block text-[12px] text-[#8a8a9c] leading-snug mt-0.5 [text-wrap:pretty]">{a.detalle}</span>
         )}
         {a.motivo && (
-          <span className="block text-[10px] leading-snug mt-0.5 [text-wrap:pretty]"
+          <span className="block text-[11px] leading-snug mt-0.5 [text-wrap:pretty]"
             style={{ color: bloqueada ? '#8f8f9f' : '#f59e0b' }}>
             {bloqueada ? 'Falta: ' : 'Ojo: '}{a.motivo}
           </span>

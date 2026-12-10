@@ -9,7 +9,7 @@ import { instalacionesService, type ItemInstalacion } from '../../lib/instalacio
 
 const fmt = (n: number | null | undefined) => n != null ? '$' + Number(n).toLocaleString('es-AR') : '—'
 
-const card = 'rounded-xl bg-[#111119] border border-[#1f1f2b] p-4 sm:p-5'
+const card = 'rounded-xl bg-[#111119] border border-white/[0.07] p-4 sm:p-5'
 
 function Seccion({ icon: Icon, titulo, sub, children }: { icon: LucideIcon; titulo: string; sub?: string; children: React.ReactNode }) {
   return (
@@ -68,7 +68,7 @@ function ComponentesReales() {
           {ordenados.map(it => {
             const desc = [it.marca, it.modelo, it.specs].filter(Boolean).join(' · ')
             return (
-              <div key={it.id} className="flex items-center gap-3 bg-[#15151d] border border-[#1f1f2b] rounded-lg px-3 py-2">
+              <div key={it.id} className="flex items-center gap-3 bg-[#15151d] border border-white/[0.07] rounded-lg px-3 py-2">
                 <button title={it.favorito ? 'Quitar de elegidos' : 'Marcar como elegido'} onClick={() => toggleFav(it)} className="flex-shrink-0">
                   <Star className="w-4 h-4" fill={it.favorito ? '#facc15' : 'none'} stroke={it.favorito ? '#facc15' : '#8a8a9c'} />
                 </button>
@@ -98,7 +98,7 @@ export default function GuiaRiego() {
           Sección de <b className="text-[#7dd3fc]">riego</b> del controlador propio — válvulas por cama, bomba, sensores de sustrato y el motor de
           <b> crop steering (P0/P1/P2)</b> como el de Growcast. Todo controlado por el ESP32 + ESPHome, integrado al Hardware DIY.
         </p>
-        <p className="text-[11px] text-[#8a8a9c] mt-2 border-t border-[#1f1f2b] pt-2">🚧 Estructura inicial — se va completando con el detalle real de tu instalación.</p>
+        <p className="text-[11px] text-[#8a8a9c] mt-2 border-t border-white/[0.07] pt-2">🚧 Estructura inicial — se va completando con el detalle real de tu instalación.</p>
       </div>
 
       {/* Componentes reales cargados en Insumos */}
@@ -113,7 +113,7 @@ export default function GuiaRiego() {
             { f: 'P2 — Mantenimiento', c: '#7dd3fc', d: 'Shots espaciados durante el día para mantener la humedad objetivo.' },
             { f: 'Dryback por sensor', c: '#a78bfa', d: 'Con sensor de sustrato: riega cuando la humedad cae X% del objetivo (targetHumidity + dryback%).' },
           ].map((p, i) => (
-            <div key={i} className="rounded-lg bg-[#101016] border border-[#1f1f2b] p-3">
+            <div key={i} className="rounded-lg bg-[#111118] border border-white/[0.07] p-3">
               <p className="font-display font-semibold text-[12px]" style={{ color: p.c }}>{p.f}</p>
               <p className="text-[12px] text-[#d4d4dd] mt-0.5">{p.d}</p>
             </div>
@@ -124,7 +124,7 @@ export default function GuiaRiego() {
 
       {/* ESPHome */}
       <Seccion icon={FileCode} titulo="ESPHome — script de riego por fases" sub="Listo para copiar; ajustá los tiempos a tu cultivo">
-        <pre className="text-[10.5px] font-mono bg-[#0a0a0f] border border-[#1f1f2b] rounded-lg p-3 overflow-x-auto text-[#7dd3fc] leading-relaxed">{`switch:
+        <pre className="text-[10.5px] font-mono bg-[#0a0a0f] border border-white/[0.07] rounded-lg p-3 overflow-x-auto text-[#7dd3fc] leading-relaxed">{`switch:
   - platform: gpio
     pin: GPIO25
     id: valvula_cama1

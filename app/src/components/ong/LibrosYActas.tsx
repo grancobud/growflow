@@ -55,12 +55,12 @@ export function Libros({ libros, onCambio }: { libros: Libro[]; onCambio: () => 
             <Plus className="w-3.5 h-3.5" /> Agregar
           </button>
         </div>
-        <p className="text-[11px] text-[#8a8a9c] mt-2">
+        <p className="text-[12px] text-[#8a8a9c] mt-2">
           La rúbrica es la autorización del registro de comercio para usar ese libro. Sin rúbrica, lo que asentás no se
           inscribe en ningún lado. Al <b className="text-[#a6a6b5]">75%</b> de ocupación conviene rubricar el siguiente.
         </p>
         {faltantes.length > 0 && (
-          <p className="text-[11px] text-[#f59e0b] mt-2">
+          <p className="text-[12px] text-[#f59e0b] mt-2">
             Sin cargar: {faltantes.map(t => t.nombre).join(', ')}.
           </p>
         )}
@@ -79,27 +79,27 @@ export function Libros({ libros, onCambio }: { libros: Libro[]; onCambio: () => 
                       {nombreLibro(l.tipo)} <span className="text-[#8a8a9c]">Nº {l.numero ?? 1}</span>
                     </p>
                     <div className="flex flex-wrap gap-2 mt-1.5">
-                      <span className="text-[10px] px-1.5 py-0.5 rounded border inline-flex items-center gap-1"
+                      <span className="text-[11px] px-1.5 py-0.5 rounded border inline-flex items-center gap-1"
                         style={l.rubricado
                           ? { color: '#bef264', background: 'rgba(163,230,53,0.12)', borderColor: '#404d20' }
                           : { color: '#ff8a7a', background: 'rgba(122,40,32,0.15)', borderColor: '#7a2820' }}>
                         {l.rubricado ? <Check className="w-3 h-3" /> : <AlertTriangle className="w-3 h-3" />}
                         {l.rubricado ? `Rubricado ${fmtFecha(l.fecha_rubrica)}` : 'Sin rúbrica'}
                       </span>
-                      {l.digital && <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#38bdf8]/10 text-[#38bdf8] border border-[#1e3a4a]">Digital</span>}
+                      {l.digital && <span className="text-[11px] px-1.5 py-0.5 rounded bg-[#38bdf8]/10 text-[#38bdf8] border border-[#1e3a4a]">Digital</span>}
                     </div>
                     {ocup != null && (
                       <div className="mt-2">
                         <div className="flex items-baseline justify-between">
-                          <span className="text-[11px] text-[#8a8a9c]">{l.folios_usados ?? 0} de {l.folios_totales} folios</span>
-                          <span className="text-[11px] font-mono tabular-nums" style={{ color: lleno ? '#f59e0b' : '#a6a6b5' }}>
+                          <span className="text-[12px] text-[#8a8a9c]">{l.folios_usados ?? 0} de {l.folios_totales} folios</span>
+                          <span className="text-[12px] font-mono tabular-nums" style={{ color: lleno ? '#f59e0b' : '#a6a6b5' }}>
                             {Math.round(ocup * 100)}%
                           </span>
                         </div>
                         <div className="mt-1 h-1.5 rounded-full bg-[#1f1f2b] overflow-hidden">
                           <div className="h-full rounded-full" style={{ width: `${Math.min(100, ocup * 100)}%`, background: lleno ? '#f59e0b' : '#a3e635' }} />
                         </div>
-                        {lleno && <p className="text-[11px] text-[#f59e0b] mt-1">Pasó el 75%: tramitá la rúbrica del siguiente.</p>}
+                        {lleno && <p className="text-[12px] text-[#f59e0b] mt-1">Pasó el 75%: tramitá la rúbrica del siguiente.</p>}
                       </div>
                     )}
                   </div>
@@ -222,7 +222,7 @@ export function Actas({ actas, libros, asociados = [], autoridades = [], entidad
           <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">Actas</h3>
           <span className="text-[12px] font-mono tabular-nums text-[#a6a6b5]">{actas.length}</span>
         </div>
-        <p className="text-[11px] text-[#8a8a9c] mt-2">
+        <p className="text-[12px] text-[#8a8a9c] mt-2">
           Cada órgano lleva su propia serie correlativa. Pasar un acta de un órgano al libro de otro es uno de los
           errores más observados.
         </p>
@@ -248,7 +248,7 @@ export function Actas({ actas, libros, asociados = [], autoridades = [], entidad
           </div>
           <ul className="space-y-1">
             {problemas.map(p => (
-              <li key={p.tipo} className="text-[11px] text-[#c4c4d0]">
+              <li key={p.tipo} className="text-[12px] text-[#c4c4d0]">
                 <b>{nombreActa(p.tipo)}:</b>
                 {p.faltantes.length > 0 && <> faltan las actas {p.faltantes.join(', ')}.</>}
                 {p.repetidos.length > 0 && <> números repetidos: {p.repetidos.join(', ')}.</>}
@@ -271,7 +271,7 @@ export function Actas({ actas, libros, asociados = [], autoridades = [], entidad
                     {nombreActa(a.tipo)} <span className="text-[#d9f99d]">Nº {a.numero}</span>
                     <span className="text-[#8a8a9c] font-normal"> · {fmtFecha(a.fecha)}</span>
                   </p>
-                  <div className="flex flex-wrap gap-2 mt-1.5 text-[10px]">
+                  <div className="flex flex-wrap gap-2 mt-1.5 text-[11px]">
                     <span className="px-1.5 py-0.5 rounded border border-[#2a2a3a] bg-[#15151d] text-[#a6a6b5]">{a.estado}</span>
                     {a.asistentes != null && <span className="px-1.5 py-0.5 rounded border border-[#2a2a3a] bg-[#15151d] text-[#a6a6b5]">{a.asistentes} asistentes</span>}
                     {a.segunda_convocatoria && <span className="px-1.5 py-0.5 rounded border border-[#1e3a4a] bg-[#38bdf8]/10 text-[#38bdf8]">2ª convocatoria</span>}
@@ -280,7 +280,7 @@ export function Actas({ actas, libros, asociados = [], autoridades = [], entidad
                   {(a.orden_del_dia?.length ?? 0) > 0 && (
                     <ol className="mt-2 space-y-0.5 list-decimal list-inside">
                       {a.orden_del_dia!.map((p, i) => (
-                        <li key={i} className="text-[11px] text-[#a6a6b5]">
+                        <li key={i} className="text-[12px] text-[#a6a6b5]">
                           {p.punto}
                           {p.resultado && <span className="ml-1" style={{ color: p.resultado === 'aprobado' ? '#bef264' : p.resultado === 'rechazado' ? '#ff8a7a' : '#8a8a9c' }}>· {p.resultado}</span>}
                         </li>
@@ -366,12 +366,12 @@ function OrdenDelDia({ puntos, onChange }: {
       <span className={etiquetaCampo}>Orden del día</span>
       <div className="space-y-1.5 mb-2">
         {puntos.map((p, i) => (
-          <div key={i} className="flex items-center gap-2 rounded-lg bg-[#15151d] border border-[#1f1f2b] px-2.5 py-2">
-            <span className="text-[11px] text-[#8a8a9c] font-mono">{i + 1}.</span>
+          <div key={i} className="flex items-center gap-2 rounded-lg bg-[#15151d] border border-white/[0.07] px-2.5 py-2">
+            <span className="text-[12px] text-[#8a8a9c] font-mono">{i + 1}.</span>
             <span className="text-[12px] text-[#d4d4dd] flex-1 min-w-0 truncate">{p.punto}</span>
             <select value={p.resultado ?? 'pendiente'}
               onChange={e => onChange(puntos.map((x, j) => j === i ? { ...x, resultado: e.target.value as 'aprobado' | 'rechazado' | 'pendiente' } : x))}
-              className="text-[11px] bg-[#101016] border border-[#2a2a3a] rounded px-1.5 py-1 text-[#a6a6b5]">
+              className="text-[12px] bg-[#111118] border border-[#2a2a3a] rounded px-1.5 py-1 text-[#a6a6b5]">
               <option value="pendiente">pendiente</option>
               <option value="aprobado">aprobado</option>
               <option value="rechazado">rechazado</option>
@@ -411,14 +411,14 @@ function Modal({ titulo, onCerrar, children }: { titulo: string; onCerrar: () =>
   const refDialogo = useDialogo(onCerrar)
   return (
     <div ref={refDialogo} className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-3" onClick={onCerrar}>
-      <div className="bg-[#101016] border border-[#2a2a3a] rounded-xl w-full max-w-lg max-h-[85dvh] overflow-y-auto overscroll-contain" onClick={e => e.stopPropagation()}>
-        <div className="flex items-center justify-between px-4 py-3 border-b border-[#1f1f2b] sticky top-0 bg-[#101016]">
+      <div className="bg-[#111118] border border-[#2a2a3a] rounded-xl w-full max-w-lg max-h-[85dvh] overflow-y-auto overscroll-contain" onClick={e => e.stopPropagation()}>
+        <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.07] sticky top-0 bg-[#111118]">
           <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">{titulo}</h3>
           <button onClick={onCerrar} aria-label="Cerrar"
             className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center text-[#8f8f9f] hover:text-[#ececf1] text-lg">×</button>
         </div>
         <div className="p-4">{children}</div>
-        <div className="px-4 py-3 border-t border-[#1f1f2b] sticky bottom-0 bg-[#101016]">
+        <div className="px-4 py-3 border-t border-white/[0.07] sticky bottom-0 bg-[#111118]">
           <button onClick={onCerrar} className="w-full min-h-[44px] flex items-center justify-center rounded-lg border border-[#2a2a3a] text-[12px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">Cerrar</button>
         </div>
       </div>

@@ -37,13 +37,13 @@ export function BotoneraCultivo() {
         <span className={tituloSeccion}>
           ¿Qué querés hacer?
         </span>
-        <span className="px-2 py-0.5 rounded-full bg-white/[0.05] text-[11px] font-medium text-[#a6a6b5] tabular-nums">{ACCIONES_CULTIVO.length}</span>
+        <span className="px-2 py-0.5 rounded-full bg-white/[0.05] text-[12px] font-medium text-[#a6a6b5] tabular-nums">{ACCIONES_CULTIVO.length}</span>
         <ChevronDown aria-hidden
           className={`w-4 h-4 text-[#8a8a9c] ml-auto flex-shrink-0 transition-transform ${abierta ? 'rotate-180' : ''}`} />
       </button>
 
       {abierta && (
-        <div className="px-4 lg:px-5 pb-4 lg:pb-5 border-t border-[#1f1f2b] pt-4 grid gap-2 sm:gap-2.5 sm:grid-cols-2 auto-rows-fr">
+        <div className="px-4 lg:px-5 pb-4 lg:pb-5 border-t border-white/[0.07] pt-4 grid gap-2 sm:gap-2.5 sm:grid-cols-2 auto-rows-fr">
           {ACCIONES_CULTIVO.map(a => (
             <FilaAccion key={a.id} a={a} detalle sale={saleDeCultivo(a)} />
           ))}

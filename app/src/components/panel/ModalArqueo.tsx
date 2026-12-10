@@ -60,10 +60,10 @@ function Linea({ rotulo, esperado, valor, onCambio, sufijo, tolerancia, formato 
   const id = `arqueo-${rotulo.replace(/\s+/g, '-').toLowerCase()}`
 
   return (
-    <div className="py-3 border-t border-[#1f1f2b] first:border-t-0 first:pt-0">
+    <div className="py-3 border-t border-white/[0.07] first:border-t-0 first:pt-0">
       <div className="flex items-baseline justify-between gap-2">
         <label className={etiquetaCampo} htmlFor={id}>{rotulo}</label>
-        <span className="text-[11px] text-[#8a8a9c] tabular-nums">
+        <span className="text-[12px] text-[#8a8a9c] tabular-nums">
           el sistema dice {esperado == null ? '—' : formato(esperado)}
         </span>
       </div>
@@ -71,7 +71,7 @@ function Linea({ rotulo, esperado, valor, onCambio, sufijo, tolerancia, formato 
         className={inputFormulario} placeholder={`Lo que contaste, en ${sufijo}`}
         value={valor} onChange={e => onCambio(e.target.value)} />
       {dif != null && (
-        <p className={`mt-1.5 text-[11px] font-medium tabular-nums ${ok ? 'text-[#bef264]' : 'text-[#ff8a7a]'}`}>
+        <p className={`mt-1.5 text-[12px] font-medium tabular-nums ${ok ? 'text-[#bef264]' : 'text-[#ff8a7a]'}`}>
           {ok
             ? <><Check aria-hidden className="w-3 h-3 inline mr-1" strokeWidth={2.4} />Cuadra</>
             : `${dif > 0 ? 'Sobran' : 'Faltan'} ${formato(Math.abs(dif))}`}
@@ -123,12 +123,12 @@ export function ModalArqueo({ esperado, onCerrar, onListo }: {
     <div ref={refDialogo}
       className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4"
       onClick={onCerrar}>
-      <div className="bg-[#0d0d12] border border-[#1f1f2b] w-full sm:max-w-lg sm:rounded-2xl rounded-t-2xl max-h-[92dvh] overflow-y-auto overscroll-contain"
+      <div className="bg-[#0d0d12] border border-white/[0.07] w-full sm:max-w-lg sm:rounded-2xl rounded-t-2xl max-h-[92dvh] overflow-y-auto overscroll-contain"
         onClick={e => e.stopPropagation()}>
-        <div className="px-4 py-3 border-b border-[#1f1f2b] sticky top-0 bg-[#0d0d12] flex items-start gap-2">
+        <div className="px-4 py-3 border-b border-white/[0.07] sticky top-0 bg-[#0d0d12] flex items-start gap-2">
           <div className="min-w-0 flex-1">
             <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">Controlar caja y stock</h3>
-            <p className="text-[11px] text-[#8a8a9c] mt-0.5 [text-wrap:pretty]">
+            <p className="text-[12px] text-[#8a8a9c] mt-0.5 [text-wrap:pretty]">
               Contá lo que hay y anotalo. Queda registrado con la fecha y con tu nombre.
             </p>
           </div>
@@ -170,14 +170,14 @@ export function ModalArqueo({ esperado, onCerrar, onListo }: {
             <input id="arqueo-nota" className={inputFormulario} value={nota}
               onChange={e => setNota(e.target.value)}
               placeholder="Si algo no cuadra, qué pasó" />
-            <p className="mt-1 text-[10.5px] text-[#8a8a9c] [text-wrap:pretty]">
+            <p className="mt-1 text-[11.5px] text-[#8a8a9c] [text-wrap:pretty]">
               Lo que no cuadre queda anotado como diferencia. Sirve para saber dónde
               mirar, no para cargárselo a nadie.
             </p>
           </div>
         </div>
 
-        <div className="px-4 py-3 border-t border-[#1f1f2b] flex gap-2 sticky bottom-0 bg-[#0d0d12]">
+        <div className="px-4 py-3 border-t border-white/[0.07] flex gap-2 sticky bottom-0 bg-[#0d0d12]">
           <button onClick={onCerrar} className={btnSutil}>Cancelar</button>
           <button onClick={guardar} disabled={guardando || !contadoAlgo}
             className={`${btnPrimario} flex-1`}>

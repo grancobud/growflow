@@ -188,7 +188,7 @@ export function Reservas({
                       <Chip texto={etiquetaPago(p.estado_pago)} color={colorPago(p.estado_pago)} />
                     </div>
                     <p className="text-[12px] text-[#d4d4dd] mt-1">{nombre(p.paciente_id)}</p>
-                    <p className="text-[11px] text-[#8a8a9c] mt-0.5">
+                    <p className="text-[12px] text-[#8a8a9c] mt-0.5">
                       {p.gramos} g de {codigoLote(p.lote_id)} · ${Number(p.monto_reembolso).toLocaleString('es-AR')}
                       {estaVivo(p) && <> · <span style={{ color: vencida ? '#ff8a7a' : '#fbbf24' }}>{textoRestante(p)}</span></>}
                       {p.entregado_en && ` · entregado ${new Date(p.entregado_en).toLocaleDateString('es-AR')}`}
@@ -208,7 +208,7 @@ export function Reservas({
                 </div>
 
                 {estaVivo(p) && !vencida && (
-                  <div className="flex gap-2 flex-wrap mt-3 pt-3 border-t border-[#1f1f2b]">
+                  <div className="flex gap-2 flex-wrap mt-3 pt-3 border-t border-white/[0.07]">
                     {p.metodo_pago === 'Transferencia_Billetera' && p.estado_pago === 'Pendiente_Verificacion' && (
                       <>
                         <button onClick={() => cambiarPago(p, 'Abonado')} className={btnPrimario}>
@@ -291,7 +291,7 @@ export function Reservas({
 
 function Chip({ texto, color }: { texto: string; color: string }) {
   return (
-    <span className="text-[10px] px-1.5 py-0.5 rounded border"
+    <span className="text-[11px] px-1.5 py-0.5 rounded border"
       style={{ color, borderColor: `${color}55`, background: `${color}14` }}>
       {texto}
     </span>
@@ -304,7 +304,7 @@ function ModalQR({ pedido, lote, nombre, onCerrar }: {
   const refDialogo1 = useDialogo(onCerrar)
   return (
     <div ref={refDialogo1} className="fixed inset-0 z-[70] flex items-center justify-center bg-black/70 p-4" onClick={onCerrar}>
-      <div className="relative bg-[#0d0d12] border border-[#1f1f2b] rounded-2xl p-5 text-center max-w-xs w-full"
+      <div className="relative bg-[#0d0d12] border border-white/[0.07] rounded-2xl p-5 text-center max-w-xs w-full"
         onClick={e => e.stopPropagation()}>
         <button onClick={onCerrar} aria-label="Cerrar"
           className="absolute top-1 right-1 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-[#8a8a9c] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">
@@ -313,10 +313,10 @@ function ModalQR({ pedido, lote, nombre, onCerrar }: {
         <QR value={pedido.codigo_reserva} size={168} />
         <p className="font-mono text-[14px] text-[#ececf1] mt-3">{pedido.codigo_reserva}</p>
         <p className="text-[12px] text-[#a6a6b5] mt-1">{nombre}</p>
-        <p className="text-[11px] text-[#8a8a9c] mt-1">
+        <p className="text-[12px] text-[#8a8a9c] mt-1">
           {pedido.gramos} g de {lote?.codigo ?? '—'} · ${Number(pedido.monto_reembolso).toLocaleString('es-AR')}
         </p>
-        <p className="text-[11px] mt-2" style={{ color: estaVencido(pedido) ? '#ff8a7a' : '#fbbf24' }}>
+        <p className="text-[12px] mt-2" style={{ color: estaVencido(pedido) ? '#ff8a7a' : '#fbbf24' }}>
           {new Date(pedido.fecha_expiracion).toLocaleString('es-AR')}
         </p>
         <button onClick={onCerrar} className={`${btnPrimario} w-full mt-4`}>Cerrar</button>
@@ -400,9 +400,9 @@ function ModalEntrega({
 
   return (
     <div ref={refDialogo2} className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4" onClick={onCerrar}>
-      <div className="bg-[#0d0d12] border border-[#1f1f2b] w-full sm:max-w-md sm:rounded-2xl rounded-t-2xl max-h-[92dvh] overflow-y-auto overscroll-contain"
+      <div className="bg-[#0d0d12] border border-white/[0.07] w-full sm:max-w-md sm:rounded-2xl rounded-t-2xl max-h-[92dvh] overflow-y-auto overscroll-contain"
         onClick={e => e.stopPropagation()}>
-        <div className="px-4 py-3 border-b border-[#1f1f2b] flex items-center gap-2">
+        <div className="px-4 py-3 border-b border-white/[0.07] flex items-center gap-2">
           <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">
             Entregar {pedido.codigo_reserva}
           </h3>
@@ -413,12 +413,12 @@ function ModalEntrega({
         </div>
 
         <div className="p-4 space-y-3">
-          <div className="rounded-lg bg-[#15151d] border border-[#1f1f2b] p-3 space-y-1">
+          <div className="rounded-lg bg-[#15151d] border border-white/[0.07] p-3 space-y-1">
             <p className="text-[12px] text-[#ececf1]">{paciente ? nombreParaMostrar(paciente) : 'sin paciente'}</p>
-            <p className="text-[11px] text-[#8a8a9c]">
+            <p className="text-[12px] text-[#8a8a9c]">
               DNI {paciente?.dni ?? '—'} · REPROCANN {paciente?.reprocann_nro ?? '—'}
             </p>
-            <p className="text-[11px] text-[#a6a6b5] pt-1">
+            <p className="text-[12px] text-[#a6a6b5] pt-1">
               {pedido.gramos} g de {lote?.codigo ?? '—'} · ${Number(pedido.monto_reembolso).toLocaleString('es-AR')}
             </p>
           </div>
@@ -428,19 +428,19 @@ function ModalEntrega({
               style={{ background: 'rgba(255,138,122,0.08)', borderColor: 'rgba(255,138,122,0.30)' }}>
               <X className="w-3.5 h-3.5 text-[#ff8a7a] flex-shrink-0 mt-px" />
               <div>
-                <p className="text-[11px] text-[#d4d4dd] leading-snug">{m.texto}</p>
-                {m.comoSeResuelve && <p className="text-[10px] text-[#8a8a9c] mt-0.5">{m.comoSeResuelve}</p>}
+                <p className="text-[12px] text-[#d4d4dd] leading-snug">{m.texto}</p>
+                {m.comoSeResuelve && <p className="text-[11px] text-[#8a8a9c] mt-0.5">{m.comoSeResuelve}</p>}
               </div>
             </div>
           ))}
 
           {chequeo.cobrarEnSede && (
-            <label className="flex items-start gap-2 rounded-lg bg-[#15151d] border border-[#2a2a3a] p-3 min-h-[44px] cursor-pointer">
+            <label className="flex items-start gap-2 rounded-xl bg-[#0c0c12] border border-white/[0.09] p-3 min-h-[44px] cursor-pointer">
               <input type="checkbox" checked={cobrado} onChange={e => setCobrado(e.target.checked)}
                 className="w-4 h-4 accent-[#a3e635] mt-0.5" />
-              <span className="text-[11px] text-[#d4d4dd] leading-snug">
+              <span className="text-[12px] text-[#d4d4dd] leading-snug">
                 Cobré ${Number(pedido.monto_reembolso).toLocaleString('es-AR')} en efectivo.
-                <span className="block text-[10px] text-[#8a8a9c] mt-0.5">
+                <span className="block text-[11px] text-[#8a8a9c] mt-0.5">
                   Al confirmar se asienta como ingreso en el Libro de Caja.
                 </span>
               </span>
@@ -448,7 +448,7 @@ function ModalEntrega({
           )}
 
           <label>
-            <span className="block text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium mb-1">
+            <span className="block text-[11px] text-[#8a8a9c] font-medium mb-1">
               Quién entrega
             </span>
             <input className={`w-full px-3 py-2.5 sm:py-2 sm:text-[12px] ${campoBase}`}
@@ -456,14 +456,14 @@ function ModalEntrega({
               placeholder="Nombre de quien atiende" />
           </label>
 
-          <p className="text-[11px] text-[#8a8a9c] leading-relaxed">
+          <p className="text-[12px] text-[#8a8a9c] leading-relaxed">
             Al confirmar se registra la dispensa, se asienta el reembolso en caja
             {caja.length > 0 ? '' : ' (primer asiento del libro)'} y se genera el
             recibo oficial N° {proximoRecibo} con la leyenda legal.
           </p>
         </div>
 
-        <div className="px-4 py-3 border-t border-[#1f1f2b] flex gap-2">
+        <div className="px-4 py-3 border-t border-white/[0.07] flex gap-2">
           <button onClick={onCerrar} className={btnSutil}>Cancelar</button>
           <button onClick={confirmar} disabled={!chequeo.puedeEntregar || guardando}
             className={`${btnPrimario} flex-1`}>

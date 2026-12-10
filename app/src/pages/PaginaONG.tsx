@@ -50,7 +50,7 @@ import { type Solicitud } from '../lib/solicitudes'
 // cuelgan de el, y tenerlo en otro item del menu obligaba a saltar de pantalla.
 import { econometriaService, configService, resumenEconomico, VIDA_UTIL_DEFECTO, materialDelCiclo, type VidaUtil } from '../lib/econometria'
 import { stockService } from '../lib/stock'
-import { btnPrimario, btnSutil, tarjeta, etiquetaCampo, inputFormulario, sinAutocorreccion } from '../lib/ui'
+import { btnPrimario, btnSutil, tarjeta, etiquetaCampo, inputFormulario, sinAutocorreccion, cabecera, tituloPantalla, bajadaPantalla } from '../lib/ui'
 import { useDialogo } from '../lib/useDialogo'
 import { confirmarBorrado } from '../lib/confirmar'
 import { hoyLocal } from '../lib/fechaLocal'
@@ -584,19 +584,19 @@ export default function PaginaONG() {
       {/* LA CABECERA YA NO ES STICKY (09/12/2026). Con las dos botoneras en
           grilla mide ~250 px en el celular: fija arriba se comía media pantalla
           en cada solapa. Scrollea con el contenido, como el Panel. */}
-      <div className="border-b border-[#1f1f2b]">
+      <div className={`${cabecera} mx-4! sm:mx-6! lg:mx-8!`}>
         {/* El título con la misma escala que el Panel (19/24 px) y el ícono en
             su ficha, como en el menú. `flex-1` en el bloque del título para que
             el botón quede contra el margen sin `ml-auto`. */}
-        <div className="flex items-center gap-3 px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-3 sm:pb-4">
+        <div className="flex items-center gap-3">
           <span aria-hidden className="ficha-3d flex-shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-xl border border-[#2c3a1a] bg-[#a3e635]/[0.08] flex items-center justify-center">
             <Building2 className="w-5 h-5 text-[#a3e635]" strokeWidth={1.8} />
           </span>
           <div className="min-w-0 flex-1">
-            <h1 className="font-display font-bold tracking-[-0.02em] text-[19px] sm:text-[24px] leading-tight text-[#ececf1] truncate">
+            <h1 className={tituloPantalla}>
               O.N.G.
             </h1>
-            <p className="mt-0.5 text-[11px] sm:text-[12px] text-[#8a8a9c] truncate">
+            <p className={bajadaPantalla}>
               {entidad?.razon_social || 'Asociación civil'} · vida institucional y habilitaciones
             </p>
           </div>
@@ -606,7 +606,7 @@ export default function PaginaONG() {
             Elegir un grupo lleva a su PRIMERA pantalla: un grupo no es un
             lugar, es una forma de encontrar el lugar. Las pantallas van en el
             orden del GRUPO, que es el orden en que conviene cargarlas. */}
-        <div className="px-4 sm:px-6 lg:px-8 pb-3 sm:pb-4 space-y-2 sm:space-y-3">
+        <div className="mt-5 space-y-2 sm:space-y-3">
           <GruposOng
             grupos={GRUPOS.map(g => ({
               id: g.id, label: g.label, badge: pendientesPorGrupo.get(g.id) }))}
@@ -627,10 +627,10 @@ export default function PaginaONG() {
         {tab !== 'coherencia' && (nErrores > 0 || nAlertas > 0) && (
           <button
             onClick={() => setTab('coherencia')}
-            className="w-full flex items-center gap-2 px-4 sm:px-6 lg:px-8 py-2 min-h-[44px] sm:min-h-0 text-left border-t border-[#1f1f2b] bg-[#ff8a7a]/5 hover:bg-[#ff8a7a]/10 transition-colors">
+            className="mt-3 w-full flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-xl text-left bg-[#ff8a7a]/[0.07] hover:bg-[#ff8a7a]/10 transition-colors">
             <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0"
               style={{ color: nErrores > 0 ? '#ff8a7a' : '#fbbf24' }} strokeWidth={1.8} />
-            <span className="text-[11px] text-[#d4d4dd] min-w-0">
+            <span className="text-[12px] text-[#d4d4dd] min-w-0">
               {nErrores > 0 && (
                 <span className="text-[#ff8a7a] font-medium">
                   {nErrores} observable{nErrores === 1 ? '' : 's'}
@@ -714,12 +714,12 @@ export default function PaginaONG() {
             {/* Los tres links del circuito de alta, arriba de la lista: quien
                 atiende los necesita para mandarlos por WhatsApp, y hasta ahora
                 los tenia que ir a buscar a la bio de Instagram. */}
-            <details className="rounded-xl border border-[#1f1f2b] bg-[#0d0d12] overflow-hidden">
+            <details className="rounded-xl border border-white/[0.07] bg-[#0d0d12] overflow-hidden">
               <summary className="px-4 py-3 cursor-pointer select-none text-[12px] text-[#a6a6b5] hover:text-[#ececf1] transition-colors">
                 Cómo se suma alguien nuevo · los tres links para mandar
               </summary>
               <div className="px-4 pb-4">
-                <p className="text-[11px] text-[#8a8a9c] leading-snug mb-3">
+                <p className="text-[12px] text-[#8a8a9c] leading-snug mb-3">
                   Esto pasa <b className="text-[#a6a6b5]">antes</b> de cargar a la persona acá.
                   La página pública con estos mismos pasos es{' '}
                   <a href="/sumate" target="_blank" rel="noopener noreferrer"
@@ -730,7 +730,7 @@ export default function PaginaONG() {
               </div>
             </details>
 
-            <details className="rounded-xl border border-[#1f1f2b] bg-[#0d0d12] overflow-hidden">
+            <details className="rounded-xl border border-white/[0.07] bg-[#0d0d12] overflow-hidden">
               <summary className="px-4 py-3 cursor-pointer select-none text-[12px] text-[#a6a6b5] hover:text-[#ececf1] transition-colors">
                 Importar respuestas del formulario
               </summary>
@@ -850,7 +850,7 @@ function Estado({ entidad, vencimientos, capacidad, requisitos, nPacientes, padr
           <Building2 className="w-5 h-5 text-[#8a8a9c]" />
         </div>
         <div className="font-display font-semibold text-[#d4d4dd] text-[14px]">Todavía no cargaste la entidad</div>
-        <p className="mt-1 text-[11px] text-[#8a8a9c] max-w-md mx-auto">
+        <p className="mt-1 text-[12px] text-[#8a8a9c] max-w-md mx-auto">
           Cargá los datos del estatuto en la pestaña <b className="text-[#a6a6b5]">La entidad</b> —
           sobre todo el cierre de ejercicio y la duración del mandato— y acá aparecen los vencimientos.
         </p>
@@ -872,7 +872,7 @@ function Estado({ entidad, vencimientos, capacidad, requisitos, nPacientes, padr
               {alarmas.length} {alarmas.length === 1 ? 'plazo que necesita atención' : 'plazos que necesitan atención'}
             </h3>
           </div>
-          <p className="text-[11px] text-[#c4c4d0]">
+          <p className="text-[12px] text-[#c4c4d0]">
             Con esto sin resolver, los trámites de la asociación quedan frenados aunque el cultivo esté impecable.
           </p>
         </div>
@@ -888,10 +888,10 @@ function Estado({ entidad, vencimientos, capacidad, requisitos, nPacientes, padr
           {vencimientos.map(v => {
             const c = COLOR_URGENCIA[v.urgencia]
             return (
-              <div key={v.clave} className="rounded-lg bg-[#15151d] border border-[#1f1f2b] px-3 py-2.5">
+              <div key={v.clave} className="rounded-lg bg-[#15151d] border border-white/[0.07] px-3 py-2.5">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="text-[13px] font-medium text-[#ececf1]">{v.titulo}</span>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded font-medium border"
+                  <span className="text-[11px] px-1.5 py-0.5 rounded font-medium border"
                     style={{ color: c.txt, background: c.bg, borderColor: c.borde }}>
                     {v.fecha ? c.label : 'sin cargar'}
                   </span>
@@ -914,8 +914,8 @@ function Estado({ entidad, vencimientos, capacidad, requisitos, nPacientes, padr
                     {fmtFecha(v.fecha)} <span className="text-[#8a8a9c] text-[12px] sm:text-[12px]">· {textoDias(v.dias)}</span>
                   </span>
                 </div>
-                <p className="text-[11px] text-[#a6a6b5] mt-1.5">{v.queSignifica}</p>
-                <p className="text-[11px] text-[#8a8a9c] mt-0.5">Se resuelve así: {v.comoSeResuelve}</p>
+                <p className="text-[12px] text-[#a6a6b5] mt-1.5">{v.queSignifica}</p>
+                <p className="text-[12px] text-[#8a8a9c] mt-0.5">Se resuelve así: {v.comoSeResuelve}</p>
               </div>
             )
           })}
@@ -928,7 +928,7 @@ function Estado({ entidad, vencimientos, capacidad, requisitos, nPacientes, padr
           <Gauge className="w-4 h-4 text-[#a78bfa]" strokeWidth={1.8} />
           <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">Capacidad habilitada</h3>
         </div>
-        <p className="text-[11px] text-[#8a8a9c] mb-3">
+        <p className="text-[12px] text-[#8a8a9c] mb-3">
           Los topes de la Resolución 1780, cruzados contra lo que tenés cargado de verdad en la app.
         </p>
         <div className="space-y-3">
@@ -947,9 +947,9 @@ function Estado({ entidad, vencimientos, capacidad, requisitos, nPacientes, padr
                 <div className="mt-1 h-1.5 rounded-full bg-[#1f1f2b] overflow-hidden">
                   <div className="h-full w-full rounded-full origin-left transition-transform" style={{ transform: `scaleX(${pct / 100})`, background: color }} />
                 </div>
-                <p className="text-[10px] text-[#8a8a9c] mt-1">{l.detalle}</p>
+                <p className="text-[11px] text-[#8a8a9c] mt-1">{l.detalle}</p>
                 {excedido && (
-                  <p className="text-[11px] text-[#ff8a7a] mt-0.5">
+                  <p className="text-[12px] text-[#ff8a7a] mt-0.5">
                     Estás por encima del tope. Revisalo antes de que lo vea un control.
                   </p>
                 )}
@@ -958,7 +958,7 @@ function Estado({ entidad, vencimientos, capacidad, requisitos, nPacientes, padr
           })}
         </div>
         <PadronEnElTope padron={padron} onCambio={recargar} />
-        <p className="text-[11px] text-[#8a8a9c] mt-3 pt-3 border-t border-[#1f1f2b]">
+        <p className="text-[12px] text-[#8a8a9c] mt-3 pt-3 border-t border-white/[0.07]">
           Transporte: con {nPacientes} paciente{nPacientes === 1 ? '' : 's'} vinculado{nPacientes === 1 ? '' : 's'} podés
           mover hasta <b className="text-[#a6a6b5] font-mono">{fmtPeso(topeTransporteG(nPacientes))}</b> entre
           tus predios, tomando 40 g por paciente. Aparte de eso, un traslado individual no puede superar
@@ -1001,7 +1001,7 @@ function Requisitos1780({ requisitos, recargar }: {
           {cumplidos}/{requisitos.length}
         </span>
       </div>
-      <p className="text-[11px] text-[#8a8a9c] mb-3">Lo que hay que tener para pedir el botón de REPROCANN.</p>
+      <p className="text-[12px] text-[#8a8a9c] mb-3">Lo que hay que tener para pedir el botón de REPROCANN.</p>
       <div className="space-y-1.5">
         {requisitos.map(r => (
           <button key={r.clave}
@@ -1011,14 +1011,14 @@ function Requisitos1780({ requisitos, recargar }: {
                 recargar()
               } catch (e) { toast.error((e as Error).message) }
             }}
-            className="w-full text-left rounded-lg bg-[#15151d] border border-[#1f1f2b] px-3 py-2.5 min-h-[44px] hover:border-[#404d20] transition-colors">
+            className="w-full text-left rounded-lg bg-[#15151d] border border-white/[0.07] px-3 py-2.5 min-h-[44px] hover:border-[#404d20] transition-colors">
             <div className="flex items-start gap-2">
               {r.cumplido
                 ? <CheckCircle2 className="w-4 h-4 text-[#bef264] flex-shrink-0 mt-0.5" />
                 : <Circle className="w-4 h-4 text-[#8a8a9c] flex-shrink-0 mt-0.5" />}
               <div className="min-w-0">
                 <span className={`text-[13px] ${r.cumplido ? 'text-[#d9f99d]' : 'text-[#d4d4dd]'}`}>{r.titulo}</span>
-                {r.detalle && <p className="text-[11px] text-[#8a8a9c] mt-0.5 leading-snug">{r.detalle}</p>}
+                {r.detalle && <p className="text-[12px] text-[#8a8a9c] mt-0.5 leading-snug">{r.detalle}</p>}
               </div>
             </div>
           </button>
@@ -1068,7 +1068,7 @@ function FormEntidad({ entidad, onGuardado }: { entidad: Entidad | null; onGuard
           <label><span className={etiquetaCampo}>Nombre propio como proveedor</span>
             <input className={inputFormulario} value={f.proveedor_propio ?? ''}
               onChange={e => set('proveedor_propio')(e.target.value)} placeholder="Ej: Coop. de Trabajo del Norte" />
-            <span className="block text-[10px] text-[#8a8a9c] mt-1 leading-snug">
+            <span className="block text-[11px] text-[#8a8a9c] mt-1 leading-snug">
               Si la propia asociación aparece como proveedor de su producción, poné acá
               ese nombre. Lo que esté así se muestra como producción propia y deja de
               contar como deuda.
@@ -1079,7 +1079,7 @@ function FormEntidad({ entidad, onGuardado }: { entidad: Entidad | null; onGuard
               onChange={e => set('modo_beta')(e.target.checked as unknown as string)} />
             <span>
               <span className="block text-[12px] font-medium text-[#fbbf24]">Modo beta</span>
-              <span className="block text-[11px] text-[#a6a6b5] mt-0.5 leading-relaxed">
+              <span className="block text-[12px] text-[#a6a6b5] mt-0.5 leading-relaxed">
                 Los bloqueos se siguen mostrando pero no frenan. Sirve para operar mientras
                 faltan estos datos. <b>Apagalo cuando estén cargados</b>: mientras esté prendido,
                 una entrega sin respaldo se puede registrar igual. Coherencia te lo va a recordar.
@@ -1099,7 +1099,7 @@ function FormEntidad({ entidad, onGuardado }: { entidad: Entidad | null; onGuard
 
       <div className={tarjeta}>
         <h3 className="font-display font-semibold text-[14px] text-[#ececf1] mb-1">Sede social</h3>
-        <p className="text-[11px] text-[#8a8a9c] mb-3">
+        <p className="text-[12px] text-[#8a8a9c] mb-3">
           Es declarativa, sirve para notificaciones. Puede estar en una jurisdicción distinta a la del cultivo.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -1114,7 +1114,7 @@ function FormEntidad({ entidad, onGuardado }: { entidad: Entidad | null; onGuard
 
       <div className={tarjeta}>
         <h3 className="font-display font-semibold text-[14px] text-[#ececf1] mb-1">Fechas que fija el estatuto</h3>
-        <p className="text-[11px] text-[#8a8a9c] mb-3">
+        <p className="text-[12px] text-[#8a8a9c] mb-3">
           De acá salen los vencimientos. El cierre de ejercicio y la duración del mandato están en tu estatuto: no se eligen.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1137,7 +1137,7 @@ function FormEntidad({ entidad, onGuardado }: { entidad: Entidad | null; onGuard
 
       <div className={tarjeta}>
         <h3 className="font-display font-semibold text-[14px] text-[#ececf1] mb-1">REPROCANN de la entidad</h3>
-        <p className="text-[11px] text-[#8a8a9c] mb-3">
+        <p className="text-[12px] text-[#8a8a9c] mb-3">
           Dura 1 año. Si no se reinscribe a tiempo no se vence: <b className="text-[#ff8a7a]">se cae</b> y hay que rehacer el trámite.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1145,12 +1145,12 @@ function FormEntidad({ entidad, onGuardado }: { entidad: Entidad | null; onGuard
             <input type="date" className={inputFormulario} value={f.reprocann_inscripcion ?? ''} onChange={e => set('reprocann_inscripcion')(e.target.value)} /></label>
           <label><span className={etiquetaCampo}>Vencimiento</span>
             <input type="date" className={inputFormulario} value={f.reprocann_vencimiento ?? ''} onChange={e => set('reprocann_vencimiento')(e.target.value)} />
-            <span className="block text-[10px] text-[#8a8a9c] mt-1">
+            <span className="block text-[11px] text-[#8a8a9c] mt-1">
               Para la ONG el permiso dura 1 año. Los 3 años son sólo para autocultivadores.
             </span></label>
           <label className="sm:col-span-2"><span className={etiquetaCampo}>Última revisión de libros</span>
             <input type="date" className={inputFormulario} value={f.ultima_revision_libros ?? ''} onChange={e => set('ultima_revision_libros')(e.target.value)} />
-            <span className="block text-[10px] text-[#8a8a9c] mt-1">
+            <span className="block text-[11px] text-[#8a8a9c] mt-1">
               La Comisión Revisora debe examinar libros y documentación al menos cada tres meses. Desde acá se
               calcula cuándo toca la próxima.
             </span></label>
@@ -1159,7 +1159,7 @@ function FormEntidad({ entidad, onGuardado }: { entidad: Entidad | null; onGuard
 
       <div className={tarjeta}>
         <h3 className="font-display font-semibold text-[14px] text-[#ececf1] mb-1">Topes</h3>
-        <p className="text-[11px] text-[#8a8a9c] mb-3">
+        <p className="text-[12px] text-[#8a8a9c] mb-3">
           Los de la 1780 vienen por defecto. El de pacientes es ampliable por solicitud, por eso se puede editar.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -1174,7 +1174,7 @@ function FormEntidad({ entidad, onGuardado }: { entidad: Entidad | null; onGuard
 
       <div className={tarjeta}>
         <h3 className="font-display font-semibold text-[14px] text-[#ececf1] mb-1">Dirección técnica del cultivo</h3>
-        <p className="text-[11px] text-[#8a8a9c] mb-3">
+        <p className="text-[12px] text-[#8a8a9c] mb-3">
           Es otra figura que el Director Médico: el médico firma los informes clínicos de los
           pacientes, el técnico responde por el cultivo. De acá sale el rinde con el que
           <b className="text-[#a6a6b5]"> Coherencia</b> decide si la biomasa cierra contra las
@@ -1190,7 +1190,7 @@ function FormEntidad({ entidad, onGuardado }: { entidad: Entidad | null; onGuard
           <label><span className={etiquetaCampo}>Rinde esperado por planta (g)</span>
             <input type="number" className={inputFormulario} value={f.rinde_esperado_planta_g ?? ''}
               onChange={e => setNum('rinde_esperado_planta_g')(e.target.value)} />
-            <span className="block text-[10px] text-[#8a8a9c] mt-1">
+            <span className="block text-[11px] text-[#8a8a9c] mt-1">
               Vacío mientras no lo declare el DT. El sistema NO lo estima: el número que va
               acá es el que después sostiene, ante un control, que la biomasa salió del
               cultivo propio.
@@ -1241,7 +1241,7 @@ function Autoridades({ autoridades, entidad, onCambio }: {
           </button>
         </div>
         {fin && (
-          <p className="text-[11px] text-[#8a8a9c] mt-2">
+          <p className="text-[12px] text-[#8a8a9c] mt-2">
             El mandato vigente vence el <b className="text-[#a6a6b5] font-mono">{fmtFecha(fin)}</b>.
             Con las autoridades vencidas no se puede hacer ningún trámite.
           </p>
@@ -1257,8 +1257,8 @@ function Autoridades({ autoridades, entidad, onCambio }: {
               <div className="flex items-start gap-2">
                 <div className="min-w-0 flex-1">
                   <p className="font-display font-semibold text-[14px] text-[#ececf1] truncate">{a.nombre}</p>
-                  <p className="text-[11px] text-[#d9f99d] mt-0.5">{a.cargo}</p>
-                  <p className="text-[10px] text-[#8a8a9c] mt-0.5">{a.organo}</p>
+                  <p className="text-[12px] text-[#d9f99d] mt-0.5">{a.cargo}</p>
+                  <p className="text-[11px] text-[#8a8a9c] mt-0.5">{a.organo}</p>
                 </div>
                 <div className="flex gap-1 flex-shrink-0">
                   <button onClick={() => setForm(a)} className={btnSutil} aria-label="Editar"><Pencil className="w-3.5 h-3.5" /></button>
@@ -1299,7 +1299,7 @@ function Autoridades({ autoridades, entidad, onCambio }: {
                   onChange={e => setForm({ ...form, hasta: e.target.value || null })} />
                 <AyudaCampo id="autoridad" campo="Mandato hasta" /></label>
             </div>
-            <div className="space-y-0.5 pt-1 border-t border-[#1f1f2b]">
+            <div className="space-y-0.5 pt-1 border-t border-white/[0.07]">
               <span className={etiquetaCampo}>Requisitos de la Resolución 1780</span>
               <Check label="Antecedentes penales sin observaciones" v={!!form.antecedentes_penales_ok}
                 on={v => setForm({ ...form, antecedentes_penales_ok: v })} />
@@ -1353,7 +1353,7 @@ function Predios({ predios, entidad, onCambio }: {
             <Plus className="w-3.5 h-3.5" /> Agregar
           </button>
         </div>
-        <p className="text-[11px] text-[#8a8a9c] mt-2">
+        <p className="text-[12px] text-[#8a8a9c] mt-2">
           La georreferenciación y la notificación al municipio son <b className="text-[#a6a6b5]">por predio</b>, no por entidad.
         </p>
       </div>
@@ -1367,7 +1367,7 @@ function Predios({ predios, entidad, onCambio }: {
               <div className="flex items-start gap-2">
                 <div className="min-w-0 flex-1">
                   <p className="font-display font-semibold text-[14px] text-[#ececf1] truncate">{p.nombre}</p>
-                  <p className="text-[11px] text-[#8a8a9c] mt-0.5 truncate">
+                  <p className="text-[12px] text-[#8a8a9c] mt-0.5 truncate">
                     {[p.direccion, p.localidad, p.provincia].filter(Boolean).join(', ') || 'Sin dirección'}
                   </p>
                   <div className="flex flex-wrap gap-2 mt-2">
@@ -1420,7 +1420,7 @@ function Predios({ predios, entidad, onCambio }: {
 
 function Chip({ ok, txt }: { ok: boolean; txt: string }) {
   return (
-    <span className="text-[10px] px-1.5 py-0.5 rounded border inline-flex items-center gap-1"
+    <span className="text-[11px] px-1.5 py-0.5 rounded border inline-flex items-center gap-1"
       style={ok
         ? { color: '#bef264', background: 'rgba(163,230,53,0.12)', borderColor: '#404d20' }
         : { color: '#8f8f9f', background: 'rgba(180,180,200,0.06)', borderColor: '#2a2a3a' }}>
@@ -1443,9 +1443,9 @@ function Modal({ titulo, onCerrar, children }: { titulo: string; onCerrar: () =>
   const refDialogo = useDialogo(onCerrar)
   return (
     <div ref={refDialogo} className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-3" onClick={onCerrar}>
-      <div className="bg-[#101016] border border-[#2a2a3a] rounded-xl w-full max-w-lg max-h-[85dvh] overflow-y-auto overscroll-contain"
+      <div className="bg-[#111118] border border-[#2a2a3a] rounded-xl w-full max-w-lg max-h-[85dvh] overflow-y-auto overscroll-contain"
         onClick={e => e.stopPropagation()}>
-        <div className="flex items-center justify-between px-4 py-3 border-b border-[#1f1f2b] sticky top-0 bg-[#101016]">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.07] sticky top-0 bg-[#111118]">
           <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">{titulo}</h3>
           <button onClick={onCerrar} aria-label="Cerrar"
             className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center text-[#8f8f9f] hover:text-[#ececf1]">
@@ -1453,7 +1453,7 @@ function Modal({ titulo, onCerrar, children }: { titulo: string; onCerrar: () =>
           </button>
         </div>
         <div className="p-4">{children}</div>
-        <div className="px-4 py-3 border-t border-[#1f1f2b] sticky bottom-0 bg-[#101016]">
+        <div className="px-4 py-3 border-t border-white/[0.07] sticky bottom-0 bg-[#111118]">
           <button onClick={onCerrar} className="w-full min-h-[44px] flex items-center justify-center rounded-lg border border-[#2a2a3a] text-[12px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">Cerrar</button>
         </div>
       </div>

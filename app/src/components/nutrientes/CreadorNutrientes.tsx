@@ -84,15 +84,14 @@ function BarraTabs({ sub, setSub }: { sub: SubTab; setSub: (s: SubTab) => void }
   const actual = infoTab(sub)
 
   const btnCls = (on: boolean) =>
-    `flex items-center gap-1.5 px-3 py-2.5 sm:py-2 min-h-[44px] sm:min-h-0 text-[13.5px] font-medium border-b-2 transition-colors shrink-0 whitespace-nowrap ${
-      on ? 'border-[#a3e635] text-[#d9f99d]' : 'border-transparent text-[#8f8f9f] hover:text-[#d4d4dd]'}`
+    `flex items-center gap-2 px-4 min-h-[44px] rounded-xl text-[14px] font-medium transition-colors shrink-0 whitespace-nowrap ${on ? 'bg-[#22222e] text-white' : 'text-[#a6a6b5] hover:text-white'}`
 
   const elegir = (id: SubTab) => { setSub(id); setAbierto(false) }
 
   return (
     <div className="-mt-1 -mx-1">
       <div data-barra-tabs
-        className="flex gap-1 items-stretch border-b border-[#1f1f2b] px-1 overflow-x-auto ct-page-scroll [-webkit-overflow-scrolling:touch]">
+        className="flex gap-1 items-stretch rounded-2xl bg-[#111118] p-1 overflow-x-auto ct-page-scroll [-webkit-overflow-scrolling:touch]">
         {TABS_FIJAS.map(id => {
           const t = infoTab(id); const Icon = t.icon
           return (
@@ -138,10 +137,10 @@ function BarraTabs({ sub, setSub }: { sub: SubTab; setSub: (s: SubTab) => void }
           calculadora fuera de la pantalla. */}
       {abierto && (
         <div data-panel-tabs role="group" aria-label="Más herramientas"
-          className="border-b border-[#1f1f2b] bg-[#0d0d13] px-1 pb-2 sm:grid sm:grid-cols-4 sm:gap-x-3 sm:items-start">
+          className="border-b border-white/[0.07] bg-[#0d0d13] px-1 pb-2 sm:grid sm:grid-cols-4 sm:gap-x-3 sm:items-start">
           {GRUPOS_TABS.map(g => (
             <div key={g.grupo}>
-              <div className="px-3 pt-3 pb-1 text-[11px] uppercase tracking-[0.12em] text-[#8a8a9c] font-medium">
+              <div className="px-3 pt-3 pb-1 text-[11px] text-[#8a8a9c] font-medium">
                 {g.grupo}
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-1 gap-1">
@@ -231,10 +230,10 @@ const CLON_ADITIVO: Record<string, string> = {
   add_ascorbico: 'Bioestimulante / antioxidante',
   ksilic: 'Athena Balance',
 }
-const card = 'rounded-xl bg-[#101016] border border-[#1f1f2b] p-3 sm:p-4'
+const card = 'rounded-3xl bg-[#111118] border border-white/[0.07] p-3 sm:p-4'
 // text-[16px] en mobile: con menos de 16px iOS Safari hace zoom al enfocar el campo
 // y descuadra toda la pantalla. min-h-[40px] para que el dedo le acierte.
-const inp = 'w-full bg-[#15151d] border border-[#1f1f2b] rounded-md px-2 py-2 sm:py-1 min-h-[40px] sm:min-h-0 text-[16px] sm:text-[13.5px] text-[#ececf1] font-mono tabular-nums focus:border-[#404d20] outline-none'
+const inp = 'w-full bg-[#15151d] border border-white/[0.07] rounded-md px-2 py-2 sm:py-1 min-h-[40px] sm:min-h-0 text-[16px] sm:text-[13.5px] text-[#ececf1] font-mono tabular-nums focus:border-[#404d20] outline-none'
 
 /**
  * Campo numérico que se escribe A MANO (no spinner, no cambia con la rueda del mouse).
@@ -401,7 +400,7 @@ export default function CreadorNutrientes() {
         <div className="space-y-4">
           {/* Las dos herramientas resuelven lo mismo: pasar un dato de afuera
               (análisis del agua, etiqueta de una bolsa) a ppm elemental. */}
-          <div className="rounded-xl bg-[#101016] border border-[#1f1f2b] px-3 sm:px-4 py-3">
+          <div className="rounded-3xl bg-[#111118] border border-white/[0.07] px-3 sm:px-4 py-3">
             <p className="text-[13px] text-[#8a8a9a] leading-relaxed">
               <b className="text-[#d4d4dd]">Para qué es esta pestaña.</b> La calculadora trabaja en <b className="text-[#d9f99d]">ppm elemental</b>,
               pero los análisis de agua y las etiquetas de los fertilizantes vienen en otras unidades. Acá se traducen:
@@ -629,7 +628,7 @@ function CalcTab(p: CalcTabProps) {
         <div className="grid gap-3 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <div>
             <div className="flex items-baseline gap-2 mb-2">
-              <p className="text-[11.5px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium">
+              <p className="text-[11.5px] text-[#8a8a9c] font-medium">
                 1 · Perfil objetivo <span className="text-[#8a8a9c] normal-case tracking-normal">— qué quiero lograr</span>
               </p>
               {presetActivo && (
@@ -645,12 +644,12 @@ function CalcTab(p: CalcTabProps) {
                 if (items.length === 0) return null
                 return (
                   <div key={g.id} className="flex flex-wrap items-center gap-1.5">
-                    <span className={`text-[11px] uppercase tracking-[0.1em] font-semibold w-full sm:w-[86px] sm:shrink-0 ${g.color}`}>{g.etiqueta}</span>
+                    <span className={`text-[11px] font-semibold w-full sm:w-[86px] sm:shrink-0 ${g.color}`}>{g.etiqueta}</span>
                     {items.map(pr => (
                       <button key={pr.id} onClick={() => setPreset(pr.id)} title={pr.desc}
                         className={`px-2.5 py-2.5 sm:py-1 min-h-[44px] sm:min-h-0 rounded-md text-[12.5px] font-medium transition-colors ${
                           presetId === pr.id ? 'bg-[#a3e635]/15 border border-[#404d20] text-[#d9f99d]'
-                            : 'bg-[#15151d] border border-[#1f1f2b] text-[#8f8f9f] hover:border-[#2a2a3a] hover:text-[#d4d4dd]'
+                            : 'bg-[#15151d] border border-white/[0.07] text-[#8f8f9f] hover:border-[#2a2a3a] hover:text-[#d4d4dd]'
                         }`}>{pr.nombre.replace(/^(Ryano|Mi plan)\s·\s/, '')}</button>
                     ))}
                   </div>
@@ -662,13 +661,13 @@ function CalcTab(p: CalcTabProps) {
             )}
           </div>
           <div>
-            <p className="text-[11.5px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium mb-2">
+            <p className="text-[11.5px] text-[#8a8a9c] font-medium mb-2">
               2 · Kit de sales <span className="text-[#8a8a9c] normal-case tracking-normal">— con qué lo hago</span>
             </p>
             <div className="flex flex-col gap-1.5">
               {KITS_SALES.map(kit => (
                 <button key={kit.id} onClick={() => setActivas(new Set(kit.sales))} title={kit.desc}
-                  className="text-left px-2.5 py-2 min-h-[44px] sm:min-h-0 rounded-md bg-[#15151d] border border-[#1f1f2b] hover:border-[#463a66] transition-colors group">
+                  className="text-left px-2.5 py-2 min-h-[44px] sm:min-h-0 rounded-md bg-[#15151d] border border-white/[0.07] hover:border-[#463a66] transition-colors group">
                   <span className="block text-[12.5px] font-medium text-[#a6a6b5] group-hover:text-[#c4b5fd]">{kit.nombre}</span>
                   <span className="block text-[11.5px] text-[#8a8a9c] leading-snug mt-0.5 line-clamp-2">{kit.desc}</span>
                 </button>
@@ -677,10 +676,10 @@ function CalcTab(p: CalcTabProps) {
           </div>
         </div>
 
-        <div className="border-t border-[#1f1f2b] pt-3">
+        <div className="border-t border-white/[0.07] pt-3">
           <div className="flex items-center gap-2 mb-2">
             <Save className="w-3.5 h-3.5 text-[#a78bfa] flex-shrink-0" strokeWidth={1.8} />
-            <p className="text-[11.5px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium">Mis perfiles</p>
+            <p className="text-[11.5px] text-[#8a8a9c] font-medium">Mis perfiles</p>
             <Info><b className="text-[#d9f99d]">Tus recetas guardadas</b> con nombre, para recuperarlas cuando quieras.<br /><span className="text-[#a3e635]">Ej: guardás "Flora coco sem 5" y la volvés a cargar el mes que viene.</span></Info>
             <span className="ml-auto text-[11.5px] text-[#8a8a9c] tabular-nums">{guardados.length}</span>
           </div>
@@ -690,7 +689,7 @@ function CalcTab(p: CalcTabProps) {
             <div className="flex flex-wrap gap-1.5 mb-2">
               {guardados.map((g: PerfilGuardado) => (
                 <div key={g.id}
-                  className="group flex items-center gap-1 bg-[#15151d] border border-[#1f1f2b] rounded-md pl-2.5 pr-1 py-1 hover:border-[#404d20] transition-colors">
+                  className="group flex items-center gap-1 bg-[#15151d] border border-white/[0.07] rounded-md pl-2.5 pr-1 py-1 hover:border-[#404d20] transition-colors">
                   <button onClick={() => cargarPerfil(g)} title="Cargar este perfil"
                     className="flex items-center gap-1.5 text-[13px] text-[#d4d4dd] hover:text-[#d9f99d] min-h-[44px] max-w-[190px] truncate">
                     <FolderOpen className="w-3.5 h-3.5 flex-shrink-0 text-[#8a8a9c] group-hover:text-[#a3e635]" strokeWidth={1.8} />
@@ -709,7 +708,7 @@ function CalcTab(p: CalcTabProps) {
             <input value={nombreNuevo} onChange={e => setNombreNuevo(e.target.value)}
               onKeyDown={e => { if (e.key === 'Enter') guardarPerfil() }}
               placeholder="Guardar el perfil actual como…"
-              className="flex-1 min-w-0 bg-[#15151d] border border-[#1f1f2b] rounded-md px-2.5 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 text-[16px] sm:text-[13.5px] text-[#ececf1] placeholder:text-[#4a4a58] focus:border-[#404d20] outline-none" />
+              className="flex-1 min-w-0 bg-[#15151d] border border-white/[0.07] rounded-md px-2.5 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 text-[16px] sm:text-[13.5px] text-[#ececf1] placeholder:text-[#4a4a58] focus:border-[#404d20] outline-none" />
             <button onClick={guardarPerfil} disabled={guardando}
               className="flex items-center gap-1.5 px-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 rounded-md text-[13.5px] font-medium bg-[#a3e635]/15 border border-[#404d20] text-[#d9f99d] hover:bg-[#a3e635]/25 transition-colors disabled:opacity-50 flex-shrink-0">
               <Save className="w-3.5 h-3.5" strokeWidth={1.8} /> Guardar
@@ -738,7 +737,7 @@ function CalcTab(p: CalcTabProps) {
             ))}
           </div>
           <details className="mt-3 group" open>
-            <summary className="text-[11.5px] uppercase tracking-[0.12em] text-[#8a8a9c] cursor-pointer flex items-center gap-1">
+            <summary className="text-[11.5px] text-[#8a8a9c] cursor-pointer flex items-center gap-1">
               <ChevronDown className="w-3 h-3 group-open:rotate-180 transition-transform" /> Micros (ppm)
             </summary>
             <div className="grid grid-cols-3 gap-2 mt-2">
@@ -765,14 +764,14 @@ function CalcTab(p: CalcTabProps) {
               <label className="flex items-center gap-1 text-[12px] text-[#a6a6b5]">
                 <span className="text-[#8a8a9c]">prepará</span>
                 <NumField value={litros} onChange={setLitros} min={0.1}
-                  className="w-14 bg-[#15151d] border border-[#1f1f2b] rounded px-1.5 py-1.5 sm:py-0.5 min-h-[44px] sm:min-h-0 text-[16px] sm:text-[13.5px] text-[#ececf1] font-mono tabular-nums text-center focus:border-[#404d20] outline-none" />
+                  className="w-14 bg-[#15151d] border border-white/[0.07] rounded px-1.5 py-1.5 sm:py-0.5 min-h-[44px] sm:min-h-0 text-[16px] sm:text-[13.5px] text-[#ececf1] font-mono tabular-nums text-center focus:border-[#404d20] outline-none" />
                 <span>L</span>
               </label>
               <Info><b className="text-[#d9f99d]">Cuántos litros de riego vas a preparar</b>. Los gramos de la receta se multiplican por este número.<br /><span className="text-[#a3e635]">Ej: MKP 0.24 g/L × 10 L = 2.4 g a pesar.</span></Info>
             </div>
 
             <div className="flex items-center gap-1 flex-shrink-0">
-              <div className="flex rounded-md overflow-hidden border border-[#1f1f2b]">
+              <div className="flex rounded-md overflow-hidden border border-white/[0.07]">
                 {(['polvo', 'liquido'] as const).map(m => (
                   <button key={m} onClick={() => setModoPrep(m)}
                     className={`px-2.5 py-2 sm:py-0.5 min-h-[44px] sm:min-h-0 text-[12px] font-medium transition-colors ${modoPrep === m ? 'bg-[#a3e635]/15 text-[#d9f99d]' : 'bg-[#15151d] text-[#8f8f9f] hover:text-[#d4d4dd]'}`}>
@@ -790,7 +789,7 @@ function CalcTab(p: CalcTabProps) {
 
             <button onClick={() => imprimirReceta({ nombre: p.nombreNuevo, perfil, res, porBidon, ec, litros, modoPrep, resolucion })}
               disabled={porBidon.length === 0}
-              className="text-[12px] flex items-center gap-1 flex-shrink-0 px-2 py-2 sm:py-1 min-h-[44px] sm:min-h-0 rounded-md bg-[#15151d] border border-[#1f1f2b] text-[#a6a6b5] hover:text-[#d9f99d] hover:border-[#404d20] transition-colors disabled:opacity-40">
+              className="text-[12px] flex items-center gap-1 flex-shrink-0 px-2 py-2 sm:py-1 min-h-[44px] sm:min-h-0 rounded-md bg-[#15151d] border border-white/[0.07] text-[#a6a6b5] hover:text-[#d9f99d] hover:border-[#404d20] transition-colors disabled:opacity-40">
               <Printer className="w-3.5 h-3.5" strokeWidth={1.8} /> Imprimir
             </button>
           </div>
@@ -810,13 +809,13 @@ function CalcTab(p: CalcTabProps) {
               </div>
               {porBidon.map(g => (
                 <div key={g.bidon}>
-                  <p className="text-[11.5px] uppercase tracking-[0.12em] font-medium mb-1.5" style={{ color: BIDON_INFO[g.bidon].color }}>{modoPrep === 'polvo' ? 'Mezcla en polvo · todo junto' : unaSolaBotella ? 'Botella única · todo junto' : BIDON_INFO[g.bidon].label}</p>
+                  <p className="text-[11.5px] font-medium mb-1.5" style={{ color: BIDON_INFO[g.bidon].color }}>{modoPrep === 'polvo' ? 'Mezcla en polvo · todo junto' : unaSolaBotella ? 'Botella única · todo junto' : BIDON_INFO[g.bidon].label}</p>
                   <div className="space-y-1">
                     {g.items.map((d: ResultadoSal) => {
                       const gv0 = resolucion > 0 ? redondearBalanza(d.gramosPorL, resolucion) : d.gramosPorL
                       const gv = gv0 * litros
                       return (
-                      <div key={d.sal.id} className="flex items-center gap-2 bg-[#15151d] border border-[#1f1f2b] rounded-md px-2.5 py-1.5">
+                      <div key={d.sal.id} className="flex items-center gap-2 bg-[#15151d] border border-white/[0.07] rounded-md px-2.5 py-1.5">
                         <Disp tiene={conProveedor.has(d.sal.id)} />
                         <span className="text-[13px] text-[#d4d4dd] flex-1 min-w-0 truncate">{d.sal.nombre}</span>
                         {!conProveedor.has(d.sal.id) && (
@@ -844,8 +843,8 @@ function CalcTab(p: CalcTabProps) {
         const stocks = calcularStocksMicros(res.dosis, resolucion)
         if (stocks.length === 0) return null
         return (
-          <div className="rounded-xl bg-[#101016] border border-[#facc15]/25 overflow-hidden">
-            <div className="px-4 py-3 border-b border-[#1f1f2b] flex items-center gap-2">
+          <div className="rounded-xl bg-[#111118] border border-[#facc15]/25 overflow-hidden">
+            <div className="px-4 py-3 border-b border-white/[0.07] flex items-center gap-2">
               <FlaskConical className="w-3.5 h-3.5 text-[#facc15]" strokeWidth={1.8} />
               <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">Solución stock (micros que no podés pesar)</h3>
               <Info><b className="text-[#d9f99d]">Para dosificar lo impesable</b>: pesás grande una vez, disolvés en agua, y agregás por mL con jeringa.<br /><span className="text-[#a3e635]">Ej: 1 g de molibdato en 1 L → 0.6 mL/L = los 0.0006 g exactos.</span></Info>
@@ -855,17 +854,17 @@ function CalcTab(p: CalcTabProps) {
                 Estas sales piden menos de lo que tu balanza pesa. Pesá grande UNA vez, disolvé en agua, y después dosificás por volumen con jeringa.
               </p>
               {stocks.map(s => (
-                <div key={s.salId} className="rounded-lg bg-[#15151d] border border-[#1f1f2b] px-3 py-2">
+                <div key={s.salId} className="rounded-lg bg-[#15151d] border border-white/[0.07] px-3 py-2">
                   <div className="flex items-center justify-between mb-1.5">
                     <span className="text-[13.5px] font-semibold text-[#facc15]">{s.nombre}</span>
                     <span className="text-[11.5px] text-[#8a8a9c] font-mono">pedía {s.gramosPorL < 0.001 ? s.gramosPorL.toFixed(6) : s.gramosPorL.toFixed(4)} g/L · impesable</span>
                   </div>
                   <div className="flex flex-wrap items-center gap-1.5 text-[12.5px]">
-                    <span className="px-2 py-1 rounded bg-[#101016] border border-[#1f1f2b]">1️⃣ Pesá <b className="text-[#d9f99d] font-mono">{s.pesar} g</b></span>
+                    <span className="px-2 py-1 rounded bg-[#111118] border border-white/[0.07]">1️⃣ Pesá <b className="text-[#d9f99d] font-mono">{s.pesar} g</b></span>
                     <span className="text-[#8a8a9c]">→</span>
-                    <span className="px-2 py-1 rounded bg-[#101016] border border-[#1f1f2b]">2️⃣ Disolvé en <b className="text-[#7dd3fc] font-mono">{s.volumenStockMl} mL</b> de agua</span>
+                    <span className="px-2 py-1 rounded bg-[#111118] border border-white/[0.07]">2️⃣ Disolvé en <b className="text-[#7dd3fc] font-mono">{s.volumenStockMl} mL</b> de agua</span>
                     <span className="text-[#8a8a9c]">→</span>
-                    <span className="px-2 py-1 rounded bg-[#101016] border border-[#1f1f2b]">
+                    <span className="px-2 py-1 rounded bg-[#111118] border border-white/[0.07]">
                       3️⃣ Agregá <b className="text-[#a78bfa] font-mono">{s.dosisMlPorL} mL</b>/L
                       {s.litrosSugeridos > 1 && <span className="text-[#8f8f9f]"> (o <b className="text-[#a78bfa] font-mono">{s.mlTotal} mL</b> para {s.litrosSugeridos} L)</span>}
                     </span>
@@ -880,20 +879,20 @@ function CalcTab(p: CalcTabProps) {
       })()}
 
       {/* ppm logrado vs objetivo + rango */}
-      <div className="rounded-xl bg-[#101016] border border-[#1f1f2b] overflow-hidden">
-        <div className="px-4 py-3 border-b border-[#1f1f2b] flex items-center gap-2">
+      <div className="rounded-3xl bg-[#111118] border border-white/[0.07] overflow-hidden">
+        <div className="px-4 py-3 border-b border-white/[0.07] flex items-center gap-2">
           <Sparkles className="w-3.5 h-3.5 text-[#bef264]" strokeWidth={1.8} />
           <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">Logrado vs objetivo y rango</h3>
           <Info><b className="text-[#d9f99d]">Cuánto conseguís de cada nutriente</b> con la receta, vs lo que pediste. Verde EN RANGO = clavaste el objetivo.<br /><span className="text-[#a3e635]">Ej: Ca objetivo 170, logrado 168 → EN RANGO ✓.</span></Info>
-          <button onClick={() => setEditarRangos(v => !v)} className="ml-auto text-[11.5px] px-2 py-1.5 sm:py-0.5 min-h-[44px] sm:min-h-0 rounded border border-[#1f1f2b] text-[#8f8f9f] hover:text-[#d9f99d] hover:border-[#404d20] transition-colors">
+          <button onClick={() => setEditarRangos(v => !v)} className="ml-auto text-[11.5px] px-2 py-1.5 sm:py-0.5 min-h-[44px] sm:min-h-0 rounded border border-white/[0.07] text-[#8f8f9f] hover:text-[#d9f99d] hover:border-[#404d20] transition-colors">
             {editarRangos ? 'Listo' : 'Editar rangos'}
           </button>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-[12.5px]">
-            <thead><tr className="border-b border-[#1f1f2b]">
+            <thead><tr className="border-b border-white/[0.07]">
               {['Elemento', 'Objetivo', 'Logrado', 'Rango min–max', 'Estado'].map(h => (
-                <th key={h} className="px-3 py-2 text-left text-[11.5px] uppercase tracking-[0.1em] text-[#8a8a9c] font-medium">{h}</th>
+                <th key={h} className="px-3 py-2 text-left text-[11.5px] text-[#8a8a9c] font-medium">{h}</th>
               ))}
             </tr></thead>
             <tbody>
@@ -905,16 +904,16 @@ function CalcTab(p: CalcTabProps) {
                 const col = est === 'ok' ? '#d9f99d' : est === 'bajo' ? '#60a5fa' : est === 'alto' ? '#ff8a7a' : colorDelta(log, obj).c
                 const bg = est === 'ok' ? 'rgba(63,176,116,0.10)' : est === 'bajo' ? 'rgba(96,165,250,0.08)' : est === 'alto' ? 'rgba(255,138,122,0.08)' : 'transparent'
                 return (
-                  <tr key={e.key} className="border-b border-[#1f1f2b] last:border-0" style={{ background: bg }}>
+                  <tr key={e.key} className="border-b border-white/[0.07] last:border-0" style={{ background: bg }}>
                     <td className="px-3 py-1.5 font-medium text-[#d4d4dd]">{e.label}</td>
                     <td className="px-3 py-1.5 text-[#a6a6b5] font-mono tabular-nums">{obj || '—'}</td>
                     <td className="px-3 py-1.5 font-mono tabular-nums font-bold" style={{ color: col }}>{log}</td>
                     <td className="px-3 py-1.5 font-mono tabular-nums text-[#a6a6b5]">
                       {editarRangos ? (
                         <span className="flex items-center gap-1">
-                          <NumField value={rg?.min ?? 0} onChange={n => setRango(e.key, 'min', n)} min={0} className="w-14 bg-[#101016] border border-[#1f1f2b] rounded px-1 py-0.5 text-[12px] font-mono" />
+                          <NumField value={rg?.min ?? 0} onChange={n => setRango(e.key, 'min', n)} min={0} className="w-14 bg-[#111118] border border-white/[0.07] rounded px-1 py-0.5 text-[12px] font-mono" />
                           <span className="text-[#8a8a9c]">–</span>
-                          <NumField value={rg?.max ?? 0} onChange={n => setRango(e.key, 'max', n)} min={0} className="w-14 bg-[#101016] border border-[#1f1f2b] rounded px-1 py-0.5 text-[12px] font-mono" />
+                          <NumField value={rg?.max ?? 0} onChange={n => setRango(e.key, 'max', n)} min={0} className="w-14 bg-[#111118] border border-white/[0.07] rounded px-1 py-0.5 text-[12px] font-mono" />
                         </span>
                       ) : (obj > 0 && rg) ? `${rg.min}–${rg.max}` : '—'}
                     </td>
@@ -975,7 +974,7 @@ function SustanciasTab({ salesTodas, activas, setActivas, recargarCustoms, recar
           <span className="ml-auto text-[11.5px] text-[#8a8a9c]">{visibles.length} visibles</span>
           <button onClick={() => setSoloConPrecio(v => !v)}
             className={`flex items-center gap-1 px-2 py-1 rounded-md text-[12.5px] border transition-colors ${
-              soloConPrecio ? 'bg-[#a3e635]/15 border-[#404d20] text-[#d9f99d]' : 'bg-[#15151d] border-[#1f1f2b] text-[#8f8f9f] hover:text-[#d4d4dd]'
+              soloConPrecio ? 'bg-[#a3e635]/15 border-[#404d20] text-[#d9f99d]' : 'bg-[#15151d] border-white/[0.07] text-[#8f8f9f] hover:text-[#d4d4dd]'
             }`} title="Muestra solo las sales que tienen proveedor cargado">
             {soloConPrecio ? '✓ Solo con proveedor' : 'Mostrar todas'}
           </button>
@@ -996,13 +995,13 @@ function SustanciasTab({ salesTodas, activas, setActivas, recargarCustoms, recar
           for (const [, g] of ordenadas) g.items.sort((a, b) => a.nombre.localeCompare(b.nombre))
           return ordenadas.map(([orden, g]) => (
             <div key={orden} className="mt-3">
-              <p className="text-[11.5px] uppercase tracking-[0.14em] text-[#8a8a9c] font-semibold mb-1.5 px-0.5">{g.label} <span className="text-[#8a8a9c]">· {g.items.length}</span></p>
+              <p className="text-[11.5px] text-[#8a8a9c] font-semibold mb-1.5 px-0.5">{g.label} <span className="text-[#8a8a9c]">· {g.items.length}</span></p>
               <div className="space-y-1.5">
                 {g.items.map((s: Sal) => {
                   const on = activas.has(s.id)
                   const open = abierta === s.id
                   return (
-                    <div key={s.id} className={`rounded-md border transition-colors ${on ? 'bg-[#a3e635]/08 border-[#404d20]' : 'bg-[#15151d] border-[#1f1f2b]'}`}>
+                    <div key={s.id} className={`rounded-md border transition-colors ${on ? 'bg-[#a3e635]/08 border-[#404d20]' : 'bg-[#15151d] border-white/[0.07]'}`}>
                 <div className="flex items-start gap-2 px-2.5 py-1.5">
                   <button onClick={() => setActivas((prev: Set<string>) => { const n = new Set(prev); if (on) n.delete(s.id); else n.add(s.id); return n })}
                     className={`mt-0.5 w-3.5 h-3.5 rounded flex-shrink-0 border ${on ? 'bg-[#a3e635] border-[#a3e635]' : 'border-[#3a3a4a]'}`} />
@@ -1067,22 +1066,22 @@ function FichaSal({ sal, onSaved, onDelete }: { sal: Sal; onSaved: () => void; o
   }
 
   return (
-    <div className="border-t border-[#1f1f2b] px-3 py-3 space-y-3">
+    <div className="border-t border-white/[0.07] px-3 py-3 space-y-3">
       <div>
-        <p className="text-[11.5px] uppercase tracking-[0.12em] text-[#8a8a9c] mb-1">Qué es / para qué sirve</p>
+        <p className="text-[11.5px] text-[#8a8a9c] mb-1">Qué es / para qué sirve</p>
         <p className="text-[12.5px] text-[#c4c4d0]">{sal.descripcion ?? 'Sin descripción.'}</p>
       </div>
       <div>
-        <p className="text-[11.5px] uppercase tracking-[0.12em] text-[#8a8a9c] mb-1">Compatibilidad de mezcla</p>
+        <p className="text-[11.5px] text-[#8a8a9c] mb-1">Compatibilidad de mezcla</p>
         <p className="text-[12.5px] text-[#c4c4d0]">{compatibilidad(sal)}</p>
       </div>
       <div>
-        <p className="text-[11.5px] uppercase tracking-[0.12em] text-[#8a8a9c] mb-1">Composición</p>
+        <p className="text-[11.5px] text-[#8a8a9c] mb-1">Composición</p>
         <p className="text-[12.5px] text-[#a6a6b5] font-mono">{comp || '—'} <span className="text-[#8a8a9c]">· bidón {sal.bidon}{sal.liquido ? ' · líquido' : ''}</span></p>
       </div>
       {sal.docs && sal.docs.length > 0 && (
         <div>
-          <p className="text-[11.5px] uppercase tracking-[0.12em] text-[#8a8a9c] mb-1.5">Fichas técnicas / PDF</p>
+          <p className="text-[11.5px] text-[#8a8a9c] mb-1.5">Fichas técnicas / PDF</p>
           <div className="space-y-1.5">
             {sal.docs.map(d => (
               <a key={d.archivo} href={`${import.meta.env.BASE_URL}docs/${d.archivo}`} target="_blank" rel="noopener noreferrer"
@@ -1094,7 +1093,7 @@ function FichaSal({ sal, onSaved, onDelete }: { sal: Sal; onSaved: () => void; o
         </div>
       )}
       <div>
-        <p className="text-[11.5px] uppercase tracking-[0.12em] text-[#8a8a9c] mb-1.5">Mi inventario (editable)</p>
+        <p className="text-[11.5px] text-[#8a8a9c] mb-1.5">Mi inventario (editable)</p>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           <label className="text-[11.5px] text-[#8f8f9f]">Costo/kg (ARS)
             <NumField value={costo} onChange={setCosto} min={0} className={`${inp} mt-0.5`} /></label>
@@ -1190,7 +1189,7 @@ function NuevaSustancia({ onClose, onSaved }: { onClose: () => void; onSaved: ()
         {ELEMENTOS.map(e => (
           <label key={e.key} className="block"><span className="text-[11px] text-[#8f8f9f]">{labelDe(e.key)} %</span>
             <NumField value={comp[e.key] ?? 0} onChange={n => setComp(prev => ({ ...prev, [e.key]: n }))} min={0}
-              className="w-full bg-[#101016] border border-[#1f1f2b] rounded px-1.5 py-1 text-[12.5px] text-[#ececf1] font-mono tabular-nums focus:border-[#404d20] outline-none" /></label>
+              className="w-full bg-[#111118] border border-white/[0.07] rounded px-1.5 py-1 text-[12.5px] text-[#ececf1] font-mono tabular-nums focus:border-[#404d20] outline-none" /></label>
         ))}
       </div>
       <div className="flex gap-2 justify-end">
@@ -1206,7 +1205,7 @@ type Elem = (typeof ELEMENTOS)[number]
 function GrupoAgua({ titulo, items, agua, set }: { titulo: string; items: Elem[]; agua: Perfil; set: (k: ElementKey, v: number) => void }) {
   return (
     <div>
-      <p className="text-[11.5px] uppercase tracking-[0.12em] text-[#8a8a9c] font-medium mb-2">{titulo}</p>
+      <p className="text-[11.5px] text-[#8a8a9c] font-medium mb-2">{titulo}</p>
       <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
         {items.map(e => (
           <label key={e.key} className="block"><span className="text-[11.5px] text-[#8f8f9f]">{e.key}</span>
@@ -1312,7 +1311,7 @@ function ConcentradosTab({ factor, setFactor, volBidon, setVolBidon, resolucion,
         <p className="text-[13.5px] text-[#8a8a9c] py-6 text-center">Todavía no tenés clones guardados. Cloná un producto y guardalo con un nombre en la pestaña Calculadora.</p>
       ) : (
         <div className="pt-2">
-          <p className="text-[11.5px] uppercase tracking-[0.14em] text-[#a78bfa] font-semibold mb-2 px-0.5">Mis soluciones madre guardadas · {botellasGuardadas.length}</p>
+          <p className="text-[11.5px] text-[#a78bfa] font-semibold mb-2 px-0.5">Mis soluciones madre guardadas · {botellasGuardadas.length}</p>
           <div className="space-y-3">
             {botellasGuardadas.map((b, i) => (
               <div key={i} className={card}>
@@ -1398,7 +1397,7 @@ function CompararConComercial({ salesTodas }: { salesTodas: Sal[] }) {
       <div className="overflow-x-auto">
         <table className="w-full text-[12.5px] border-collapse min-w-[640px]">
           <thead>
-            <tr className="text-[10.5px] uppercase tracking-[0.1em] text-[#8a8a9c] text-left">
+            <tr className="text-[10.5px] text-[#8a8a9c] text-left">
               <th className="py-1.5 pr-2 font-medium">Producto</th>
               <th className="py-1.5 px-2 font-medium text-right">Envase rinde</th>
               <th className="py-1.5 px-2 font-medium text-right">Comprado</th>
@@ -1409,7 +1408,7 @@ function CompararConComercial({ salesTodas }: { salesTodas: Sal[] }) {
           </thead>
           <tbody>
             {filas.map(({ f, cmp, diyPorLitro, ahorro }) => (
-              <tr key={f.id} className="border-t border-[#1f1f2b]">
+              <tr key={f.id} className="border-t border-white/[0.07]">
                 <td className="py-2 pr-2">
                   <span className="text-[#ececf1]">{f.marca} {f.producto}</span>
                   {f.envase_cant && (
@@ -1475,9 +1474,9 @@ function PanelEconomiaClon({ ficha, diyPorLitro }: { ficha?: FichaComercial; diy
   if (filas.length === 0) return null
 
   return (
-    <div className="w-full sm:w-[230px] rounded-lg bg-[#15151d] border border-[#1f1f2b] p-3">
+    <div className="w-full sm:w-[230px] rounded-lg bg-[#15151d] border border-white/[0.07] p-3">
       {ahorro != null && (
-        <div className="text-center pb-2.5 mb-2.5 border-b border-[#1f1f2b]">
+        <div className="text-center pb-2.5 mb-2.5 border-b border-white/[0.07]">
           <div className="font-mono tabular-nums font-bold text-[22px] leading-none"
             style={{ color: ahorro > 0 ? '#bef264' : '#ff8a7a' }}>
             {ahorro > 0 ? '' : '+'}{(Math.abs(ahorro) * 100).toLocaleString('es-AR', {
@@ -1485,7 +1484,7 @@ function PanelEconomiaClon({ ficha, diyPorLitro }: { ficha?: FichaComercial; diy
               maximumFractionDigits: Math.abs(ahorro) > 0.99 ? 1 : 0,
             })}%
           </div>
-          <div className="text-[10px] uppercase tracking-[0.12em] text-[#8a8a9c] mt-1">
+          <div className="text-[10px] text-[#8a8a9c] mt-1">
             {ahorro > 0 ? 'más barato' : 'más caro'} que comprarlo
           </div>
         </div>
@@ -1499,12 +1498,12 @@ function PanelEconomiaClon({ ficha, diyPorLitro }: { ficha?: FichaComercial; diy
         ))}
       </dl>
       {ficha?.precio_envase != null && ficha.envase_cant && (
-        <p className="text-[10.5px] text-[#8a8a9c] mt-2 pt-2 border-t border-[#1f1f2b] leading-snug">
+        <p className="text-[10.5px] text-[#8a8a9c] mt-2 pt-2 border-t border-white/[0.07] leading-snug">
           {ficha.marca} {ficha.producto} · {fmtNum(ficha.envase_cant)} {ficha.envase_unidad} · {fmtPesos(ficha.precio_envase)}
         </p>
       )}
       {!ficha && (
-        <p className="text-[10.5px] text-[#8a8a9c] mt-2 pt-2 border-t border-[#1f1f2b] leading-snug">
+        <p className="text-[10.5px] text-[#8a8a9c] mt-2 pt-2 border-t border-white/[0.07] leading-snug">
           Sin ficha comercial enlazada: no hay contra qué comparar.
         </p>
       )}
@@ -1522,7 +1521,7 @@ function fmtG(n: number, litros: number, resolucion: number): string {
 function ColMicros({ titulo, sub, dosis, litros, resolucion, acento, elegida, onElegir, conProveedor }: { titulo: string; sub: string; dosis: ResultadoSal[]; litros: number; resolucion: number; acento: string; elegida?: boolean; onElegir?: () => void; conProveedor?: Set<string> }) {
   const faltan = conProveedor ? dosis.filter(d => !conProveedor.has(d.sal.id)).length : 0
   return (
-    <div className={`flex-1 min-w-0 rounded-lg bg-[#101016] border p-3 ${elegida ? 'border-[#facc15]/60' : 'border-[#1f1f2b]'}`}>
+    <div className={`flex-1 min-w-0 rounded-lg bg-[#111118] border p-3 ${elegida ? 'border-[#facc15]/60' : 'border-white/[0.07]'}`}>
       <div className="flex items-center gap-2 mb-0.5">
         <p className="text-[12.5px] font-semibold flex-1" style={{ color: acento }}>{titulo}</p>
         {onElegir && (
@@ -1547,7 +1546,7 @@ function ColMicros({ titulo, sub, dosis, litros, resolucion, acento, elegida, on
           {dosis.map(d => {
             const falta = conProveedor ? !conProveedor.has(d.sal.id) : false
             return (
-            <div key={d.sal.id} className="flex items-center gap-2 bg-[#15151d] border border-[#1f1f2b] rounded-md px-2.5 py-1.5">
+            <div key={d.sal.id} className="flex items-center gap-2 bg-[#15151d] border border-white/[0.07] rounded-md px-2.5 py-1.5">
               {conProveedor && <Disp tiene={!falta} />}
               <span className="text-[12.5px] text-[#d4d4dd] flex-1 min-w-0 truncate">{d.sal.nombre}</span>
               {falta && <span className="flex-shrink-0 text-[10px] uppercase tracking-wide text-[#facc15] bg-[#facc15]/10 border border-[#facc15]/25 rounded px-1 py-px">falta</span>}
@@ -1603,7 +1602,7 @@ function PanelMicros2({ perfil, salesTodas, litros, resolucion, activas, setActi
       <div className="overflow-x-auto">
         <table className="w-full text-[12.5px] border-collapse">
           <thead>
-            <tr className="text-[#8a8a9c] text-[11.5px] uppercase tracking-[0.1em]">
+            <tr className="text-[#8a8a9c] text-[11.5px]">
               <th className="text-left font-medium py-1">Micro</th>
               <th className="text-right font-medium py-1">Objetivo</th>
               <th className="text-right font-medium py-1 text-[#a3e635]">A · sueltos</th>
@@ -1617,7 +1616,7 @@ function PanelMicros2({ perfil, salesTodas, litros, resolucion, activas, setActi
               const b = cmp.ppmMicromix[k] ?? 0
               const eb = estado(obj, b)
               return (
-                <tr key={k} className="border-t border-[#1f1f2b]">
+                <tr key={k} className="border-t border-white/[0.07]">
                   <td className="py-1 text-[#d4d4dd]">{nombre} <span className="text-[#8a8a9c]">({k})</span></td>
                   <td className="py-1 text-right font-mono text-[#a6a6b5]">{obj.toFixed(2)}</td>
                   <td className="py-1 text-right font-mono text-[#d9f99d]">{a.toFixed(2)}</td>
@@ -1641,7 +1640,7 @@ function HoclDilucionCalc() {
   const rindeL = Math.round(litrosStock * 1000 / dosisMlL)   // 1 L de stock = 1000 mL → /dosis = L de riego
   const num = (n: number) => n.toLocaleString('es-AR', { maximumFractionDigits: 1 })
   return (
-    <div className="mt-3 rounded-lg bg-[#101016] border border-[#2f5a72]/60 p-3">
+    <div className="mt-3 rounded-lg bg-[#111118] border border-[#2f5a72]/60 p-3">
       <p className="text-[13.5px] text-[#7dd3fc] font-semibold mb-1">🧴 Calculadora de dilución HOCl (clon de Cleanse)</p>
       <p className="text-[12px] text-[#8a8a9c] mb-3">Con el generador de HOCl en polvo (ej. Binal BioMax) armás el stock y lo dosificás en el riego. Misma dosis que el Cleanse.</p>
       <div className="flex flex-wrap items-end gap-4 mb-3">
@@ -1659,15 +1658,15 @@ function HoclDilucionCalc() {
         </label>
       </div>
       <div className="grid sm:grid-cols-3 gap-2 text-center">
-        <div className="rounded-md bg-[#15151d] border border-[#1f1f2b] px-2 py-2">
+        <div className="rounded-md bg-[#15151d] border border-white/[0.07] px-2 py-2">
           <p className="text-[11.5px] text-[#8a8a9c]">1 · Pesá polvo HOCl</p>
           <p className="text-[16px] font-mono font-bold text-[#bef264]">{num(polvo)} g</p>
         </div>
-        <div className="rounded-md bg-[#15151d] border border-[#1f1f2b] px-2 py-2">
+        <div className="rounded-md bg-[#15151d] border border-white/[0.07] px-2 py-2">
           <p className="text-[11.5px] text-[#8a8a9c]">2 · Disolvé hasta</p>
           <p className="text-[16px] font-mono font-bold text-[#7dd3fc]">{num(litrosStock)} L</p>
         </div>
-        <div className="rounded-md bg-[#15151d] border border-[#1f1f2b] px-2 py-2">
+        <div className="rounded-md bg-[#15151d] border border-white/[0.07] px-2 py-2">
           <p className="text-[11.5px] text-[#8a8a9c]">3 · Rinde riego</p>
           <p className="text-[16px] font-mono font-bold text-[#a78bfa]">{num(rindeL)} L</p>
         </div>
@@ -1680,7 +1679,7 @@ function HoclDilucionCalc() {
 // Fila de ingrediente para el gel de enraizado (a nivel módulo: no recrear en cada render)
 function FilaIngrediente({ nombre, cant, unidad, pct, nota }: { nombre: string; cant: string; unidad: string; pct?: string; nota?: string }) {
   return (
-    <div className="flex items-center gap-2 bg-[#15151d] border border-[#1f1f2b] rounded-md px-3 py-2">
+    <div className="flex items-center gap-2 bg-[#15151d] border border-white/[0.07] rounded-md px-3 py-2">
       <div className="flex-1 min-w-0">
         <p className="text-[13.5px] text-[#d4d4dd] truncate">{nombre}</p>
         {nota && <p className="text-[11.5px] text-[#8a8a9c] truncate">{nota}</p>}
@@ -1743,7 +1742,7 @@ function EnraizadoTab() {
           <div className="text-[12.5px] text-[#8a8a9c] self-end">Rinde ~<b className="text-[#bef264]">{clonesAprox.toLocaleString('es-AR')}</b> clones</div>
         </div>
 
-        <p className="text-[11.5px] uppercase tracking-[0.14em] text-[#a78bfa] font-semibold mb-2">Cantidades para {num(g)} g de gel</p>
+        <p className="text-[11.5px] text-[#a78bfa] font-semibold mb-2">Cantidades para {num(g)} g de gel</p>
         <div className="grid sm:grid-cols-2 gap-2">
           <FilaIngrediente nombre="IBA (ácido indol-3-butírico) puro" cant={num(iba)} unidad="g" pct="0,31 %" nota="la hormona — pesá con balanza de 0,001 g" />
           <FilaIngrediente nombre="Hidroxietilcelulosa (HEC / Natrosol 250)" cant={num(hec)} unidad="g" pct="1,2 %" nota="el gelificante" />
@@ -1865,12 +1864,12 @@ function HipoclorosoTab() {
             </div>
           </label>
           <div className="flex gap-1.5 self-end">
-            <button onClick={() => setPpm(PPM_CLEANSE)} className={`px-2 py-1 rounded-md text-[11.5px] border ${ppm === PPM_CLEANSE ? 'bg-[#7dd3fc]/15 border-[#7dd3fc]/40 text-[#7dd3fc]' : 'border-[#1f1f2b] text-[#8f8f9f]'}`}>= Cleanse (280)</button>
-            <button onClick={() => setPpm(378)} className={`px-2 py-1 rounded-md text-[11.5px] border ${ppm === 378 ? 'bg-[#7dd3fc]/15 border-[#7dd3fc]/40 text-[#7dd3fc]' : 'border-[#1f1f2b] text-[#8f8f9f]'}`}>Cl₂-equiv. (378)</button>
+            <button onClick={() => setPpm(PPM_CLEANSE)} className={`px-2 py-1 rounded-md text-[11.5px] border ${ppm === PPM_CLEANSE ? 'bg-[#7dd3fc]/15 border-[#7dd3fc]/40 text-[#7dd3fc]' : 'border-white/[0.07] text-[#8f8f9f]'}`}>= Cleanse (280)</button>
+            <button onClick={() => setPpm(378)} className={`px-2 py-1 rounded-md text-[11.5px] border ${ppm === 378 ? 'bg-[#7dd3fc]/15 border-[#7dd3fc]/40 text-[#7dd3fc]' : 'border-white/[0.07] text-[#8f8f9f]'}`}>Cl₂-equiv. (378)</button>
           </div>
         </div>
 
-        <div className="rounded-lg bg-[#101016] border border-[#7dd3fc]/20 p-3 mb-2">
+        <div className="rounded-lg bg-[#111118] border border-[#7dd3fc]/20 p-3 mb-2">
           <p className="text-[12.5px] text-[#a6a6b5]">Poné en {num(litros)} L de agua:</p>
           <p className="text-[22px] font-mono font-bold text-[#7dd3fc] mt-0.5">{num(gramos)} g <span className="text-[14px] text-[#8a8a9c]">de Binal BioMax</span></p>
           <p className="text-[12px] text-[#8a8a9c] mt-0.5">= {num(gPorL)} g/L → ~{num(ppm)} ppm de HOCl</p>
@@ -1979,7 +1978,7 @@ function ElicitorTab() {
             </div>
           </label>
         </div>
-        <p className="text-[11.5px] uppercase tracking-[0.14em] text-[#a78bfa] font-semibold mb-2">Cantidades para {num(L)} L de spray</p>
+        <p className="text-[11.5px] text-[#a78bfa] font-semibold mb-2">Cantidades para {num(L)} L de spray</p>
         <div className="grid sm:grid-cols-2 gap-2">
           <FilaIngrediente nombre="Quitosano (chitosan)" cant={num(quitosano)} unidad="mg" pct="0,01%" nota="⭐ elicitor SAR — disolver en medio ácido" />
           <FilaIngrediente nombre="Ácido salicílico (aspirina)" cant={`${num(salicilico)} mg ≈ ${num(aspirinas)}`} unidad="aspirina/s 500mg" pct="~200µM" nota="elicitor — NO te pases, quema" />
@@ -2084,7 +2083,7 @@ function BioestimulantesTab() {
         <div className="overflow-x-auto mt-3 -mx-3 px-3">
           <table className="w-full min-w-[620px] text-[12.5px] border-collapse">
             <thead>
-              <tr className="text-[#8a8a9c] text-[11.5px] uppercase tracking-[0.1em] text-left">
+              <tr className="text-[#8a8a9c] text-[11.5px] text-left">
                 <th className="font-medium py-1.5 pr-2">Insumo (polvo)</th>
                 <th className="font-medium py-1.5 pr-2">Qué hace</th>
                 <th className="font-medium py-1.5 pr-2">Stock</th>
@@ -2094,7 +2093,7 @@ function BioestimulantesTab() {
             </thead>
             <tbody>
               {BIOESTIM_INSUMOS.map((b, i) => (
-                <tr key={i} className="border-t border-[#1f1f2b] align-top">
+                <tr key={i} className="border-t border-white/[0.07] align-top">
                   <td className="py-2 pr-2 text-[#d9f99d] font-medium">{b.nombre}<p className="text-[11.5px] text-[#8a8a9c] font-normal">{b.nota}</p></td>
                   <td className="py-2 pr-2 text-[#a6a6b5]">{b.que}</td>
                   <td className="py-2 pr-2 text-[#d4d4dd]">{b.stock}</td>
@@ -2149,11 +2148,11 @@ function SuperBioTab() {
           </label>
           <div className="flex gap-1">
             {(['veg', 'flora'] as const).map(m => (
-              <button key={m} onClick={() => setModo(m)} className={`px-3 py-1.5 rounded-md text-[12.5px] font-medium transition-colors ${modo === m ? 'bg-[#a3e635]/15 border border-[#404d20] text-[#d9f99d]' : 'bg-[#15151d] border border-[#1f1f2b] text-[#8f8f9f]'}`}>{m === 'veg' ? 'Vegetativo' : 'Floración'}</button>
+              <button key={m} onClick={() => setModo(m)} className={`px-3 py-1.5 rounded-md text-[12.5px] font-medium transition-colors ${modo === m ? 'bg-[#a3e635]/15 border border-[#404d20] text-[#d9f99d]' : 'bg-[#15151d] border border-white/[0.07] text-[#8f8f9f]'}`}>{m === 'veg' ? 'Vegetativo' : 'Floración'}</button>
             ))}
           </div>
         </div>
-        <p className="text-[11.5px] uppercase tracking-[0.14em] text-[#a78bfa] font-semibold mb-2">Cantidades para {num(L)} L ({modo === 'veg' ? 'vegetativo' : 'floración'})</p>
+        <p className="text-[11.5px] text-[#a78bfa] font-semibold mb-2">Cantidades para {num(L)} L ({modo === 'veg' ? 'vegetativo' : 'floración'})</p>
         <div className="grid sm:grid-cols-2 gap-2">
           <FilaIngrediente nombre="L-Triptófano" cant={num(trip)} unidad="mg" nota="⭐ auxina → raíces/crecimiento" />
           <FilaIngrediente nombre="L-Glicina" cant={num(gli)} unidad="mg" nota="quelante + clorofila" />
@@ -2203,7 +2202,7 @@ function SuperBioTab() {
         </div>
         <p className="text-[12.5px] text-[#a6a6b5] mb-3">La forma práctica: hacé UNA <b className="text-[#d9f99d]">solución stock de aminoácidos</b> y dosificás por mL. Rinde muchos sprays.</p>
 
-        <div className="rounded-lg bg-[#101016] border border-[#3d5720]/50 p-3 mb-3">
+        <div className="rounded-lg bg-[#111118] border border-[#3d5720]/50 p-3 mb-3">
           <p className="text-[12.5px] text-[#d9f99d] font-semibold mb-2">🧪 Solución stock de aminoácidos (hacés 1 vez)</p>
           <p className="text-[12.5px] text-[#a6a6b5] mb-2">En <b>250 mL de agua tibia (~40 °C, sin cloro)</b> disolvé, de a uno, revolviendo:</p>
           <div className="space-y-1 mb-2">
@@ -2218,7 +2217,7 @@ function SuperBioTab() {
         <div className="overflow-x-auto mb-2">
           <table className="w-full text-[12.5px] border-collapse">
             <thead>
-              <tr className="text-[#8a8a9c] text-[11.5px] uppercase tracking-[0.1em] text-left">
+              <tr className="text-[#8a8a9c] text-[11.5px] text-left">
                 <th className="font-medium py-1">Aminoácido</th>
                 <th className="font-medium py-1">Dosis final</th>
                 <th className="font-medium py-1">= concentración</th>
@@ -2232,7 +2231,7 @@ function SuperBioTab() {
                 ['L-Ácido glutámico', '15 mg/L', '0,10 mM ✅', 'baja — tibia'],
                 ['L-Prolina', '15 mg/L', '0,13 mM ✅', 'muy alta — fácil'],
               ].map(([a, d, c, s], i) => (
-                <tr key={i} className="border-t border-[#1f1f2b]">
+                <tr key={i} className="border-t border-white/[0.07]">
                   <td className="py-1 text-[#d9f99d]">{a}</td>
                   <td className="py-1 font-mono text-[#bef264]">{d}</td>
                   <td className="py-1 font-mono text-[#a6a6b5]">{c}</td>
@@ -2362,11 +2361,11 @@ function MatrizCompatibilidad({ sales }: { sales: Sal[] }) {
               <tr key={fila.id}>
                 <th className="sticky left-0 z-10 bg-[#15151d] text-right pr-2 py-1 text-[#d4d4dd] font-medium whitespace-nowrap max-w-[130px] truncate" title={fila.nombre}>{abrev(fila)}</th>
                 {lista.map(col => {
-                  if (fila.id === col.id) return <td key={col.id} className="text-center text-[#3a3a48] w-8 h-8 border border-[#1f1f2b]">—</td>
+                  if (fila.id === col.id) return <td key={col.id} className="text-center text-[#3a3a48] w-8 h-8 border border-white/[0.07]">—</td>
                   const { nivel, motivo } = compatPar(fila, col)
                   const ui = COMPAT_UI[nivel]
                   return (
-                    <td key={col.id} className="text-center w-8 h-8 border border-[#1f1f2b] cursor-help" style={{ backgroundColor: ui.bg }} title={`${fila.nombre} + ${col.nombre}: ${motivo}`}>
+                    <td key={col.id} className="text-center w-8 h-8 border border-white/[0.07] cursor-help" style={{ backgroundColor: ui.bg }} title={`${fila.nombre} + ${col.nombre}: ${motivo}`}>
                       {ui.em}
                     </td>
                   )
@@ -2419,8 +2418,8 @@ function BotellasGrid({ concentrados, resolucion, conProveedor }: { concentrados
   return (
     <div className="flex flex-wrap gap-3 w-full sm:w-auto">
       {concentrados.map((g: BidonConcentrado) => (
-        <div key={g.bidon} className="rounded-lg bg-[#101016] border border-[#1f1f2b] p-3 w-full sm:w-[320px]">
-          <p className="text-[12px] uppercase tracking-[0.12em] font-medium mb-2" style={{ color: BIDON_INFO[g.bidon].color }}>
+        <div key={g.bidon} className="rounded-lg bg-[#111118] border border-white/[0.07] p-3 w-full sm:w-[320px]">
+          <p className="text-[12px] font-medium mb-2" style={{ color: BIDON_INFO[g.bidon].color }}>
             {unica ? 'Botella única · todo junto' : BIDON_INFO[g.bidon].label}
           </p>
           <div className="flex gap-3">
@@ -2430,7 +2429,7 @@ function BotellasGrid({ concentrados, resolucion, conProveedor }: { concentrados
                 const gv = resolucion > 0 ? redondearBalanza(it.gramos, resolucion) : it.gramos
                 const falta = conProveedor ? !conProveedor.has(it.sal.id) : false
                 return (
-                  <div key={it.sal.id} className="flex items-center gap-2 bg-[#15151d] border border-[#1f1f2b] rounded-md px-2.5 py-1.5">
+                  <div key={it.sal.id} className="flex items-center gap-2 bg-[#15151d] border border-white/[0.07] rounded-md px-2.5 py-1.5">
                     {conProveedor && (
                       <span title={falta ? 'Sin proveedor cargado — hay que comprarla' : 'Tenés proveedor cargado'}
                         className="flex-shrink-0 w-1.5 h-1.5 rounded-full" style={{ background: falta ? '#facc15' : '#4ade80' }} />
@@ -2651,11 +2650,11 @@ function ProveedoresTab({ salesTodas, recargarInventario, recargarProveedores }:
           </label>
           <label className="text-[12.5px] text-[#a6a6b5]">Foto (etiqueta/precio)
             <div className="mt-1 flex items-center gap-2">
-              <label className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[12.5px] bg-[#15151d] border border-[#1f1f2b] text-[#a6a6b5] hover:text-[#d9f99d] cursor-pointer">
+              <label className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[12.5px] bg-[#15151d] border border-white/[0.07] text-[#a6a6b5] hover:text-[#d9f99d] cursor-pointer">
                 <Upload className="w-3.5 h-3.5" strokeWidth={1.8} /> Subir
                 <input type="file" accept="image/*" onChange={onImagen} className="hidden" />
               </label>
-              {form.imagen && <img src={form.imagen} alt="" className="w-8 h-8 rounded object-cover border border-[#1f1f2b]" />}
+              {form.imagen && <img src={form.imagen} alt="" className="w-8 h-8 rounded object-cover border border-white/[0.07]" />}
             </div>
           </label>
         </div>
@@ -2675,7 +2674,7 @@ function ProveedoresTab({ salesTodas, recargarInventario, recargarProveedores }:
             <option value="">Todas ({provs.length} proveedores)</option>
             {salesConProv.map(s => <option key={s.id} value={s.id}>{s.nombre}</option>)}
           </select>
-          {filtroSal && <button onClick={() => setFiltroSal('')} className="text-[12.5px] px-2 py-1 rounded border border-[#1f1f2b] text-[#8f8f9f] hover:text-[#d9f99d]">Ver todas</button>}
+          {filtroSal && <button onClick={() => setFiltroSal('')} className="text-[12.5px] px-2 py-1 rounded border border-white/[0.07] text-[#8f8f9f] hover:text-[#d9f99d]">Ver todas</button>}
         </div>
       )}
 
@@ -2692,8 +2691,8 @@ function ProveedoresTab({ salesTodas, recargarInventario, recargarProveedores }:
               <div className="grid sm:grid-cols-2 gap-2">
                 {[...lista].sort((a, b) => (ordenCal[a.calidad ?? 'baja'] ?? 3) - (ordenCal[b.calidad ?? 'baja'] ?? 3)).map(p => (
                   <div key={p.id} onClick={() => setDetalle(p)} title="Ver / editar ficha"
-                    className={`rounded-lg p-2.5 flex gap-2.5 cursor-pointer transition-colors overflow-hidden ${p.elegido ? 'bg-[#facc15]/[0.07] border border-[#facc15]/50' : 'bg-[#15151d] border border-[#1f1f2b] hover:border-[#404d20]'}`}>
-                    {p.imagen_thumb && <img src={p.imagen_thumb} alt="" className="w-14 h-14 rounded object-cover border border-[#1f1f2b] flex-shrink-0" />}
+                    className={`rounded-lg p-2.5 flex gap-2.5 cursor-pointer transition-colors overflow-hidden ${p.elegido ? 'bg-[#facc15]/[0.07] border border-[#facc15]/50' : 'bg-[#15151d] border border-white/[0.07] hover:border-[#404d20]'}`}>
+                    {p.imagen_thumb && <img src={p.imagen_thumb} alt="" className="w-14 h-14 rounded object-cover border border-white/[0.07] flex-shrink-0" />}
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5">
                         <span className="text-[13.5px] font-semibold text-[#ececf1] truncate">{p.nombre_local}</span>
@@ -2727,7 +2726,7 @@ function ProveedoresTab({ salesTodas, recargarInventario, recargarProveedores }:
       {/* Modal ficha detalle / edición */}
       {detalle && (
         <div ref={refDetalle} className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" onClick={() => setDetalle(null)}>
-          <div className="bg-[#101016] border border-[#2a2a38] rounded-xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-4 shadow-2xl" onClick={e => e.stopPropagation()}>
+          <div className="bg-[#111118] border border-[#2a2a38] rounded-xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-4 shadow-2xl" onClick={e => e.stopPropagation()}>
             <div className="flex items-center gap-2 mb-3">
               <Store className="w-4 h-4 text-[#a3e635]" strokeWidth={1.8} />
               <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">Ficha del proveedor</h3>
@@ -2741,7 +2740,7 @@ function ProveedoresTab({ salesTodas, recargarInventario, recargarProveedores }:
               {(detalleImg || detalle.imagen_thumb) ? (
                 <div className="relative">
                   <img src={detalleImg ?? detalle.imagen_thumb ?? ''} alt=""
-                    className={`w-full max-h-56 object-contain rounded-lg border border-[#1f1f2b] bg-[#0a0a0f] transition-[filter] ${detalleImg ? '' : 'blur-sm'}`} />
+                    className={`w-full max-h-56 object-contain rounded-lg border border-white/[0.07] bg-[#0a0a0f] transition-[filter] ${detalleImg ? '' : 'blur-sm'}`} />
                   {cargandoImg && (
                     <div className="absolute inset-0 flex items-center justify-center">
                       <Loader2 className="w-5 h-5 animate-spin text-[#a3e635]" />
@@ -2751,7 +2750,7 @@ function ProveedoresTab({ salesTodas, recargarInventario, recargarProveedores }:
               ) : (
                 <div className="w-full h-24 rounded-lg border border-dashed border-[#2a2a38] flex items-center justify-center text-[12.5px] text-[#8a8a9c]">Sin imagen</div>
               )}
-              <label className="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-2.5 sm:py-1 min-h-[44px] sm:min-h-0 rounded-md text-[12.5px] bg-[#15151d] border border-[#1f1f2b] text-[#a6a6b5] hover:text-[#d9f99d] cursor-pointer">
+              <label className="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-2.5 sm:py-1 min-h-[44px] sm:min-h-0 rounded-md text-[12.5px] bg-[#15151d] border border-white/[0.07] text-[#a6a6b5] hover:text-[#d9f99d] cursor-pointer">
                 <Upload className="w-3.5 h-3.5" strokeWidth={1.8} /> {(detalleImg || detalle.imagen_thumb) ? 'Cambiar foto' : 'Subir foto'}
                 <input type="file" accept="image/*" onChange={onImagenDetalle} className="hidden" />
               </label>
@@ -2789,7 +2788,7 @@ function ProveedoresTab({ salesTodas, recargarInventario, recargarProveedores }:
               <button onClick={guardarEdicion} disabled={guardando} className="flex items-center gap-1.5 px-3 py-2.5 sm:py-1.5 min-h-[44px] sm:min-h-0 rounded-md text-[13.5px] font-medium bg-[#a3e635]/15 border border-[#404d20] text-[#d9f99d] hover:bg-[#a3e635]/25 disabled:opacity-50">
                 <Save className="w-3.5 h-3.5" strokeWidth={1.8} /> Guardar cambios
               </button>
-              <button onClick={() => setDetalle(null)} className="px-3 py-1.5 rounded-md text-[13.5px] text-[#8f8f9f] border border-[#1f1f2b] hover:text-[#d4d4dd]">Cerrar</button>
+              <button onClick={() => setDetalle(null)} className="px-3 py-1.5 rounded-md text-[13.5px] text-[#8f8f9f] border border-white/[0.07] hover:text-[#d4d4dd]">Cerrar</button>
               <button onClick={() => borrar(detalle).then(ok => { if (ok) setDetalle(null) })} className="ml-auto flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[13.5px] text-[#ff8a7a] border border-[#ff8a7a]/25 hover:bg-[#ff8a7a]/10">
                 <Trash2 className="w-3.5 h-3.5" strokeWidth={1.8} /> Borrar
               </button>
@@ -2862,7 +2861,7 @@ function ConversorTab() {
   // 4) unidades
   const [g, setG] = useState('100'); const [ml, setMl] = useState('4')
 
-  const box = 'bg-[#15151d] border border-[#1f1f2b] rounded-md px-2.5 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 text-[16px] sm:text-[13.5px] text-[#ececf1] font-mono tabular-nums'
+  const box = 'bg-[#15151d] border border-white/[0.07] rounded-md px-2.5 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 text-[16px] sm:text-[13.5px] text-[#ececf1] font-mono tabular-nums'
   const res = (v: React.ReactNode) => <span className="text-[15px] font-mono tabular-nums font-bold text-[#d9f99d]">{v}</span>
 
   return (
@@ -2896,9 +2895,9 @@ function ConversorTab() {
           <label className="text-[11.5px] text-[#a6a6b5]">Unidad<select value={concUnit} onChange={e => setConcUnit(e.target.value as typeof concUnit)} className={`${box} mt-0.5 block`}><option value="pct">%  (w/v)</option><option value="gl">g/L</option><option value="ppm">ppm (mg/L)</option></select></label>
         </div>
         <div className="grid grid-cols-3 gap-2">
-          <div className="bg-[#15151d] border border-[#1f1f2b] rounded-md px-3 py-2"><p className="text-[10.5px] text-[#8a8a9c]">%</p>{res(+(ppmBase / 10000).toFixed(4))}</div>
-          <div className="bg-[#15151d] border border-[#1f1f2b] rounded-md px-3 py-2"><p className="text-[10.5px] text-[#8a8a9c]">g/L</p>{res(+(ppmBase / 1000).toFixed(3))}</div>
-          <div className="bg-[#15151d] border border-[#1f1f2b] rounded-md px-3 py-2"><p className="text-[10.5px] text-[#8a8a9c]">ppm (mg/L)</p>{res(+ppmBase.toFixed(1))}</div>
+          <div className="bg-[#15151d] border border-white/[0.07] rounded-md px-3 py-2"><p className="text-[10.5px] text-[#8a8a9c]">%</p>{res(+(ppmBase / 10000).toFixed(4))}</div>
+          <div className="bg-[#15151d] border border-white/[0.07] rounded-md px-3 py-2"><p className="text-[10.5px] text-[#8a8a9c]">g/L</p>{res(+(ppmBase / 1000).toFixed(3))}</div>
+          <div className="bg-[#15151d] border border-white/[0.07] rounded-md px-3 py-2"><p className="text-[10.5px] text-[#8a8a9c]">ppm (mg/L)</p>{res(+ppmBase.toFixed(1))}</div>
         </div>
         <p className="text-[11.5px] text-[#8a8a9c] mt-1.5">1% = 10 g/L = 10.000 ppm (asume solución acuosa, densidad ~1).</p>
       </div>
@@ -2956,7 +2955,7 @@ function AyudaTab({ irA }: { irA: (s: SubTab) => void }) {
         </div>
         <div className="space-y-2">
           {GUIA_PASOS.map(p => (
-            <div key={p.n} className="flex gap-3 bg-[#15151d] border border-[#1f1f2b] rounded-md px-3 py-2">
+            <div key={p.n} className="flex gap-3 bg-[#15151d] border border-white/[0.07] rounded-md px-3 py-2">
               <div className="w-6 h-6 flex-shrink-0 rounded-full bg-[#a3e635]/15 text-[#a3e635] text-[13.5px] font-bold flex items-center justify-center">{p.n}</div>
               <div className="min-w-0">
                 <p className="text-[13.5px] font-semibold text-[#ececf1]">{p.t}</p>
@@ -2978,7 +2977,7 @@ function AyudaTab({ irA }: { irA: (s: SubTab) => void }) {
           {GUIA_PESTANAS.map(t => {
             const Icon = t.icon
             return (
-              <div key={t.t} className="flex gap-2.5 bg-[#15151d] border border-[#1f1f2b] rounded-md px-3 py-2">
+              <div key={t.t} className="flex gap-2.5 bg-[#15151d] border border-white/[0.07] rounded-md px-3 py-2">
                 <Icon className="w-4 h-4 flex-shrink-0 mt-0.5 text-[#a78bfa]" strokeWidth={1.8} />
                 <div className="min-w-0">
                   <p className="text-[13px] font-semibold text-[#d9f99d]">{t.t}</p>
@@ -2999,7 +2998,7 @@ function AyudaTab({ irA }: { irA: (s: SubTab) => void }) {
         </div>
         <div className="space-y-2">
           {GUIA_CONCEPTOS.map(c => (
-            <div key={c.t} className="bg-[#15151d] border border-[#1f1f2b] rounded-md px-3 py-2">
+            <div key={c.t} className="bg-[#15151d] border border-white/[0.07] rounded-md px-3 py-2">
               <p className="text-[13px] font-semibold text-[#ececf1]">{c.t}</p>
               <p className="text-[12px] text-[#9494a3] leading-relaxed">{c.d}</p>
               <p className="text-[11.5px] text-[#bef264]/80 leading-snug mt-1 border-l-2 border-[#bef264]/30 pl-2">{c.ej}</p>
@@ -3075,7 +3074,7 @@ function RatiosTab({ ratios, res, costo, proveedores }: { ratios: Ratios; res: R
           <Info><b className="text-[#d9f99d]">Proporciones entre nutrientes</b>. Avisan antagonismos: si uno está muy alto, bloquea la absorción de otro.<br /><span className="text-[#a3e635]">Ej: mucho K bloquea Ca y Mg aunque los hayas puesto.</span></Info>
         </div>
         <div className="space-y-1.5">
-          <div className="bg-[#15151d] border border-[#1f1f2b] rounded-md px-3 py-2">
+          <div className="bg-[#15151d] border border-white/[0.07] rounded-md px-3 py-2">
             <div className="flex items-center justify-between">
               <span className="text-[13px] text-[#a6a6b5]">N : P : K</span>
               <span className="text-[13.5px] font-mono tabular-nums font-bold text-[#d9f99d]">{npk}</span>
@@ -3085,7 +3084,7 @@ function RatiosTab({ ratios, res, costo, proveedores }: { ratios: Ratios; res: R
           {Object.entries(ratios).filter(([k]) => k !== 'N:P:K').map(([k, v]) => {
             const info = RATIO_INFO[k]
             return (
-            <div key={k} className="bg-[#15151d] border border-[#1f1f2b] rounded-md px-3 py-2">
+            <div key={k} className="bg-[#15151d] border border-white/[0.07] rounded-md px-3 py-2">
               <div className="flex items-center justify-between">
                 <span className="text-[13px] text-[#a6a6b5]">{k} {info && <span className="text-[11.5px] text-[#8a8a9c]">· ideal {info.ideal}</span>}</span>
                 <span className="text-[13.5px] font-mono tabular-nums font-bold text-[#ececf1]">{(v as number) || '—'}</span>
@@ -3110,12 +3109,12 @@ function RatiosTab({ ratios, res, costo, proveedores }: { ratios: Ratios; res: R
         ) : (
           <div className="space-y-1">
             {detalleCosto.map(d => (
-              <div key={d.sal.id} className="flex items-center gap-2 bg-[#15151d] border border-[#1f1f2b] rounded-md px-2.5 py-1.5">
+              <div key={d.sal.id} className="flex items-center gap-2 bg-[#15151d] border border-white/[0.07] rounded-md px-2.5 py-1.5">
                 <span className="text-[13px] text-[#d4d4dd] flex-1 min-w-0 truncate">{d.sal.nombre}</span>
                 {d.provs.length > 0 && (
                   <select value={d.sel} onChange={e => setProvElegido(prev => ({ ...prev, [d.sal.id]: e.target.value }))}
                     title="Elegí con qué proveedor presupuestar esta sal"
-                    className="bg-[#101016] border border-[#1f1f2b] rounded text-[11.5px] text-[#a6a6b5] px-1 py-0.5 max-w-[130px] focus:border-[#404d20] outline-none">
+                    className="bg-[#111118] border border-white/[0.07] rounded text-[11.5px] text-[#a6a6b5] px-1 py-0.5 max-w-[130px] focus:border-[#404d20] outline-none">
                     <option value="ref">⭐ referencia</option>
                     {d.provs.map(p => <option key={p.id} value={p.id}>{p.nombre}{p.kg != null ? ` ($${p.kg}/kg)` : ' (s/precio)'}</option>)}
                   </select>
@@ -3146,7 +3145,7 @@ function RatiosTab({ ratios, res, costo, proveedores }: { ratios: Ratios; res: R
               <span className="text-[12.5px] text-[#a6a6b5]">{lbl}</span>
               <span className="text-[13.5px] font-mono tabular-nums font-bold" style={{ color: col }}>{tot} mEq/L</span>
             </div>
-            <div className="flex h-5 rounded overflow-hidden bg-[#15151d] border border-[#1f1f2b]" style={{ width: `${(tot / catMax) * 100}%`, minWidth: '30%' }}>
+            <div className="flex h-5 rounded overflow-hidden bg-[#15151d] border border-white/[0.07]" style={{ width: `${(tot / catMax) * 100}%`, minWidth: '30%' }}>
               {items.map((it, i) => (
                 <div key={it.k} className="flex items-center justify-center text-[10.5px] text-[#0a0a0f] font-semibold" title={`${it.k}: ${it.meq} mEq/L`}
                   style={{ flex: it.meq, background: col, opacity: 1 - i * 0.14, borderRight: '1px solid #0a0a0f' }}>
@@ -3159,15 +3158,15 @@ function RatiosTab({ ratios, res, costo, proveedores }: { ratios: Ratios; res: R
       </div>
 
       <div className="grid sm:grid-cols-3 gap-2">
-        <div className="bg-[#15151d] border border-[#1f1f2b] rounded-md px-3 py-2">
+        <div className="bg-[#15151d] border border-white/[0.07] rounded-md px-3 py-2">
           <p className="text-[11.5px] text-[#8a8a9c]">Desbalance carga</p>
           <p className="text-[14px] font-mono font-bold" style={{ color: balColor }}>{bal.desbalancePct > 0 ? '+' : ''}{bal.desbalancePct}%</p>
         </div>
-        <div className="bg-[#15151d] border border-[#1f1f2b] rounded-md px-3 py-2">
+        <div className="bg-[#15151d] border border-white/[0.07] rounded-md px-3 py-2">
           <p className="text-[11.5px] text-[#8a8a9c]">NH₄ del N total</p>
           <p className="text-[14px] font-mono font-bold text-[#d9f99d]">{bal.nh4Pct}%</p>
         </div>
-        <div className="bg-[#15151d] border border-[#1f1f2b] rounded-md px-3 py-2">
+        <div className="bg-[#15151d] border border-white/[0.07] rounded-md px-3 py-2">
           <p className="text-[11.5px] text-[#8a8a9c]">Tendencia pH riego</p>
           <p className="text-[13.5px] font-bold" style={{ color: phInfo.c }}>{phInfo.t}</p>
         </div>
@@ -3228,11 +3227,11 @@ function ClonarTab({ productos, onUsar, irA }: { productos: Sal[]; onUsar: (p: P
         </div>
         {prod && (
           <>
-            <div className="mt-3 rounded-lg bg-[#15151d] border border-[#1f1f2b] p-3">
-              <p className="text-[11.5px] uppercase tracking-[0.12em] text-[#8a8a9c] mb-2">Perfil resultante (ppm a esa dosis)</p>
+            <div className="mt-3 rounded-lg bg-[#15151d] border border-white/[0.07] p-3">
+              <p className="text-[11.5px] text-[#8a8a9c] mb-2">Perfil resultante (ppm a esa dosis)</p>
               <div className="flex flex-wrap gap-1.5">
                 {ELEMENTOS.filter(e => (perfil[e.key] ?? 0) > 0).map(e => (
-                  <span key={e.key} className="text-[12px] font-mono tabular-nums px-2 py-0.5 rounded bg-[#101016] border border-[#1f1f2b] text-[#d4d4dd]">
+                  <span key={e.key} className="text-[12px] font-mono tabular-nums px-2 py-0.5 rounded bg-[#111118] border border-white/[0.07] text-[#d4d4dd]">
                     {e.key} {perfil[e.key]}
                   </span>
                 ))}
@@ -3241,7 +3240,7 @@ function ClonarTab({ productos, onUsar, irA }: { productos: Sal[]; onUsar: (p: P
             </div>
             {esAditivo ? (
               // Los aditivos (hormona de enraizado, sanitizante) NO se clonan con sales: se mandan a su herramienta propia.
-              <div className="mt-3 rounded-lg bg-[#101016] border border-[#463a66]/50 p-3">
+              <div className="mt-3 rounded-lg bg-[#111118] border border-[#463a66]/50 p-3">
                 {esEnraizante ? (
                   <>
                     <p className="text-[13.5px] text-[#d4d4dd] mb-2">🌱 <b className="text-[#d9f99d]">{prod.nombre}</b> es una <b>hormona de enraizado</b> (IBA), no un nutriente. Para hacerlo casero usá la calculadora de gel dedicada:</p>
@@ -3301,14 +3300,14 @@ function FilaProveedor({ costo, volumen }: { costo: CostoSustancia; volumen: num
   const { proveedor, envase, precioEnvase, porUnidadBase, rindeL, costoEnBidon } = costo
   if (!proveedor) {
     return (
-      <div className="mt-1.5 pt-1.5 border-t border-[#1f1f2b] text-[11.5px] text-[#8a8a9c]">
+      <div className="mt-1.5 pt-1.5 border-t border-white/[0.07] text-[11.5px] text-[#8a8a9c]">
         Sin proveedor cargado. Agregalo en <b className="text-[#8a8a9c]">Más herramientas › Proveedores</b> y acá aparece el precio y el rinde.
       </div>
     )
   }
   const esLiquido = envase?.endsWith('L') || envase?.endsWith('ml')
   return (
-    <div className="mt-1.5 pt-1.5 border-t border-[#1f1f2b] flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[11.5px]">
+    <div className="mt-1.5 pt-1.5 border-t border-white/[0.07] flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[11.5px]">
       <span className="text-[#a6a6b5]">{proveedor.nombre_local}</span>
       {envase && precioEnvase != null && (
         <span className="text-[#c4c4d0]">
@@ -3382,7 +3381,7 @@ function EstabilizantesTab({ dosis }: { dosis: ResultadoSal[] }) {
             const u = info.unidad === 'ml' ? 'mL' : 'g'
             const c = costoDeAditivo(info, provs, volumen)
             return (
-              <div key={info.id} className="rounded-md bg-[#15151d] border border-[#1f1f2b] px-3 py-2">
+              <div key={info.id} className="rounded-md bg-[#15151d] border border-white/[0.07] px-3 py-2">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="text-[13.5px] font-medium" style={{ color: nombreColor }}>{info.nombre}</span>
                   <span className="text-[10.5px] px-1.5 py-0.5 rounded font-medium" style={{ color: badge.c, background: badge.bg }}>{badge.t}</span>
@@ -3447,7 +3446,7 @@ function PHTab({ agua }: { agua: Perfil }) {
         </div>
         {r && ag && (
           <div className="mt-4 rounded-xl p-4 border border-[#404d20] bg-[#a3e635]/08">
-            <p className="text-[11.5px] uppercase tracking-[0.12em] text-[#bef264] mb-1">{subir ? 'Subir' : 'Bajar'} pH · agregar</p>
+            <p className="text-[11.5px] text-[#bef264] mb-1">{subir ? 'Subir' : 'Bajar'} pH · agregar</p>
             <p className="font-display font-bold tabular-nums leading-none text-[#d9f99d]" style={{ fontSize: 30 }}>
               {r.cantidad} <span className="text-[15px] opacity-70">{r.unidad}</span>
             </p>
@@ -3455,7 +3454,7 @@ function PHTab({ agua }: { agua: Perfil }) {
             {ag.nota && <p className="text-[12px] text-[#8a8a9c] mt-1">{ag.nota}</p>}
           </div>
         )}
-        <div className="flex items-start gap-2 mt-3 rounded-lg bg-[#15151d] border border-[#1f1f2b] px-3 py-2">
+        <div className="flex items-start gap-2 mt-3 rounded-lg bg-[#15151d] border border-white/[0.07] px-3 py-2">
           <AlertTriangle className="w-3.5 h-3.5 mt-0.5 flex-shrink-0 text-[#a3e635]" strokeWidth={1.8} />
           <p className="text-[12px] text-[#8a8a9c]">
             Agregá de a poco y medí: es un estimado (la alcalinidad real varía). Objetivo típico coco: dejar ~30–40 ppm de alcalinidad residual → pH ~5.8–6.2.
@@ -3533,13 +3532,13 @@ function CompararTab({ guardados, perfilActual, comerciales }: {
 
         <div className="grid gap-2.5 sm:grid-cols-2">
           <label className="block">
-            <span className="text-[11.5px] uppercase tracking-[0.12em] text-[#a78bfa] font-medium">A · Referencia</span>
+            <span className="text-[11.5px] text-[#a78bfa] font-medium">A · Referencia</span>
             <select value={a} onChange={e => setA(e.target.value)} className={`${inp} mt-1`}>
               {opciones}
             </select>
           </label>
           <label className="block">
-            <span className="text-[11.5px] uppercase tracking-[0.12em] text-[#a3e635] font-medium">B · Comparar contra</span>
+            <span className="text-[11.5px] text-[#a3e635] font-medium">B · Comparar contra</span>
             <select value={b} onChange={e => setB(e.target.value)} className={`${inp} mt-1`}>
               <option value="">— Elegí una receta —</option>
               {opciones}
@@ -3561,7 +3560,7 @@ function CompararTab({ guardados, perfilActual, comerciales }: {
           {desvioMedio != null && (
             <div className={card}>
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="text-[11.5px] uppercase tracking-[0.12em] text-[#8a8a9c] font-medium">Qué tan parecidas son</span>
+                <span className="text-[11.5px] text-[#8a8a9c] font-medium">Qué tan parecidas son</span>
                 <span className="font-display font-bold text-[22px] tabular-nums leading-none"
                   style={{ color: desvioMedio <= 10 ? '#bef264' : desvioMedio <= 25 ? '#fbbf24' : '#ff8a7a' }}>
                   {desvioMedio.toFixed(0)}%
@@ -3578,17 +3577,17 @@ function CompararTab({ guardados, perfilActual, comerciales }: {
             </div>
           )}
 
-          <div className="rounded-xl bg-[#101016] border border-[#1f1f2b] overflow-hidden">
+          <div className="rounded-3xl bg-[#111118] border border-white/[0.07] overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-[12.5px] min-w-[420px]">
-                <thead><tr className="border-b border-[#1f1f2b]">
-                  <th className="px-3 py-2 text-left text-[11.5px] uppercase tracking-[0.1em] text-[#8a8a9c] font-medium">Elemento</th>
-                  <th className="px-3 py-2 text-right text-[11.5px] uppercase tracking-[0.1em] text-[#a78bfa] font-medium">{pa.nombre}</th>
-                  <th className="px-3 py-2 text-right text-[11.5px] uppercase tracking-[0.1em] text-[#a3e635] font-medium">{pb.nombre}</th>
-                  <th className="px-3 py-2 text-right text-[11.5px] uppercase tracking-[0.1em] text-[#8a8a9c] font-medium">Δ</th>
+                <thead><tr className="border-b border-white/[0.07]">
+                  <th className="px-3 py-2 text-left text-[11.5px] text-[#8a8a9c] font-medium">Elemento</th>
+                  <th className="px-3 py-2 text-right text-[11.5px] text-[#a78bfa] font-medium">{pa.nombre}</th>
+                  <th className="px-3 py-2 text-right text-[11.5px] text-[#a3e635] font-medium">{pb.nombre}</th>
+                  <th className="px-3 py-2 text-right text-[11.5px] text-[#8a8a9c] font-medium">Δ</th>
                 </tr></thead>
                 <tbody>
-                  <tr className="border-b border-[#1f1f2b] bg-[#15151d]">
+                  <tr className="border-b border-white/[0.07] bg-[#15151d]">
                     <td className="px-3 py-1.5 font-medium text-[#d4d4dd]">EC aprox</td>
                     <td className="px-3 py-1.5 text-right font-mono tabular-nums text-[#c4b5fd]">{ecOf(pa.perfil)}</td>
                     <td className="px-3 py-1.5 text-right font-mono tabular-nums text-[#d9f99d]">{ecOf(pb.perfil)}</td>
@@ -3599,7 +3598,7 @@ function CompararTab({ guardados, perfilActual, comerciales }: {
                     const d = +(vb - va).toFixed(2)
                     const pctDesvio = vb > 0 ? Math.abs(d) / vb * 100 : (va > 0 ? 100 : 0)
                     return (
-                      <tr key={e.key} className="border-b border-[#1f1f2b] last:border-0">
+                      <tr key={e.key} className="border-b border-white/[0.07] last:border-0">
                         <td className="px-3 py-1.5 font-medium text-[#d4d4dd]">{e.label}</td>
                         <td className="px-3 py-1.5 text-right font-mono tabular-nums text-[#a6a6b5]">{va || '—'}</td>
                         <td className="px-3 py-1.5 text-right font-mono tabular-nums text-[#a6a6b5]">{vb || '—'}</td>
@@ -3613,7 +3612,7 @@ function CompararTab({ guardados, perfilActual, comerciales }: {
                 </tbody>
               </table>
             </div>
-            <p className="px-3 py-2 text-[11.5px] text-[#8a8a9c] border-t border-[#1f1f2b]">
+            <p className="px-3 py-2 text-[11.5px] text-[#8a8a9c] border-t border-white/[0.07]">
               Δ = cuánto le falta (rojo) o le sobra (azul) a <b className="text-[#a6a6b5]">B</b> respecto de <b className="text-[#a6a6b5]">A</b>. Gris = diferencia menor al 10%.
             </p>
           </div>

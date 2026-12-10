@@ -197,7 +197,7 @@ export default function Instalaciones() {
 
       {cargando ? (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-          {Array.from({ length: 4 }).map((_, i) => <div key={i} className="rounded-xl bg-[#101016] border border-[#1f1f2b] h-[110px] animate-pulse" />)}
+          {Array.from({ length: 4 }).map((_, i) => <div key={i} className="rounded-3xl bg-[#111118] border border-white/[0.07] h-[110px] animate-pulse" />)}
         </div>
       ) : vista === 'catalogo' ? (
         items.length === 0 ? (
@@ -209,8 +209,8 @@ export default function Instalaciones() {
               <span className="text-[12px] text-[#a6a6b5]">Total catálogo <span className="font-display font-bold text-[#bef264]">{fmt(totalCatalogo)}</span></span>
             </div>
             {grupos.map(g => (
-              <div key={g.sistema} className="rounded-xl bg-[#101016] border border-[#1f1f2b] overflow-hidden">
-                <div className="flex items-center justify-between px-4 py-2.5 border-b border-[#1f1f2b] bg-[#0d0d12]">
+              <div key={g.sistema} className="rounded-3xl bg-[#111118] border border-white/[0.07] overflow-hidden">
+                <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/[0.07] bg-[#0d0d12]">
                   <h3 className="font-display font-semibold text-[13px] text-[#ececf1] flex items-center gap-2"><Package className="w-3.5 h-3.5 text-[#38bdf8]" /> {g.sistema}</h3>
                   <span className="text-[12px] font-medium text-[#d9f99d]">{fmt(g.items.reduce((s, i) => s + (i.precio ?? 0), 0))}</span>
                 </div>
@@ -263,7 +263,7 @@ export default function Instalaciones() {
               <span className="font-display font-semibold text-[13px] text-[#ececf1]">{titulo}</span>
               <span className="text-[10px] text-[#8a8a9c]">{lista.length} · {ayuda}</span>
             </div>
-          <div className="rounded-xl bg-[#101016] border border-[#1f1f2b] overflow-hidden">
+          <div className="rounded-3xl bg-[#111118] border border-white/[0.07] overflow-hidden">
             <ul className="divide-y divide-[#1f1f2b]/60">
               {lista.map(p => {
                 const nItems = items.filter(i => i.proveedor_id === p.id).length
@@ -303,7 +303,7 @@ export default function Instalaciones() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {presupuestos.map(p => (
               <button key={p.id} onClick={() => setPresupSel(p)}
-                className="text-left rounded-xl bg-[#101016] border border-[#1f1f2b] hover:border-[#404d20] transition-colors p-3 sm:p-4">
+                className="text-left rounded-3xl bg-[#111118] border border-white/[0.07] hover:border-[#404d20] transition-colors p-3 sm:p-4">
                 <div className="flex items-center gap-2">
                   <FileText className="w-4 h-4 text-[#a78bfa]" />
                   <span className="font-display font-semibold text-[13px] text-[#ececf1]">{p.nombre}</span>
@@ -362,8 +362,8 @@ function ModalOfertas({ item, proveedores, onCerrar, onCambio }: {
 
   return (
     <div ref={refDialogo1} className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4" onClick={onCerrar}>
-      <div className="bg-[#0d0d12] border border-[#1f1f2b] w-full sm:max-w-lg sm:rounded-2xl rounded-t-2xl max-h-[92dvh] overflow-y-auto overscroll-contain" onClick={e => e.stopPropagation()}>
-        <div className="sticky top-0 bg-[#0d0d12] border-b border-[#1f1f2b] px-4 py-3 flex items-center justify-between">
+      <div className="bg-[#0d0d12] border border-white/[0.07] w-full sm:max-w-lg sm:rounded-2xl rounded-t-2xl max-h-[92dvh] overflow-y-auto overscroll-contain" onClick={e => e.stopPropagation()}>
+        <div className="sticky top-0 bg-[#0d0d12] border-b border-white/[0.07] px-4 py-3 flex items-center justify-between">
           <div className="min-w-0">
             <h2 className="font-display font-bold text-[15px] text-[#ececf1] truncate flex items-center gap-2"><Tag className="w-4 h-4 text-[#fbbf24]" /> Ofertas · {item.nombre}</h2>
             <div className="text-[10px] text-[#8a8a9c]">Cargá cada cotización con su foto y elegí ⭐ la de mejor precio</div>
@@ -372,7 +372,7 @@ function ModalOfertas({ item, proveedores, onCerrar, onCambio }: {
         </div>
         <div className="p-4 space-y-3">
           {cargando ? (
-            <div className="h-24 rounded-xl bg-[#101016] border border-[#1f1f2b] animate-pulse" />
+            <div className="h-24 rounded-3xl bg-[#111118] border border-white/[0.07] animate-pulse" />
           ) : ofertas.length === 0 ? (
             <p className="text-[12px] text-[#8a8a9c] text-center py-6">Todavía no hay ofertas. Agregá la primera abajo.</p>
           ) : (
@@ -381,10 +381,10 @@ function ModalOfertas({ item, proveedores, onCerrar, onCambio }: {
                 const prov = o.proveedor_id ? provPorId.get(o.proveedor_id) : null
                 const esMejor = o.precio != null && mejor != null && Number(o.precio) === mejor
                 return (
-                  <li key={o.id} className={`rounded-xl border p-2.5 flex items-center gap-3 ${o.elegido ? 'border-[#a3e635]/50 bg-[#a3e635]/[0.06]' : 'border-[#1f1f2b] bg-[#101016]'}`}>
+                  <li key={o.id} className={`rounded-xl border p-2.5 flex items-center gap-3 ${o.elegido ? 'border-[#a3e635]/50 bg-[#a3e635]/[0.06]' : 'border-white/[0.07] bg-[#111118]'}`}>
                     {o.imagen
                       ? <button onClick={() => setVerImg(o.imagen!)} className="flex-shrink-0"><img src={o.imagen} alt="" width={48} height={48} loading="lazy" className="w-12 h-12 rounded-lg object-cover border border-[#2a2a3a]" /></button>
-                      : <div className="w-12 h-12 rounded-lg bg-[#15151d] border border-[#2a2a3a] flex items-center justify-center flex-shrink-0"><ImagePlus className="w-4 h-4 text-[#3a3a48]" /></div>}
+                      : <div className="w-12 h-12 rounded-xl bg-[#0c0c12] border border-white/[0.09] flex items-center justify-center flex-shrink-0"><ImagePlus className="w-4 h-4 text-[#3a3a48]" /></div>}
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5 flex-wrap">
                         <span className="text-[12px] font-medium text-[#ececf1]">{o.precio != null ? fmt(Number(o.precio)) : 's/precio'}</span>
@@ -403,7 +403,7 @@ function ModalOfertas({ item, proveedores, onCerrar, onCambio }: {
           )}
           <button onClick={() => setEdit('nueva')} className={`${btnSutil} w-full justify-center`}><Plus className="w-3.5 h-3.5" /> Agregar oferta</button>
         </div>
-        <div className="px-4 py-3 border-t border-[#1f1f2b] sticky bottom-0 bg-[#0d0d12]">
+        <div className="px-4 py-3 border-t border-white/[0.07] sticky bottom-0 bg-[#0d0d12]">
           <button onClick={onCerrar} className="w-full min-h-[44px] flex items-center justify-center rounded-lg border border-[#2a2a3a] text-[12px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">Cerrar</button>
         </div>
       </div>
@@ -479,7 +479,7 @@ function ModalOferta({ item, oferta, proveedores, onCerrar, onGuardado }: {
         <div className="flex items-center gap-3">
           {f.imagen
             ? <img src={f.imagen} alt="" width={64} height={64} className="w-16 h-16 rounded-lg object-cover border border-[#2a2a3a]" />
-            : <div className="w-16 h-16 rounded-lg bg-[#15151d] border border-[#2a2a3a] flex items-center justify-center"><ImagePlus className="w-5 h-5 text-[#3a3a48]" /></div>}
+            : <div className="w-16 h-16 rounded-xl bg-[#0c0c12] border border-white/[0.09] flex items-center justify-center"><ImagePlus className="w-5 h-5 text-[#3a3a48]" /></div>}
           <div className="flex flex-col gap-1.5">
             <label className={`${btnSutil} cursor-pointer`}>
               {subiendo ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <ImagePlus className="w-3.5 h-3.5" />} {f.imagen ? 'Cambiar' : 'Subir foto'}
@@ -564,14 +564,14 @@ function DetallePresupuesto({ presupuesto, items, provPorId, onVolver }: {
       </div>
 
       {cargando ? (
-        <div className="rounded-xl bg-[#101016] border border-[#1f1f2b] h-40 animate-pulse" />
+        <div className="rounded-3xl bg-[#111118] border border-white/[0.07] h-40 animate-pulse" />
       ) : lineas.length === 0 ? (
         <Vacio icono={FileText} titulo="Presupuesto vacío" texto="Agregá ítems desde el catálogo o cargalos a mano. Cada línea guarda el precio del momento." accion="Agregar ítem" onAccion={() => setAgregando(true)} />
       ) : (
         <div className="space-y-4">
-          <div className="rounded-xl bg-[#101016] border border-[#1f1f2b] p-3 sm:p-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+          <div className="rounded-3xl bg-[#111118] border border-white/[0.07] p-3 sm:p-4 flex flex-wrap items-center gap-x-5 gap-y-2">
             <div>
-              <div className="text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium">Total presupuesto</div>
+              <div className="text-[10px] text-[#8a8a9c] font-medium">Total presupuesto</div>
               <div className="font-display font-bold text-[22px] text-[#bef264] leading-tight">{fmt(total)}</div>
             </div>
             <div className="flex flex-wrap gap-x-4 gap-y-1">
@@ -584,8 +584,8 @@ function DetallePresupuesto({ presupuesto, items, provPorId, onVolver }: {
           </div>
 
           {grupos.map(g => (
-            <div key={g.sistema} className="rounded-xl bg-[#101016] border border-[#1f1f2b] overflow-hidden">
-              <div className="flex items-center justify-between px-4 py-2.5 border-b border-[#1f1f2b] bg-[#0d0d12]">
+            <div key={g.sistema} className="rounded-3xl bg-[#111118] border border-white/[0.07] overflow-hidden">
+              <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/[0.07] bg-[#0d0d12]">
                 <h3 className="font-display font-semibold text-[13px] text-[#ececf1]">{g.sistema}</h3>
                 <span className="text-[12px] font-medium text-[#d9f99d]">{fmt(totalPresupuesto(g.items))}</span>
               </div>
@@ -598,7 +598,7 @@ function DetallePresupuesto({ presupuesto, items, provPorId, onVolver }: {
                     </div>
                     <input type="number" min={0} step={1} value={l.cantidad}
                       onChange={e => setCantidad(l, Number(e.target.value) || 0)}
-                      className="w-16 px-2 py-1.5 rounded-lg bg-[#15151d] border border-[#2a2a3a] text-[12px] text-[#ececf1] text-center focus:outline-none focus:border-[#a3e635]/60" />
+                      className="w-16 px-2 py-1.5 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[12px] text-[#ececf1] text-center focus:outline-none focus:border-[#a3e635]/60" />
                     <div className="text-right flex-shrink-0 w-24">
                       <div className="text-[12px] font-medium text-[#ececf1]">{fmt(totalLinea(l))}</div>
                     </div>
@@ -644,13 +644,13 @@ function CompararPresupuestos({ presupuestos, onAbrir }: { presupuestos: Presupu
     return [...set]
   }, [datos])
 
-  if (cargando) return <div className="rounded-xl bg-[#101016] border border-[#1f1f2b] h-48 animate-pulse" />
+  if (cargando) return <div className="rounded-3xl bg-[#111118] border border-white/[0.07] h-48 animate-pulse" />
 
   return (
     <div className="space-y-4">
       <div className="space-y-2">
         {datos.map(d => (
-          <button key={d.p.id} onClick={() => onAbrir(d.p)} className="w-full text-left rounded-xl bg-[#101016] border border-[#1f1f2b] hover:border-[#404d20] transition-colors p-3">
+          <button key={d.p.id} onClick={() => onAbrir(d.p)} className="w-full text-left rounded-3xl bg-[#111118] border border-white/[0.07] hover:border-[#404d20] transition-colors p-3">
             <div className="flex items-center justify-between mb-1.5">
               <span className="text-[12px] text-[#ececf1] font-medium truncate">{d.p.nombre}</span>
               <span className="font-display font-bold text-[13px] text-[#bef264] flex-shrink-0 ml-2">{fmt(d.total)}</span>
@@ -663,25 +663,25 @@ function CompararPresupuestos({ presupuestos, onAbrir }: { presupuestos: Presupu
       </div>
 
       {sistemas.length > 0 && (
-        <div className="rounded-xl bg-[#101016] border border-[#1f1f2b] overflow-x-auto">
+        <div className="rounded-3xl bg-[#111118] border border-white/[0.07] overflow-x-auto">
           <table className="w-full text-[11px] border-collapse">
             <thead>
               <tr className="text-[#8a8a9c]">
-                <th className="text-left font-medium px-3 py-2 sticky left-0 bg-[#101016]">Sistema</th>
+                <th className="text-left font-medium px-3 py-2 sticky left-0 bg-[#111118]">Sistema</th>
                 {datos.map(d => <th key={d.p.id} className="text-right font-medium px-3 py-2 whitespace-nowrap max-w-[120px] truncate">{d.p.nombre}</th>)}
               </tr>
             </thead>
             <tbody>
               {sistemas.map(sis => (
                 <tr key={sis} className="border-t border-[#1f1f2b]/60">
-                  <td className="text-left px-3 py-1.5 text-[#a6a6b5] sticky left-0 bg-[#101016]">{sis}</td>
+                  <td className="text-left px-3 py-1.5 text-[#a6a6b5] sticky left-0 bg-[#111118]">{sis}</td>
                   {datos.map(d => {
                     const v = d.porSist.find(s => s.sistema === sis)?.total ?? 0
                     return <td key={d.p.id} className={`text-right px-3 py-1.5 ${v ? 'text-[#ececf1]' : 'text-[#3a3a48]'}`}>{v ? fmt(v) : '—'}</td>
                   })}
                 </tr>
               ))}
-              <tr className="border-t border-[#1f1f2b] bg-[#0d0d12]">
+              <tr className="border-t border-white/[0.07] bg-[#0d0d12]">
                 <td className="text-left px-3 py-2 font-semibold text-[#d9f99d] sticky left-0 bg-[#0d0d12]">Total</td>
                 {datos.map(d => <td key={d.p.id} className="text-right px-3 py-2 font-semibold text-[#bef264]">{fmt(d.total)}</td>)}
               </tr>
@@ -881,13 +881,13 @@ function ModalShell({ titulo, children, onCerrar, onGuardar, guardando }: { titu
   const refDialogo3 = useDialogo(onCerrar)
   return (
     <div ref={refDialogo3} className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4" onClick={onCerrar}>
-      <div className="bg-[#0d0d12] border border-[#1f1f2b] w-full sm:max-w-lg sm:rounded-2xl rounded-t-2xl max-h-[92dvh] overflow-y-auto overscroll-contain" onClick={e => e.stopPropagation()}>
-        <div className="sticky top-0 bg-[#0d0d12] border-b border-[#1f1f2b] px-4 py-3 flex items-center justify-between">
+      <div className="bg-[#0d0d12] border border-white/[0.07] w-full sm:max-w-lg sm:rounded-2xl rounded-t-2xl max-h-[92dvh] overflow-y-auto overscroll-contain" onClick={e => e.stopPropagation()}>
+        <div className="sticky top-0 bg-[#0d0d12] border-b border-white/[0.07] px-4 py-3 flex items-center justify-between">
           <h2 className="font-display font-bold text-[15px] text-[#ececf1]">{titulo}</h2>
           <button onClick={onCerrar} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1 text-[#8a8a9c] hover:text-[#ececf1]" aria-label="Cerrar"><X className="w-5 h-5" /></button>
         </div>
         <div className="p-4 space-y-3">{children}</div>
-        <div className="sticky bottom-0 bg-[#0d0d12] border-t border-[#1f1f2b] px-4 py-3 flex justify-end gap-2">
+        <div className="sticky bottom-0 bg-[#0d0d12] border-t border-white/[0.07] px-4 py-3 flex justify-end gap-2">
           <button onClick={onCerrar} className={btnSutil}>Cancelar</button>
           <button onClick={onGuardar} disabled={guardando} className={btnPrimario}>{guardando ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Plus className="w-3.5 h-3.5" />} Guardar</button>
         </div>

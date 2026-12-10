@@ -36,11 +36,11 @@ export function CadenaDeJustificacion({ datos }: { datos: DatosCadena }) {
   const sinDatos = eslabones.filter(e => e.estado === 'sin_datos')
 
   return (
-    <div className="rounded-xl bg-[#101016] border border-[#1f1f2b] p-3 sm:p-4">
+    <div className="rounded-3xl bg-[#111118] border border-white/[0.07] p-3 sm:p-4">
       <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">
         La cadena que justifica el cultivo
       </h3>
-      <p className="text-[11px] text-[#8a8a9c] mt-1 leading-relaxed">
+      <p className="text-[12px] text-[#8a8a9c] mt-1 leading-relaxed">
         La asociación no vende: cultiva <b className="text-[#a6a6b5]">por cuenta de sus socios</b>, y
         cada socio le reembolsa la parte que le toca del costo. Cada eslabón de acá abajo tiene que
         justificar al siguiente. Si uno sube, los demás tienen que subir con él.
@@ -57,7 +57,7 @@ export function CadenaDeJustificacion({ datos }: { datos: DatosCadena }) {
             ? `La cadena se corta en ${rotos.length === 1 ? 'un eslabón' : `${rotos.length} eslabones`}.`
             : 'Todavía no se puede afirmar que cierre: faltan datos.'}
         {sinDatos.length > 0 && rotos.length > 0 && (
-          <span className="block text-[11px] font-normal mt-0.5 text-[#8a8a9c]">
+          <span className="block text-[12px] font-normal mt-0.5 text-[#8a8a9c]">
             Y hay {sinDatos.length} que no se {sinDatos.length === 1 ? 'puede' : 'pueden'} juzgar
             por falta de datos. Lo que no se sabe no cuenta como que cierra.
           </span>
@@ -84,13 +84,13 @@ export function CadenaDeJustificacion({ datos }: { datos: DatosCadena }) {
                       {valorDe(e)}
                     </span>
                   </div>
-                  <p className="text-[10px] mt-0.5" style={{ color: e.estado === 'cierra' ? '#8a8a9c' : color }}>
+                  <p className="text-[11px] mt-0.5" style={{ color: e.estado === 'cierra' ? '#8a8a9c' : color }}>
                     {e.nota}
                   </p>
                   {/* Qué hacer, no sólo qué está mal: un observable sin salida
                       es una acusación. */}
                   {e.comoSeArregla && (
-                    <p className="text-[10px] text-[#a6a6b5] mt-1 leading-relaxed">
+                    <p className="text-[11px] text-[#a6a6b5] mt-1 leading-relaxed">
                       {e.comoSeArregla}
                     </p>
                   )}

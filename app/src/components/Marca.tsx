@@ -78,7 +78,7 @@ export function Marca({ tamano = 'md', centrado = false, soloTexto = false }: {
         <div className="flex flex-col items-center gap-1">
           {nombre}
           {tamano !== 'sm' && (
-            <span className="text-[12px] uppercase tracking-[0.18em] text-[#8a8a9c]">
+            <span className="text-[12px] text-[#8a8a9c]">
               trazabilidad de cultivo
             </span>
           )}

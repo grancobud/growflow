@@ -20,7 +20,7 @@ import { MODO_DEMO } from '../lib/supabase'
 import { leerCredencial, OCR_DISPONIBLE, ErrorLectorCredencial } from '../lib/ocr'
 import { fusionarCredencial } from '../lib/fusionCredencial'
 import { FotoPrivada } from '../components/FotoPrivada'
-import { btnPrimario, btnSutil, nombreTocable, etiquetaCampo, inputFormulario, sinAutocorreccion } from '../lib/ui'
+import { btnPrimario, btnSutil, nombreTocable, etiquetaCampo, inputFormulario, sinAutocorreccion, cabecera, tituloPantalla } from '../lib/ui'
 import { HistoriaClinica } from '../components/ong/HistoriaClinica'
 import { useDirectorMedico } from '../lib/useDirectorMedico'
 import { GuiaDelFormulario, AyudaCampo, OjoDelFormulario } from '../components/ong/GuiaDelFormulario'
@@ -67,9 +67,9 @@ const fmtFecha = (f: string | null) =>
 function BadgeVencimiento({ p }: { p: Paciente }) {
   const d = diasParaVencer(p)
   if (d == null) return null
-  if (d < 0) return <span className="inline-flex items-center gap-1 text-[10px] text-[#ff8a7a]"><AlertTriangle className="w-3 h-3" />Vencida hace {Math.abs(d)}d</span>
-  if (d <= 30) return <span className="inline-flex items-center gap-1 text-[10px] text-[#f59e0b]"><AlertTriangle className="w-3 h-3" />Vence en {d}d</span>
-  return <span className="inline-flex items-center gap-1 text-[10px] text-[#8a8a9c]"><ShieldCheck className="w-3 h-3" />Vence {fmtFecha(p.reprocann_vencimiento)}</span>
+  if (d < 0) return <span className="inline-flex items-center gap-1 text-[11px] text-[#ff8a7a]"><AlertTriangle className="w-3 h-3" />Vencida hace {Math.abs(d)}d</span>
+  if (d <= 30) return <span className="inline-flex items-center gap-1 text-[11px] text-[#f59e0b]"><AlertTriangle className="w-3 h-3" />Vence en {d}d</span>
+  return <span className="inline-flex items-center gap-1 text-[11px] text-[#8a8a9c]"><ShieldCheck className="w-3 h-3" />Vence {fmtFecha(p.reprocann_vencimiento)}</span>
 }
 
 /**
@@ -228,14 +228,14 @@ export default function PaginaPacientes({ embebida = false, prefill = null, onPr
     // subárbol y el buscador pierda el foco en cada tecla.
     <div className={embebida ? 'space-y-4' : 'flex-1 overflow-y-auto bg-[#0a0a0f] text-[#d4d4dd] font-sans'}>
       <div className={embebida
-        ? 'rounded-xl bg-[#101016] border border-[#1f1f2b] px-3 sm:px-4 py-3'
-        : 'sticky top-0 z-40 bg-[#0a0a0f] border-b border-[#1f1f2b]'}>
-        <div className={`flex items-center flex-wrap gap-2 sm:gap-x-4 ${embebida ? '' : 'px-3 sm:px-6 py-3'}`}>
+        ? 'rounded-3xl bg-[#111118] border border-white/[0.07] px-3 sm:px-4 py-3'
+        : cabecera}>
+        <div className={`flex items-center flex-wrap gap-2 sm:gap-x-4 ${embebida ? '' : 'py-3'}`}>
           <div className="min-w-0">
-            {!embebida && <h1 className="font-display font-bold tracking-tight text-[15px] sm:text-[17px] text-[#ececf1]">Registro</h1>}
+            {!embebida && <h1 className={tituloPantalla}>Registro</h1>}
             <div className={embebida
               ? 'text-[12px] text-[#a6a6b5]'
-              : 'mt-0.5 text-[10px] sm:text-[11px] text-[#8a8a9c]'}>
+              : 'mt-0.5 text-[11px] sm:text-[12px] text-[#8a8a9c]'}>
               {/* Cuenta lo que se esta viendo, no el total de filas de la tabla:
                   decir "223 pacientes" con 80 archivadas adentro es un numero
                   que no coincide con nada que se declare afuera. */}
@@ -264,17 +264,17 @@ export default function PaginaPacientes({ embebida = false, prefill = null, onPr
               <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#8a8a9c]" />
               <input value={busqueda} onChange={e => setBusqueda(e.target.value)}
                 placeholder="Buscar nombre / DNI / N°"
-                className="w-full pl-8 pr-3 py-2 rounded-lg bg-[#15151d] border border-[#2a2a3a] text-[16px] sm:text-[12px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#a3e635]/60 min-h-[44px] sm:min-h-0" />
+                className="w-full pl-8 pr-3 py-2 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[12px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#a3e635]/60 min-h-[44px] sm:min-h-0" />
             </div>
             <select value={filtroEstado} onChange={e => setFiltroEstado(e.target.value as typeof filtroEstado)}
-              className="flex-1 min-w-0 sm:flex-none px-2.5 py-2 rounded-lg bg-[#15151d] border border-[#2a2a3a] text-[16px] sm:text-[11px] text-[#a6a6b5] focus:outline-none focus:border-[#a3e635]/60 cursor-pointer min-h-[44px] sm:min-h-0">
+              className="flex-1 min-w-0 sm:flex-none px-2.5 py-2 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[12px] text-[#a6a6b5] focus:outline-none focus:border-[#a3e635]/60 cursor-pointer min-h-[44px] sm:min-h-0">
               <option value="Todos">Todos</option>
               {ESTADOS_REPROCANN.map(e => <option key={e} value={e}>{e}</option>)}
               <option value="sin_fecha">⚠ Vigente sin fecha</option>
             </select>
             <select value={verArchivados} onChange={e => setVerArchivados(e.target.value as typeof verArchivados)}
               aria-label="Fichas activas o archivadas"
-              className="flex-1 min-w-0 sm:flex-none px-2.5 py-2 rounded-lg bg-[#15151d] border border-[#2a2a3a] text-[16px] sm:text-[11px] text-[#a6a6b5] focus:outline-none focus:border-[#a3e635]/60 cursor-pointer min-h-[44px] sm:min-h-0">
+              className="flex-1 min-w-0 sm:flex-none px-2.5 py-2 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[12px] text-[#a6a6b5] focus:outline-none focus:border-[#a3e635]/60 cursor-pointer min-h-[44px] sm:min-h-0">
               <option value="activos">Activas</option>
               <option value="archivados">Archivadas</option>
               <option value="todos">Activas + archivadas</option>
@@ -297,7 +297,7 @@ export default function PaginaPacientes({ embebida = false, prefill = null, onPr
         {cargando ? (
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="rounded-xl bg-[#101016] border border-[#1f1f2b] h-[128px] animate-pulse" />
+              <div key={i} className="rounded-3xl bg-[#111118] border border-white/[0.07] h-[128px] animate-pulse" />
             ))}
           </div>
         ) : filtrados.length === 0 ? (
@@ -308,7 +308,7 @@ export default function PaginaPacientes({ embebida = false, prefill = null, onPr
             <div className="font-display font-semibold text-[#d4d4dd] text-[14px]">
               {pacientes.length === 0 ? 'Sin pacientes cargados' : 'Sin resultados'}
             </div>
-            <div className="mt-1 text-[11px] text-[#8a8a9c]">
+            <div className="mt-1 text-[12px] text-[#8a8a9c]">
               {pacientes.length === 0 ? 'Agregá la primera ficha de paciente REPROCANN.' : 'Probá con otro filtro o búsqueda.'}
             </div>
           </div>
@@ -319,7 +319,7 @@ export default function PaginaPacientes({ embebida = false, prefill = null, onPr
               // La inicial del APELLIDO, que es por lo que está ordenada la lista.
               const inicial = (nombreParaMostrar(p) || '?').charAt(0).toUpperCase()
               return (
-                <div key={p.id} className="rounded-xl bg-[#101016] border border-[#1f1f2b] hover:border-[#404d20] transition-colors overflow-hidden">
+                <div key={p.id} className="rounded-3xl bg-[#111118] border border-white/[0.07] hover:border-[#404d20] transition-colors overflow-hidden">
                   <div className="p-4">
                     <div className="flex items-start gap-3">
                       <div className="w-10 h-10 rounded-full bg-[#a3e635]/12 border border-[#404d20] flex items-center justify-center flex-shrink-0 overflow-hidden">
@@ -334,14 +334,14 @@ export default function PaginaPacientes({ embebida = false, prefill = null, onPr
                         {/* C3: el codigo tenia su lugar en `notas` y no se veia
                             en ningun lado. Es el que Panacea usa a diario. */}
                         {p.codigo && (
-                          <span className="ml-2 font-mono text-[10px] text-[#8a8a9c]">{p.codigo}</span>
+                          <span className="ml-2 font-mono text-[11px] text-[#8a8a9c]">{p.codigo}</span>
                         )}
-                        <p className="text-[11px] text-[#8a8a9c] truncate mt-0.5">
+                        <p className="text-[12px] text-[#8a8a9c] truncate mt-0.5">
                           {p.dni ? `DNI ${p.dni}` : 'Sin DNI'}{p.reprocann_nro ? ` · N° ${p.reprocann_nro}` : ''}
                         </p>
                       </div>
                       <div className="flex flex-col items-end gap-1 flex-shrink-0">
-                        <span className="px-2 py-0.5 rounded-full border text-[10px] font-medium"
+                        <span className="px-2 py-0.5 rounded-full border text-[11px] font-medium"
                           style={{ color: ce.text, background: ce.bg, borderColor: ce.border }}>
                           {p.reprocann_estado}
                         </span>
@@ -349,7 +349,7 @@ export default function PaginaPacientes({ embebida = false, prefill = null, onPr
                             y con la misma persona cargada dos veces no hay forma
                             de saber cual de las dos es la que cuenta. */}
                         {p.activo === false && (
-                          <span className="px-2 py-0.5 rounded-full border border-[#3a3a4a] bg-[#15151d] text-[10px] font-medium text-[#8a8a9c]">
+                          <span className="px-2 py-0.5 rounded-full border border-[#3a3a4a] bg-[#15151d] text-[11px] font-medium text-[#8a8a9c]">
                             Archivada
                           </span>
                         )}
@@ -359,7 +359,7 @@ export default function PaginaPacientes({ embebida = false, prefill = null, onPr
                     <div className="mt-3 flex items-center justify-between gap-2">
                       <BadgeVencimiento p={p} />
                       <div className="flex items-center gap-2">
-                        {p.socio && <span className="text-[10px] text-[#a78bfa]">Socio</span>}
+                        {p.socio && <span className="text-[11px] text-[#a78bfa]">Socio</span>}
                         {p.credencial_url && <FileText className="w-3.5 h-3.5 text-[#38bdf8]" aria-label="Tiene credencial PDF" />}
                       </div>
                     </div>
@@ -422,7 +422,7 @@ function ResumenHabilitaciones({ pacientes }: { pacientes: Paciente[] }) {
        —el violeta significa «paciente» en el resto de la app— y un solo acento
        es lo que el sistema declara. La jerarquia la hace el tamanio, que se
        queda. */
-    <div className="mb-4 rounded-xl border border-[#404d20] bg-[#101016] p-4">
+    <div className="mb-4 rounded-xl border border-[#404d20] bg-[#111118] p-4">
       {/* MOBILE PRIMERO, y las dos cifras en celda como los KPI.
           Era `justify-between` con `flex-wrap`: en el escritorio dejaba el
           titulo a un lado y los numeros al otro, pero en el telefono envuelve y
@@ -434,28 +434,28 @@ function ResumenHabilitaciones({ pacientes }: { pacientes: Paciente[] }) {
           1 px se va: con dos cajas ya no hay nada que separar. */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="text-center sm:text-left">
-          <div className="text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium">Habilitación REPROCANN total</div>
-          <div className="text-[11px] text-[#8a8a9c] mt-0.5">Suma de lo habilitado a {conHabilitacion} de {pacientes.length} pacientes</div>
+          <div className="text-[11px] text-[#8a8a9c] font-medium">Habilitación REPROCANN total</div>
+          <div className="text-[12px] text-[#8a8a9c] mt-0.5">Suma de lo habilitado a {conHabilitacion} de {pacientes.length} pacientes</div>
         </div>
         <div className="grid grid-cols-2 gap-2 sm:flex-shrink-0 sm:w-[300px]">
           <div className="min-h-[72px] flex flex-col items-center justify-center text-center
-            rounded-[10px] bg-[#15151d] border border-[#1f1f2b] px-2 py-3">
+            rounded-[10px] bg-[#15151d] border border-white/[0.07] px-2 py-3">
             <div className="flex items-center justify-center gap-1.5 text-[#bef264]">
               <Sprout aria-hidden className="w-5 h-5 flex-shrink-0" />
               <span className="font-mono font-bold text-[24px] tabular-nums leading-none">{totalPlantas}</span>
             </div>
-            <div className="w-full text-[10px] text-[#8f8f9f] mt-1.5 truncate">plantas habilitadas</div>
+            <div className="w-full text-[11px] text-[#8f8f9f] mt-1.5 truncate">plantas habilitadas</div>
           </div>
           {/* En el mismo lima que las plantas: los metros no son otra cosa,
               son la otra forma de medir la misma habilitacion. El cian
               significa «riego» en el resto de la app. */}
           <div className="min-h-[72px] flex flex-col items-center justify-center text-center
-            rounded-[10px] bg-[#15151d] border border-[#1f1f2b] px-2 py-3">
+            rounded-[10px] bg-[#15151d] border border-white/[0.07] px-2 py-3">
             <div className="flex items-center justify-center gap-1.5 text-[#bef264]">
               <Ruler aria-hidden className="w-5 h-5 flex-shrink-0" />
               <span className="font-mono font-bold text-[24px] tabular-nums leading-none">{totalM2 % 1 === 0 ? totalM2 : totalM2.toFixed(2)}</span>
             </div>
-            <div className="w-full text-[10px] text-[#8f8f9f] mt-1.5 truncate">m² habilitados</div>
+            <div className="w-full text-[11px] text-[#8f8f9f] mt-1.5 truncate">m² habilitados</div>
           </div>
         </div>
       </div>
@@ -489,13 +489,13 @@ function Modal({ titulo, ancho = 'max-w-lg', onCerrar, accion, children }: {
   return (
     <div ref={refDialogo} className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/60" onClick={onCerrar} />
-      <div className={`relative w-full ${ancho} max-h-[90dvh] overflow-y-auto overscroll-contain rounded-xl bg-[#101016] border border-[#2a2a3a] shadow-2xl`}>
-        <div className="sticky top-0 bg-[#101016] flex items-center justify-between px-5 py-3.5 border-b border-[#1f1f2b]">
+      <div className={`relative w-full ${ancho} max-h-[90dvh] overflow-y-auto overscroll-contain rounded-xl bg-[#111118] border border-[#2a2a3a] shadow-2xl`}>
+        <div className="sticky top-0 bg-[#111118] flex items-center justify-between px-5 py-3.5 border-b border-white/[0.07]">
           <h2 className="font-display font-semibold text-[14px] text-[#ececf1]">{titulo}</h2>
           <button onClick={onCerrar} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1 text-[#8a8a9c] hover:text-[#ececf1]" aria-label="Cerrar"><X className="w-4 h-4" /></button>
         </div>
         <div className="p-5">{children}</div>
-        <div className="px-4 py-3 border-t border-[#1f1f2b] sticky bottom-0 bg-[#101016] flex gap-2">
+        <div className="px-4 py-3 border-t border-white/[0.07] sticky bottom-0 bg-[#111118] flex gap-2">
           <button onClick={onCerrar} className={`${accion ? 'w-auto px-4' : 'w-full'} min-h-[44px] flex items-center justify-center rounded-lg border border-[#2a2a3a] text-[12px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors`}>Cerrar</button>
           {accion && <div className="flex-1">{accion}</div>}
         </div>
@@ -521,7 +521,7 @@ function AyudaReprocann({ estado }: { estado: string }) {
   const vencido = estado === 'Vencido'
   return (
     <div className="rounded-lg border border-[#a78bfa]/30 bg-[#a78bfa]/5 p-3 space-y-2">
-      <p className="text-[11px] text-[#c4b5fd] leading-relaxed">
+      <p className="text-[12px] text-[#c4b5fd] leading-relaxed">
         {vencido
           ? 'La credencial está vencida. La renovación se hace en el mismo lugar que el trámite original, y hasta que esté al día la entrega no queda amparada por la 27.350.'
           : 'Todavía no tiene credencial. El trámite lo hace la persona en el sitio del Estado, junto con su médico: el sistema no lo puede iniciar ni inventar el número.'}
@@ -530,7 +530,7 @@ function AyudaReprocann({ estado }: { estado: string }) {
         className={`${btnSutil} inline-flex`}>
         <ExternalLink className="w-3.5 h-3.5" /> {vencido ? 'Renovar en Mi Argentina' : paso.accion}
       </a>
-      <p className="text-[10px] text-[#8a8a9c] leading-relaxed">
+      <p className="text-[11px] text-[#8a8a9c] leading-relaxed">
         Cuando lo tenga, volvé a esta ficha y cargá el número, la emisión y el vencimiento
         mirando la credencial. <strong className="text-[#a6a6b5]">Tener credencial no alcanza:</strong> además
         tiene que designar a la asociación como su cultivador, y eso se confirma en Asociados.
@@ -545,7 +545,7 @@ function Dato({ icono: Icono, label, valor }: { icono?: LucideIcon; label: strin
     <div className="flex items-start gap-2 py-1.5">
       {Icono && <Icono className="w-3.5 h-3.5 text-[#8a8a9c] mt-0.5 flex-shrink-0" />}
       <div className="min-w-0">
-        <div className="text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium">{label}</div>
+        <div className="text-[11px] text-[#8a8a9c] font-medium">{label}</div>
         <div className="text-[12px] text-[#d4d4dd] break-words">{valor}</div>
       </div>
     </div>
@@ -579,10 +579,10 @@ function ModalDetalle({ paciente: p, onCerrar, onEditar, onBorrar }: {
     <Modal titulo={p.codigo ? `${nombreParaMostrar(p)} · ${p.codigo}` : nombreParaMostrar(p)}
       ancho="max-w-2xl" onCerrar={onCerrar}>
       <div className="flex items-center gap-2 flex-wrap mb-3">
-        <span className="px-2 py-0.5 rounded-full border text-[10px] font-medium"
+        <span className="px-2 py-0.5 rounded-full border text-[11px] font-medium"
           style={{ color: ce.text, background: ce.bg, borderColor: ce.border }}>{p.reprocann_estado}</span>
-        {p.socio && <span className="px-2 py-0.5 rounded-full border border-[#463a66] bg-[#8b5cf6]/12 text-[10px] text-[#c4b5fd]">Socio</span>}
-        {p.modalidad && <span className="text-[11px] text-[#8a8a9c]">{p.modalidad}</span>}
+        {p.socio && <span className="px-2 py-0.5 rounded-full border border-[#463a66] bg-[#8b5cf6]/12 text-[11px] text-[#c4b5fd]">Socio</span>}
+        {p.modalidad && <span className="text-[12px] text-[#8a8a9c]">{p.modalidad}</span>}
         <div className="flex-1" />
         <BadgeVencimiento p={p} />
       </div>
@@ -614,13 +614,13 @@ function ModalDetalle({ paciente: p, onCerrar, onEditar, onBorrar }: {
 
       {/* Credencial PDF. La URL llega vacía a quien no ve lo clínico, y el
           «Sin credencial cargada» le diría algo falso: la sección no se muestra. */}
-      {dm.puedeVerClinico && <div className="mt-4 pt-4 border-t border-[#1f1f2b]">
-        <div className="text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium mb-2">Credencial REPROCANN</div>
+      {dm.puedeVerClinico && <div className="mt-4 pt-4 border-t border-white/[0.07]">
+        <div className="text-[11px] text-[#8a8a9c] font-medium mb-2">Credencial REPROCANN</div>
         {p.credencial_url ? (
           cred === 'error' ? (
-            <p className="text-[11px] text-[#f0a5a5]">No se pudo abrir la credencial. Recargá la página o volvé a subir el archivo.</p>
+            <p className="text-[12px] text-[#f0a5a5]">No se pudo abrir la credencial. Recargá la página o volvé a subir el archivo.</p>
           ) : !cred ? (
-            <p className="text-[11px] text-[#8a8a9c]">Abriendo la credencial…</p>
+            <p className="text-[12px] text-[#8a8a9c]">Abriendo la credencial…</p>
           ) : (
             <div>
               <div className="rounded-lg overflow-hidden border border-[#2a2a3a] bg-[#15151d]">
@@ -632,30 +632,30 @@ function ModalDetalle({ paciente: p, onCerrar, onEditar, onBorrar }: {
             </div>
           )
         ) : (
-          <p className="text-[11px] text-[#8a8a9c]">Sin credencial cargada. Editá la ficha para subir el PDF.</p>
+          <p className="text-[12px] text-[#8a8a9c]">Sin credencial cargada. Editá la ficha para subir el PDF.</p>
         )}
       </div>}
 
       {/* Plantas asignadas */}
-      <div className="mt-4 pt-4 border-t border-[#1f1f2b]">
-        <div className="text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium mb-2">Plantas en cultivo para este paciente ({plantasPac.length})</div>
+      <div className="mt-4 pt-4 border-t border-white/[0.07]">
+        <div className="text-[11px] text-[#8a8a9c] font-medium mb-2">Plantas en cultivo para este paciente ({plantasPac.length})</div>
         {plantasPac.length === 0 ? (
-          <p className="text-[11px] text-[#8a8a9c]">Todavía no hay plantas asignadas. Asigná el paciente desde la planta (Plantas → ver ficha).</p>
+          <p className="text-[12px] text-[#8a8a9c]">Todavía no hay plantas asignadas. Asigná el paciente desde la planta (Plantas → ver ficha).</p>
         ) : (
           <ul className="space-y-1.5">
             {plantasPac.map(pl => (
-              <li key={pl.id} className="flex items-center gap-2 rounded-lg border border-[#1f1f2b] bg-[#0d0d13] px-3 py-2">
+              <li key={pl.id} className="flex items-center gap-2 rounded-2xl border border-transparent bg-white/[0.04] px-3 py-2">
                 <Sprout className="w-3.5 h-3.5 text-[#bef264] flex-shrink-0" />
                 <div className="min-w-0 flex-1">
                   <span className="text-[12px] text-[#ececf1]">{pl.nombre}</span>
-                  {pl.codigo && <span className="ml-2 font-mono text-[10px] text-[#8a8a9c]">{pl.codigo}</span>}
+                  {pl.codigo && <span className="ml-2 font-mono text-[11px] text-[#8a8a9c]">{pl.codigo}</span>}
                 </div>
-                <span className="text-[10px] text-[#8a8a9c]">{etiquetaFase(pl.fase)}</span>
+                <span className="text-[11px] text-[#8a8a9c]">{etiquetaFase(pl.fase)}</span>
                 {pl.codigo && <Link to={`/p/${pl.codigo}`}
                   /* El area tocable crece con un pseudo-elemento y no con padding:
                      esto vive en una fila `flex` de 34px y agrandarlo de verdad
                      estiraria el renglon de cada planta. Medía 35x15. */
-                  className="relative after:absolute after:-inset-x-2 after:-inset-y-3.5 after:content-[''] sm:after:hidden text-[10px] text-[#bef264] hover:underline flex-shrink-0">Historia</Link>}
+                  className="relative after:absolute after:-inset-x-2 after:-inset-y-3.5 after:content-[''] sm:after:hidden text-[11px] text-[#bef264] hover:underline flex-shrink-0">Historia</Link>}
               </li>
             ))}
           </ul>
@@ -861,7 +861,7 @@ function ModalPaciente({ paciente, prefill = null, padron = [], onCerrar, onGuar
         </div>
         <div><label className={etiquetaCampo}>Domicilio</label><input className={inputFormulario} value={form.domicilio} onChange={e => set('domicilio', e.target.value)} /></div>
 
-        <div className="pt-2 border-t border-[#1f1f2b]"><div className="text-[10px] uppercase tracking-[0.14em] text-[#a78bfa] mb-2">REPROCANN</div></div>
+        <div className="pt-2 border-t border-white/[0.07]"><div className="text-[11px] text-[#a78bfa] mb-2">REPROCANN</div></div>
         <div className="grid grid-cols-2 gap-3">
           <div><label className={etiquetaCampo}>N° de registro</label><input className={inputFormulario} {...sinAutocorreccion} value={form.reprocann_nro} onChange={e => set('reprocann_nro', e.target.value)} /><AyudaCampo id="paciente" campo="N° de registro" /></div>
           {/* EL CODIGO DE VINCULACION ES DE ESTA PERSONA, y va acá porque acá es
@@ -873,7 +873,7 @@ function ModalPaciente({ paciente, prefill = null, padron = [], onCerrar, onGuar
           <div><label className={etiquetaCampo}>Código de vinculación</label>
             <input className={inputFormulario} {...sinAutocorreccion} value={form.codigo_vinculacion}
               onChange={e => set('codigo_vinculacion', e.target.value)} placeholder="El que trae la persona" />
-            <p className="mt-1 text-[10.5px] text-[#8a8a9c]">
+            <p className="mt-1 text-[11.5px] text-[#8a8a9c]">
               Lo saca la persona en REPROCANN y se lo da a la asociación. Sin esto no se la puede vincular.
             </p>
           </div>
@@ -920,21 +920,21 @@ function ModalPaciente({ paciente, prefill = null, padron = [], onCerrar, onGuar
           <label className={etiquetaCampo}>Tope mensual (g)</label>
           <input className={inputFormulario} type="number" min="0" step="1" placeholder="40"
             value={form.tope_mensual_g} onChange={e => set('tope_mensual_g', e.target.value)} />
-          <p className="mt-1 text-[10px] text-[#8a8a9c]">
+          <p className="mt-1 text-[11px] text-[#8a8a9c]">
             Cuántos gramos puede recibir en 30 días. Sin este dato no se puede controlar el cupo
             y las reservas del portal salen sin límite.
           </p>
         <AyudaCampo id="paciente" campo="Tope mensual (g)" /></div>
 
-        <div className="pt-2 border-t border-[#1f1f2b]"><div className="text-[10px] uppercase tracking-[0.14em] text-[#a78bfa] mb-2">Datos médicos (opcional)</div></div>
+        <div className="pt-2 border-t border-white/[0.07]"><div className="text-[11px] text-[#a78bfa] mb-2">Datos médicos (opcional)</div></div>
         <div><label className={etiquetaCampo}>Patología / Indicación</label><input className={inputFormulario} placeholder="Dolor crónico, epilepsia, insomnio..." value={form.patologia} onChange={e => set('patologia', e.target.value)} /><AyudaCampo id="paciente" campo="Patología / Indicación" /></div>
         <div className="grid grid-cols-2 gap-3">
           <div><label className={etiquetaCampo}>Médico tratante</label><input className={inputFormulario} value={form.medico_tratante} onChange={e => set('medico_tratante', e.target.value)} /><AyudaCampo id="paciente" campo="Médico tratante" /></div>
           <div><label className={etiquetaCampo}>Matrícula</label><input className={inputFormulario} {...sinAutocorreccion} value={form.matricula_medico} onChange={e => set('matricula_medico', e.target.value)} /></div>
         </div>
 
-        <div className="pt-2 border-t border-[#1f1f2b]"><div className="text-[10px] uppercase tracking-[0.14em] text-[#a78bfa] mb-2">Adjuntos</div></div>
-        {MODO_DEMO && <p className="text-[10px] text-[#f59e0b] -mt-1">Modo demo: los archivos quedan en este navegador (límite de tamaño).</p>}
+        <div className="pt-2 border-t border-white/[0.07]"><div className="text-[11px] text-[#a78bfa] mb-2">Adjuntos</div></div>
+        {MODO_DEMO && <p className="text-[11px] text-[#f59e0b] -mt-1">Modo demo: los archivos quedan en este navegador (límite de tamaño).</p>}
         <div className="grid grid-cols-2 gap-3">
           <div>
             <label className={etiquetaCampo}>Credencial (PDF)</label>
@@ -960,7 +960,7 @@ function ModalPaciente({ paciente, prefill = null, padron = [], onCerrar, onGuar
 
         {avisos.length > 0 && (
           <div className="rounded-lg border border-[#f59e0b]/40 bg-[#f59e0b]/[0.07] p-3 space-y-2">
-            <p className="text-[10px] uppercase tracking-[0.14em] text-[#f59e0b] font-medium">
+            <p className="text-[11px] text-[#f59e0b] font-medium">
               {avisos.length === 1 ? 'Revisá esto antes de guardar' : 'Revisá esto antes de guardar'}
             </p>
             <ul className="space-y-1.5">
@@ -968,7 +968,7 @@ function ModalPaciente({ paciente, prefill = null, padron = [], onCerrar, onGuar
                 <li key={i} className="text-[12px] text-[#d4d4dd] leading-relaxed">• {a}</li>
               ))}
             </ul>
-            <p className="text-[11px] text-[#8a8a9c]">
+            <p className="text-[12px] text-[#8a8a9c]">
               Si aun así corresponde cargarla, guardá de nuevo y se crea igual.
             </p>
           </div>

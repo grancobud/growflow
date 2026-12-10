@@ -162,7 +162,7 @@ export function ImportarFormulario({ onImportado }: { onImportado: () => void })
 
   return (
     <div className="space-y-3">
-      <p className="text-[11px] text-[#8a8a9c] leading-snug">
+      <p className="text-[12px] text-[#8a8a9c] leading-snug">
         En la planilla de respuestas del formulario: <b className="text-[#a6a6b5]">Archivo →
         Descargar → CSV</b>, y subí ese archivo acá. Después elegís qué columna
         alimenta cada campo; el sistema propone un mapeo y vos lo corregís.
@@ -171,20 +171,20 @@ export function ImportarFormulario({ onImportado }: { onImportado: () => void })
       <input ref={fileRef} type="file" accept=".csv,text/csv" className="hidden"
         onChange={e => { const f = e.target.files?.[0]; if (f) leer(f) }} />
       <button onClick={() => fileRef.current?.click()}
-        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg border border-[#2a2a3a] bg-[#15151d] hover:bg-[#1c1c27] transition-colors text-[12px] text-[#a6a6b5]">
+        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl border border-white/[0.08] bg-white/[0.04] hover:bg-[#1c1c27] transition-colors text-[12px] text-[#a6a6b5]">
         <Upload className="w-4 h-4" /> Elegir el CSV
       </button>
 
       {tabla && (
         <>
-          <div className="rounded-xl border border-[#1f1f2b] bg-[#0d0d12] p-3">
-            <div className="text-[11px] font-medium text-[#a6a6b5] mb-2">
+          <div className="rounded-xl border border-white/[0.07] bg-[#0d0d12] p-3">
+            <div className="text-[12px] font-medium text-[#a6a6b5] mb-2">
               Qué columna alimenta cada campo
             </div>
             <div className="space-y-1.5">
               {CAMPOS.map(c => (
                 <div key={c.campo} className="grid grid-cols-[1fr_auto_1.4fr] items-center gap-2">
-                  <span className="text-[11px] text-[#d4d4dd] truncate">
+                  <span className="text-[12px] text-[#d4d4dd] truncate">
                     {c.label}{c.obligatorio && <span className="text-[#f87171]"> *</span>}
                   </span>
                   <ArrowRight className="w-3 h-3 text-[#4a4a5a]" />
@@ -200,7 +200,7 @@ export function ImportarFormulario({ onImportado }: { onImportado: () => void })
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#1f1f2b] bg-[#0d0d12] p-3 text-[11px] space-y-1">
+          <div className="rounded-xl border border-white/[0.07] bg-[#0d0d12] p-3 text-[12px] space-y-1">
             <div className="flex items-center gap-1.5 text-[#a3e635]">
               <CheckCircle2 className="w-3.5 h-3.5" />
               {aImportar.length} para importar
@@ -232,7 +232,7 @@ export function ImportarFormulario({ onImportado }: { onImportado: () => void })
               </div>
             )}
             {aImportar[0] && (
-              <div className="mt-2 pt-2 border-t border-[#1f1f2b] text-[10px] text-[#8a8a9c]">
+              <div className="mt-2 pt-2 border-t border-white/[0.07] text-[11px] text-[#8a8a9c]">
                 Primera fila: <span className="text-[#a6a6b5]">
                   {[aImportar[0].row.nombre_completo, aImportar[0].row.dni, aImportar[0].row.email]
                     .filter(Boolean).join(' · ')}
@@ -242,12 +242,12 @@ export function ImportarFormulario({ onImportado }: { onImportado: () => void })
           </div>
 
           <button onClick={importar} disabled={importando || aImportar.length === 0}
-            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 disabled:opacity-40 transition-colors text-[13px] font-medium text-[#d9f99d]">
+            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 disabled:opacity-40 transition-colors text-[13px] font-medium text-[#d9f99d]">
             {importando ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
             Importar {aImportar.length > 0 ? aImportar.length : ''}
           </button>
 
-          <p className="text-[10px] text-[#8a8a9c] leading-snug">
+          <p className="text-[11px] text-[#8a8a9c] leading-snug">
             Entran como <b>pacientes</b>, no como asociados: son dos cosas distintas y el
             alta de socio la aprueba una asamblea. Después de importar, revisá cada ficha
             y completá el tope mensual en gramos, que es lo que habilita el control de cupo.

@@ -26,7 +26,7 @@ import { hoyLocal } from '../../lib/fechaLocal'
 
 const hoyStr = () => hoyLocal()
 
-const inputCls = 'w-full px-3 py-2 min-h-[44px] rounded-lg bg-[#15151d] border border-[#2a2a3a] text-[16px] sm:text-[13px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#a3e635]/60'
+const inputCls = 'w-full px-3 py-2 min-h-[44px] rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[13px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#a3e635]/60'
 
 /** Un boton de eleccion unica. Un toque, sin desplegable. */
 function Chip({ activo, onClick, children }: {
@@ -94,12 +94,12 @@ export function Visitas({ visitas, padron, nombreUsuario, onCambio }: {
             <Plus className="w-3.5 h-3.5" /> Visita
           </button>
         </div>
-        <p className="text-[11px] text-[#8a8a9c] leading-relaxed mt-2">
+        <p className="text-[12px] text-[#8a8a9c] leading-relaxed mt-2">
           Toda persona que se atiende, se lleve algo o no. Una visita puede terminar en una
           entrega o sólo en información — las dos cuentan como gente atendida.
         </p>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3 pt-3 border-t border-[#1f1f2b] auto-rows-fr">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3 pt-3 border-t border-white/[0.07] auto-rows-fr">
           <Kpi t="Hoy" v={String(r.hoy)} c="#bef264" />
           <Kpi t="Personas · 30 días" v={String(r.personasMes)} c="#38bdf8" />
           <Kpi t="Primera vez" v={String(r.primeraVez)} c="#a78bfa" />
@@ -111,7 +111,7 @@ export function Visitas({ visitas, padron, nombreUsuario, onCambio }: {
             pero no la vio nadie: el motivo y el resultado los puso el sistema.
             Decirlo es lo que hace que «atendimos N» se pueda defender. */}
         {r.derivadasMes > 0 && (
-          <p className="text-[11px] text-[#8a8a9c] mt-2 leading-relaxed">
+          <p className="text-[12px] text-[#8a8a9c] mt-2 leading-relaxed">
             {r.derivadasMes} de las {r.mes} de los últimos 30 días {r.derivadasMes === 1 ? 'se dedujo' : 'se dedujeron'} de
             una entrega registrada, no {r.derivadasMes === 1 ? 'la cargó' : 'las cargó'} nadie a mano.
             Van marcadas en la lista.
@@ -122,7 +122,7 @@ export function Visitas({ visitas, padron, nombreUsuario, onCambio }: {
             Siguen la leccion de las entregas en cero: un error que no mueve
             ningun agregado no lo detecta ningun cruce que sume. */}
         {r.sinPadron > 0 && (
-          <p className="text-[11px] text-[#7dd3fc] mt-2 leading-relaxed">
+          <p className="text-[12px] text-[#7dd3fc] mt-2 leading-relaxed">
             {r.sinPadron} persona{r.sinPadron === 1 ? '' : 's'} atendida{r.sinPadron === 1 ? '' : 's'} que
             todavía no {r.sinPadron === 1 ? 'está' : 'están'} en el padrón. No es un error: es a quién
             falta darle el alta.
@@ -146,28 +146,28 @@ export function Visitas({ visitas, padron, nombreUsuario, onCambio }: {
         ) : (
           <ul className="mt-3 space-y-2">
             {filtradas.slice(0, tope).map(v => (
-              <li key={v.id} className="group rounded-lg border border-[#1f1f2b] bg-[#101016] p-3">
+              <li key={v.id} className="group rounded-lg border border-white/[0.07] bg-[#111118] p-3">
                 <div className="flex items-start gap-2">
                   <div className="min-w-0 flex-1">
                     <p className="text-[13px] font-medium text-[#ececf1] truncate">
                       {nombreDeVisita(v, padron)}
                       {!v.paciente_id && (
-                        <span className="ml-1.5 text-[10px] text-[#7dd3fc]">· sin ficha</span>
+                        <span className="ml-1.5 text-[11px] text-[#7dd3fc]">· sin ficha</span>
                       )}
                       {esDerivada(v) && (
-                        <span className="ml-1.5 text-[10px] text-[#8a8a9c]" title="Deducida de una entrega registrada: no la cargó nadie a mano">
+                        <span className="ml-1.5 text-[11px] text-[#8a8a9c]" title="Deducida de una entrega registrada: no la cargó nadie a mano">
                           · deducida
                         </span>
                       )}
                     </p>
-                    <p className="text-[11px] text-[#8a8a9c] mt-0.5">
+                    <p className="text-[12px] text-[#8a8a9c] mt-0.5">
                       {v.fecha}{v.hora ? ` · ${v.hora.slice(0, 5)}` : ''} · {etiquetaMotivo(v.motivo)}
                       {v.atendio ? ` · atendió ${v.atendio}` : ''}
                     </p>
-                    <p className={`text-[11px] mt-0.5 ${v.resultado ? 'text-[#a6a6b5]' : 'text-[#f59e0b]'}`}>
+                    <p className={`text-[12px] mt-0.5 ${v.resultado ? 'text-[#a6a6b5]' : 'text-[#f59e0b]'}`}>
                       {etiquetaResultado(v.resultado)}
                     </p>
-                    {v.notas && <p className="text-[11px] text-[#8a8a9c] mt-1 leading-relaxed">{v.notas}</p>}
+                    {v.notas && <p className="text-[12px] text-[#8a8a9c] mt-1 leading-relaxed">{v.notas}</p>}
                   </div>
                   {/* `sm:` ADELANTE a proposito: con `opacity-0` a secas estos
                       controles quedan INVISIBLES en el telefono, porque ahi no
@@ -249,9 +249,9 @@ function ModalVisita({ visita, padron, onCerrar, onGuardado }: {
 
   return (
     <div ref={refDialogo} className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4" onClick={onCerrar}>
-      <div className="bg-[#0d0d12] border border-[#1f1f2b] w-full sm:max-w-lg sm:rounded-2xl rounded-t-2xl max-h-[92dvh] flex flex-col"
+      <div className="bg-[#0d0d12] border border-white/[0.07] w-full sm:max-w-lg sm:rounded-2xl rounded-t-2xl max-h-[92dvh] flex flex-col"
         onClick={e => e.stopPropagation()}>
-        <div className="px-4 py-3 border-b border-[#1f1f2b] flex items-center gap-2 flex-shrink-0">
+        <div className="px-4 py-3 border-b border-white/[0.07] flex items-center gap-2 flex-shrink-0">
           <h3 className="font-display font-semibold text-[14px] text-[#ececf1] flex-1 min-w-0">
             {f.id ? 'Editar la visita' : 'Nueva visita'}
           </h3>
@@ -289,7 +289,7 @@ function ModalVisita({ visita, padron, onCerrar, onGuardado }: {
                         {candidatos.map(p => (
                           <li key={p.id}>
                             <button onClick={() => { set('paciente_id', p.id); setBuscaPadron('') }}
-                              className="w-full text-left px-3 py-2 min-h-[44px] rounded-lg border border-[#2a2a3a] bg-[#15151d] text-[13px] text-[#ececf1] hover:border-[#a3e635]/50 transition-colors">
+                              className="w-full text-left px-3 py-2 min-h-[44px] rounded-xl border border-white/[0.08] bg-white/[0.04] text-[13px] text-[#ececf1] hover:border-[#a3e635]/50 transition-colors">
                               {nombreParaMostrar(p)}
                             </button>
                           </li>
@@ -331,7 +331,7 @@ function ModalVisita({ visita, padron, onCerrar, onGuardado }: {
               ))}
             </div>
             {!f.resultado && (
-              <p className="text-[10px] text-[#8a8a9c] mt-1.5">
+              <p className="text-[11px] text-[#8a8a9c] mt-1.5">
                 Se puede dejar sin cerrar y completarlo después: la visita queda contada igual.
               </p>
             )}
@@ -355,7 +355,7 @@ function ModalVisita({ visita, padron, onCerrar, onGuardado }: {
         {/* El boton de guardar va en el PIE FIJO. El modal de pacientes tenia
             «Cerrar» fijo abajo y la accion principal despues de treinta campos de
             scroll: lo unico visible donde uno busca guardar decia Cerrar. */}
-        <div className="px-4 py-3 border-t border-[#1f1f2b] flex items-center gap-2 flex-shrink-0">
+        <div className="px-4 py-3 border-t border-white/[0.07] flex items-center gap-2 flex-shrink-0">
           <button onClick={onCerrar} className={btnSutil}>Cancelar</button>
           <button onClick={guardar} disabled={guardando || !identificada}
             className={`${btnPrimario} ml-auto disabled:opacity-50`}>

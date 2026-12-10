@@ -29,7 +29,7 @@ const g = (n: number) => `${Math.round(n).toLocaleString('es-AR')} g`
 
 function Tarjeta({ rotulo, valor, tono }: { rotulo: string; valor: string; tono?: string }) {
   return (
-    <div className="rounded-lg border border-[#2a2a3a] bg-[#15151d] p-3">
+    <div className="rounded-xl border border-white/[0.08] bg-white/[0.04] p-3">
       <p className={rotuloSeccion}>{rotulo}</p>
       <p className={`mt-1 text-[17px] font-display font-bold ${tono ?? 'text-[#ececf1]'}`}>{valor}</p>
     </div>
@@ -99,13 +99,13 @@ export function StockDeLotes() {
                   <p className="text-[13px] font-medium text-[#ececf1] break-words">
                     {l.producto || 'Sin producto'}
                   </p>
-                  <p className="mt-0.5 flex items-center gap-1 text-[11px] text-[#8a8a9c] break-all">
+                  <p className="mt-0.5 flex items-center gap-1 text-[12px] text-[#8a8a9c] break-all">
                     <Package className="w-3 h-3 flex-shrink-0" /> {l.codigo}
                     {l.origen === 'propio' && <span className="text-[#a3e635]">· propio</span>}
                     {l.origen === 'propio_sin_cosecha' && <span className="text-[#f59e0b]">· propio sin cosecha</span>}
                   </p>
-                  {(l.thc_pct != null || l.cbd_pct != null) && (
-                    <p className="mt-0.5 flex items-center gap-1 text-[11px] text-[#8a8a9c]">
+                  {(l.thc_pct != null || l.cbd_pct != null || l.cbg_pct != null) && (
+                    <p className="mt-0.5 flex items-center gap-1 text-[12px] text-[#8a8a9c]">
                       <FlaskConical className="w-3 h-3 flex-shrink-0" />
                       {l.thc_pct != null && `THC ${l.thc_pct}%`}
                       {l.thc_pct != null && l.cbd_pct != null && ' · '}
@@ -121,7 +121,7 @@ export function StockDeLotes() {
                     queda > 0 ? 'text-[#ececf1]' : queda < 0 ? 'text-[#ff8a7a]' : 'text-[#8a8a9c]'}`}>
                     {fmt(queda)}
                   </p>
-                  <p className="text-[11px] text-[#8a8a9c]">
+                  <p className="text-[12px] text-[#8a8a9c]">
                     de {fmt(Number(l.gramos_totales) || 0)}
                   </p>
                 </div>

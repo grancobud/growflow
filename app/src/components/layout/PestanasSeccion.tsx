@@ -87,23 +87,23 @@ export function PestanasSeccion({ secciones, etiqueta }: {
   // que en el celular.
   return (
     <div className="flex-1 flex flex-col min-h-0 overflow-hidden bg-[#0a0a0f]">
-      <div ref={refWrapper} className="ct-tabs-fade flex-shrink-0 border-b border-[#1f1f2b] bg-[#0a0a0f]">
+      <div ref={refWrapper} className="ct-tabs-fade flex-shrink-0 border-b border-white/[0.07] bg-[#0a0a0f]">
         <nav aria-label={etiqueta} ref={refScroller}
           // Las columnas salen de cuántas secciones hay: Cultivo tiene siete,
           // Econometría e Instalación menos. En el celular, de a cuatro como
           // máximo (más no entran con el nombre); de `sm` a `lg`, todas en una fila.
-          style={{ '--cols-cel': Math.min(4, secciones.length), '--cols': secciones.length } as React.CSSProperties}
-          className="grid grid-cols-[repeat(var(--cols-cel),minmax(0,1fr))] sm:grid-cols-[repeat(var(--cols),minmax(0,1fr))] gap-1.5 sm:gap-2 px-4 sm:px-6 lg:px-8 py-3">
-          {secciones.map(({ ruta, label, icono: Ic }) => (
+          style={{ '--cols-cel': Math.min(4, visibles.length), '--cols': visibles.length } as React.CSSProperties}
+          className="grid grid-cols-[repeat(var(--cols-cel),minmax(0,1fr))] sm:grid-cols-[repeat(var(--cols),minmax(0,1fr))] gap-1 sm:gap-2 px-3 sm:px-6 py-2">
+          {visibles.map(({ ruta, label, icono: Ic }) => (
             <NavLink key={ruta} to={ruta}
               className={({ isActive }) =>
-                `group flex flex-col items-center justify-start gap-2 rounded-2xl px-1 pt-3 pb-2.5 min-h-[84px] sm:min-h-[92px] text-[12px] sm:text-[13px] leading-tight text-center font-semibold border transition-[color,background-color,border-color,box-shadow] duration-200 ${
+                `group flex flex-col items-center justify-start gap-1.5 rounded-2xl px-1 pt-2 pb-1.5 min-h-[66px] sm:min-h-[76px] text-[12px] sm:text-[13px] leading-tight text-center font-semibold border transition-[color,background-color,border-color,box-shadow] duration-200 ${
                   isActive
                     ? 'border-[#a3e635]/45 text-[#ecfccb] bg-[linear-gradient(180deg,rgba(163,230,53,0.18),rgba(163,230,53,0.06))] shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_8px_24px_-12px_rgba(163,230,53,0.45)]'
                     : 'border-transparent text-[#a6a6b5] hover:text-[#ececf1] hover:bg-white/[0.05] hover:border-white/[0.07]'}`}>
               {({ isActive }) => (
                 <>
-                  <span aria-hidden className={`ficha-3d flex items-center justify-center flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-xl border ${
+                  <span aria-hidden className={`ficha-3d flex items-center justify-center flex-shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-xl border ${
                     isActive ? 'border-[#2c3a1a] bg-[#a3e635]/[0.10]' : 'border-white/[0.07] bg-[#15151d]'}`}>
                     <Ic className={`w-[18px] h-[18px] sm:w-5 sm:h-5 ${isActive ? 'text-[#a3e635]' : 'text-[#8a8a9c] group-hover:text-[#ececf1]'}`} strokeWidth={1.8} />
                   </span>

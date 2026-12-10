@@ -105,7 +105,7 @@ function Paso({ n, estado, icono: Ic, titulo, valor, a, onIr }: {
   )
   const cls = `group w-full flex items-center gap-3 px-4 py-3.5 min-h-[44px] text-left ${presionFila} `
     + 'lg:flex-col lg:items-start lg:gap-3 lg:px-5 lg:py-5 '
-    + 'border-t border-[#1f1f2b] first:border-t-0 lg:border-t-0 lg:border-l lg:first:border-l-0 '
+    + 'border-t border-white/[0.07] first:border-t-0 lg:border-t-0 lg:border-l lg:first:border-l-0 '
     + 'hover:bg-[#15151d] focus-visible:outline-none focus-visible:bg-[#15151d]'
 
   return a
@@ -153,10 +153,10 @@ export function AperturaDeSede({ ambiente, caja, stock, arqueoDeHoy, onArquear, 
   return (
     <section aria-labelledby="apertura-titulo"
       className={`${tarjetaLimpia} overflow-hidden`}>
-      <header className="flex items-center justify-between gap-4 px-4 lg:px-5 py-3.5 border-b border-[#1f1f2b]">
+      <header className="flex items-center justify-between gap-4 px-4 lg:px-5 py-3.5 border-b border-white/[0.07]">
         <h2 id="apertura-titulo" className={`${tituloSeccion} min-w-0`}>Al abrir la sede</h2>
         <div className="flex flex-col items-end gap-1.5 flex-shrink-0">
-          <span className="text-[11px] text-[#a6a6b5] tabular-nums">
+          <span className="text-[12px] text-[#a6a6b5] tabular-nums">
             <span className="text-[#ececf1] font-medium">{hechos}</span> de {estados.length} hechos
           </span>
           <span aria-hidden className="flex gap-1">
@@ -196,7 +196,7 @@ export function AperturaDeSede({ ambiente, caja, stock, arqueoDeHoy, onArquear, 
                 <> · sin discriminar <span className="text-[#ececf1] tabular-nums">{fmtPesos(caja.netoOtros)}</span></>
               )}
               {arqueoDeHoy?.caja && (
-                <span className="block text-[10.5px] text-[#bef264] mt-0.5">Contada hoy a las {arqueoDeHoy.hora}</span>
+                <span className="block text-[11.5px] text-[#bef264] mt-0.5">Contada hoy a las {arqueoDeHoy.hora}</span>
               )}
             </>
           } />
@@ -217,9 +217,9 @@ export function AperturaDeSede({ ambiente, caja, stock, arqueoDeHoy, onArquear, 
                       cada producto» fue el pedido, y con un total no se sabe si
                       lo que queda es de lo que la persona vino a buscar. */}
                   {arqueoDeHoy?.stock && (
-                    <span className="block text-[10.5px] text-[#bef264] mt-0.5">Contado hoy a las {arqueoDeHoy.hora}</span>
+                    <span className="block text-[11.5px] text-[#bef264] mt-0.5">Contado hoy a las {arqueoDeHoy.hora}</span>
                   )}
-                  <span className="block mt-1 text-[10.5px] text-[#8a8a9c] [text-wrap:pretty]">
+                  <span className="block mt-1 text-[11.5px] text-[#8a8a9c] [text-wrap:pretty]">
                     {stock.lotes.map(l =>
                       `${l.codigo} ${l.producto} ${l.disponible.toLocaleString('es-AR')}${l.sufijo}`).join(' · ')}
                   </span>

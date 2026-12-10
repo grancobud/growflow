@@ -15,6 +15,7 @@
 
 import { useEffect, useRef } from 'react'
 import { useDesbordeHorizontal } from '../../lib/useDesbordeHorizontal'
+import { pestanas as pestanasCls, pestana as pestanaCls } from '../../lib/ui'
 
 export interface Pestana<T extends string> {
   id: T
@@ -55,12 +56,11 @@ export function BarraPestanas<T extends string>({ pestanas, activa, onCambio }: 
           lleva `px-3` (12): con `px-1` acá el texto arrancaba en 16 contra los
           12 del título. Cuatro píxeles, pero en un bloque que está pegado
           debajo del título y se lee como que la barra está corrida. */}
-      <div ref={refScroller} className="scrollbar-none flex gap-1 items-stretch px-0 sm:px-3 overflow-x-auto">
+      <div ref={refScroller} className={pestanasCls}>
         {pestanas.map(p => (
           <button key={p.id} onClick={() => onCambio(p.id)}
             data-activa={activa === p.id ? '1' : '0'}
-            className={`px-3 py-2.5 sm:py-2 min-h-[44px] sm:min-h-0 text-[13px] font-medium border-b-2 transition-colors shrink-0 whitespace-nowrap ${
-              activa === p.id ? 'border-[#a3e635] text-[#d9f99d]' : 'border-transparent text-[#8f8f9f] hover:text-[#d4d4dd]'}`}>
+            className={pestanaCls(activa === p.id)}>
             {p.label}
             {!!p.badge && (
               <span aria-label={`${p.badge} pendientes`}

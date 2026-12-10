@@ -38,17 +38,17 @@ function Tarjeta({ c }: { c: Datos }) {
       style={{ aspectRatio: '85.6 / 54' }}>
       <div className="flex h-full gap-3">
         <div className="flex-1 min-w-0 flex flex-col">
-          <p className="text-[9px] uppercase tracking-[0.14em] text-[#8a8a9c] truncate">
+          <p className="text-[9px] text-[#8a8a9c] truncate">
             {c.entidad ?? '— falta la razón social —'}
           </p>
           <p className="mt-2 text-[15px] leading-tight text-[#ececf1] font-display font-semibold break-words">
             {c.nombre}
           </p>
-          <p className="mt-1 text-[11px] text-[#a6a6b5]">
+          <p className="mt-1 text-[12px] text-[#a6a6b5]">
             {c.dni ? `DNI ${c.dni}` : <span className="text-[#ff8a7a]">— falta el DNI —</span>}
           </p>
           <div className="mt-auto">
-            <p className="text-[11px] font-mono" style={{ color: colorDe(c.estado) }}>
+            <p className="text-[12px] font-mono" style={{ color: colorDe(c.estado) }}>
               {labelCredencial(c.estado)}
               {c.reprocannNro && <span className="text-[#a6a6b5]"> · {c.reprocannNro}</span>}
             </p>
@@ -65,7 +65,7 @@ function Tarjeta({ c }: { c: Datos }) {
             : <div className="w-[80px] h-[80px] rounded border border-dashed border-[#3a3a4a] grid place-items-center text-[8px] text-[#8a8a9c] text-center px-1">
                 sin código
               </div>}
-          <p className="mt-1 font-mono text-[11px] text-[#d9f99d]">{c.codigo ?? '—'}</p>
+          <p className="mt-1 font-mono text-[12px] text-[#d9f99d]">{c.codigo ?? '—'}</p>
         </div>
       </div>
     </div>
@@ -167,7 +167,7 @@ export function CarnetSocio({ paciente, entidad, onCerrar }: {
           </p>
         )}
 
-        <p className="mt-3 text-[11px] text-[#8a8a9c]">
+        <p className="mt-3 text-[12px] text-[#8a8a9c]">
           El QR lleva el código del socio: se lee con el escáner de la app y trae su ficha.
         </p>
 

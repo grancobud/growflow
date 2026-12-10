@@ -233,7 +233,7 @@ export function Solicitudes({ onAlta, padron = [], padronListo = true, topeVincu
   /** Lo que hizo el alta automática al abrir la bandeja. */
   const avisoAuto = autoAltas
     && (autoAltas.hechas > 0 || autoAltas.frenadas > 0 || autoAltas.actualizadas > 0) ? (
-    <p className="text-[11px] rounded-lg bg-[#15151d] border border-[#2a2a3a] px-3 py-2 leading-relaxed">
+    <p className="text-[12px] rounded-xl bg-[#0c0c12] border border-white/[0.09] px-3 py-2 leading-relaxed">
       {autoAltas.hechas > 0 && (
         <span className="text-[#d9f99d]">
           Se {autoAltas.hechas === 1 ? 'dio' : 'dieron'} de alta{' '}
@@ -256,7 +256,7 @@ export function Solicitudes({ onAlta, padron = [], padronListo = true, topeVincu
           {autoAltas.frenadas === 1 ? 'la mires' : 'las mires'}: el motivo está en cada una.
         </span>
       )}
-      <span className="block text-[10px] text-[#8a8a9c] mt-1">
+      <span className="block text-[11px] text-[#8a8a9c] mt-1">
         El alta como asociado la ratifica el acta de Comisión Directiva: quedan en la cola
         de altas sin acta para que una sola las respalde a todas.
       </span>
@@ -298,12 +298,12 @@ export function Solicitudes({ onAlta, padron = [], padronListo = true, topeVincu
           <Inbox className="w-4 h-4 text-[#38bdf8]" strokeWidth={1.8} />
           <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">Solicitudes de alta</h3>
           {sinRevisar > 0 && (
-            <span className="text-[11px] font-medium px-2 py-0.5 rounded-lg border border-[#f59e0b]/40 bg-[#f59e0b]/10 text-[#fbbf24]">
+            <span className="text-[12px] font-medium px-2 py-0.5 rounded-lg border border-[#f59e0b]/40 bg-[#f59e0b]/10 text-[#fbbf24]">
               {sinRevisar} sin revisar
             </span>
           )}
         </div>
-        <p className="text-[11px] text-[#8a8a9c] mt-2 leading-snug">
+        <p className="text-[12px] text-[#8a8a9c] mt-2 leading-snug">
           Entran por <a href="/sumate" target="_blank" rel="noopener noreferrer"
             className="text-[#d9f99d] hover:underline">/sumate</a>, la página pública.
           Cada persona sigue su trámite por un link propio; si lo perdió, copiáselo de acá.
@@ -362,32 +362,32 @@ function Fila({ s, onCambiar, onAlta, onCopiarLink }: {
   const abierta = s.estado === 'pendiente' || s.estado === 'en_revision'
 
   return (
-    <div className="rounded-xl bg-[#101016] border border-[#1f1f2b] p-3">
+    <div className="rounded-3xl bg-[#111118] border border-white/[0.07] p-3">
       <div className="flex items-start gap-2 flex-wrap">
         <div className="min-w-0 flex-1">
           <p className="text-[13px] font-medium text-[#ececf1] truncate">{s.nombre}</p>
-          <p className="text-[11px] text-[#8a8a9c] tabular-nums truncate">
+          <p className="text-[12px] text-[#8a8a9c] tabular-nums truncate">
             DNI {s.dni}
             {s.email ? ` · ${s.email}` : ''}
             {s.telefono ? ` · ${s.telefono}` : ''}
           </p>
-          <p className="text-[10px] text-[#8a8a9c] mt-0.5">
+          <p className="text-[11px] text-[#8a8a9c] mt-0.5">
             {new Date(s.creada_en).toLocaleDateString('es-AR')}
           </p>
         </div>
-        <span className="text-[11px] font-medium px-2 py-1 rounded-lg border flex-shrink-0"
+        <span className="text-[12px] font-medium px-2 py-1 rounded-lg border flex-shrink-0"
           style={{ color, borderColor: `${color}55`, background: `${color}14` }}>
           {etiquetaEstado(s.estado)}
         </span>
       </div>
 
       {s.notas && (
-        <p className="text-[11px] text-[#a6a6b5] mt-2 leading-snug rounded-lg bg-[#15151d] border border-[#1f1f2b] p-2">
+        <p className="text-[12px] text-[#a6a6b5] mt-2 leading-snug rounded-lg bg-[#15151d] border border-white/[0.07] p-2">
           {s.notas}
         </p>
       )}
       {s.motivo && (
-        <p className="text-[11px] text-[#ff8a7a] mt-2 leading-snug">
+        <p className="text-[12px] text-[#ff8a7a] mt-2 leading-snug">
           Se le respondió: {s.motivo}
         </p>
       )}

@@ -9,7 +9,7 @@
 // nueva veia cinco carpas que nunca habia creado.
 
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
-import { btnSutil, btnIcono, etiquetaCampo, btnPrimario, tarjetaLimpia } from '../lib/ui'
+import { btnSutil, btnIcono, etiquetaCampo, btnPrimario, tarjetaLimpia, cabecera, tituloPantalla, bajadaPantalla } from '../lib/ui'
 import { toast } from 'sonner'
 import { Droplets, Move, Dna, RefreshCw, Download, Upload, X, Loader2, SprayCan, Plus, Pencil, Trash2, LayoutGrid, ChevronDown, TestTube } from 'lucide-react'
 import { supabase } from '../lib/supabase'
@@ -783,21 +783,21 @@ export default function PaginaSala() {
             {salasSinArea.map(sa => (
               <button key={sa.nombre} type="button"
                 onClick={() => { setNombreSugerido(sa.nombre); setModalArea('nueva') }}
-                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-0 rounded-lg border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[12px] font-medium text-[#d9f99d]">
+                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-0 rounded-xl border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[12px] font-medium text-[#d9f99d]">
                 <Plus className="w-3.5 h-3.5" /> Crear el área de «{sa.nombre}»
               </button>
             ))}
           </div>
         </div>
       )}
-      <div className="sticky top-0 z-40 bg-[#0a0a0f]/90 backdrop-blur supports-[backdrop-filter]:bg-[#0a0a0f]/75 border-b border-[#1f1f2b]">
+      <div className={`${cabecera} mx-4! sm:mx-6! lg:mx-8!`}>
         {/* Misma cabecera que el Panel: título en 19/24 con tracking negativo y
             el dato del día abajo, chico. Es la segunda pantalla que más se abre
             y tenía el título de 17 px que el Panel ya dejó atrás. */}
-        <div className="flex items-center gap-3 sm:gap-4 px-4 sm:px-6 lg:px-8 py-3 sm:py-4 flex-wrap">
+        <div className="flex items-center gap-3 sm:gap-4 flex-wrap">
           <div className="min-w-0">
-            <h1 className="font-display font-bold tracking-[-0.02em] text-[19px] sm:text-[24px] leading-tight text-[#ececf1]">Sala de riego</h1>
-            <div className="mt-1 text-[11px] sm:text-[12px] text-[#8a8a9c]">
+            <h1 className={tituloPantalla}>Sala de riego</h1>
+            <div className={bajadaPantalla}>
               <span className="text-[#34c97a] font-semibold tabular-nums">{regadasHoy}</span> de <span className="tabular-nums">{plantas.length}</span> regadas hoy
             </div>
           </div>
@@ -842,7 +842,7 @@ export default function PaginaSala() {
             el ícono arriba y el nombre abajo, en cinco partes iguales —así sí
             entran—, y desde `sm` en fila, juntos a la izquierda. */}
         <div role="tablist" aria-label="Modo de trabajo"
-          className="mx-4 sm:mx-6 lg:mx-8 flex sm:w-fit gap-1.5">
+          className="mt-4 flex sm:w-fit gap-1.5">
           {([['regar', Droplets, 'Regar'], ['escorrentia', TestTube, 'Escorrentía'], ['fumigar', SprayCan, 'Fumigar'], ['mover', Move, 'Mover'], ['genetica', Dna, 'Genética']] as const).map(([m, Ic, lbl]) => {
             const activo = modo === m
             return (
@@ -859,17 +859,17 @@ export default function PaginaSala() {
             )
           })}
         </div>
-        <div className="flex items-center gap-2 px-4 sm:px-6 lg:px-8 pt-2 flex-wrap">
+        <div className="flex items-center gap-2 pt-2 flex-wrap">
           {modo === 'genetica' && (
             <select value={genSel} onChange={e => setGenSel(e.target.value)}
-              className="px-2 py-1.5 rounded-lg bg-[#15151d] border border-[#2a2a3a] text-[16px] sm:text-[11px] text-[#ececf1] focus:outline-none focus:border-[#a3e635]/60 min-h-[44px] sm:min-h-0">
+              className="px-2 py-1.5 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[11px] text-[#ececf1] focus:outline-none focus:border-[#a3e635]/60 min-h-[44px] sm:min-h-0">
               <option value="">Elegir genética...</option>
               {geneticas.map(g => <option key={g.id} value={g.id}>{g.nombre}</option>)}
             </select>
           )}
         </div>
         {/* Leyenda */}
-        <div className="flex flex-wrap gap-x-4 gap-y-1 px-4 sm:px-6 lg:px-8 pt-1 pb-3 text-[11px] text-[#8a8a9c]">
+        <div className="flex flex-wrap gap-x-4 gap-y-1 mt-3 text-[11px] text-[#8a8a9c]">
           {[['Regada hoy', ESTADOS.hoy], ['1-2 días', ESTADOS.reciente], ['3+ días', ESTADOS.atrasada], ['Sin registro', ESTADOS.nunca]].map(([l, c]) => (
             <span key={l} className="inline-flex items-center gap-1.5">
               <i className="w-2.5 h-2.5 rounded-full inline-block" style={{ background: c }} /> {l}
@@ -884,13 +884,13 @@ export default function PaginaSala() {
         </div>
         {/* Receta de riego: se aplica a cada planta que toques */}
         {modo === 'regar' && (
-          <div className="px-4 sm:px-6 lg:px-8 pb-3">
+          <div className="mt-3">
           {/* El boton que la abre, solo en el telefono. Dice lo que hay
               cargado: cerrada resume el dato, no lo esconde. */}
           <button type="button" onClick={() => setRecetaAbierta(v => !v)}
             aria-expanded={recetaAbierta}
-            className="sm:hidden w-full inline-flex items-center gap-2 px-3 py-2 min-h-[44px] rounded-lg border border-[#2a2a3a] bg-[#15151d] text-[11px] text-left">
-            <span className="text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium shrink-0">
+            className="sm:hidden w-full inline-flex items-center gap-2 px-3 py-2 min-h-[44px] rounded-xl border border-white/[0.08] bg-white/[0.04] text-[11px] text-left">
+            <span className="text-[10px] text-[#8a8a9c] font-medium shrink-0">
               Receta
             </span>
             <span className={`min-w-0 truncate ${resumenReceta ? 'text-[#7dd3fc]' : 'text-[#8a8a9c]'}`}>
@@ -910,7 +910,7 @@ export default function PaginaSala() {
               fila entra entera y cada campo puede medir lo que su contenido
               pide. */}
           <Desplegable abierto={recetaAbierta} sinRecorte={anchoSm}
-            className="grid grid-cols-2 gap-2 pt-2 sm:flex sm:items-center sm:flex-wrap sm:gap-2.5 sm:pt-0 sm:px-3 sm:py-2.5 sm:rounded-xl sm:border sm:border-white/[0.07] sm:bg-[#101016]">
+            className="grid grid-cols-2 gap-2 pt-2 sm:flex sm:items-center sm:flex-wrap sm:gap-2.5 sm:pt-0 sm:px-3 sm:py-2.5 sm:rounded-xl sm:border sm:border-white/[0.07] sm:bg-[#111118]">
             {/* En la PC la receta es UNA tarjeta y no siete campos sueltos en la
                 cabecera: se lee como «la mezcla de hoy», que es lo que es. */}
             <span className="hidden sm:inline-flex items-center gap-1.5 pr-1 text-[12px] font-display font-semibold text-[#ececf1]">
@@ -971,8 +971,8 @@ export default function PaginaSala() {
             a la par —el sustrato y el pie solo en pantalla ancha, donde sobra
             lugar— y el bloque baja a una fila. */}
         {modo === 'regar' && grupos.length > 0 && (
-          <div className="flex items-center flex-wrap gap-2 px-4 sm:px-6 lg:px-8 pb-3">
-            <span className="w-full sm:w-auto text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium">
+          <div className="flex items-center flex-wrap gap-2 mt-3">
+            <span className="w-full sm:w-auto text-[10px] text-[#8a8a9c] font-medium">
               <span className="sm:hidden">o de una vez:</span>
               <span className="hidden sm:inline">o registrala de una vez para:</span>
             </span>
@@ -1000,18 +1000,18 @@ export default function PaginaSala() {
         )}
         {/* Receta de fumigacion/aplicacion */}
         {modo === 'fumigar' && (
-          <div className="flex items-center flex-wrap gap-2 px-4 sm:px-6 lg:px-8 pb-3">
-            <span className="text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium">Aplicación:</span>
+          <div className="flex items-center flex-wrap gap-2 mt-3">
+            <span className="text-[10px] text-[#8a8a9c] font-medium">Aplicación:</span>
             <select value={recetaA.categoria} onChange={e => setRecetaA(r => ({ ...r, categoria: e.target.value }))}
-              className="px-2 py-1 rounded-lg bg-[#15151d] border border-[#2a2a3a] text-[16px] sm:text-[11px] text-[#ececf1] focus:outline-none focus:border-[#c4b5fd]/60 min-h-[44px] sm:min-h-0">
+              className="px-2 py-1 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[11px] text-[#ececf1] focus:outline-none focus:border-[#c4b5fd]/60 min-h-[44px] sm:min-h-0">
               {CATEGORIAS_APLIC.map(c => <option key={c} value={c}>{c}</option>)}
             </select>
             <input value={recetaA.producto} onChange={e => setRecetaA(r => ({ ...r, producto: e.target.value }))}
               placeholder="Producto (ej Neem)"
-              className="w-[150px] px-2 py-1 rounded-lg bg-[#15151d] border border-[#2a2a3a] text-[16px] sm:text-[11px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#c4b5fd]/60 min-h-[44px] sm:min-h-0" />
+              className="w-[150px] px-2 py-1 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[11px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#c4b5fd]/60 min-h-[44px] sm:min-h-0" />
             <input value={recetaA.dosis} onChange={e => setRecetaA(r => ({ ...r, dosis: e.target.value }))}
               placeholder="Dosis (ej 5ml/L)"
-              className="w-[130px] px-2 py-1 rounded-lg bg-[#15151d] border border-[#2a2a3a] text-[16px] sm:text-[11px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#c4b5fd]/60 min-h-[44px] sm:min-h-0" />
+              className="w-[130px] px-2 py-1 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[11px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#c4b5fd]/60 min-h-[44px] sm:min-h-0" />
             <span className="text-[10px] text-[#c4b5fd]">tocá las plantas a las que les aplicaste</span>
           </div>
         )}
@@ -1069,7 +1069,7 @@ export default function PaginaSala() {
             const anchoCelda = parada ? 76 : 64
             return (
             <div key={carpa.id} style={{ maxWidth: colsVista * (anchoCelda + 5) + 20 }}
-              className="w-full lg:w-auto rounded-xl bg-[#101016] border-2 border-[#1f1f2b] p-2.5">
+              className="w-full lg:w-auto rounded-xl bg-[#111118] border-2 border-white/[0.07] p-2.5">
               <h2 className="flex items-center justify-between gap-2 text-[11px] font-semibold text-[#8a8a9c] mb-2 whitespace-nowrap">
                 <span className="truncate min-w-0">
                   {carpa.nombre}{' '}
@@ -1137,7 +1137,7 @@ export default function PaginaSala() {
             </div>
           )})}
           <button onClick={() => setModalArea('nueva')}
-            className="self-center inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[44px] rounded-xl border border-dashed border-[#2a2a3a] hover:border-[#404d20] bg-[#101016] hover:bg-[#15151d] transition-colors text-[12px] text-[#8f8f9f] hover:text-[#d9f99d]">
+            className="self-center inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[44px] rounded-xl border border-dashed border-[#2a2a3a] hover:border-[#404d20] bg-[#111118] hover:bg-[#15151d] transition-colors text-[12px] text-[#8f8f9f] hover:text-[#d9f99d]">
             <Plus className="w-4 h-4" /> Nueva área
           </button>
         </div>
@@ -1145,7 +1145,7 @@ export default function PaginaSala() {
 
         {/* Bandeja sin ubicar */}
         {sinUbicar.length > 0 && (
-          <div className="mt-5 rounded-xl bg-[#101016] border border-[#1f1f2b] p-3 max-w-2xl mx-auto">
+          <div className="mt-5 rounded-3xl bg-[#111118] border border-white/[0.07] p-3 max-w-2xl mx-auto">
             <h2 className="text-[11px] font-semibold text-[#8a8a9c] mb-2">Sin ubicar ({sinUbicar.length}) — en modo mover, tocá una y después un slot libre</h2>
             <div className="flex flex-wrap gap-[5px]">
               {sinUbicar.map(p => (
@@ -1165,8 +1165,8 @@ export default function PaginaSala() {
       {escPlanta && (
         <ModalFormulario titulo="Escorrentía de una planta"
           onCerrar={cerrarEscorrentia} onGuardar={guardarEscorrentia}>
-          <div className="rounded-xl bg-[#15151d] border border-[#1f1f2b] px-3 py-2.5 text-center">
-            <div className="text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium">Planta</div>
+          <div className="rounded-xl bg-[#15151d] border border-white/[0.07] px-3 py-2.5 text-center">
+            <div className="text-[10px] text-[#8a8a9c] font-medium">Planta</div>
             <div className="font-mono font-semibold text-[18px] tabular-nums text-[#ececf1] mt-1 break-all">
               {escPlanta.codigo ?? escPlanta.apodo ?? 'sin código'}
             </div>
@@ -1199,7 +1199,7 @@ export default function PaginaSala() {
                   <input id={`esc-${k}`} type="number" inputMode="decimal" step={step}
                     value={esc[k]} onChange={e => setEsc(v => ({ ...v, [k]: e.target.value }))}
                     placeholder={`ej ${eg}`}
-                    className="w-full px-2 py-1 rounded-lg bg-[#15151d] border border-[#2a2a3a] text-[16px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#7dd3fc]/60 min-h-[44px] tabular-nums" />
+                    className="w-full px-2 py-1 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#7dd3fc]/60 min-h-[44px] tabular-nums" />
                 </div>
               ))}
             </div>
@@ -1224,8 +1224,8 @@ export default function PaginaSala() {
       {modalImport && (
         <div ref={refDialogo1} className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/60" onClick={() => setModalImport(false)} />
-          <div className="relative w-full max-w-lg rounded-xl bg-[#101016] border border-[#2a2a3a] shadow-2xl">
-            <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#1f1f2b]">
+          <div className="relative w-full max-w-lg rounded-xl bg-[#111118] border border-[#2a2a3a] shadow-2xl">
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/[0.07]">
               <h2 className="font-display font-semibold text-[14px] text-[#ececf1]">Importar datos</h2>
               <button onClick={() => setModalImport(false)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1 text-[#8a8a9c] hover:text-[#ececf1]" aria-label="Cerrar">
                 <X className="w-4 h-4" />
@@ -1242,10 +1242,10 @@ export default function PaginaSala() {
                 autoFocus rows={8} value={textoImport}
                 onChange={e => setTextoImport(e.target.value)}
                 placeholder='{"plants":{"1":{"slot":"c1-0","riegos":[...]},...}}'
-                className="w-full px-3 py-2 rounded-lg bg-[#15151d] border border-[#2a2a3a] text-[16px] sm:text-[11px] font-mono text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#a3e635]/60 transition-colors resize-y min-h-[44px] sm:min-h-0"
+                className="w-full px-3 py-2 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[11px] font-mono text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#a3e635]/60 transition-colors resize-y min-h-[44px] sm:min-h-0"
               />
               <button onClick={importar} disabled={importando || !textoImport.trim()}
-                className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[12px] font-medium text-[#d9f99d] disabled:opacity-50">
+                className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[12px] font-medium text-[#d9f99d] disabled:opacity-50">
                 {importando ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
                 Importar
               </button>
@@ -1336,13 +1336,13 @@ function ModalArea({ area, orden, nombreInicial = '', onClose, onGuardado }: {
     }
   }
 
-  const inputCls = 'w-full px-3 py-2 rounded-lg bg-[#15151d] border border-[#2a2a3a] text-[16px] sm:text-[12px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#a3e635]/60 transition-colors min-h-[44px] sm:min-h-0'
+  const inputCls = 'w-full px-3 py-2 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[12px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#a3e635]/60 transition-colors min-h-[44px] sm:min-h-0'
   
   return (
     <div ref={refDialogo2} className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/60" onClick={onClose} />
-      <div className="relative w-full max-w-md rounded-xl bg-[#101016] border border-[#2a2a3a] shadow-2xl max-h-[90dvh] overflow-y-auto overscroll-contain">
-        <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#1f1f2b]">
+      <div className="relative w-full max-w-md rounded-xl bg-[#111118] border border-[#2a2a3a] shadow-2xl max-h-[90dvh] overflow-y-auto overscroll-contain">
+        <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/[0.07]">
           <h2 className="font-display font-semibold text-[14px] text-[#ececf1]">
             {area ? `Editar ${area.nombre}` : 'Nueva área'}
           </h2>
@@ -1407,7 +1407,7 @@ function ModalArea({ area, orden, nombreInicial = '', onClose, onGuardado }: {
             <p className="text-[10px] text-[#8a8a9c] mt-1">Proponemos la grilla; si no coincide con el espacio real, corregila abajo.</p>
           </div>
 
-          <div className="rounded-lg bg-[#15151d] border border-[#1f1f2b] p-3">
+          <div className="rounded-lg bg-[#15151d] border border-white/[0.07] p-3">
             <div className="flex items-end gap-2">
               <div className="flex-1">
                 <label className={etiquetaCampo} htmlFor="area-cols">Columnas</label>
@@ -1421,7 +1421,7 @@ function ModalArea({ area, orden, nombreInicial = '', onClose, onGuardado }: {
                   onChange={e => cambiarLado('rows', e.target.value)} className={inputCls} />
               </div>
               <div className="pb-2 text-right">
-                <div className="text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium">Lugares</div>
+                <div className="text-[10px] text-[#8a8a9c] font-medium">Lugares</div>
                 <div className="text-[16px] font-semibold text-[#d9f99d] tabular-nums leading-tight">{cols * rows}</div>
               </div>
             </div>
@@ -1441,7 +1441,7 @@ function ModalArea({ area, orden, nombreInicial = '', onClose, onGuardado }: {
           )}
 
           <button onClick={guardar} disabled={!puedeGuardar}
-            className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] rounded-lg border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[12px] font-medium text-[#d9f99d] disabled:opacity-50">
+            className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[12px] font-medium text-[#d9f99d] disabled:opacity-50">
             {guardando ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Plus className="w-3.5 h-3.5" />}
             {area ? 'Guardar cambios' : 'Crear área'}
           </button>

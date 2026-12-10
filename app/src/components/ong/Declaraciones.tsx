@@ -136,7 +136,7 @@ export function Declaraciones({ ddjj, traslados, pacientes, asociados = [], cult
             </button>
           )}
         </div>
-        <p className="text-[11px] text-[#8a8a9c] mt-2">
+        <p className="text-[12px] text-[#8a8a9c] mt-2">
           La Resolución 1780 la exige cada seis meses: cantidad de plantas en total y en floración, pacientes
           vinculados y las variedades usadas. No llega ninguna notificación, el plazo corre solo.
         </p>
@@ -180,8 +180,8 @@ export function Declaraciones({ ddjj, traslados, pacientes, asociados = [], cult
           </P>
         </Ayuda>
 
-        <div className="rounded-lg bg-[#15151d] border border-[#1f1f2b] p-3 mt-3">
-          <div className="text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium mb-2">
+        <div className="rounded-lg bg-[#15151d] border border-white/[0.07] p-3 mt-3">
+          <div className="text-[11px] text-[#8a8a9c] font-medium mb-2">
             Lo que la app sabe hoy · período {periodo} · cierra el {finDeSemestre(periodo)}
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -199,7 +199,7 @@ export function Declaraciones({ ddjj, traslados, pacientes, asociados = [], cult
             {ddjj.map(d => {
               const faltan = faltantesDe(d)
               return (
-                <div key={d.id} className="rounded-lg bg-[#15151d] border border-[#1f1f2b] px-2 sm:px-3 py-2">
+                <div key={d.id} className="rounded-lg bg-[#15151d] border border-white/[0.07] px-2 sm:px-3 py-2">
                   <div className="flex items-center gap-2 min-h-[44px]">
                     <span className="w-4 h-4 rounded border flex items-center justify-center flex-shrink-0"
                       style={d.presentada ? { background: '#a3e635', borderColor: '#a3e635' } : { borderColor: '#5a4a20' }}>
@@ -207,7 +207,7 @@ export function Declaraciones({ ddjj, traslados, pacientes, asociados = [], cult
                     </span>
                     <div className="min-w-0 flex-1">
                       <p className="text-[12px] text-[#ececf1]">{d.periodo}</p>
-                      <p className="text-[10px] text-[#8a8a9c] tabular-nums truncate">
+                      <p className="text-[11px] text-[#8a8a9c] tabular-nums truncate">
                         {d.plantas_total ?? '—'} plantas · {d.plantas_floracion ?? '—'} en flor · {d.pacientes_vinculados ?? '—'} pacientes
                         {d.presentada && d.fecha_presentacion ? ` · presentada ${d.fecha_presentacion}` : ' · sin presentar'}
                       </p>
@@ -219,13 +219,13 @@ export function Declaraciones({ ddjj, traslados, pacientes, asociados = [], cult
                   {/* Qué le falta para poder presentarse. Sin esto había que
                       abrir el documento y buscar los corchetes a ojo. */}
                   {faltan.length > 0 && (
-                    <p className="flex items-start gap-1.5 text-[11px] text-[#e0b341] mt-1">
+                    <p className="flex items-start gap-1.5 text-[12px] text-[#e0b341] mt-1">
                       <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0 mt-px" strokeWidth={1.8} />
                       <span>Para presentarla falta {faltan.join(', ')}.</span>
                     </p>
                   )}
                   {d.notas && (
-                    <p className="text-[10px] text-[#8a8a9c] leading-snug mt-1">{d.notas}</p>
+                    <p className="text-[11px] text-[#8a8a9c] leading-snug mt-1">{d.notas}</p>
                   )}
                 </div>
               )
@@ -255,7 +255,7 @@ export function Declaraciones({ ddjj, traslados, pacientes, asociados = [], cult
             <Plus className="w-3.5 h-3.5" /> Registrar traslado
           </button>
         </div>
-        <p className="text-[11px] text-[#8a8a9c] mt-2">
+        <p className="text-[12px] text-[#8a8a9c] mt-2">
           Cada traslado necesita su carta de porte por TAD. Los topes son por persona representada:
           hasta <b className="text-[#a6a6b5]">{TOPES_TRASLADO.flores.tope} g</b> de flores,{' '}
           <b className="text-[#a6a6b5]">{TOPES_TRASLADO.frascos.tope} frascos</b> de 30 ml,
@@ -295,8 +295,8 @@ export function Declaraciones({ ddjj, traslados, pacientes, asociados = [], cult
           <p className="text-[12px] text-[#8a8a9c] text-center py-5">Sin traslados registrados.</p>
         ) : (
           <>
-          <div className="rounded-lg bg-[#15151d] border border-[#1f1f2b] p-3 mt-3">
-            <div className="text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium mb-2">
+          <div className="rounded-lg bg-[#15151d] border border-white/[0.07] p-3 mt-3">
+            <div className="text-[11px] text-[#8a8a9c] font-medium mb-2">
               Los {traslados.length} traslados registrados
             </div>
             <div className="grid grid-cols-3 gap-3">
@@ -315,10 +315,10 @@ export function Declaraciones({ ddjj, traslados, pacientes, asociados = [], cult
                   style={{ borderColor: rev.ok ? '#1f1f2b' : '#7a2820' }}>
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-[12px] text-[#ececf1]">{t.fecha}</span>
-                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#1f1f2b] text-[#a6a6b5]">
+                    <span className="text-[11px] px-1.5 py-0.5 rounded bg-[#1f1f2b] text-[#a6a6b5]">
                       {t.cantidad ?? '—'} {u.unidad}
                     </span>
-                    {pac && <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#38bdf8]/15 text-[#38bdf8]">{nombreParaMostrar(pac)}</span>}
+                    {pac && <span className="text-[11px] px-1.5 py-0.5 rounded bg-[#38bdf8]/15 text-[#38bdf8]">{nombreParaMostrar(pac)}</span>}
                     <div className="w-full sm:w-auto sm:ml-auto flex gap-1">
                       <button onClick={() => setDoc({ t, tipo: t.paciente_id ? 'domicilio' : 'interno' })}
                         className={btnSutil} title={t.paciente_id ? 'DDJJ de transporte a domicilio' : 'Guía de tránsito interno'}
@@ -329,19 +329,19 @@ export function Declaraciones({ ddjj, traslados, pacientes, asociados = [], cult
                       <button onClick={() => borrarTras(t)} className={btnSutil} aria-label="Borrar traslado"><Trash2 className="w-3.5 h-3.5" /></button>
                     </div>
                   </div>
-                  <p className="text-[10px] text-[#8a8a9c] mt-1 truncate">
+                  <p className="text-[11px] text-[#8a8a9c] mt-1 truncate">
                     {[t.origen, t.destino].filter(Boolean).join(' → ') || 'Sin origen ni destino'}
                     {t.transportista ? ` · ${t.transportista}` : ''}
                   </p>
                   {/* Qué lote viajó. Es lo que hace que la guía sirva para
                       seguir el material hasta su origen. */}
-                  <p className="text-[10px] mt-0.5 truncate">
+                  <p className="text-[11px] mt-0.5 truncate">
                     {t.lotes
                       ? <span className="text-[#a6a6b5]">Lote {t.lotes}</span>
                       : <span className="text-[#8a8a9c] italic">Sin lote: la guía sale sin decir qué material se movió</span>}
                   </p>
                   {rev.motivos.map(m => (
-                    <p key={m} className="flex items-start gap-1.5 text-[11px] text-[#ff8a7a] mt-1">
+                    <p key={m} className="flex items-start gap-1.5 text-[12px] text-[#ff8a7a] mt-1">
                       <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0 mt-px" strokeWidth={1.8} />{m}
                     </p>
                   ))}
@@ -389,8 +389,8 @@ export function Declaraciones({ ddjj, traslados, pacientes, asociados = [], cult
  */
 function Ayuda({ titulo, children }: { titulo: string; children: React.ReactNode }) {
   return (
-    <details className="mt-3 rounded-lg border border-[#1f1f2b] bg-[#0d0d12] overflow-hidden group">
-      <summary className="px-3 py-2.5 min-h-[44px] sm:min-h-0 flex items-center cursor-pointer select-none text-[11px] text-[#a6a6b5] hover:text-[#ececf1] transition-colors">
+    <details className="mt-3 rounded-lg border border-white/[0.07] bg-[#0d0d12] overflow-hidden group">
+      <summary className="px-3 py-2.5 min-h-[44px] sm:min-h-0 flex items-center cursor-pointer select-none text-[12px] text-[#a6a6b5] hover:text-[#ececf1] transition-colors">
         <span className="text-[#8a8a9c] mr-1.5 transition-transform group-open:rotate-90">›</span>
         {titulo}
       </summary>
@@ -403,8 +403,8 @@ function Ayuda({ titulo, children }: { titulo: string; children: React.ReactNode
 function P({ t, children }: { t: string; children: React.ReactNode }) {
   return (
     <div>
-      <div className="text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium">{t}</div>
-      <p className="text-[11px] text-[#a6a6b5] leading-relaxed mt-0.5">{children}</p>
+      <div className="text-[11px] text-[#8a8a9c] font-medium">{t}</div>
+      <p className="text-[12px] text-[#a6a6b5] leading-relaxed mt-0.5">{children}</p>
     </div>
   )
 }
@@ -412,7 +412,7 @@ function P({ t, children }: { t: string; children: React.ReactNode }) {
 function Dato({ t, v }: { t: string; v: string }) {
   return (
     <div>
-      <div className="text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c]">{t}</div>
+      <div className="text-[11px] text-[#8a8a9c]">{t}</div>
       <div className="text-[16px] font-mono tabular-nums font-bold text-[#d9f99d] mt-0.5">{v}</div>
     </div>
   )
@@ -424,9 +424,9 @@ function Modal({ titulo, onCerrar, children, onGuardar }: {
   const refDialogo = useDialogo(onCerrar)
   return (
     <div ref={refDialogo} className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4" onClick={onCerrar}>
-      <div className="bg-[#0d0d12] border border-[#1f1f2b] w-full sm:max-w-lg sm:rounded-2xl rounded-t-2xl max-h-[92dvh] overflow-y-auto overscroll-contain"
+      <div className="bg-[#0d0d12] border border-white/[0.07] w-full sm:max-w-lg sm:rounded-2xl rounded-t-2xl max-h-[92dvh] overflow-y-auto overscroll-contain"
         onClick={e => e.stopPropagation()}>
-        <div className="px-4 py-3 border-b border-[#1f1f2b] sticky top-0 bg-[#0d0d12] flex items-center gap-2">
+        <div className="px-4 py-3 border-b border-white/[0.07] sticky top-0 bg-[#0d0d12] flex items-center gap-2">
           <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">{titulo}</h3>
           <button onClick={onCerrar} aria-label="Cerrar"
             className="ml-auto min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center rounded-lg text-[#8a8a9c] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">
@@ -434,7 +434,7 @@ function Modal({ titulo, onCerrar, children, onGuardar }: {
           </button>
         </div>
         <div className="p-4 space-y-3">{children}</div>
-        <div className="px-4 py-3 border-t border-[#1f1f2b] flex gap-2 sticky bottom-0 bg-[#0d0d12]">
+        <div className="px-4 py-3 border-t border-white/[0.07] flex gap-2 sticky bottom-0 bg-[#0d0d12]">
           <button onClick={onCerrar} className={btnSutil}>Cancelar</button>
           <button onClick={onGuardar} className={`${btnPrimario} flex-1`}>Guardar</button>
         </div>
@@ -565,7 +565,7 @@ function ModalTraslado({ form, setForm, pacientes, onCambio }: {
       <label><span className={etiquetaCampo}>Lotes que viajan</span>
         <input className={inputFormulario} value={form.lotes ?? ''} placeholder="CO-01, SH-PC260126"
           onChange={e => setForm({ ...form, lotes: e.target.value || null })} />
-        <span className="text-[10px] text-[#8a8a9c] leading-snug block mt-1">
+        <span className="text-[11px] text-[#8a8a9c] leading-snug block mt-1">
           Separados por coma si viaja más de uno. Sin esto la guía dice
           «40 g de flores» y no se puede seguir el material hasta su origen.
         </span></label>
@@ -583,7 +583,7 @@ function ModalTraslado({ form, setForm, pacientes, onCambio }: {
       {rev.motivos.length > 0 && (
         <div className="rounded-lg bg-[#7a2820]/10 border border-[#7a2820] p-2.5 space-y-1">
           {rev.motivos.map(m => (
-            <p key={m} className="flex items-start gap-1.5 text-[11px] text-[#ff8a7a]">
+            <p key={m} className="flex items-start gap-1.5 text-[12px] text-[#ff8a7a]">
               <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0 mt-px" strokeWidth={1.8} />{m}
             </p>
           ))}
