@@ -489,14 +489,14 @@ function Modal({ titulo, ancho = 'max-w-lg', onCerrar, accion, children }: {
   return (
     <div ref={refDialogo} className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/60" onClick={onCerrar} />
-      <div className={`relative w-full ${ancho} max-h-[90dvh] overflow-y-auto overscroll-contain rounded-xl bg-[#111118] border border-white/[0.09] shadow-2xl`}>
+      <div className={`relative w-full ${ancho} max-h-[90dvh] overflow-y-auto overscroll-contain rounded-3xl bg-[#111118] border border-white/[0.09] shadow-2xl`}>
         <div className="sticky top-0 bg-[#111118] flex items-center justify-between px-5 py-3.5 border-b border-white/[0.07]">
           <h2 className="font-display font-semibold text-[17px] text-[#ececf1]">{titulo}</h2>
           <button onClick={onCerrar} className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors" aria-label="Cerrar"><X className="w-4 h-4" /></button>
         </div>
         <div className="p-5">{children}</div>
-        <div className="px-4 py-3 border-t border-white/[0.07] sticky bottom-0 bg-[#111118] flex gap-2">
-          <button onClick={onCerrar} className={`${accion ? 'w-auto px-4' : 'w-full'} min-h-[44px] flex items-center justify-center rounded-xl border border-white/[0.09] text-[13px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors`}>Cerrar</button>
+        <div className="px-4 py-3 border-t border-white/[0.07] sticky bottom-0 bg-[#111118] rounded-b-3xl flex gap-2">
+          <button onClick={onCerrar} className={`${accion ? 'w-auto px-4' : 'w-full'} min-h-[44px] flex items-center justify-center rounded-xl border border-white/[0.09] text-[14px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors`}>Cerrar</button>
           {accion && <div className="flex-1">{accion}</div>}
         </div>
       </div>

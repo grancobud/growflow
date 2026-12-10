@@ -217,65 +217,17 @@ export default function PaginaGeneticas() {
                   <button type="button" onClick={() => setVerFicha(g)}
                     aria-label={`Ver la ficha de ${g.nombre}`}
                     className="absolute inset-0 z-0 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a3e635]/60" />
-                  {/* PROPORCIÓN, no alto fijo.
-                      `h-28` son 112 px contra una tarjeta de ~350: una franja de
-                      3:1. Las fotos de las variedades son del pack del banco, que
-                      viene en 3:2, así que `object-cover` recortaba más de la
-                      mitad de la imagen —arriba y abajo— para meterla en esa
-                      franja. Con `aspect-video` el recorte es mínimo y la foto se
-                      lee. El alto sale del ancho de la tarjeta, así que sigue
-                      siendo proporcional en las tres grillas. */}
-                  {g.foto_url && (
-                    <div className="aspect-video bg-[#15151d] overflow-hidden">
-                      {/* `contain` y no `cover`: la foto ENTERA, aunque sobren
-                          bandas. Cada pack viene con una proporción distinta
-                          —el de Epic es 3:2— y con `cover` cualquier imagen que
-                          no fuera 16:9 perdía los bordes: se cortaba el nombre
-                          de la variedad o el logo del banco, que es justo lo que
-                          identifica la foto. Preferible más chica y completa. */}
-                      <FotoPrivada valor={g.foto_url} className="w-full h-full object-contain object-center" />
-                    </div>
-                  )}
-                  <div className="p-4 flex flex-col flex-1">
-                    <div className="flex items-start gap-2">
-                      <div className="min-w-0 flex-1">
-                        <span className="font-display font-semibold text-[14px] text-[#ececf1] truncate group-hover:text-[#bef264] transition-colors block max-w-full">
-                          {g.nombre}
-                        </span>
-                        <p className="text-[11px] text-[#8a8a9c] truncate mt-0.5">
-                          {g.banco ?? 'Sin banco'}{g.tipo ? ` · ${g.tipo}` : ''}
-                        </p>
-                      </div>
-                      {cg && <span className="px-2 py-0.5 rounded-full border text-[10px] font-medium flex-shrink-0" style={{ color: cg.text, background: cg.bg, borderColor: cg.border }}>{g.genotipo}</span>}
-                    </div>
-
-                    {/* CON STOCK / SIN STOCK. Ninguna se borra: la que no está en
-                        la carpa se marca y se queda.
-
-                        El número va al lado y no reemplaza a la palabra: «3
-                        plantas» dice cuánto, «Con stock» dice qué mirar de un
-                        vistazo, y en una grilla de veintiséis tarjetas lo que se
-                        barre es el color. */}
-                    <div className="mt-2">
-                      {enCultivo(g) > 0 ? (
-                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border border-[#404d20] bg-[#a3e635]/12 text-[10px] font-medium text-[#bef264]">
-                          <Sprout aria-hidden className="w-3 h-3" strokeWidth={1.8} />
-                          Con stock
-                          <span className="text-[#a6a6b5] tabular-nums">
-                            · {enCultivo(g)} {enCultivo(g) === 1 ? 'planta' : 'plantas'}
-                          </span>
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border border-[#7a2820] bg-[#7a2820]/15 text-[10px] font-medium text-[#ff8a7a]">
-                          Sin stock
-                        </span>
-                      )}
-                    </div>
-
-                    {g.linaje && <p className="mt-2 text-[10px] text-[#8f8f9f] italic truncate">{g.linaje}</p>}
-
-                    <div className="mt-2.5 flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-[#8f8f9f] tabular-nums">
-                      {g.thc_estimado != null && <span className="inline-flex items-center gap-1"><FlaskConical className="w-3 h-3 text-[#bef264]" />THC {g.thc_estimado}%</span>}
+                  {/* PROPORCIÓN, no alto fijo: el alto sale del ancho de la
+                      tarjeta. La foto va entera; ver FotoGenetica. */}
+                  <FotoGenetica valor={g.foto_url} nombre={g.nombre} referencia={!!g.notas?.includes('Imagen de referencia')} className="aspect-square pointer-events-none" />
+                  {/* Compacta: lo que hace falta para elegir. Sabor, usos y linaje están en la ficha. */}
+                  <div className="px-3.5 pb-2 -mt-2 relative z-[1] pointer-events-none flex flex-col flex-1">
+                    <p className="font-display font-semibold text-[15px] leading-tight text-white line-clamp-2 group-hover:text-[#bef264] transition-colors">{g.nombre}</p>
+                    <p className="mt-0.5 text-[12px] text-[#a6a6b5] truncate">
+                      {g.banco ?? 'Sin banco'}{g.tipo && g.tipo !== 'Desconocido' ? ` · ${etiquetaTipo(g.tipo)}` : ''}
+                    </p>
+                    <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[12px] text-[#d4d4dd] tabular-nums">
+                      {g.thc_estimado != null && <span className="inline-flex items-center gap-1"><FlaskConical aria-hidden className="w-3.5 h-3.5 text-[#bef264]" />THC {g.thc_estimado}%</span>}
                       {g.cbd_estimado != null && <span>CBD {g.cbd_estimado}%</span>}
                       {g.tiempo_flora_dias != null && <span className="inline-flex items-center gap-1"><Clock aria-hidden className="w-3.5 h-3.5 text-[#c4b5fd]" />{g.tiempo_flora_dias} días{g.tipo === 'Automatica' ? '' : ' de flora'}</span>}
                     </p>
@@ -546,7 +498,7 @@ function ModalVerFicha({ genetica, onCerrar, onEditar }: {
         <div className="flex items-center gap-2 flex-wrap text-[12px] text-[#8a8a9c]">
           {cg && <span className="px-2 py-0.5 rounded-full border text-[12px] font-medium" style={{ color: cg.text, background: cg.bg, borderColor: cg.border }}>{g.genotipo}</span>}
           {g.tipo && g.tipo !== 'Desconocido' && <span>{etiquetaTipo(g.tipo)}</span>}
-          {g.banco && <span>· {g.banco}</span>}
+          {g.banco && <span>{g.tipo && g.tipo !== 'Desconocido' ? '· ' : ''}{g.banco}</span>}
         </div>
         <div className="grid grid-cols-2 gap-x-4 gap-y-3">
           <CampoFicha label="Linaje / Cruza" valor={g.linaje} />
@@ -570,12 +522,9 @@ function ModalVerFicha({ genetica, onCerrar, onEditar }: {
         {/* Editar primero y con peso: se entra a la ficha a mirar, y lo que
             sigue casi siempre es corregir algo que falta. Cerrar es la salida,
             no la accion. */}
-        <div className="flex gap-2">
-          <button onClick={onEditar} className={`${btnPrimario} flex-1 justify-center`}>
-            <Pencil className="w-3.5 h-3.5" /> Editar ficha
-          </button>
-          <button onClick={onCerrar} className={`${btnSutil} justify-center`}>Cerrar</button>
-        </div>
+        <button onClick={onEditar} className={`${btnPrimario} w-full justify-center`}>
+          <Pencil className="w-3.5 h-3.5" /> Editar ficha
+        </button>
       </div>
     </Modal>
   )

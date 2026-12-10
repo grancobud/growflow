@@ -195,7 +195,7 @@ export function Proveedores({ lotes = [], entidad }: {
                 {suyas.length === 0 ? (
                   <p className="text-[13px] text-[#8a8a9c]">Sin órdenes con saldo.</p>
                 ) : suyas.map(o => (
-                  <div key={`${o.orden_servicio}-${o.fecha ?? ''}-${o.total}`} className="flex items-baseline gap-2 text-[13px] flex-wrap">
+                  <div key={`${o.orden_servicio}-${o.fecha ?? ''}-${o.total}`} className="flex items-center gap-x-2 gap-y-1.5 text-[13px] flex-wrap rounded-2xl bg-white/[0.04] border border-white/[0.07] p-3">
                     <span className="tabular-nums text-[#a6a6b5]">{o.orden_servicio}</span>
                     <span className="text-[12px] text-[#8a8a9c]">{o.fecha ?? 'sin fecha'}</span>
                     {/* Qué trajo la orden. El código estaba adentro de la
@@ -209,14 +209,14 @@ export function Proveedores({ lotes = [], entidad }: {
                     <span className="ml-auto text-[#8a8a9c] tabular-nums">
                       {pesos(Number(o.pagado))} / {pesos(Number(o.total))}
                     </span>
-                    <span className="tabular-nums font-medium text-[#fbbf24] w-[92px] text-right">
+                    <span className="tabular-nums font-medium text-[#fbbf24] max-sm:text-[15px] max-sm:mr-auto sm:w-[92px] sm:text-right">
                       {pesos(Number(o.saldo))}
                     </span>
                     {/* El boton va POR ORDEN y no por proveedor: sin saber que
                         orden quedo saldada, no se puede contestar cuando alguien
                         reclama una factura vieja. */}
                     <button type="button" onClick={() => setPagando(o)}
-                      className="text-[13px] px-2.5 py-1.5 min-h-[44px] rounded-2xl border border-transparent bg-gradient-to-b from-[#bef264] to-[#a3e635] hover:brightness-105 transition-colors text-[#0a0a0f]">
+                      className="text-[13px] font-semibold px-4 py-1.5 min-h-[44px] sm:min-h-[38px] rounded-2xl border border-transparent bg-gradient-to-b from-[#bef264] to-[#a3e635] hover:brightness-105 transition-colors text-[#0a0a0f]">
                       Anotar pago
                     </button>
                   </div>
@@ -383,8 +383,8 @@ function ModalPago({ orden, onCerrar, onGuardado }: {
       {invalido && <p className="text-[13px] text-[#ff8a7a]">{invalido}</p>}
 
       <p className="text-[13px] text-[#8a8a9c] leading-relaxed">
-        El saldo no se marca: se calcula restando los pagos. Esto no se anota en el
-        libro de caja — son dos registros distintos y cruzarlos contaría el pago dos veces.
+        El saldo se calcula solo, restando los pagos. El pago también queda anotado en la
+        caja: no lo cargues de nuevo en Movimientos.
       </p>
     </ModalFormulario>
   )

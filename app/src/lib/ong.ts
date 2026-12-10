@@ -3283,10 +3283,8 @@ export const saldosService = {
    * reclama una factura vieja. `orden_servicio` es texto y engancha por el
    * `numero` del documento, igual que `lote_codigo` en las dispensas.
    *
-   * NO escribe en el libro de caja. Son dos registros distintos a proposito:
-   * este dice cuanto se le debe a quien, y la caja dice que entro y salio. Un
-   * pago que se anota en los dos lados sin que nadie lo cruce termina contado
-   * dos veces, y no hay forma de saber cual de los dos es el bueno.
+   * TAMBIÉN asienta la salida en el libro de caja, enlazada por el id del pago:
+   * no hay que cargarla de nuevo en Movimientos.
    */
   async registrarPago(p: {
     orden_servicio: string

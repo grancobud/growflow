@@ -414,10 +414,10 @@ export function ModalFeedback({ dispensa, nombre, onCerrar, onCambio }: {
 
       <div>
         <span className={etiquetaCampo}>Alivio de los síntomas</span>
-        <div className="flex gap-1.5 flex-wrap">
+        <div className="grid grid-cols-5 gap-1.5">
           {ESCALA_ALIVIO.map(e => (
             <button key={e.valor} type="button" onClick={() => setAlivio(e.valor)}
-              className="flex-1 min-w-[64px] px-2 py-2.5 sm:py-2 min-h-[44px] sm:min-h-[40px] rounded-xl border text-[13px] transition-colors"
+              className="min-w-0 px-0.5 py-2.5 sm:py-2 min-h-[44px] sm:min-h-[40px] rounded-xl border text-[13px] transition-colors"
               style={alivio === e.valor
                 ? { borderColor: '#404d20', background: 'rgba(163,230,53,0.14)', color: '#d9f99d' }
                 : { borderColor: '#2a2a3a', background: '#15151d', color: '#a6a6b5' }}>
