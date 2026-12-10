@@ -219,11 +219,11 @@ export function Seguimiento({ dispensas, feedbacks, pacientes, entidad = null, d
         <div className="flex items-center gap-2 flex-wrap">
           <Stethoscope className="w-4 h-4 text-[#38bdf8]" strokeWidth={1.8} />
           <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">Seguimiento terapéutico</h3>
-          <span className="text-[12px] text-[#8a8a9c] tabular-nums ml-auto">
+          <span className="text-[13px] text-[#8a8a9c] tabular-nums ml-auto">
             {feedbacks.length} reporte{feedbacks.length === 1 ? '' : 's'}
           </span>
         </div>
-        <p className="text-[12px] text-[#8a8a9c] mt-2">
+        <p className="text-[13px] text-[#8a8a9c] mt-2">
           Después de cada entrega el paciente reporta cómo le fue. Es obligación de la ONG llevarlo:
           sin estos reportes no hay informe semestral del director médico que presentar. Una vez enviado,
           el reporte no se puede editar ni borrar.
@@ -241,8 +241,8 @@ export function Seguimiento({ dispensas, feedbacks, pacientes, entidad = null, d
         )}
 
         {bloqueados.length > 0 && (
-          <div className="rounded-lg bg-[#7a2820]/10 border border-[#7a2820] p-2.5 mt-3">
-            <p className="flex items-start gap-1.5 text-[12px] text-[#ff8a7a] leading-relaxed">
+          <div className="rounded-xl bg-[#7a2820]/10 border border-[#7a2820] p-2.5 mt-3">
+            <p className="flex items-start gap-1.5 text-[13px] text-[#ff8a7a] leading-relaxed">
               <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0 mt-px" strokeWidth={1.8} />
               <span>
                 {bloqueados.length} paciente{bloqueados.length === 1 ? '' : 's'} con la última entrega
@@ -258,8 +258,8 @@ export function Seguimiento({ dispensas, feedbacks, pacientes, entidad = null, d
             persona elige a quién le carga el reporte. */}
         {faltaLaEntrega && (
           <div id="elegir-entrega"
-            className="rounded-lg bg-[#5a4a20]/15 border border-[#5a4a20] p-2.5 mt-3">
-            <p className="flex items-start gap-1.5 text-[12px] text-[#fbbf24] leading-relaxed">
+            className="rounded-xl bg-[#5a4a20]/15 border border-[#5a4a20] p-2.5 mt-3">
+            <p className="flex items-start gap-1.5 text-[13px] text-[#fbbf24] leading-relaxed">
               <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0 mt-px" strokeWidth={1.8} />
               <span>
                 <b>Elegí de qué entrega es el reporte</b>, en la lista de abajo. El flujo llegó
@@ -274,7 +274,7 @@ export function Seguimiento({ dispensas, feedbacks, pacientes, entidad = null, d
           /* Que 1.057 entregas no pidan reporte NO puede quedar mudo: sin esta
              linea la pantalla pasa de mil pendientes a uno y parece que se
              perdieron los datos. Dice cuantas son y desde cuando se pide. */
-          <p className="text-[12px] text-[#8a8a9c] mt-3 leading-relaxed">
+          <p className="text-[13px] text-[#8a8a9c] mt-3 leading-relaxed">
             {amparadas} entrega{amparadas === 1 ? '' : 's'} anterior{amparadas === 1 ? '' : 'es'} al{' '}
             <b className="text-[#a6a6b5]">{SEGUIMIENTO_EXIGIBLE_DESDE}</b> no piden reporte: es desde
             cuando la asociación lo registra. No están en falta — el reporte no se puede reconstruir
@@ -287,10 +287,10 @@ export function Seguimiento({ dispensas, feedbacks, pacientes, entidad = null, d
             <div className={etiquetaCampo}>Entregas esperando reporte</div>
             <div className="space-y-1.5">
               {pendientes.slice(0, 8).map(d => (
-                <div key={d.id} className="flex items-center gap-2 rounded-lg bg-[#15151d] border border-[#5a4a20] px-3 py-2 min-h-[44px]">
+                <div key={d.id} className="flex items-center gap-2 rounded-xl bg-white/[0.04] border border-[#5a4a20] px-3 py-2 min-h-[44px]">
                   <div className="min-w-0 flex-1">
-                    <p className="text-[12px] text-[#ececf1] truncate">{nombre(d.paciente_id)}</p>
-                    <p className="text-[11px] text-[#8a8a9c] tabular-nums">{d.fecha} · {d.gramos} g</p>
+                    <p className="text-[13px] text-[#ececf1] truncate">{nombre(d.paciente_id)}</p>
+                    <p className="text-[12px] text-[#8a8a9c] tabular-nums">{d.fecha} · {d.gramos} g</p>
                   </div>
                   <button onClick={() => setForm({ dispensa: d })} className={btnPrimario}>
                     <Plus className="w-3.5 h-3.5" /> Cargar
@@ -309,7 +309,7 @@ export function Seguimiento({ dispensas, feedbacks, pacientes, entidad = null, d
                 12px sin texto, y la pregunta que llegó fue exactamente «dónde se
                 modifica». Buscar diez minutos un botón que no existe —y que a
                 propósito no existe— es peor que leer una línea. */}
-            <p className="text-[12px] text-[#8a8a9c] leading-relaxed mb-2">
+            <p className="text-[13px] text-[#8a8a9c] leading-relaxed mb-2">
               Un reporte cargado <b className="text-[#a6a6b5]">no se edita ni se borra</b>: es lo
               que la persona declaró sobre su tratamiento, y es la base del informe semestral del
               director médico. Si algo quedó mal, cargá el dato corregido en el reporte de la
@@ -321,25 +321,25 @@ export function Seguimiento({ dispensas, feedbacks, pacientes, entidad = null, d
                 const esc = ESCALA_ALIVIO.find(e => e.valor === f.escala_alivio)
                 const adversos = f.efectos_adversos.filter(e => e !== 'Ninguno')
                 return (
-                  <div key={f.id} className="rounded-lg bg-[#15151d] border border-white/[0.07] px-3 py-2">
+                  <div key={f.id} className="rounded-xl bg-white/[0.04] border border-white/[0.07] px-3 py-2">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-[12px] text-[#ececf1]">{nombre(f.paciente_id)}</span>
-                      <span className="text-[11px] px-1.5 py-0.5 rounded bg-[#1f1f2b] text-[#a6a6b5]">
+                      <span className="text-[13px] text-[#ececf1]">{nombre(f.paciente_id)}</span>
+                      <span className="text-[12px] px-1.5 py-0.5 rounded bg-[#1f1f2b] text-[#a6a6b5]">
                         Alivio {f.escala_alivio}/5 · {esc?.label}
                       </span>
                       {adversos.length > 0 && (
-                        <span className="text-[11px] px-1.5 py-0.5 rounded bg-[#f59e0b]/15 text-[#fbbf24]">
+                        <span className="text-[12px] px-1.5 py-0.5 rounded bg-[#f59e0b]/15 text-[#fbbf24]">
                           {adversos.join(', ')}
                         </span>
                       )}
                       <Lock className="w-3 h-3 text-[#8a8a9c] ml-auto flex-shrink-0"
                         aria-label="Reporte inmutable" />
                     </div>
-                    <p className="text-[11px] text-[#8a8a9c] mt-1">
+                    <p className="text-[12px] text-[#8a8a9c] mt-1">
                       {d ? `Entrega del ${d.fecha} · ${d.gramos} g · ` : ''}Dosis usada: {f.dosificacion_real}
                     </p>
                     {f.observaciones && (
-                      <p className="text-[12px] text-[#a6a6b5] mt-1 leading-relaxed">{f.observaciones}</p>
+                      <p className="text-[13px] text-[#a6a6b5] mt-1 leading-relaxed">{f.observaciones}</p>
                     )}
                   </div>
                 )
@@ -349,7 +349,7 @@ export function Seguimiento({ dispensas, feedbacks, pacientes, entidad = null, d
         )}
 
         {feedbacks.length === 0 && pendientes.length === 0 && (
-          <p className="text-[12px] text-[#8a8a9c] text-center py-5">
+          <p className="text-[13px] text-[#8a8a9c] text-center py-5">
             Cuando registres dispensas van a aparecer acá para cargar su seguimiento.
           </p>
         )}
@@ -408,7 +408,7 @@ export function ModalFeedback({ dispensa, nombre, onCerrar, onCambio }: {
   return (
     <ModalFormulario titulo={`Seguimiento · ${nombre}`} onCerrar={onCerrar} onGuardar={guardar}
       aviso="Una vez guardado no se puede editar ni borrar: es la evidencia del seguimiento y va al informe del director médico. Revisalo antes.">
-      <p className="text-[12px] text-[#a6a6b5]">
+      <p className="text-[13px] text-[#a6a6b5]">
         Entrega del {dispensa.fecha} · {dispensa.gramos} g
       </p>
 
@@ -417,12 +417,12 @@ export function ModalFeedback({ dispensa, nombre, onCerrar, onCambio }: {
         <div className="flex gap-1.5 flex-wrap">
           {ESCALA_ALIVIO.map(e => (
             <button key={e.valor} type="button" onClick={() => setAlivio(e.valor)}
-              className="flex-1 min-w-[64px] px-2 py-2.5 sm:py-2 min-h-[44px] sm:min-h-0 rounded-lg border text-[12px] transition-colors"
+              className="flex-1 min-w-[64px] px-2 py-2.5 sm:py-2 min-h-[44px] sm:min-h-[40px] rounded-xl border text-[13px] transition-colors"
               style={alivio === e.valor
                 ? { borderColor: '#404d20', background: 'rgba(163,230,53,0.14)', color: '#d9f99d' }
                 : { borderColor: '#2a2a3a', background: '#15151d', color: '#a6a6b5' }}>
               <span className="block font-semibold tabular-nums">{e.valor}</span>
-              <span className="block text-[11px]">{e.label}</span>
+              <span className="block text-[12px]">{e.label}</span>
             </button>
           ))}
         </div>
@@ -433,7 +433,7 @@ export function ModalFeedback({ dispensa, nombre, onCerrar, onCambio }: {
         <div className="flex gap-1.5 flex-wrap">
           {EFECTOS_ADVERSOS.map(e => (
             <button key={e} type="button" onClick={() => toggleEfecto(e)}
-              className="px-2.5 py-2 sm:py-1 min-h-[44px] sm:min-h-0 rounded-lg border text-[12px] transition-colors"
+              className="px-2.5 py-2 sm:py-1 min-h-[44px] sm:min-h-[40px] rounded-xl border text-[13px] transition-colors"
               style={efectos.includes(e)
                 ? { borderColor: '#5a4a20', background: 'rgba(245,158,11,0.14)', color: '#fbbf24' }
                 : { borderColor: '#2a2a3a', background: '#15151d', color: '#a6a6b5' }}>
@@ -506,7 +506,7 @@ function PanelMedico({ pacientes, dispensas, feedbacks, entidad, directorMedico,
         <Activity className="w-4 h-4 flex-shrink-0 text-[#f472b6]" strokeWidth={1.8} />
         <h3 className="font-display font-semibold text-[14px] text-[#ececf1] flex-1 min-w-0 truncate">Panel del Director Médico</h3>
         <select value={periodo} onChange={e => setPeriodo(e.target.value)}
-          className="flex-shrink-0 px-2 py-1.5 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[12px] text-[#ececf1] min-h-[44px] sm:min-h-0">
+          className="flex-shrink-0 px-2 py-1.5 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[14px] text-[#ececf1] min-h-[44px] sm:min-h-[40px]">
           {periodos.map(p => <option key={p} value={p}>{p}</option>)}
         </select>
         <button onClick={() => setVerInforme(true)} className={`${btnPrimario} w-full sm:w-auto justify-center`}
@@ -514,13 +514,13 @@ function PanelMedico({ pacientes, dispensas, feedbacks, entidad, directorMedico,
           <FileText className="w-3.5 h-3.5" /> Informe semestral
         </button>
       </div>
-      <p className="text-[12px] text-[#8a8a9c] mt-2">
+      <p className="text-[13px] text-[#8a8a9c] mt-2">
         Cruza el diagnóstico de cada paciente con los lotes que recibió y lo que reportó. Es el informe
         que la autoridad sanitaria le exige al director médico cada seis meses. Cierra el {finDeSemestre(periodo)}.
       </p>
 
       {inf.pacientes.length === 0 ? (
-        <p className="text-[12px] text-[#8a8a9c] text-center py-5">Sin entregas en este período.</p>
+        <p className="text-[13px] text-[#8a8a9c] text-center py-5">Sin entregas en este período.</p>
       ) : (
         <>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3 pt-3 border-t border-white/[0.07] auto-rows-fr">
@@ -536,23 +536,23 @@ function PanelMedico({ pacientes, dispensas, feedbacks, entidad, directorMedico,
             {inf.pacientes.map(s => {
               const t = tendencia(s.curvaAlivio)
               return (
-                <div key={s.paciente.id} className="rounded-lg bg-[#15151d] border border-white/[0.07] px-3 py-2.5">
+                <div key={s.paciente.id} className="rounded-xl bg-white/[0.04] border border-white/[0.07] px-3 py-2.5">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-[12px] text-[#ececf1]">{nombreParaMostrar(s.paciente)}</span>
+                    <span className="text-[13px] text-[#ececf1]">{nombreParaMostrar(s.paciente)}</span>
                     {s.paciente.patologia && (
-                      <span className="text-[11px] px-1.5 py-0.5 rounded bg-[#1f1f2b] text-[#a6a6b5]">
+                      <span className="text-[12px] px-1.5 py-0.5 rounded bg-[#1f1f2b] text-[#a6a6b5]">
                         {s.paciente.patologia}
                       </span>
                     )}
                     {t && (
-                      <span className="text-[11px] px-1.5 py-0.5 rounded font-medium"
+                      <span className="text-[12px] px-1.5 py-0.5 rounded font-medium"
                         style={t === 'mejora' ? { background: 'rgba(163,230,53,0.14)', color: '#bef264' }
                           : t === 'empeora' ? { background: 'rgba(122,40,32,0.2)', color: '#ff8a7a' }
                           : { background: '#1f1f2b', color: '#a6a6b5' }}>
                         {t === 'mejora' ? 'En mejoría' : t === 'empeora' ? 'En desmejora' : 'Estable'}
                       </span>
                     )}
-                    <span className="ml-auto text-[12px] text-[#8a8a9c] tabular-nums flex-shrink-0">
+                    <span className="ml-auto text-[13px] text-[#8a8a9c] tabular-nums flex-shrink-0">
                       {s.entregas.length} entrega{s.entregas.length === 1 ? '' : 's'} · {Math.round(s.gramosTotales)} g
                     </span>
                   </div>
@@ -564,14 +564,14 @@ function PanelMedico({ pacientes, dispensas, feedbacks, entidad, directorMedico,
                         <div key={i} className="w-2.5 rounded-t-[3px]" title={`Reporte ${i + 1}: ${v}/5`}
                           style={{ height: `${(v / 5) * 100}%`, background: v >= 4 ? '#bef264' : v >= 3 ? '#a3e635' : '#facc15' }} />
                       ))}
-                      <span className="text-[11px] text-[#8a8a9c] ml-1.5 tabular-nums self-center">
+                      <span className="text-[12px] text-[#8a8a9c] ml-1.5 tabular-nums self-center">
                         {s.curvaAlivio.join(' → ')}
                         {!s.tendenciaConfiable && ` · faltan ${MINIMO_PARA_TENDENCIA - s.curvaAlivio.length} para leer tendencia`}
                       </span>
                     </div>
                   )}
 
-                  <div className="flex flex-wrap gap-x-3 gap-y-0.5 mt-1.5 text-[11px] text-[#8a8a9c]">
+                  <div className="flex flex-wrap gap-x-3 gap-y-0.5 mt-1.5 text-[12px] text-[#8a8a9c]">
                     {s.efectos.length > 0
                       ? <span className="text-[#fbbf24]">{s.efectos.map(e => `${e.efecto} ×${e.veces}`).join(', ')}</span>
                       : s.reportes.length > 0 && <span>Sin efectos adversos</span>}

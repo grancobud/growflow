@@ -114,16 +114,16 @@ export function RendimientoDeCultivo() {
     return (
       <Marco onRefrescar={cargar}>
         <div className="py-20 text-center">
-          <div className="mx-auto w-11 h-11 rounded-full bg-[#1c1c27] border border-[#20202c] flex items-center justify-center mb-3">
+          <div className="mx-auto w-11 h-11 rounded-full bg-[#1c1c27] border border-white/[0.09] flex items-center justify-center mb-3">
             <BarChart3 className="w-5 h-5 text-[#8a8a9c]" />
           </div>
           <div className="font-display font-semibold text-[#d4d4dd] text-[14px]">Todavía no hay cosechas con peso</div>
-          <div className="mt-1 text-[12px] text-[#8a8a9c] max-w-sm mx-auto leading-relaxed">
+          <div className="mt-1 text-[13px] text-[#8a8a9c] max-w-sm mx-auto leading-relaxed">
             Registrá una cosecha con su peso seco y acá vas a ver el rendimiento por genética, la evolución
             en el tiempo y cuánto te está costando cada gramo.
           </div>
           {activas.length > 0 && (
-            <p className="mt-3 text-[12px] text-[#7c8b5c]">
+            <p className="mt-3 text-[13px] text-[#7c8b5c]">
               Tenés {activas.length} planta{activas.length === 1 ? '' : 's'} en curso.
             </p>
           )}
@@ -139,7 +139,7 @@ export function RendimientoDeCultivo() {
       <section className={`${tarjeta} p-4 sm:p-5`}>
         <div className="flex flex-wrap items-end gap-x-6 gap-y-2">
           <div>
-            <div className="text-[11px] text-[#8a8a9c] font-medium">Total cosechado</div>
+            <div className="text-[12px] text-[#8a8a9c] font-medium">Total cosechado</div>
             <div className="flex items-baseline gap-2 mt-1">
               <span className="font-display font-bold text-[42px] sm:text-[52px] leading-none text-[#bef264]">
                 {(r.totalSeco / 1000).toLocaleString('es-AR', { maximumFractionDigits: 2 })}
@@ -147,14 +147,14 @@ export function RendimientoDeCultivo() {
               <span className="text-[14px] text-[#7c8b5c] font-medium">kg secos</span>
             </div>
           </div>
-          <p className="text-[12px] text-[#8a8a9a] leading-relaxed max-w-sm">
+          <p className="text-[13px] text-[#8a8a9a] leading-relaxed max-w-sm">
             {r.cosechas} cosecha{r.cosechas === 1 ? '' : 's'} de {gens.length} genética{gens.length === 1 ? '' : 's'}
             {r.mejor?.genetica && <>. La mejor fue <b className="text-[#d4d4dd]">{r.mejor.genetica}</b> con {fmtG(r.mejor.peso_seco_g ?? 0)} g</>}
             {r.peor && r.peor.peso_seco_g != null && <>, la más floja {fmtG(r.peor.peso_seco_g)} g</>}.
           </p>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[#1f1f2b] mt-4 rounded-lg overflow-hidden border border-white/[0.07]">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[#1f1f2b] mt-4 rounded-xl overflow-hidden border border-white/[0.07]">
           <Tile t="Por cosecha" v={r.promedioPorCosecha != null ? `${fmtG(r.promedioPorCosecha)} g` : '—'}
             delta={cmpPeso} serie={seriePeso} sub="promedio" />
           <Tile t="Por planta" v={gPorPlanta != null ? `${fmtG(gPorPlanta)} g` : '—'}
@@ -205,9 +205,9 @@ function Marco({ children, onRefrescar, cargando }: {
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-2">
-        <p className="text-[12px] text-[#8a8a9c]">Rendimiento, eficiencia y qué conviene repetir</p>
+        <p className="text-[13px] text-[#8a8a9c]">Rendimiento, eficiencia y qué conviene repetir</p>
         <button onClick={onRefrescar}
-          className="ml-auto inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1.5 rounded-xl border border-white/[0.08] bg-white/[0.04] hover:bg-[#1c1c27] transition-colors text-[#a6a6b5]"
+          className="ml-auto inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1.5 rounded-xl border border-white/[0.08] bg-white/[0.04] hover:bg-white/[0.06] transition-colors text-[#a6a6b5]"
           title="Refrescar" aria-label="Refrescar">
           <RefreshCw className={`w-3.5 h-3.5 ${cargando ? 'animate-spin' : ''}`} />
         </button>
@@ -234,11 +234,11 @@ function Tile({ t, v, sub, color, delta, serie, meta }: {
   const sube = pct != null && pct > 0
   return (
     <div className="bg-[#111118] p-3 min-w-0">
-      <div className="text-[11px] text-[#8a8a9c] font-medium leading-tight line-clamp-2">{t}</div>
+      <div className="text-[12px] text-[#8a8a9c] font-medium leading-tight line-clamp-2">{t}</div>
       <div className="flex items-baseline gap-1.5 mt-1 flex-wrap">
         <span className="text-[17px] font-display font-bold leading-none" style={{ color: color ?? '#ececf1' }}>{v}</span>
         {pct != null && Math.abs(pct) >= 1 && (
-          <span className="text-[12px] font-medium tabular-nums leading-none"
+          <span className="text-[13px] font-medium tabular-nums leading-none"
             style={{ color: sube ? '#bef264' : '#ff8a7a' }}
             title={`Últimas ${delta!.n} contra las ${delta!.n} anteriores`}>
             {sube ? '↑' : '↓'}{Math.abs(pct).toFixed(0)}%
@@ -250,7 +250,7 @@ function Tile({ t, v, sub, color, delta, serie, meta }: {
         : meta
           ? <Medidor valor={meta.valor} bueno={meta.bueno} color={color ?? ACENTO} />
           : <div className="h-[14px]" />}
-      {sub && <div className="text-[11px] text-[#8a8a9c] truncate">{sub}</div>}
+      {sub && <div className="text-[12px] text-[#8a8a9c] truncate">{sub}</div>}
     </div>
   )
 }
@@ -289,7 +289,7 @@ function Encabezado({ Ic, titulo, nota, extra }: {
     <div className="flex items-center gap-2 flex-wrap px-4 sm:px-5 py-3 border-b border-white/[0.07]">
       <Ic className="w-3.5 h-3.5 flex-shrink-0" style={{ color: ACENTO }} strokeWidth={1.8} />
       <h2 className="font-display font-semibold text-[14px] text-[#ececf1]">{titulo}</h2>
-      {nota && <span className="text-[12px] text-[#8a8a9c]">{nota}</span>}
+      {nota && <span className="text-[13px] text-[#8a8a9c]">{nota}</span>}
       {extra && <div className="ml-auto">{extra}</div>}
     </div>
   )
@@ -319,7 +319,7 @@ function ProduccionPorMes({ meses }: { meses: { mes: string; seco: number; cosec
           {meses.map(m => (
             <div key={m.mes} className="flex-1 max-w-[56px] min-w-0 h-full flex flex-col justify-end items-center group relative">
               {m.seco > 0 && (
-                <span className="absolute -top-1 text-[11px] text-[#a6a6b5] tabular-nums opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10 bg-[#0a0a0f] px-1 rounded">
+                <span className="absolute -top-1 text-[12px] text-[#a6a6b5] tabular-nums opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10 bg-[#0a0a0f] px-1 rounded">
                   {fmtG(m.seco)} g · {m.cosechas}
                 </span>
               )}
@@ -334,13 +334,13 @@ function ProduccionPorMes({ meses }: { meses: { mes: string; seco: number; cosec
         </div>
         <div className="flex gap-[3px] mt-1.5">
           {meses.map((m, i) => (
-            <div key={m.mes} className="flex-1 max-w-[56px] min-w-0 text-center text-[11px] text-[#8a8a9c] truncate">
+            <div key={m.mes} className="flex-1 max-w-[56px] min-w-0 text-center text-[12px] text-[#8a8a9c] truncate">
               {meses.length <= 10 || i % 2 === 0 ? nombreMes(m.mes) : ''}
             </div>
           ))}
           <div className="flex-1" />
         </div>
-        <p className="text-[12px] text-[#8a8a9c] mt-2.5 leading-relaxed">
+        <p className="text-[13px] text-[#8a8a9c] mt-2.5 leading-relaxed">
           El mejor mes fue <b className="text-[#a6a6b5]">{nombreMes(mejor.mes)}</b> con {fmtG(mejor.seco)} g.
           Los meses sin cosecha se muestran igual, en cero: saltearlos haría parecer que el cultivo nunca paró.
         </p>
@@ -371,9 +371,9 @@ function RankingGeneticas({ gens, verTabla, onVerTabla }: {
 
       {verTabla ? (
         <div className="overflow-x-auto">
-          <table className="w-full text-[12px] tabular-nums">
+          <table className="w-full text-[13px] tabular-nums">
             <thead>
-              <tr className="text-[11px] text-[#8a8a9c] font-medium border-b border-white/[0.07]">
+              <tr className="text-[12px] text-[#8a8a9c] font-medium border-b border-white/[0.07]">
                 <th className="text-left font-medium px-4 py-2">Genética</th>
                 <th className="text-right font-medium px-2 py-2">Total</th>
                 <th className="text-right font-medium px-2 py-2">Cosechas</th>
@@ -385,7 +385,7 @@ function RankingGeneticas({ gens, verTabla, onVerTabla }: {
             </thead>
             <tbody className="divide-y divide-[#1f1f2b]/60">
               {gens.map(g => (
-                <tr key={g.genetica} className="hover:bg-[#15151d]">
+                <tr key={g.genetica} className="hover:bg-white/[0.06]">
                   <td className="px-4 py-2 text-[#ececf1] max-w-[160px] truncate">{g.genetica}</td>
                   <td className="px-2 py-2 text-right text-[#d9f99d] font-medium">{fmtG(g.seco)} g</td>
                   <td className="px-2 py-2 text-right text-[#a6a6b5]">{g.cosechas}</td>
@@ -404,16 +404,16 @@ function RankingGeneticas({ gens, verTabla, onVerTabla }: {
             <li key={g.genetica} className="px-4 sm:px-5 py-3 group">
               <div className="flex items-center gap-2 mb-1.5">
                 {i === 0 && <Trophy className="w-3.5 h-3.5 text-[#f59e0b] flex-shrink-0" aria-label="La que más rindió" />}
-                <span className="text-[12px] font-medium text-[#ececf1] truncate">{g.genetica}</span>
+                <span className="text-[13px] font-medium text-[#ececf1] truncate">{g.genetica}</span>
                 <span className="ml-auto font-display font-bold text-[14px] text-[#d9f99d] tabular-nums flex-shrink-0">
                   {fmtG(g.seco)} g
                 </span>
               </div>
-              <div className="h-1.5 rounded-full bg-[#15151d] overflow-hidden">
+              <div className="h-1.5 rounded-full bg-white/[0.04] overflow-hidden">
                 <div className="h-full rounded-full transition group-hover:brightness-125"
                   style={{ width: `${(g.seco / max) * 100}%`, background: tono(i) }} />
               </div>
-              <div className="flex flex-wrap gap-x-3 gap-y-0.5 mt-1.5 text-[12px] text-[#8a8a9c] tabular-nums">
+              <div className="flex flex-wrap gap-x-3 gap-y-0.5 mt-1.5 text-[13px] text-[#8a8a9c] tabular-nums">
                 <span>{g.cosechas} cosecha{g.cosechas === 1 ? '' : 's'}</span>
                 <span>{fmtG(g.porCosecha)} g c/u</span>
                 {g.diasCiclo != null && <span>{Math.round(g.diasCiclo)} d de ciclo</span>}
@@ -477,19 +477,19 @@ function RindeVsCalidad({ gens }: { gens: MetricasGenetica[] }) {
                 style={{ left: `${Math.min(94, Math.max(2, x))}%`, top: `${Math.min(92, Math.max(4, y))}%`, transform: 'translate(-50%,-50%)' }}>
                 <div className="w-2.5 h-2.5 rounded-full ring-2 ring-[#101016] transition-transform group-hover:scale-150"
                   style={{ background: bueno ? '#bef264' : '#65a30d' }} />
-                <span className="absolute left-1/2 -translate-x-1/2 top-full mt-1 text-[11px] text-[#8a8a9a] whitespace-nowrap
+                <span className="absolute left-1/2 -translate-x-1/2 top-full mt-1 text-[12px] text-[#8a8a9a] whitespace-nowrap
                                  opacity-0 group-hover:opacity-100 transition-opacity bg-[#0a0a0f] px-1 rounded z-10 tabular-nums">
                   {g.genetica} · {fmtG(g.porCosecha)} g · ★{g.valoracion?.toFixed(1)}
                 </span>
               </div>
             )
           })}
-          <span className="absolute left-0 top-1 text-[11px] text-[#8a8a9c] tabular-nums">nota {notaMax}</span>
-          <span className="absolute left-0 bottom-1 text-[11px] text-[#8a8a9c] tabular-nums">nota {notaMin}</span>
-          <span className="absolute left-0 -bottom-4 text-[11px] text-[#8a8a9c] tabular-nums">{fmtG(baseG)} g</span>
-          <span className="absolute right-0 -bottom-4 text-[11px] text-[#8a8a9c] tabular-nums">{fmtG(baseG + spanG)} g</span>
+          <span className="absolute left-0 top-1 text-[12px] text-[#8a8a9c] tabular-nums">nota {notaMax}</span>
+          <span className="absolute left-0 bottom-1 text-[12px] text-[#8a8a9c] tabular-nums">nota {notaMin}</span>
+          <span className="absolute left-0 -bottom-4 text-[12px] text-[#8a8a9c] tabular-nums">{fmtG(baseG)} g</span>
+          <span className="absolute right-0 -bottom-4 text-[12px] text-[#8a8a9c] tabular-nums">{fmtG(baseG + spanG)} g</span>
         </div>
-        <p className="text-[12px] text-[#8a8a9c] mt-3 leading-relaxed">
+        <p className="text-[13px] text-[#8a8a9c] mt-3 leading-relaxed">
           Cada punto es una genética: a la derecha las que más rinden por cosecha, arriba las que mejor puntuaste.
           Las de <b style={{ color: '#bef264' }}>verde claro</b> están en el cuadrante bueno de las dos cosas.
           Los dos ejes se ajustan al rango real de tus datos ({fmtG(baseG)}–{fmtG(baseG + spanG)} g,
@@ -559,10 +559,10 @@ function UltimasCosechas({ cosechas }: { cosechas: CosechaDetallada[] }) {
       <Encabezado Ic={CalendarRange} titulo="Cosecha por cosecha"
         nota={`${conPeso.length} registro${conPeso.length === 1 ? '' : 's'}`}
         extra={
-          <div className="flex items-center gap-1 rounded-lg border border-[#2a2a3a] overflow-hidden">
+          <div className="flex items-center gap-1 rounded-xl border border-white/[0.09] overflow-hidden">
             {CRITERIOS.map(o => (
               <button key={o.id} onClick={() => setOrden(o.id)}
-                className={`px-2.5 py-2 sm:py-1 min-h-[44px] sm:min-h-0 text-[12px] font-medium transition-colors ${
+                className={`px-2.5 py-2 sm:py-1 min-h-[44px] sm:min-h-0 text-[13px] font-medium transition-colors ${
                   orden === o.id ? 'bg-[#a3e635]/15 text-[#d9f99d]' : 'text-[#8a8a9c] hover:text-[#d4d4dd]'}`}>
                 {o.label}
               </button>
@@ -598,15 +598,15 @@ function UltimasCosechas({ cosechas }: { cosechas: CosechaDetallada[] }) {
 function CabeceraMes({ clave, items }: { clave: string; items: CosechaDetallada[] }) {
   const total = items.reduce((s, c) => s + (c.peso_seco_g ?? 0), 0)
   return (
-    <div className="sticky top-0 z-10 flex items-baseline gap-2 px-4 sm:px-5 py-1.5 bg-[#0d0d13] border-y border-white/[0.07]">
-      <span className="text-[11px] text-[#8a8a9c] font-medium">
+    <div className="sticky top-0 z-10 flex items-baseline gap-2 px-4 sm:px-5 py-1.5 bg-[#111118] border-y border-white/[0.07]">
+      <span className="text-[12px] text-[#8a8a9c] font-medium">
         {nombreMesLargo(clave)}
       </span>
       <span className="flex-1 border-b border-dashed border-white/[0.07]" />
-      <span className="text-[12px] text-[#8a8a9c] tabular-nums">
+      <span className="text-[13px] text-[#8a8a9c] tabular-nums">
         {items.length} corte{items.length === 1 ? '' : 's'}
       </span>
-      <span className="text-[12px] font-semibold text-[#a6a6b5] tabular-nums">{fmtG(total)} g</span>
+      <span className="text-[13px] font-semibold text-[#a6a6b5] tabular-nums">{fmtG(total)} g</span>
     </div>
   )
 }
@@ -617,15 +617,15 @@ function FilaCosecha({ c, max, conFechaCorta }: {
   const m = mermaSecado(c.peso_humedo_g, c.peso_seco_g)
   const [a, mes, dia] = c.fecha.split('-')
   return (
-    <li className="px-4 sm:px-5 py-2.5 flex items-center gap-3 hover:bg-[#15151d] transition-colors">
+    <li className="px-4 sm:px-5 py-2.5 flex items-center gap-3 hover:bg-white/[0.06] transition-colors">
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
-          <span className="text-[12px] text-[#ececf1] truncate">{c.genetica ?? 'Sin genética'}</span>
+          <span className="text-[13px] text-[#ececf1] truncate">{c.genetica ?? 'Sin genética'}</span>
           {c.valoracion != null && (
-            <span className="text-[11px] text-[#c4b5fd] flex-shrink-0 tabular-nums">★ {c.valoracion.toFixed(1)}</span>
+            <span className="text-[12px] text-[#c4b5fd] flex-shrink-0 tabular-nums">★ {c.valoracion.toFixed(1)}</span>
           )}
         </div>
-        <div className="text-[11px] text-[#8a8a9c] tabular-nums flex flex-wrap gap-x-2.5">
+        <div className="text-[12px] text-[#8a8a9c] tabular-nums flex flex-wrap gap-x-2.5">
           {/* Dentro de un grupo que ya dice el mes, la fecha completa es ruido */}
           <span>{conFechaCorta ? `${dia}/${mes}` : `${dia}/${mes}/${a.slice(2)}`}</span>
           {c.dias_ciclo != null && <span>{c.dias_ciclo} d</span>}
@@ -667,7 +667,7 @@ function EstadoDelCultivo({ plantas }: { plantas: ResumenPlanta[] }) {
     <section className={tarjeta}>
       <Encabezado Ic={Sprout} titulo="El cultivo hoy" nota={`${plantas.length} planta${plantas.length === 1 ? '' : 's'} activa${plantas.length === 1 ? '' : 's'}`} />
       <div className="p-4 sm:p-5">
-        <div className="flex h-2.5 rounded-full overflow-hidden bg-[#15151d] gap-[2px]">
+        <div className="flex h-2.5 rounded-full overflow-hidden bg-white/[0.04] gap-[2px]">
           {conteo.map(c => (
             <div key={c.fase} style={{ width: `${(c.n / total) * 100}%`, background: c.color }}
               title={`${etiquetaFase(c.fase)}: ${c.n}`} />
@@ -677,13 +677,13 @@ function EstadoDelCultivo({ plantas }: { plantas: ResumenPlanta[] }) {
           {conteo.map(c => (
             <div key={c.fase} className="flex items-center gap-2 min-w-0">
               <span className="w-2 h-2 rounded-sm flex-shrink-0" style={{ background: c.color }} />
-              <span className="text-[12px] text-[#8a8a9a] truncate">{etiquetaFase(c.fase)}</span>
-              <span className="ml-auto text-[12px] font-semibold text-[#ececf1] tabular-nums">{c.n}</span>
+              <span className="text-[13px] text-[#8a8a9a] truncate">{etiquetaFase(c.fase)}</span>
+              <span className="ml-auto text-[13px] font-semibold text-[#ececf1] tabular-nums">{c.n}</span>
             </div>
           ))}
         </div>
         {sinRiego > 0 && (
-          <p className="flex items-start gap-1.5 text-[12px] text-[#f59e0b] mt-3">
+          <p className="flex items-start gap-1.5 text-[13px] text-[#f59e0b] mt-3">
             <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0 mt-px" strokeWidth={1.8} />
             <span>{sinRiego} planta{sinRiego === 1 ? '' : 's'} sin ningún riego registrado.</span>
           </p>

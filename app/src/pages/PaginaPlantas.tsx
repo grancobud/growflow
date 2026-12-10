@@ -36,7 +36,7 @@ function ChipTipo({ tipo }: { tipo?: string | null }) {
   if (!tipo) return null
   const c = COLOR_TIPO[tipo] ?? COLOR_TIPO.Desconocido
   return (
-    <span className="text-[11px] font-semibold tracking-wide rounded px-1.5 py-0.5 border" title={tipo}
+    <span className="text-[12px] font-semibold tracking-wide rounded px-1.5 py-0.5 border" title={tipo}
       style={{ color: c.text, background: c.bg, borderColor: c.border }}>{c.label}</span>
   )
 }
@@ -303,12 +303,12 @@ export default function PaginaPlantas() {
             <div className="relative flex-1 min-w-0 lg:max-w-[calc(60%_-_4.8px)]">
               <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#8a8a9c]" />
               <input value={busqueda} onChange={e => setBusqueda(e.target.value)} placeholder="Buscar nombre / código / genética"
-                className="pl-8 pr-3 py-2 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[12px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#a3e635]/60 min-h-[44px] sm:min-h-0 w-full" />
+                className="pl-8 pr-3 py-2 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[14px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#a3e635]/60 min-h-[44px] sm:min-h-[40px] w-full" />
             </div>
             <button type="button" onClick={() => setFiltrosAbiertos(v => !v)}
               aria-expanded={filtrosAbiertos}
-              className={`sm:hidden inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-lg border text-[12px] font-medium transition-colors ${
-                nFiltros > 0 ? 'border-[#404d20] bg-[#a3e635]/10 text-[#d9f99d]' : 'border-[#2a2a3a] bg-[#15151d] text-[#a6a6b5]'}`}>
+              className={`sm:hidden inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl border text-[13px] font-medium transition-colors ${
+                nFiltros > 0 ? 'border-[#a3e635]/30 bg-[#a3e635]/10 text-[#d9f99d]' : 'border-white/[0.09] bg-white/[0.04] text-[#a6a6b5]'}`}>
               <SlidersHorizontal aria-hidden className="w-3.5 h-3.5" />
               Filtros{nFiltros > 0 ? ` (${nFiltros})` : ''}
             </button>
@@ -360,12 +360,12 @@ export default function PaginaPlantas() {
               </select>
             )}
             <button onClick={() => setSoloRiego(v => !v)}
-              className={`inline-flex w-full items-center justify-center gap-1.5 px-2.5 py-2 min-h-[44px] sm:min-h-0 rounded-lg border text-[12px] font-medium transition-colors ${soloRiego ? 'border-[#5a4a20] bg-[#f59e0b]/12 text-[#f59e0b]' : 'border-[#2a2a3a] bg-[#15151d] text-[#a6a6b5] hover:text-[#ececf1] hover:border-[#404d20]'}`}
+              className={`inline-flex w-full items-center justify-center gap-1.5 px-2.5 py-2 min-h-[44px] sm:min-h-[40px] rounded-xl border text-[13px] font-medium transition-colors ${soloRiego ? 'border-[#5a4a20] bg-[#f59e0b]/12 text-[#f59e0b]' : 'border-white/[0.09] bg-white/[0.04] text-[#a6a6b5] hover:text-[#ececf1] hover:border-[#a3e635]/30'}`}
               title="Plantas que necesitan riego: 3+ días sin regar (o sin registro)">
               <Droplets className="w-3.5 h-3.5" /> Riego pendiente{riegoPendienteCount > 0 ? ` (${riegoPendienteCount})` : ''}
             </button>
             {hayFiltros && (
-              <button onClick={limpiarFiltros} className="inline-flex w-full items-center justify-center gap-1 px-2 py-2 min-h-[44px] sm:min-h-0 rounded-lg text-[12px] text-[#8a8a9c] hover:text-[#ff8a7a] transition-colors" title="Limpiar filtros">
+              <button onClick={limpiarFiltros} className="inline-flex w-full items-center justify-center gap-1 px-2 py-2 min-h-[44px] sm:min-h-[40px] rounded-xl text-[13px] text-[#8a8a9c] hover:text-[#ff8a7a] transition-colors" title="Limpiar filtros">
                 <X className="w-3.5 h-3.5" /> Limpiar
               </button>
             )}
@@ -380,19 +380,19 @@ export default function PaginaPlantas() {
           </div>
         ) : plantas.length === 0 ? (
           <div className="py-16 text-center">
-            <div className="mx-auto w-11 h-11 rounded-full bg-[#1c1c27] border border-[#20202c] flex items-center justify-center mb-3">
+            <div className="mx-auto w-11 h-11 rounded-full bg-[#1c1c27] border border-white/[0.09] flex items-center justify-center mb-3">
               <Leaf className="w-5 h-5 text-[#8a8a9c]" />
             </div>
             <div className="font-display font-semibold text-[#d4d4dd] text-[14px]">Sin plantas cargadas</div>
-            <div className="mt-1 text-[12px] text-[#8a8a9c]">Arrancá creando una genética y después la planta.</div>
+            <div className="mt-1 text-[13px] text-[#8a8a9c]">Arrancá creando una genética y después la planta.</div>
           </div>
         ) : plantasFiltradas.length === 0 ? (
           <div className="py-16 text-center">
-            <div className="mx-auto w-11 h-11 rounded-full bg-[#1c1c27] border border-[#20202c] flex items-center justify-center mb-3">
+            <div className="mx-auto w-11 h-11 rounded-full bg-[#1c1c27] border border-white/[0.09] flex items-center justify-center mb-3">
               <Leaf className="w-5 h-5 text-[#8a8a9c]" />
             </div>
             <div className="font-display font-semibold text-[#d4d4dd] text-[14px]">Sin resultados</div>
-            <div className="mt-1 text-[12px] text-[#8a8a9c]">Ninguna planta coincide con los filtros.</div>
+            <div className="mt-1 text-[13px] text-[#8a8a9c]">Ninguna planta coincide con los filtros.</div>
             <button onClick={limpiarFiltros} className={`${btnSutil} mt-3`}><X className="w-3.5 h-3.5" /> Limpiar filtros</button>
           </div>
         ) : (
@@ -418,14 +418,14 @@ export default function PaginaPlantas() {
               // entran. El comentario va ACÁ y no adentro del `return`: suelto
               // antes del elemento deja dos hijos en la expresión y no compila.
               return (
-                <div key={p.id} className="@container flex flex-col rounded-3xl bg-[#111118] border border-white/[0.07] hover:border-[#404d20] transition-colors overflow-hidden">
+                <div key={p.id} className="@container flex flex-col rounded-3xl bg-[#111118] border border-white/[0.07] hover:border-[#a3e635]/30 transition-colors overflow-hidden">
                   <div className="p-3 sm:p-4 flex-1 flex flex-col">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0 flex-1">
                         <button onClick={() => setDetalle(p)}
                           className={`font-display font-semibold text-[14px] text-[#ececf1] truncate hover:text-[#bef264] transition-colors text-left ${nombreTocable}`}
                           title="Ver línea de tiempo">{p.nombre}</button>
-                        <p className="text-[12px] text-[#8a8a9c] truncate mt-0.5">
+                        <p className="text-[13px] text-[#8a8a9c] truncate mt-0.5">
                           {p.genetica ?? 'Sin genética'}{p.banco ? ` · ${p.banco}` : ''}
                         </p>
                         {/* El chip, el codigo y el paciente en la MISMA linea que
@@ -444,8 +444,8 @@ export default function PaginaPlantas() {
                             y se corta ahi. */}
                         <div className="flex items-center gap-1.5 mt-1 min-w-0">
                           <span className="flex-shrink-0"><ChipTipo tipo={p.tipo} /></span>
-                          {p.codigo && <span className="font-mono text-[11px] text-[#8a8a9c] bg-[#15151d] border border-[#20202c] rounded px-1.5 py-0.5 flex-shrink-0">{p.codigo}</span>}
-                          {p.paciente_nombre && <span className="text-[11px] text-[#a78bfa] truncate min-w-0" title={p.paciente_nombre}>· {p.paciente_nombre}</span>}
+                          {p.codigo && <span className="tabular-nums text-[12px] text-[#8a8a9c] bg-white/[0.04] border border-white/[0.09] rounded px-1.5 py-0.5 flex-shrink-0">{p.codigo}</span>}
+                          {p.paciente_nombre && <span className="text-[12px] text-[#a78bfa] truncate min-w-0" title={p.paciente_nombre}>· {p.paciente_nombre}</span>}
                         </div>
                       </div>
                       {/* Cuando la fase la dedujo el sistema (automatica pasada de
@@ -453,7 +453,7 @@ export default function PaginaPlantas() {
                           y el desplegable de abajo muestran cosas distintas sobre
                           la misma planta y parece un bug. La explicacion entera
                           esta en la ficha, que es donde hay lugar para darla. */}
-                      <span className="px-2 py-0.5 rounded-full border text-[11px] font-medium flex-shrink-0"
+                      <span className="px-2 py-0.5 rounded-full border text-[12px] font-medium flex-shrink-0"
                         style={{ color: cf.text, background: cf.bg, borderColor: cf.border }}
                         title={faseFueDerivada(p)
                           ? `Automatica de dia ${p.dias_de_vida}: se cuenta en floracion. En la ficha figura ${p.fase_guardada}.`
@@ -461,13 +461,13 @@ export default function PaginaPlantas() {
                         {etiquetaFase(p.fase)}{faseFueDerivada(p) ? '*' : ''}
                       </span>
                       <button onClick={() => eliminarPlanta(p)}
-                        className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1 -mr-1 text-[#8a8a9c] hover:text-[#ff8a7a] hover:bg-[#15151d] rounded transition-colors flex-shrink-0"
+                        className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1 -mr-1 text-[#8a8a9c] hover:text-[#ff8a7a] hover:bg-white/[0.06] rounded transition-colors flex-shrink-0"
                         title="Borrar planta">
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
 
-                    <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-[#8f8f9f] tabular-nums">
+                    <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[12px] text-[#8f8f9f] tabular-nums">
                       {p.dias_de_vida != null && <span>Día {p.dias_de_vida}</span>}
                       {p.sustrato && <span>{p.sustrato}</span>}
                       {p.maceta && <span>{p.maceta}</span>}
@@ -511,7 +511,7 @@ export default function PaginaPlantas() {
                       <select
                         value={p.fase_guardada ?? p.fase}
                         onChange={e => cambiarFase(p.id, e.target.value as FasePlanta)}
-                        className="col-span-3 w-full @md:w-auto px-2 py-1.5 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[12px] text-[#a6a6b5] focus:outline-none focus:border-[#a3e635]/60 cursor-pointer min-h-[44px] sm:min-h-0 sm:max-w-none"
+                        className="col-span-3 w-full @md:w-auto px-2 py-1.5 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[14px] text-[#a6a6b5] focus:outline-none focus:border-[#a3e635]/60 cursor-pointer min-h-[44px] sm:min-h-[40px] sm:max-w-none"
                         title="Cambiar fase" aria-label="Cambiar fase">
                         {FASES.map(f => <option key={f} value={f}>{etiquetaFase(f)}</option>)}
                       </select>
@@ -525,7 +525,7 @@ export default function PaginaPlantas() {
                       ningun lado. */}
                   {p.total_eventos > 0 && (
                   <button onClick={() => toggleEventos(p.id)}
-                    className="w-full flex items-center justify-center gap-1 py-1.5 min-h-[44px] sm:min-h-0 border-t border-white/[0.07] text-[11px] text-[#8a8a9c] hover:text-[#a6a6b5] hover:bg-[#15151d] transition-colors">
+                    className="w-full flex items-center justify-center gap-1 py-1.5 min-h-[44px] sm:min-h-0 border-t border-white/[0.07] text-[12px] text-[#8a8a9c] hover:text-[#a6a6b5] hover:bg-white/[0.06] transition-colors">
                     {abierta ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
                     {abierta ? 'Ocultar historial' : `Historial (${p.total_eventos})`}
                   </button>
@@ -535,23 +535,23 @@ export default function PaginaPlantas() {
                       {!eventosPlanta[p.id] ? (
                         <div className="py-4 text-center"><Loader2 className="w-4 h-4 text-[#bef264] animate-spin mx-auto" /></div>
                       ) : eventosPlanta[p.id].length === 0 ? (
-                        <p className="py-4 text-center text-[12px] text-[#8a8a9c]">Sin eventos</p>
+                        <p className="py-4 text-center text-[13px] text-[#8a8a9c]">Sin eventos</p>
                       ) : (
                         <ul className="divide-y divide-white/[0.07]">
                           {eventosPlanta[p.id].map(e => (
                             <li key={e.id} className="group flex items-center gap-2.5 px-4 py-2">
-                              <span className="text-[12px] text-[#8a8a9c] tabular-nums font-mono flex-shrink-0">
+                              <span className="text-[13px] text-[#8a8a9c] tabular-nums flex-shrink-0">
                                 {new Date(e.fecha + 'T00:00:00').toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit' })}
                               </span>
-                              <span className="text-[12px] font-medium text-[#d4d4dd] flex-shrink-0">{e.tipo}</span>
-                              {e.detalle && <span className="text-[12px] text-[#8a8a9c] truncate">{e.detalle}</span>}
+                              <span className="text-[13px] font-medium text-[#d4d4dd] flex-shrink-0">{e.tipo}</span>
+                              {e.detalle && <span className="text-[13px] text-[#8a8a9c] truncate">{e.detalle}</span>}
                               {e.planta_id
                                 ? <button onClick={() => eliminarEvento(p.id, e.id)}
                                 className="ml-auto p-1 text-[#8a8a9c] opacity-0 group-hover:opacity-100 hover:text-[#ff8a7a] rounded transition flex-shrink-0"
                                 title="Borrar evento" aria-label="Cerrar">
                                 <X className="w-3 h-3" />
                               </button>
-                                : <span className="ml-auto text-[12px] text-[#a6a6b5] flex-shrink-0">Todo el lote</span>}
+                                : <span className="ml-auto text-[13px] text-[#a6a6b5] flex-shrink-0">Todo el lote</span>}
                             </li>
                           ))}
                         </ul>
@@ -616,7 +616,7 @@ function CosechaRapida({ onGuardar }: { onGuardar: (pesoSeco: number, valoracion
   }
   if (!abierto) {
     return (
-      <button onClick={() => setAbierto(true)} className={`${btnSutil} border-[#404d20] text-[#d9f99d]`} title="Registrar cosecha (peso seco)" aria-label="Registrar cosecha">
+      <button onClick={() => setAbierto(true)} className={`${btnSutil} border-[#a3e635]/30 text-[#d9f99d]`} title="Registrar cosecha (peso seco)" aria-label="Registrar cosecha">
         <Scissors className="w-3.5 h-3.5 text-[#bef264]" /> Cosecha
       </button>
     )
@@ -641,7 +641,7 @@ function Modal({ titulo, onCerrar, children }: { titulo: string; onCerrar: () =>
   return (
     <div ref={refDialogo} className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/60" onClick={onCerrar} />
-      <div className="relative w-full max-w-md rounded-xl bg-[#111118] border border-[#2a2a3a] shadow-2xl">
+      <div className="relative w-full max-w-md rounded-3xl bg-[#111118] border border-white/[0.09] shadow-2xl">
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/[0.07]">
           <h2 className="font-display font-semibold text-[14px] text-[#ececf1]">{titulo}</h2>
           <button onClick={onCerrar} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1 text-[#8a8a9c] hover:text-[#ececf1]" aria-label="Cerrar">
@@ -650,7 +650,7 @@ function Modal({ titulo, onCerrar, children }: { titulo: string; onCerrar: () =>
         </div>
         <div className="p-5">{children}</div>
         <div className="px-4 py-3 border-t border-white/[0.07] sticky bottom-0 bg-[#111118]">
-          <button onClick={onCerrar} className="w-full min-h-[44px] flex items-center justify-center rounded-lg border border-[#2a2a3a] text-[12px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">Cerrar</button>
+          <button onClick={onCerrar} className="w-full min-h-[44px] flex items-center justify-center rounded-xl border border-white/[0.09] text-[13px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">Cerrar</button>
         </div>
       </div>
     </div>
@@ -835,7 +835,7 @@ function ModalPlanta({ geneticas, pacientes, onCerrar, onCreada, onNuevaGenetica
             placeholder="Buscar, o dejar sin asignar…"
             etiquetaExtra={p => p.reprocann_nro ?? null}
             onElegir={id => setForm(f => ({ ...f, paciente_id: id ?? '' }))} />
-          <p className="mt-1 text-[11px] text-[#8a8a9c]">Se genera un código QR único por planta para su historia clínica.</p>
+          <p className="mt-1 text-[12px] text-[#8a8a9c]">Se genera un código QR único por planta para su historia clínica.</p>
         </div>
         <button onClick={guardar} disabled={guardando} className={`${btnPrimario} w-full justify-center`}>
           {guardando ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Flower2 className="w-3.5 h-3.5" />}

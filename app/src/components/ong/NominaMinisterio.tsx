@@ -69,14 +69,14 @@ export function NominaMinisterio({ datos, geneticas, onCambio }: {
             Nómina y presentaciones al Ministerio de Salud
           </h3>
         </div>
-        <p className="text-[12px] text-[#a6a6b5] leading-relaxed">
+        <p className="text-[13px] text-[#a6a6b5] leading-relaxed">
           La Res. 1780/2025 pide cuatro cosas: la <b className="text-[#ececf1]">nómina</b> de usuarios
           permitidos, un informe <b className="text-[#ececf1]">cromatográfico por lote</b>, una{' '}
           <b className="text-[#ececf1]">DDJJ semestral</b> con plantas y pacientes, y el{' '}
           <b className="text-[#ececf1]">informe semestral del Director Médico</b>. Todo en PDF a{' '}
-          <span className="font-mono text-[#d9f99d]">{CORREO_REPROCANN_ONG}</span>.
+          <span className="tabular-nums text-[#d9f99d]">{CORREO_REPROCANN_ONG}</span>.
         </p>
-        <p className="mt-2 text-[12px]" style={{ color: listo ? COLOR.ok : COLOR.error }}>
+        <p className="mt-2 text-[13px]" style={{ color: listo ? COLOR.ok : COLOR.error }}>
           {listo
             ? 'Con los datos de hoy se puede presentar.'
             : `Todavía no se puede presentar: ${errores} ${errores === 1 ? 'requisito' : 'requisitos'} sin cumplir.`}
@@ -86,18 +86,18 @@ export function NominaMinisterio({ datos, geneticas, onCambio }: {
       {/* El control, requisito por requisito. */}
       <div className={tarjeta}>
         <h3 className="font-display font-semibold text-[14px] text-[#ececf1] mb-3">Qué falta</h3>
-        <div className="divide-y divide-[#2a2a3a]">
+        <div className="divide-y divide-white/[0.09]">
           {requisitos.map(r => (
             <div key={r.clave} className="py-2.5 flex gap-2.5">
               <div className="pt-0.5"><Icono estado={r.estado} /></div>
               <div className="min-w-0">
                 <p className="text-[13px] text-[#ececf1]">
                   {r.titulo}{' '}
-                  <span className="font-mono text-[12px]" style={{ color: colorDe(r.estado) }}>{r.valor}</span>
+                  <span className="tabular-nums text-[13px]" style={{ color: colorDe(r.estado) }}>{r.valor}</span>
                 </p>
-                <p className="text-[12px] text-[#8a8a9c] leading-relaxed mt-0.5">{r.detalle}</p>
+                <p className="text-[13px] text-[#8a8a9c] leading-relaxed mt-0.5">{r.detalle}</p>
                 {r.quienes && (
-                  <p className="text-[12px] text-[#a6a6b5] mt-1">
+                  <p className="text-[13px] text-[#a6a6b5] mt-1">
                     Les falta a: <span className="text-[#c9cabf]">{r.quienes}</span>
                   </p>
                 )}
@@ -110,7 +110,7 @@ export function NominaMinisterio({ datos, geneticas, onCambio }: {
       {/* Los documentos que esta pantalla sí puede armar. */}
       <div className={tarjeta}>
         <h3 className="font-display font-semibold text-[14px] text-[#ececf1] mb-1">Generar</h3>
-        <p className="text-[12px] text-[#8a8a9c] mb-3">
+        <p className="text-[13px] text-[#8a8a9c] mb-3">
           Salen con los datos de hoy. Los renglones incompletos van marcados, no se omiten:
           una nómina más corta que el padrón real es lo primero que una inspección pregunta.
         </p>
@@ -134,7 +134,7 @@ export function NominaMinisterio({ datos, geneticas, onCambio }: {
             DDJJ semestral
           </button>
         </div>
-        <p className="text-[12px] text-[#8a8a9c] mt-3">
+        <p className="text-[13px] text-[#8a8a9c] mt-3">
           El <b className="text-[#a6a6b5]">informe del Director Médico</b> se arma en Seguimiento, con la
           evolución de cada paciente. Las <b className="text-[#a6a6b5]">cromatografías</b> las emite el
           laboratorio y se adjuntan a cada lote.
@@ -150,12 +150,12 @@ export function NominaMinisterio({ datos, geneticas, onCambio }: {
         <ol className="space-y-3">
           {PASOS_PRESENTACION.map((p, i) => (
             <li key={p.titulo} className="flex gap-3">
-              <span className="shrink-0 w-6 h-6 rounded-full border border-[#2a2a3a] bg-[#15151d] grid place-items-center font-mono text-[12px] text-[#a6a6b5]">
+              <span className="shrink-0 w-6 h-6 rounded-full border border-white/[0.09] bg-white/[0.04] grid place-items-center tabular-nums text-[13px] text-[#a6a6b5]">
                 {i + 1}
               </span>
               <div className="min-w-0">
                 <p className="text-[13px] text-[#ececf1]">{p.titulo}</p>
-                <p className="text-[12px] text-[#8a8a9c] leading-relaxed">{p.detalle}</p>
+                <p className="text-[13px] text-[#8a8a9c] leading-relaxed">{p.detalle}</p>
               </div>
             </li>
           ))}

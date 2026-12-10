@@ -72,7 +72,7 @@ export function Asociados({ asociados, categorias, cuotas, actas, pacientes, cuo
           <h3 className="font-display font-semibold text-[14px] text-[#ececf1] flex-1 min-w-0">Categorías del estatuto</h3>
           <button onClick={() => setCat({ con_voto: true })} className={`${btnSutil} flex-shrink-0`}><Plus className="w-3.5 h-3.5" /> Agregar</button>
         </div>
-        <p className="text-[12px] text-[#8a8a9c] mt-2">
+        <p className="text-[13px] text-[#8a8a9c] mt-2">
           Cargalas tal como figuran en el estatuto. Usar una categoría que no existe ahí es uno de los errores que más
           observan. No todas requieren REPROCANN: puede haber socios sólo para eventos o talleres.
         </p>
@@ -88,10 +88,10 @@ export function Asociados({ asociados, categorias, cuotas, actas, pacientes, cuo
           <div className="grid grid-cols-1 sm:flex sm:flex-wrap gap-2 mt-3">
             {categorias.map(c => (
               <button key={c.id} onClick={() => setCat(c)}
-                className="flex items-center gap-1.5 text-left text-[12px] px-2.5 py-1.5 rounded-xl border border-white/[0.08] bg-white/[0.04] hover:border-[#404d20] text-[#d4d4dd] min-h-[44px] sm:min-h-0">
+                className="flex items-center gap-1.5 text-left text-[13px] px-2.5 py-1.5 rounded-xl border border-white/[0.08] bg-white/[0.04] hover:border-[#a3e635]/30 text-[#d4d4dd] min-h-[44px] sm:min-h-[40px]">
                 <span className="flex-1 min-w-0 truncate sm:flex-none">{c.nombre}</span>
-                {c.requiere_reprocann && <span className="flex-shrink-0 text-[11px] text-[#bef264]">REPROCANN</span>}
-                {!c.con_voto && <span className="flex-shrink-0 text-[11px] text-[#8a8a9c]">sin voto</span>}
+                {c.requiere_reprocann && <span className="flex-shrink-0 text-[12px] text-[#bef264]">REPROCANN</span>}
+                {!c.con_voto && <span className="flex-shrink-0 text-[12px] text-[#8a8a9c]">sin voto</span>}
               </button>
             ))}
           </div>
@@ -105,7 +105,7 @@ export function Asociados({ asociados, categorias, cuotas, actas, pacientes, cuo
           <h3 className="font-display font-semibold text-[14px] text-[#ececf1] flex-1 min-w-0">Cuotas</h3>
           <button onClick={() => setCuo({ tipo: 'social' })} className={`${btnSutil} flex-shrink-0`}><Plus className="w-3.5 h-3.5" /> Agregar</button>
         </div>
-        <p className="text-[12px] text-[#8a8a9c] mt-2">
+        <p className="text-[13px] text-[#8a8a9c] mt-2">
           Hay dos y conviene no mezclarlas: la <b className="text-[#a6a6b5]">social</b> (pertenencia) y la
           de <b className="text-[#a6a6b5]">cultivo</b> (prorrateo de costos). Ninguna es una venta. El valor tiene que
           estar aprobado en un acta: una charla informal no sirve como prueba.
@@ -116,13 +116,13 @@ export function Asociados({ asociados, categorias, cuotas, actas, pacientes, cuo
               const acta = actas.find(a => a.id === c.acta_id)
               return (
                 <button key={c.id} onClick={() => setCuo(c)}
-                  className="w-full text-left rounded-lg bg-[#15151d] border border-white/[0.07] px-3 py-2 hover:border-[#404d20] min-h-[44px]">
+                  className="w-full text-left rounded-xl bg-white/[0.04] border border-white/[0.07] px-3 py-2 hover:border-[#a3e635]/30 min-h-[44px]">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-[12px] text-[#ececf1]">{c.categoria || 'Todas las categorías'}</span>
-                    <span className="text-[11px] px-1.5 py-0.5 rounded bg-[#1f1f2b] text-[#a6a6b5]">{c.tipo ?? 'social'}</span>
-                    <span className="w-full sm:w-auto sm:ml-auto mt-1 sm:mt-0 text-[15px] sm:text-[13px] font-mono tabular-nums text-[#d9f99d]">{fmtPesos(c.valor)}</span>
+                    <span className="text-[13px] text-[#ececf1]">{c.categoria || 'Todas las categorías'}</span>
+                    <span className="text-[12px] px-1.5 py-0.5 rounded bg-[#1f1f2b] text-[#a6a6b5]">{c.tipo ?? 'social'}</span>
+                    <span className="w-full sm:w-auto sm:ml-auto mt-1 sm:mt-0 text-[15px] sm:text-[13px] tabular-nums text-[#d9f99d]">{fmtPesos(c.valor)}</span>
                   </div>
-                  <p className="text-[11px] mt-0.5" style={{ color: acta ? '#8a8a9c' : '#ff8a7a' }}>
+                  <p className="text-[12px] mt-0.5" style={{ color: acta ? '#8a8a9c' : '#ff8a7a' }}>
                     {acta ? `Aprobada en acta Nº ${acta.numero} del ${acta.fecha}` : 'Sin acta que la apruebe'}
                   </p>
                 </button>
@@ -140,10 +140,10 @@ export function Asociados({ asociados, categorias, cuotas, actas, pacientes, cuo
         <div className="flex items-center gap-2 flex-wrap">
           <Users className="w-4 h-4 text-[#38bdf8]" strokeWidth={1.8} />
           <h3 className="font-display font-semibold text-[14px] text-[#ececf1] flex-1 min-w-0">Registro de Asociados</h3>
-          <span className="text-[12px] font-mono tabular-nums text-[#a6a6b5]">{activos.length} activos</span>
+          <span className="text-[13px] tabular-nums text-[#a6a6b5]">{activos.length} activos</span>
           <button onClick={() => setForm({ activo: true })} className={`${btnPrimario} flex-shrink-0`}><Plus className="w-3.5 h-3.5" /> Agregar</button>
         </div>
-        <p className="text-[12px] text-[#8a8a9c] mt-2">
+        <p className="text-[13px] text-[#8a8a9c] mt-2">
           Los primeros son los fundadores. El alta se aprueba primero en acta de Comisión Directiva y recién después se
           vuelca acá: los dos registros tienen que coincidir siempre.
         </p>
@@ -160,9 +160,9 @@ export function Asociados({ asociados, categorias, cuotas, actas, pacientes, cuo
                 <div className="flex items-start gap-2">
                   <div className="min-w-0 flex-1">
                     <p className="font-display font-semibold text-[13px] text-[#ececf1] truncate">
-                      {a.nombre} {a.fundador && <span className="text-[11px] text-[#facc15]">fundador</span>}
+                      {a.nombre} {a.fundador && <span className="text-[12px] text-[#facc15]">fundador</span>}
                     </p>
-                    <p className="text-[12px] text-[#8a8a9c] mt-0.5">{a.categoria || 'Sin categoría'}{a.dni ? ` · DNI ${a.dni}` : ''}</p>
+                    <p className="text-[13px] text-[#8a8a9c] mt-0.5">{a.categoria || 'Sin categoría'}{a.dni ? ` · DNI ${a.dni}` : ''}</p>
                     <div className="flex flex-wrap gap-1.5 mt-2">
                       {a.vinculado_reprocann
                         ? <Mini ok txt="Vinculado en REPROCANN" />
@@ -197,7 +197,7 @@ export function Asociados({ asociados, categorias, cuotas, actas, pacientes, cuo
                 <option value="">Sin categoría</option>
                 {categorias.map(c => <option key={c.id} value={c.nombre}>{c.nombre}</option>)}
               </select>
-              {categorias.length === 0 && <span className="text-[11px] text-[#f59e0b]">Cargá primero las categorías del estatuto.</span>}
+              {categorias.length === 0 && <span className="text-[12px] text-[#f59e0b]">Cargá primero las categorías del estatuto.</span>}
             </label>
             <label><span className={etiquetaCampo}>Paciente vinculado (opcional)</span>
               <SelectorPersona personas={pacientes} valor={form.paciente_id}
@@ -334,7 +334,7 @@ function Cobranza({ asociados, cuotas, cuotasEmitidas, onCambio }: {
         <Receipt className="w-4 h-4 text-[#38bdf8]" strokeWidth={1.8} />
         <h3 className="font-display font-semibold text-[14px] text-[#ececf1] flex-1 min-w-0">Cobranza del período</h3>
         <input type="month" value={periodo} onChange={e => setPeriodo(e.target.value)}
-          className="px-2 py-1.5 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[12px] text-[#ececf1] min-h-[44px] sm:min-h-0" />
+          className="px-2 py-1.5 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[14px] text-[#ececf1] min-h-[44px] sm:min-h-[40px]" />
         {/* A ancho completo cuando baja de renglon: con el titulo y el mes ya
             ocupando la primera fila, este boton caia solo, pegado a la izquierda
             y con todo el ancho vacio al lado. */}
@@ -343,7 +343,7 @@ function Cobranza({ asociados, cuotas, cuotasEmitidas, onCambio }: {
           <Plus className="w-3.5 h-3.5" /> Emitir a los activos
         </button>
       </div>
-      <p className="text-[12px] text-[#8a8a9c] mt-2">
+      <p className="text-[13px] text-[#8a8a9c] mt-2">
         Lo que un control cruza: cuántos asociados figuran registrados contra cuántas cuotas ingresaron.
         Si alguien figura como asociado, tiene que tener su cuota.
       </p>
@@ -355,12 +355,12 @@ function Cobranza({ asociados, cuotas, cuotasEmitidas, onCambio }: {
         <Kpi t="Ingresado" v={fmtPesos(r.montoCobrado)} c="#facc15" />
       </div>
       {r.sinEmitir > 0 && (
-        <p className="text-[12px] text-[#ff8a7a] mt-2">
+        <p className="text-[13px] text-[#ff8a7a] mt-2">
           {r.sinEmitir} asociado{r.sinEmitir === 1 ? '' : 's'} activo{r.sinEmitir === 1 ? '' : 's'} sin cuota emitida en este período.
         </p>
       )}
       {cuotas.length === 0 && (
-        <p className="text-[12px] text-[#f59e0b] mt-2">
+        <p className="text-[13px] text-[#f59e0b] mt-2">
           Cargá primero el valor de la cuota (aprobado en acta) para poder emitirlas.
         </p>
       )}
@@ -369,7 +369,7 @@ function Cobranza({ asociados, cuotas, cuotasEmitidas, onCambio }: {
         <div className="mt-3 space-y-1.5">
           {delPeriodo.map(c => (
             <div key={c.id}
-              className="flex items-center gap-2 rounded-lg bg-[#15151d] border border-white/[0.07] px-2 sm:px-3 py-2 min-h-[44px]">
+              className="flex items-center gap-2 rounded-xl bg-white/[0.04] border border-white/[0.07] px-2 sm:px-3 py-2 min-h-[44px]">
               {/* El toggle de pago es lo que más se usa: queda en el cuerpo de la fila */}
               <button onClick={() => togglePago(c)} className="flex items-center gap-2 flex-1 min-w-0 text-left self-stretch min-h-[40px]"
                 aria-label={c.pagada ? 'Marcar como impaga' : 'Marcar como pagada'}>
@@ -377,9 +377,9 @@ function Cobranza({ asociados, cuotas, cuotasEmitidas, onCambio }: {
                   style={c.pagada ? { background: '#a3e635', borderColor: '#a3e635' } : { borderColor: '#2a2a3a' }}>
                   {c.pagada && <Check className="w-3 h-3 text-[#07070b]" />}
                 </span>
-                <span className="text-[12px] text-[#ececf1] truncate">{nombre(c.asociado_id)}</span>
-                <span className="text-[11px] px-1.5 py-0.5 rounded bg-[#1f1f2b] text-[#a6a6b5] flex-shrink-0">{c.tipo}</span>
-                <span className="ml-auto text-[12px] font-mono tabular-nums flex-shrink-0"
+                <span className="text-[13px] text-[#ececf1] truncate">{nombre(c.asociado_id)}</span>
+                <span className="text-[12px] px-1.5 py-0.5 rounded bg-[#1f1f2b] text-[#a6a6b5] flex-shrink-0">{c.tipo}</span>
+                <span className="ml-auto text-[13px] tabular-nums flex-shrink-0"
                   style={{ color: c.pagada ? '#bef264' : '#8a8a9c' }}>{fmtPesos(c.monto)}</span>
               </button>
               <button onClick={() => setEmit(c)} className={btnSutil} aria-label="Editar cuota"><Pencil className="w-3.5 h-3.5" /></button>
@@ -598,7 +598,7 @@ export function Coherencia(props: {
           <ClipboardCheck className="w-4 h-4 text-[#a3e635]" strokeWidth={1.8} />
           <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">Coherencia entre libros</h3>
         </div>
-        <p className="text-[12px] text-[#8a8a9c]">
+        <p className="text-[13px] text-[#8a8a9c]">
           Los organismos de control no miran sólo que estén los papeles: verifican que todos los libros cuenten la misma
           historia. Las <b className="text-[#a6a6b5]">inconsistencias entre libros</b>, más que la falta de
           documentación, son la principal causa de observaciones. Acá corren esos mismos cruces.
@@ -618,23 +618,23 @@ export function Coherencia(props: {
           // hacer, y un link ahí invita a tocar lo que anda.
           const linkeable = destino && c.estado !== 'ok'
           return (
-            <div key={c.clave} className="rounded-lg bg-[#15151d] border border-white/[0.07] px-3 py-2.5">
+            <div key={c.clave} className="rounded-xl bg-white/[0.04] border border-white/[0.07] px-3 py-2.5">
               <div className="flex items-start gap-2">
                 <Ic aria-hidden className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color }} />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline gap-2 flex-wrap">
                     <span className="text-[13px] font-medium text-[#ececf1]">{c.titulo}</span>
-                    <span className="text-[11px] px-1.5 py-0.5 rounded" style={{ color, background: `${color}1a` }}>{label}</span>
+                    <span className="text-[12px] px-1.5 py-0.5 rounded" style={{ color, background: `${color}1a` }}>{label}</span>
                     {/* Ver la nota del mismo caso en PaginaONG (Vencimientos):
                         con `ml-auto` a secas el valor cae solo al renglon de
                         abajo pegado a la derecha, sin columna que lo sostenga. */}
-                    <span className="w-full sm:w-auto sm:ml-auto mt-1 sm:mt-0 text-[15px] sm:text-[12px] font-mono tabular-nums" style={{ color }}>{c.valor}</span>
+                    <span className="w-full sm:w-auto sm:ml-auto mt-1 sm:mt-0 text-[15px] sm:text-[13px] tabular-nums" style={{ color }}>{c.valor}</span>
                   </div>
-                  <p className="text-[12px] text-[#a6a6b5] mt-1 [text-wrap:pretty]">{c.detalle}</p>
+                  <p className="text-[13px] text-[#a6a6b5] mt-1 [text-wrap:pretty]">{c.detalle}</p>
                   {linkeable && (
                     <Link to={destino.ruta}
                       aria-label={`Ir a ${destino.donde} para resolver: ${c.titulo}`}
-                      className="inline-flex items-center gap-1 mt-2 px-2 py-1.5 -ml-2 min-h-[44px] sm:min-h-0 rounded-lg text-[12px] font-medium text-[#d9f99d] hover:bg-[#a3e635]/10 transition-colors">
+                      className="inline-flex items-center gap-1 mt-2 px-2 py-1.5 -ml-2 min-h-[44px] sm:min-h-[40px] rounded-xl text-[13px] font-medium text-[#d9f99d] hover:bg-[#a3e635]/10 transition-colors">
                       Ir a {destino.donde}
                       <ArrowRight aria-hidden className="w-3.5 h-3.5" />
                     </Link>
@@ -652,8 +652,8 @@ export function Coherencia(props: {
 function Contador({ n, txt, color }: { n: number; txt: string; color: string }) {
   return (
     <div className="flex items-baseline gap-1.5">
-      <span className="text-[20px] font-mono tabular-nums font-bold leading-none" style={{ color }}>{n}</span>
-      <span className="text-[12px] text-[#8a8a9c]">{txt}</span>
+      <span className="text-[20px] tabular-nums font-bold leading-none" style={{ color }}>{n}</span>
+      <span className="text-[13px] text-[#8a8a9c]">{txt}</span>
     </div>
   )
 }
@@ -664,13 +664,13 @@ function Mini({ txt, ok, alerta }: { txt: string; ok?: boolean; alerta?: boolean
   const c = ok ? { t: '#bef264', b: 'rgba(163,230,53,0.12)', br: '#404d20' }
     : alerta ? { t: '#ff8a7a', b: 'rgba(122,40,32,0.15)', br: '#7a2820' }
       : { t: '#8f8f9f', b: 'rgba(180,180,200,0.06)', br: '#2a2a3a' }
-  return <span className="text-[11px] px-1.5 py-0.5 rounded border" style={{ color: c.t, background: c.b, borderColor: c.br }}>{txt}</span>
+  return <span className="text-[12px] px-1.5 py-0.5 rounded border" style={{ color: c.t, background: c.b, borderColor: c.br }}>{txt}</span>
 }
 
 function Toggle({ label, v, on }: { label: string; v: boolean; on: (v: boolean) => void }) {
   return (
     <button type="button" onClick={() => on(!v)}
-      className="inline-flex items-center gap-2 text-[12px] text-[#d4d4dd] min-h-[44px] sm:min-h-0">
+      className="inline-flex items-center gap-2 text-[13px] text-[#d4d4dd] min-h-[44px] sm:min-h-0">
       <span className="w-4 h-4 rounded border flex items-center justify-center"
         style={v ? { background: '#a3e635', borderColor: '#a3e635' } : { borderColor: '#2a2a3a' }}>
         {v && <Check className="w-3 h-3 text-[#07070b]" />}
@@ -683,16 +683,16 @@ function Toggle({ label, v, on }: { label: string; v: boolean; on: (v: boolean) 
 function Modal({ titulo, onCerrar, children }: { titulo: string; onCerrar: () => void; children: React.ReactNode }) {
   const refDialogo = useDialogo(onCerrar)
   return (
-    <div ref={refDialogo} className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-3" onClick={onCerrar}>
-      <div className="bg-[#111118] border border-[#2a2a3a] rounded-xl w-full max-w-lg max-h-[85dvh] overflow-y-auto overscroll-contain" onClick={e => e.stopPropagation()}>
+    <div ref={refDialogo} className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3" onClick={onCerrar}>
+      <div className="bg-[#111118] border border-white/[0.09] rounded-3xl w-full max-w-lg max-h-[85dvh] overflow-y-auto overscroll-contain" onClick={e => e.stopPropagation()}>
         <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.07] sticky top-0 bg-[#111118]">
-          <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">{titulo}</h3>
+          <h3 className="font-display font-semibold text-[17px] text-[#ececf1]">{titulo}</h3>
           <button onClick={onCerrar} aria-label="Cerrar"
             className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center text-[#8f8f9f] hover:text-[#ececf1] text-lg">×</button>
         </div>
         <div className="p-4">{children}</div>
         <div className="px-4 py-3 border-t border-white/[0.07] sticky bottom-0 bg-[#111118]">
-          <button onClick={onCerrar} className="w-full min-h-[44px] flex items-center justify-center rounded-lg border border-[#2a2a3a] text-[12px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">Cerrar</button>
+          <button onClick={onCerrar} className="w-full min-h-[44px] flex items-center justify-center rounded-xl border border-white/[0.09] text-[13px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">Cerrar</button>
         </div>
       </div>
     </div>

@@ -70,7 +70,7 @@ export function CostoPorGramo({ eco, material, nCosechas, plantasActivas, planta
   // ("de $5.371 a $11.112") y con ancho de dígito variable se corren al recalcular.
   return (
     <section className="rounded-xl bg-gradient-to-br from-[#12160f] to-[#101016] border border-[#2c3a1a] p-4 sm:p-5 tabular-nums">
-      <div className="text-[10px] text-[#7c8b5c] font-medium">Costo por gramo</div>
+      <div className="text-[12px] text-[#7c8b5c] font-medium">Costo por gramo</div>
 
       <div className="mt-1 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
         <span className="font-display font-bold text-[38px] sm:text-[46px] leading-none text-[#bef264] tabular-nums">
@@ -79,7 +79,7 @@ export function CostoPorGramo({ eco, material, nCosechas, plantasActivas, planta
         {hay && <span className="text-[15px] text-[#7c8b5c] font-medium">/g</span>}
       </div>
 
-      <p className="mt-2 text-[11px] sm:text-[12px] text-[#8a8a9a] leading-relaxed">
+      <p className="mt-2 text-[12px] sm:text-[13px] text-[#8a8a9a] leading-relaxed">
         {hay ? (
           <>
             <b className="text-[#d4d4dd]">{fmt(eco.totalCiclo)}</b> que cuesta el ciclo de {mesesCiclo} meses,
@@ -107,19 +107,19 @@ export function CostoPorGramo({ eco, material, nCosechas, plantasActivas, planta
           vas a gastar si comprás toda la lista. Mezclarlos daría un costo por
           gramo que no corresponde a ninguna realidad. */}
       {eco.faltantes > 0 && (
-        <div className="mt-3.5 rounded-lg bg-[#15151d]/80 border border-[#2a2a3a] p-3">
+        <div className="mt-3.5 rounded-xl bg-[#15151d]/80 border border-white/[0.09] p-3">
           <div className="flex items-baseline justify-between gap-2 flex-wrap">
-            <div className="text-[10px] text-[#8f8f9f] font-medium">
+            <div className="text-[12px] text-[#8f8f9f] font-medium">
               Si comprás lo que falta
             </div>
             <div className="flex items-baseline gap-1 ml-auto">
               <span className="font-display font-bold text-[22px] leading-none text-[#facc15] tabular-nums">
                 {hay ? fmt(eco.costoPorGramoConFaltantes ?? 0) : '—'}
               </span>
-              {hay && <span className="text-[11px] text-[#8a7c3c]">/g</span>}
+              {hay && <span className="text-[12px] text-[#8a7c3c]">/g</span>}
             </div>
           </div>
-          <p className="text-[11px] text-[#8a8a9a] leading-relaxed mt-1.5">
+          <p className="text-[12px] text-[#8a8a9a] leading-relaxed mt-1.5">
             La lista pendiente suma <b className="text-[#d4d4dd]">{fmt(eco.faltantes)}</b>, pero sobre este ciclo
             pesan <b className="text-[#facc15]">{fmt(eco.faltantesEnCiclo)}</b>: el equipamiento se amortiza en su
             vida útil y no cae entero acá. El ciclo pasa de <b className="text-[#d4d4dd]">{fmt(eco.totalCiclo)}</b> a{' '}
@@ -140,9 +140,9 @@ export function CostoPorGramo({ eco, material, nCosechas, plantasActivas, planta
               ['Pagos únicos', eco.faltantesDetalle.gastos],
             ] as const).map(([t, v]) => (
               <div key={t}
-                className="rounded-lg bg-[#0d0d13] border border-white/[0.07] px-2.5 py-1.5
+                className="rounded-xl bg-white/[0.03] border border-white/[0.07] px-2.5 py-1.5
                            flex items-baseline justify-between gap-2 sm:flex-col sm:items-stretch sm:gap-0">
-                <div className="text-[10px] sm:text-[10px] text-[#8a8a9c] leading-tight">{t}</div>
+                <div className="text-[12px] sm:text-[12px] text-[#8a8a9c] leading-tight">{t}</div>
                 <div className="text-[13px] font-semibold text-[#d4d4dd] tabular-nums
                                 text-right sm:text-left whitespace-nowrap sm:mt-auto sm:pt-1">
                   {fmt(v)}
@@ -150,7 +150,7 @@ export function CostoPorGramo({ eco, material, nCosechas, plantasActivas, planta
               </div>
             ))}
           </div>
-          <p className="text-[10px] text-[#8a8a9c] leading-snug mt-2">
+          <p className="text-[12px] text-[#8a8a9c] leading-snug mt-2">
             Es un escenario, no tu costo real. Cada item se clasifica en la lista de
             {' '}<b className="text-[#8a8a9c]">Insumos faltantes</b>: lo que marques como equipo se amortiza según su
             categoría, y los pagos únicos (honorarios, trámites) caen enteros porque no son un bien.
@@ -163,13 +163,13 @@ export function CostoPorGramo({ eco, material, nCosechas, plantasActivas, planta
           los gramos divididos cero cosechas. Antes decia «si rinden como las
           ya cosechadas (53g promedio)» sobre 795 g que no cosecho nadie. */}
       {hay && plantasEnFlora > 0 && costoProyectado != null && nCosechas > 0 && (
-        <div className="mt-3.5 rounded-lg bg-[#0d120a]/70 border border-[#243018] p-3">
-          <div className="text-[10px] text-[#7c8b5c] font-medium mb-1.5">
+        <div className="mt-3.5 rounded-xl bg-[#0d120a]/70 border border-[#243018] p-3">
+          <div className="text-[12px] text-[#7c8b5c] font-medium mb-1.5">
             Proyección del ciclo en curso
           </div>
           {/* Sin "~" delante de las cifras: pegado al número se lee como signo
               menos, y "~4.228g" parecía un valor negativo. */}
-          <p className="text-[11px] text-[#8a8a9a] leading-relaxed">
+          <p className="text-[12px] text-[#8a8a9a] leading-relaxed">
             Ya cortaste <b className="text-[#d4d4dd]">{fmtG(eco.gramos)}g</b> y te quedan{' '}
             <b className="text-[#d4d4dd]">{plantasEnFlora} planta{plantasEnFlora === 1 ? '' : 's'} en floración</b>.{' '}
             Si rinden como las ya cosechadas (<b className="text-[#d4d4dd]">{fmtG(rinde)}g</b> promedio),
@@ -177,7 +177,7 @@ export function CostoPorGramo({ eco, material, nCosechas, plantasActivas, planta
             a <b className="text-[#bef264] text-[13px]">{fmt(costoProyectado)}/g</b> aproximadamente.
           </p>
           {enVegetativo > 0 && (
-            <p className="text-[11px] text-[#7c8b5c] mt-1.5 leading-relaxed">
+            <p className="text-[12px] text-[#7c8b5c] mt-1.5 leading-relaxed">
               No se cuentan {enVegetativo} planta{enVegetativo === 1 ? '' : 's'} en vegetativo: son del ciclo que viene.
             </p>
           )}
@@ -191,10 +191,10 @@ export function CostoPorGramo({ eco, material, nCosechas, plantasActivas, planta
       {escenarios.length > 0 && (
         <div className="mt-3.5">
           <div className="flex items-baseline gap-2 mb-2">
-            <span className="text-[10px] text-[#8a8a9c] font-medium">
+            <span className="text-[12px] text-[#8a8a9c] font-medium">
               Cómo puede cerrar el ciclo
             </span>
-            <span className="text-[10px] text-[#8a8a9c]">según cómo rindan las {plantasEnFlora} que faltan</span>
+            <span className="text-[12px] text-[#8a8a9c]">según cómo rindan las {plantasEnFlora} que faltan</span>
           </div>
           {/* Los cuatro son la misma medida a distinto supuesto, así que el
               costo —lo que se compara— va a la misma altura en los cuatro:
@@ -202,21 +202,21 @@ export function CostoPorGramo({ eco, material, nCosechas, plantasActivas, planta
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 items-stretch">
             {escenarios.map(e => (
               <div key={e.nombre}
-                className={`rounded-lg px-2.5 py-2 border flex flex-col ${
-                  e.destacado ? 'bg-[#a3e635]/10 border-[#404d20]' : 'bg-[#0d0d13] border-white/[0.07]'}`}>
-                <div className={`text-[11px] font-medium ${e.destacado ? 'text-[#d9f99d]' : 'text-[#a6a6b5]'}`}>
+                className={`rounded-xl px-2.5 py-2 border flex flex-col ${
+                  e.destacado ? 'bg-[#a3e635]/10 border-[#a3e635]/30' : 'bg-[#111118] border-white/[0.07]'}`}>
+                <div className={`text-[12px] font-medium ${e.destacado ? 'text-[#d9f99d]' : 'text-[#a6a6b5]'}`}>
                   {e.nombre}
                 </div>
-                <div className="text-[10px] text-[#8a8a9c] tabular-nums mt-0.5">{fmtG(e.rinde)}g por planta</div>
+                <div className="text-[12px] text-[#8a8a9c] tabular-nums mt-0.5">{fmtG(e.rinde)}g por planta</div>
                 <div className={`text-[17px] font-semibold tabular-nums leading-none mt-auto pt-1.5 ${
                   e.destacado ? 'text-[#bef264]' : 'text-[#d4d4dd]'}`}>
-                  {fmt(e.costo)}<span className="text-[11px] font-normal text-[#8a8a9c] ml-px">/g</span>
+                  {fmt(e.costo)}<span className="text-[12px] font-normal text-[#8a8a9c] ml-px">/g</span>
                 </div>
-                <div className="text-[10px] text-[#8a8a9c] tabular-nums mt-1">{fmtG(e.total)}g el ciclo</div>
+                <div className="text-[12px] text-[#8a8a9c] tabular-nums mt-1">{fmtG(e.total)}g el ciclo</div>
               </div>
             ))}
           </div>
-          <p className="text-[10px] text-[#8a8a9c] mt-2 leading-relaxed">
+          <p className="text-[12px] text-[#8a8a9c] mt-2 leading-relaxed">
             Sale de tus {nCosechas} cosechas: la peor dio {fmtG(rindes[0] ?? 0)}g y la mejor{' '}
             {fmtG(rindes[rindes.length - 1] ?? 0)}g.
           </p>
@@ -228,22 +228,22 @@ export function CostoPorGramo({ eco, material, nCosechas, plantasActivas, planta
           aporte del paciente cubre el prorrateo de costos. Poner "precio" acá
           es usar el vocabulario que después te expone. */}
       <details className="mt-3 group">
-        <summary className="text-[10px] text-[#8a8a9c] font-medium cursor-pointer hover:text-[#8a8a9a] list-none flex items-center gap-1">
+        <summary className="text-[12px] text-[#8a8a9c] font-medium cursor-pointer hover:text-[#8a8a9a] list-none flex items-center gap-1">
           <span className="group-open:rotate-90 transition-transform inline-block">›</span>
           Cuánto producir para bajar el costo a…
         </summary>
         <div className="grid grid-cols-3 gap-2 mt-2">
           {metas.map(m => (
-            <div key={m.precio} className="rounded-lg bg-[#0d0d13] border border-white/[0.07] px-2 py-2 text-center">
-              <div className="text-[11px] text-[#a6a6b5] tabular-nums">${fmtG(m.precio)}/g</div>
+            <div key={m.precio} className="rounded-xl bg-white/[0.03] border border-white/[0.07] px-2 py-2 text-center">
+              <div className="text-[12px] text-[#a6a6b5] tabular-nums">${fmtG(m.precio)}/g</div>
               <div className="text-[15px] font-semibold text-[#d9f99d] tabular-nums leading-tight mt-0.5">
                 {fmtG(m.gramos)}g
               </div>
-              <div className="text-[10px] text-[#8a8a9c] mt-0.5">por ciclo</div>
+              <div className="text-[12px] text-[#8a8a9c] mt-0.5">por ciclo</div>
             </div>
           ))}
         </div>
-        <p className="text-[10px] text-[#8a8a9c] mt-2 leading-snug">
+        <p className="text-[12px] text-[#8a8a9c] mt-2 leading-snug">
           Este es tu <b className="text-[#a6a6b5]">costo</b>, no un precio de lista. La asociación no vende: el aporte
           del paciente cubre el prorrateo de estos costos, y por encima del costo real deja de ser un aporte solidario.
           El registro de dispensas en <b className="text-[#a6a6b5]">O.N.G.</b> compara los dos números.
@@ -272,12 +272,12 @@ export function ComposicionCosto({ eco }: { eco: ResumenEconomico }) {
     <section className="rounded-3xl bg-[#111118] border border-white/[0.07] p-3 sm:p-4">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 mb-3">
         <h2 className="font-display font-semibold text-[13px] text-[#ececf1]">A dónde va cada peso</h2>
-        <span className="text-[11px] text-[#a6a6b5] tabular-nums">
+        <span className="text-[12px] text-[#a6a6b5] tabular-nums">
           {fmt(total)}/mes · {fmt(total * eco.mesesCiclo)} por ciclo
         </span>
       </div>
 
-      <div className="flex h-2.5 rounded-full overflow-hidden bg-[#15151d] mb-3">
+      <div className="flex h-2.5 rounded-full overflow-hidden bg-white/[0.04] mb-3">
         {partes.map(p => (
           <div key={p.label} style={{ width: `${pct(p.valor, total)}%`, background: p.color }}
             title={`${p.label}: ${fmt(p.valor)}`} />
@@ -286,15 +286,15 @@ export function ComposicionCosto({ eco }: { eco: ResumenEconomico }) {
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
         {partes.map(p => (
-          <div key={p.label} className="rounded-lg bg-[#0d0d13] border border-[#1a1a24] px-2.5 py-2">
+          <div key={p.label} className="rounded-xl bg-white/[0.03] border border-white/[0.09] px-2.5 py-2">
             <div className="flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-sm flex-shrink-0" style={{ background: p.color }} />
-              <span className="text-[10px] text-[#8a8a9a] truncate">{p.label}</span>
+              <span className="text-[12px] text-[#8a8a9a] truncate">{p.label}</span>
             </div>
             <div className="mt-1 text-[14px] font-semibold text-[#ececf1] tabular-nums leading-none">
               {fmt(p.valor)}
             </div>
-            <div className="text-[10px] text-[#8a8a9c] mt-0.5 tabular-nums">
+            <div className="text-[12px] text-[#8a8a9c] mt-0.5 tabular-nums">
               {pct(p.valor, total).toFixed(0)}% del total
             </div>
           </div>
@@ -317,19 +317,19 @@ function Bloque({ titulo, subtitulo, icono: Ico, color, total, sufijo, children,
   return (
     <div className="rounded-3xl bg-[#111118] border border-white/[0.07] overflow-hidden">
       <button onClick={() => setAbierto(a => !a)}
-        className="w-full flex items-center gap-3 px-4 py-3 min-h-[56px] text-left hover:bg-[#15151d] transition-colors"
+        className="w-full flex items-center gap-3 px-4 py-3 min-h-[56px] text-left hover:bg-white/[0.06] transition-colors"
         aria-expanded={abierto}>
-        <span className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
+        <span className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0"
           style={{ background: `${color}18`, border: `1px solid ${color}33` }}>
           <Ico className="w-4 h-4" style={{ color }} strokeWidth={1.8} />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block font-display font-semibold text-[12px] text-[#ececf1] truncate">{titulo}</span>
-          <span className="block text-[10px] text-[#8a8a9c] truncate">{subtitulo}</span>
+          <span className="block font-display font-semibold text-[13px] text-[#ececf1] truncate">{titulo}</span>
+          <span className="block text-[12px] text-[#8a8a9c] truncate">{subtitulo}</span>
         </span>
         <span className="text-right flex-shrink-0">
           <span className="block text-[13px] font-semibold text-[#ececf1] tabular-nums leading-none">{fmt(total)}</span>
-          <span className="block text-[10px] text-[#8a8a9c] mt-0.5">{sufijo ?? '/mes'}</span>
+          <span className="block text-[12px] text-[#8a8a9c] mt-0.5">{sufijo ?? '/mes'}</span>
         </span>
         <ChevronDown className={`w-4 h-4 text-[#8a8a9c] flex-shrink-0 transition-transform ${abierto ? 'rotate-180' : ''}`} />
       </button>
@@ -346,12 +346,12 @@ function Fila({ nombre, nota, valor, porMes, mesesCiclo }: {
     <div className="px-4 py-2.5 border-b border-[#16161e] last:border-0">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
-          <div className="text-[12px] text-[#d4d4dd] leading-snug">{nombre}</div>
-          {nota && <div className="text-[10px] text-[#8a8a9c] mt-0.5">{nota}</div>}
+          <div className="text-[13px] text-[#d4d4dd] leading-snug">{nombre}</div>
+          {nota && <div className="text-[12px] text-[#8a8a9c] mt-0.5">{nota}</div>}
         </div>
         <div className="text-right flex-shrink-0">
-          <div className="text-[12px] text-[#ececf1] tabular-nums font-medium">{fmt(porMes)}<span className="text-[10px] text-[#8a8a9c]">/mes</span></div>
-          <div className="text-[10px] text-[#8a8a9c] tabular-nums mt-0.5">
+          <div className="text-[13px] text-[#ececf1] tabular-nums font-medium">{fmt(porMes)}<span className="text-[12px] text-[#8a8a9c]">/mes</span></div>
+          <div className="text-[12px] text-[#8a8a9c] tabular-nums mt-0.5">
             {valor != null && valor !== porMes ? <>de {fmt(valor)} · </> : null}
             {fmt(porMes * mesesCiclo)} al ciclo
           </div>
@@ -363,11 +363,11 @@ function Fila({ nombre, nota, valor, porMes, mesesCiclo }: {
 
 function TotalBloque({ label, valor, mesesCiclo }: { label: string; valor: number; mesesCiclo: number }) {
   return (
-    <div className="flex items-center justify-between gap-3 px-4 py-2.5 bg-[#0d0d13]">
-      <span className="text-[11px] text-[#8a8a9a] font-medium">{label}</span>
+    <div className="flex items-center justify-between gap-3 px-4 py-2.5 bg-[#111118]">
+      <span className="text-[12px] text-[#8a8a9a] font-medium">{label}</span>
       <span className="text-right">
-        <span className="block text-[12px] font-semibold text-[#ececf1] tabular-nums">{fmt(valor)}/mes</span>
-        <span className="block text-[10px] text-[#8a8a9c] tabular-nums">{fmt(valor * mesesCiclo)} al ciclo</span>
+        <span className="block text-[13px] font-semibold text-[#ececf1] tabular-nums">{fmt(valor)}/mes</span>
+        <span className="block text-[12px] text-[#8a8a9c] tabular-nums">{fmt(valor * mesesCiclo)} al ciclo</span>
       </span>
     </div>
   )
@@ -396,9 +396,9 @@ export function DesgloseCostos({ eco, vida }: { eco: ResumenEconomico; vida: Vid
       {eco.amortizacionMes > 0 && (
         <Bloque titulo="Amortización del equipo" subtitulo="Lo invertido, repartido en su vida útil"
           icono={Wrench} color="#a78bfa" total={eco.amortizacionMes}>
-          <div className="px-4 py-2.5 bg-[#0d0d13] border-b border-white/[0.07] flex items-start gap-2">
+          <div className="px-4 py-2.5 bg-[#111118] border-b border-white/[0.07] flex items-start gap-2">
             <Info className="w-3.5 h-3.5 text-[#8a8a9c] flex-shrink-0 mt-px" />
-            <p className="text-[10px] text-[#7a7a8a] leading-relaxed">
+            <p className="text-[12px] text-[#7a7a8a] leading-relaxed">
               Lo que ya compraste no se cuenta de golpe: cada equipo aporta una fracción por mes
               mientras dure. Invertido: <b className="text-[#a6a6b5]">{fmt(eco.capexInvertido)}</b>.
             </p>
@@ -414,8 +414,8 @@ export function DesgloseCostos({ eco, vida }: { eco: ResumenEconomico; vida: Vid
       {eco.consumiblesMes > 0 && (
         <Bloque titulo="Consumibles" subtitulo="Se gastan durante el ciclo" icono={FlaskConical}
           color="#34d399" total={eco.consumiblesMes}>
-          <div className="px-4 py-2.5 bg-[#0d0d13] border-b border-white/[0.07]">
-            <p className="text-[10px] text-[#7a7a8a] leading-relaxed">
+          <div className="px-4 py-2.5 bg-[#111118] border-b border-white/[0.07]">
+            <p className="text-[12px] text-[#7a7a8a] leading-relaxed">
               Fertilizantes, sustrato, sanidad y semillas del Stock, repartidos en los {m} meses del ciclo.
             </p>
           </div>
@@ -451,27 +451,27 @@ function CategoriaAmortizada({ linea, vida, mesesCiclo }: {
   return (
     <div className="border-b border-[#16161e] last:border-0">
       <button onClick={() => setAbierto(a => !a)}
-        className="w-full flex items-center gap-2.5 px-4 py-2.5 min-h-[48px] text-left hover:bg-[#15151d] transition-colors">
+        className="w-full flex items-center gap-2.5 px-4 py-2.5 min-h-[48px] text-left hover:bg-white/[0.06] transition-colors">
         <ChevronDown className={`w-3.5 h-3.5 text-[#8a8a9c] flex-shrink-0 transition-transform ${abierto ? 'rotate-180' : ''}`} />
         <span className="min-w-0 flex-1">
-          <span className="block text-[12px] text-[#d4d4dd] truncate">{linea.categoria}</span>
-          <span className="block text-[10px] text-[#8a8a9c]">
+          <span className="block text-[13px] text-[#d4d4dd] truncate">{linea.categoria}</span>
+          <span className="block text-[12px] text-[#8a8a9c]">
             {fmt(linea.valor)} · {linea.items} ítem{linea.items === 1 ? '' : 's'} · dura {meses} meses
           </span>
         </span>
         <span className="text-right flex-shrink-0">
-          <span className="block text-[12px] text-[#c4b5fd] font-medium tabular-nums">{fmt(linea.porMes)}<span className="text-[10px] text-[#8a8a9c]">/mes</span></span>
-          <span className="block text-[10px] text-[#8a8a9c] tabular-nums mt-0.5">{fmt(linea.porMes * mesesCiclo)} al ciclo</span>
+          <span className="block text-[13px] text-[#c4b5fd] font-medium tabular-nums">{fmt(linea.porMes)}<span className="text-[12px] text-[#8a8a9c]">/mes</span></span>
+          <span className="block text-[12px] text-[#8a8a9c] tabular-nums mt-0.5">{fmt(linea.porMes * mesesCiclo)} al ciclo</span>
         </span>
       </button>
       {abierto && (
         <div className="bg-[#0b0b10]">
           {linea.detalle.map((i: ItemAmortizado) => (
             <div key={i.id} className="flex items-start justify-between gap-3 pl-11 pr-4 py-2 border-t border-[#141420]">
-              <span className="text-[11px] text-[#a6a6b5] min-w-0 flex-1 leading-snug">{i.nombre}</span>
+              <span className="text-[12px] text-[#a6a6b5] min-w-0 flex-1 leading-snug">{i.nombre}</span>
               <span className="text-right flex-shrink-0">
-                <span className="block text-[11px] text-[#c4b5fd] tabular-nums">{fmt(i.porMes)}/mes</span>
-                <span className="block text-[10px] text-[#8a8a9c] tabular-nums">de {fmt(i.valor)}</span>
+                <span className="block text-[12px] text-[#c4b5fd] tabular-nums">{fmt(i.porMes)}/mes</span>
+                <span className="block text-[12px] text-[#8a8a9c] tabular-nums">de {fmt(i.valor)}</span>
               </span>
             </div>
           ))}
@@ -498,9 +498,9 @@ export function Indicadores({ eco, plantasActivas }: { eco: ResumenEconomico; pl
     <section className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
       {items.map(i => (
         <div key={i.label} className="rounded-3xl bg-[#111118] border border-white/[0.07] px-3 py-2.5">
-          <div className="text-[10px] text-[#8a8a9c] font-medium">{i.label}</div>
+          <div className="text-[12px] text-[#8a8a9c] font-medium">{i.label}</div>
           <div className="mt-1 text-[16px] sm:text-[17px] font-semibold text-[#ececf1] tabular-nums leading-none">{i.valor}</div>
-          <div className="text-[10px] text-[#8a8a9c] mt-1 leading-snug">{i.nota}</div>
+          <div className="text-[12px] text-[#8a8a9c] mt-1 leading-snug">{i.nota}</div>
         </div>
       ))}
     </section>

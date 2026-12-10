@@ -32,8 +32,8 @@ function Chip({ label, valor }: { label: string; valor: React.ReactNode }) {
   if (valor == null || valor === '' ) return null
   return (
     <div className="rounded-2xl border border-transparent bg-white/[0.04] px-3 py-2">
-      <div className="text-[11px] text-[#8a8a9c] font-medium">{label}</div>
-      <div className="text-[12px] text-[#d4d4dd] mt-0.5">{valor}</div>
+      <div className="text-[12px] text-[#8a8a9c] font-medium">{label}</div>
+      <div className="text-[13px] text-[#d4d4dd] mt-0.5">{valor}</div>
     </div>
   )
 }
@@ -79,10 +79,10 @@ export default function PaginaHistoriaPlanta() {
   if (noExiste || !planta) {
     return (
       <div className="flex-1 flex flex-col items-center justify-center bg-[#0a0a0f] text-center px-6">
-        <div className="w-12 h-12 rounded-full bg-[#1c1c27] border border-[#20202c] flex items-center justify-center mb-3"><Leaf className="w-6 h-6 text-[#8a8a9c]" /></div>
+        <div className="w-12 h-12 rounded-full bg-[#1c1c27] border border-white/[0.09] flex items-center justify-center mb-3"><Leaf className="w-6 h-6 text-[#8a8a9c]" /></div>
         <div className="font-display font-semibold text-[#d4d4dd]">Código no encontrado</div>
-        <div className="mt-1 text-[12px] text-[#8a8a9c]">No existe ninguna planta con el código <span className="font-mono text-[#a6a6b5]">{codigo}</span>.</div>
-        <Link to="/plantas" className="mt-4 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-white/[0.08] bg-white/[0.04] text-[12px] text-[#a6a6b5] hover:text-[#ececf1]"><ArrowLeft className="w-3.5 h-3.5" /> Volver a Plantas</Link>
+        <div className="mt-1 text-[13px] text-[#8a8a9c]">No existe ninguna planta con el código <span className="tabular-nums text-[#a6a6b5]">{codigo}</span>.</div>
+        <Link to="/plantas" className="mt-4 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-white/[0.08] bg-white/[0.04] text-[13px] text-[#a6a6b5] hover:text-[#ececf1]"><ArrowLeft className="w-3.5 h-3.5" /> Volver a Plantas</Link>
       </div>
     )
   }
@@ -108,7 +108,7 @@ export default function PaginaHistoriaPlanta() {
               <Sprout className="w-4 h-4 text-[#bef264]" />
               <h2 className="font-display font-bold text-[16px] text-[#ececf1] truncate">{planta.apodo ?? g?.nombre ?? 'Planta'}</h2>
             </div>
-            <div className="mt-1 inline-flex items-center gap-1.5 rounded-md bg-[#15151d] border border-[#2a2a3a] px-2 py-1 font-mono text-[12px] text-[#d9f99d]">{planta.codigo}</div>
+            <div className="mt-1 inline-flex items-center gap-1.5 rounded-lg bg-white/[0.04] border border-white/[0.09] px-2 py-1 tabular-nums text-[13px] text-[#d9f99d]">{planta.codigo}</div>
             <div className="mt-3 grid grid-cols-2 gap-2">
               <Chip label="Genética" valor={g?.nombre ?? '—'} />
               <Chip label="Fase" valor={etiquetaFase(planta.fase)} />
@@ -122,30 +122,30 @@ export default function PaginaHistoriaPlanta() {
           </div>
           <div className="flex flex-col items-center gap-1 mx-auto sm:mx-0">
             <QR value={urlQR} size={120} />
-            <span className="text-[11px] text-[#8a8a9c]">Escaneá para esta historia</span>
+            <span className="text-[12px] text-[#8a8a9c]">Escaneá para esta historia</span>
           </div>
         </div>
 
         {/* Paciente asignado */}
         <div className="mt-3 rounded-3xl bg-[#111118] border border-white/[0.07] p-3 sm:p-4">
-          <div className="flex items-center gap-2 mb-2"><IdCard className="w-4 h-4 text-[#a78bfa]" /><h3 className="font-display font-semibold text-[12px] text-[#ececf1]">Paciente asignado</h3></div>
+          <div className="flex items-center gap-2 mb-2"><IdCard className="w-4 h-4 text-[#a78bfa]" /><h3 className="font-display font-semibold text-[13px] text-[#ececf1]">Paciente asignado</h3></div>
           {paciente ? (
             <div className="flex items-center justify-between gap-2">
               <div className="min-w-0">
                 <div className="text-[13px] text-[#ececf1] truncate">{nombreParaMostrar(paciente)}</div>
-                <div className="text-[12px] text-[#8a8a9c]">{paciente.reprocann_nro ? `REPROCANN ${paciente.reprocann_nro}` : 'Sin N° REPROCANN'} · {paciente.reprocann_estado}</div>
+                <div className="text-[13px] text-[#8a8a9c]">{paciente.reprocann_nro ? `REPROCANN ${paciente.reprocann_nro}` : 'Sin N° REPROCANN'} · {paciente.reprocann_estado}</div>
               </div>
-              <Link to="/registro" className="text-[12px] text-[#bef264] hover:underline flex-shrink-0">Ver registro</Link>
+              <Link to="/registro" className="text-[13px] text-[#bef264] hover:underline flex-shrink-0">Ver registro</Link>
             </div>
           ) : (
-            <p className="text-[12px] text-[#8a8a9c]">Esta planta todavía no está asignada a ningún paciente.</p>
+            <p className="text-[13px] text-[#8a8a9c]">Esta planta todavía no está asignada a ningún paciente.</p>
           )}
         </div>
 
         {/* Ficha de genética (resumen) */}
         {g && (g.genotipo || g.thc_estimado != null || g.cbg_estimado != null || g.usos_medicinales) && (
           <div className="mt-3 rounded-3xl bg-[#111118] border border-white/[0.07] p-3 sm:p-4">
-            <div className="flex items-center gap-2 mb-2"><Dna className="w-4 h-4 text-[#38bdf8]" /><h3 className="font-display font-semibold text-[12px] text-[#ececf1]">Genética</h3></div>
+            <div className="flex items-center gap-2 mb-2"><Dna className="w-4 h-4 text-[#38bdf8]" /><h3 className="font-display font-semibold text-[13px] text-[#ececf1]">Genética</h3></div>
             <div className="grid grid-cols-2 gap-2">
               <Chip label="Genotipo" valor={g.genotipo} />
               <Chip label="THC / CBD" valor={[g.thc_estimado != null ? `THC ${g.thc_estimado}%` : null, g.cbd_estimado != null ? `CBD ${g.cbd_estimado}%` : null].filter(Boolean).join(' · ') || null} />
@@ -186,7 +186,7 @@ export default function PaginaHistoriaPlanta() {
 
       {visor && (
         <div ref={refDialogo} className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4" onClick={() => setVisor(null)}>
-          <FotoPrivada valor={visor} className="max-w-full max-h-full rounded-lg" />
+          <FotoPrivada valor={visor} className="max-w-full max-h-full rounded-xl" />
           {/* Tocar en cualquier lado ya cerraba, pero sobre una foto a pantalla
               completa nadie adivina que el fondo es un boton. */}
           <button onClick={() => setVisor(null)} aria-label="Cerrar"
@@ -194,7 +194,7 @@ export default function PaginaHistoriaPlanta() {
             <X className="w-5 h-5" />
           </button>
           <button onClick={() => setVisor(null)}
-            className="absolute bottom-4 left-1/2 -translate-x-1/2 min-h-[44px] px-6 flex items-center justify-center rounded-lg bg-black/60 border border-white/20 text-[12px] text-white/90 hover:bg-black/80">
+            className="absolute bottom-4 left-1/2 -translate-x-1/2 min-h-[44px] px-6 flex items-center justify-center rounded-xl bg-black/60 border border-white/20 text-[13px] text-white/90 hover:bg-black/80">
             Cerrar
           </button>
         </div>

@@ -43,7 +43,7 @@ export function IndiceManual({ grupos, activo, activoSub, onIr }: {
       {grupos.map(g => (
         <div key={g.nombre}>
           <div className="px-2 mb-1.5">
-            <p className="text-[11px] text-[#8a8a9c] font-medium">
+            <p className="text-[12px] text-[#8a8a9c] font-medium">
               {g.nombre}
             </p>
             {/* Para qué se entra a este grupo. Es lo que convierte cuatro
@@ -52,7 +52,7 @@ export function IndiceManual({ grupos, activo, activoSub, onIr }: {
             {/* ⚠️ `#8a8a9c` y no un gris más apagado: es el más oscuro que
                 llega a 4.5:1 sobre este fondo. La diferencia con el nombre del
                 grupo la hacen la caja y el espaciado, no el color. */}
-            <p className="text-[11px] text-[#8a8a9c] leading-snug mt-0.5">{g.pista}</p>
+            <p className="text-[12px] text-[#8a8a9c] leading-snug mt-0.5">{g.pista}</p>
           </div>
           <ol className="flex flex-col gap-0.5 list-none p-0 m-0">
             {g.secciones.map(({ capitulo, subs }) => {
@@ -61,16 +61,16 @@ export function IndiceManual({ grupos, activo, activoSub, onIr }: {
                 <li key={capitulo.id}>
                   <button onClick={() => onIr(capitulo.id)}
                     aria-current={acá ? 'true' : undefined}
-                    className={`w-full text-left flex items-start gap-2 pl-2 pr-2 py-2 min-h-[44px] lg:min-h-0 lg:py-1.5 rounded-md
+                    className={`w-full text-left flex items-start gap-2 pl-2 pr-2 py-2 min-h-[44px] lg:min-h-0 lg:py-1.5 rounded-lg
                       border-l-2 transition-colors ${
                       acá
-                        ? 'border-l-[#a3e635] bg-[#15151d] text-[#d9f99d]'
+                        ? 'border-l-[#a3e635] bg-white/[0.04] text-[#d9f99d]'
                         : 'border-l-transparent text-[#8f8f9f] hover:text-[#d4d4dd] hover:bg-[#111118]'}`}>
-                    <span className={`font-mono text-[12px] leading-5 flex-shrink-0 tabular-nums ${
+                    <span className={`tabular-nums text-[13px] leading-5 flex-shrink-0 tabular-nums ${
                       acá ? 'text-[#a3e635]' : 'text-[#8a8a9c]'}`}>
                       {capitulo.numero}
                     </span>
-                    <span className="text-[12px] leading-5 min-w-0">{capitulo.titulo}</span>
+                    <span className="text-[13px] leading-5 min-w-0">{capitulo.titulo}</span>
                   </button>
 
                   {/* Las secciones del capítulo donde estás. */}
@@ -80,7 +80,7 @@ export function IndiceManual({ grupos, activo, activoSub, onIr }: {
                         <li key={s.id}>
                           <button onClick={() => onIr(s.id)}
                             aria-current={activoSub === s.id ? 'true' : undefined}
-                            className={`w-full text-left pl-3 pr-2 py-1.5 min-h-[40px] lg:min-h-0 lg:py-1 text-[12.5px] leading-snug rounded-r-md transition-colors ${
+                            className={`w-full text-left pl-3 pr-2 py-1.5 min-h-[40px] lg:min-h-0 lg:py-1 text-[13px] leading-snug rounded-r-md transition-colors ${
                               activoSub === s.id
                                 ? 'text-[#bef264] bg-[#111118]'
                                 : 'text-[#8f8f9f] hover:text-[#c4c4d0] hover:bg-[#111118]'}`}>

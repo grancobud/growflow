@@ -64,7 +64,7 @@ export function BarraPestanas<T extends string>({ pestanas, activa, onCambio }: 
             {p.label}
             {!!p.badge && (
               <span aria-label={`${p.badge} pendientes`}
-                className="ml-1.5 px-1.5 py-0.5 rounded-full text-[10px] font-mono tabular-nums bg-[#ff8a7a]/15 text-[#ff8a7a]">
+                className="ml-1.5 px-1.5 py-0.5 rounded-full text-[12px] tabular-nums bg-[#ff8a7a]/15 text-[#ff8a7a]">
                 {p.badge}
               </span>
             )}

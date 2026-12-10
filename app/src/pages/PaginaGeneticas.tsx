@@ -182,7 +182,7 @@ export default function PaginaGeneticas() {
           </div>
         ) : filtradas.length === 0 ? (
           <div className="py-16 text-center">
-            <div className="mx-auto w-11 h-11 rounded-full bg-[#1c1c27] border border-[#20202c] flex items-center justify-center mb-3"><Dna className="w-5 h-5 text-[#8a8a9c]" /></div>
+            <div className="mx-auto w-11 h-11 rounded-full bg-[#1c1c27] border border-white/[0.09] flex items-center justify-center mb-3"><Dna className="w-5 h-5 text-[#8a8a9c]" /></div>
             <div className="font-display font-semibold text-[#d4d4dd] text-[14px]">{geneticas.length === 0 ? 'Sin genéticas cargadas' : 'Sin resultados'}</div>
             <div className="mt-1 text-[11px] text-[#8a8a9c]">
               {geneticas.length === 0
@@ -314,8 +314,8 @@ export default function PaginaGeneticas() {
                     <div className="mt-auto pt-3 flex items-center gap-1.5">
                       <span className="text-[10px] text-[#8a8a9c] group-hover:text-[#7c8b5c] transition-colors">Ver ficha</span>
                       <button onClick={() => borrar(g)}
-                        className="inline-flex items-center justify-center relative z-10 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1.5 text-[#8a8a9c] hover:text-[#ff8a7a] hover:bg-[#15151d] rounded-lg transition-colors ml-auto"
-                        aria-label={`Borrar la genética ${g.nombre}`} title="Borrar"><Trash2 className="w-3.5 h-3.5" /></button>
+                        className="pointer-events-auto inline-flex items-center justify-center relative z-10 min-h-[44px] min-w-[44px] -mr-2.5 text-[#6e6e80] hover:text-[#ff8a7a] rounded-xl transition-colors ml-auto"
+                        aria-label={`Borrar la genética ${g.nombre}`} title="Borrar"><Trash2 aria-hidden className="w-4 h-4" /></button>
                     </div>
                   </div>
                 </div>
@@ -339,14 +339,14 @@ function Modal({ titulo, onCerrar, children }: { titulo: string; onCerrar: () =>
   return (
     <div ref={refDialogo} className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/60" onClick={onCerrar} />
-      <div className="relative w-full max-w-2xl max-h-[90dvh] overflow-y-auto overscroll-contain rounded-xl bg-[#111118] border border-[#2a2a3a] shadow-2xl">
+      <div className="relative w-full max-w-2xl max-h-[90dvh] overflow-y-auto overscroll-contain rounded-3xl bg-[#111118] border border-white/[0.09] shadow-2xl">
         <div className="sticky top-0 bg-[#111118] flex items-center justify-between px-5 py-3.5 border-b border-white/[0.07]">
-          <h2 className="font-display font-semibold text-[14px] text-[#ececf1]">{titulo}</h2>
+          <h2 className="font-display font-semibold text-[17px] text-[#ececf1]">{titulo}</h2>
           <button onClick={onCerrar} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1 text-[#8a8a9c] hover:text-[#ececf1]" aria-label="Cerrar"><X className="w-4 h-4" /></button>
         </div>
         <div className="p-5">{children}</div>
         <div className="px-4 py-3 border-t border-white/[0.07] sticky bottom-0 bg-[#111118]">
-          <button onClick={onCerrar} className="w-full min-h-[44px] flex items-center justify-center rounded-lg border border-[#2a2a3a] text-[12px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">Cerrar</button>
+          <button onClick={onCerrar} className="w-full min-h-[44px] flex items-center justify-center rounded-xl border border-white/[0.09] text-[12px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">Cerrar</button>
         </div>
       </div>
     </div>
@@ -518,7 +518,7 @@ function ModalGeneticaFicha({ genetica, onCerrar, onGuardado }: {
         <div className="pt-2 border-t border-white/[0.07]"><div className="text-[10px] text-[#a78bfa] mb-2">Foto</div></div>
         {MODO_DEMO && <p className="text-[10px] text-[#f59e0b] -mt-1">Modo demo: la foto queda en este navegador.</p>}
         <div className="flex items-center gap-3 flex-wrap">
-          {fotoUrl && <FotoPrivada valor={fotoUrl} className="w-14 h-14 rounded-lg object-cover border border-[#2a2a3a]" />}
+          {fotoUrl && <FotoPrivada valor={fotoUrl} className="w-14 h-14 rounded-xl object-cover border border-white/[0.09]" />}
           <label className={`${btnSutil} cursor-pointer`}>
             {subiendo ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
             {fotoUrl ? 'Cambiar foto' : 'Subir foto'}

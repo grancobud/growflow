@@ -20,8 +20,8 @@ import {
 import { btnPrimario, btnSutil } from '../../lib/ui'
 import { hoyLocal } from '../../lib/fechaLocal'
 
-const inputCls = 'w-full px-3 py-2.5 sm:py-2 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[12.5px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#a3e635]/60 transition-colors'
-const labelCls = 'block text-[11px] text-[#8a8a9c] font-medium mb-1'
+const inputCls = 'w-full px-3 py-2.5 sm:py-2 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[14px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#a3e635]/60 transition-colors'
+const labelCls = 'block text-[12px] text-[#8a8a9c] font-medium mb-1'
 
 const CAMPOS: { k: keyof FichaClinica; label: string; ayuda: string }[] = [
   { k: 'antecedentes', label: 'Antecedentes', ayuda: 'Patologías previas, cirugías, internaciones' },
@@ -106,21 +106,21 @@ export function HistoriaClinica({ pacienteId, pacienteNombre, firmante, matricul
     <div className="mt-4 pt-4 border-t border-white/[0.07]">
       <div className="flex items-center gap-2 flex-wrap">
         <Stethoscope className="w-4 h-4 text-[#f472b6]" strokeWidth={1.8} />
-        <span className="text-[11px] text-[#8a8a9c]">Historia clínica</span>
+        <span className="text-[12px] text-[#8a8a9c]">Historia clínica</span>
         <button onClick={() => setAbierta(v => !v)} className={`${btnSutil} ml-auto`}>
           {abierta ? 'Ocultar' : 'Ver historia'}
         </button>
       </div>
 
       {!abierta ? (
-        <p className="text-[12px] text-[#8a8a9c] mt-2">
+        <p className="text-[13px] text-[#8a8a9c] mt-2">
           Antecedentes, medicación, objetivo terapéutico y la evolución que escribe el profesional.
           Sólo la ven administrador y director médico.
         </p>
       ) : cargando ? (
-        <p className="text-[12.5px] text-[#8a8a9c] mt-3">Cargando la historia…</p>
+        <p className="text-[13px] text-[#8a8a9c] mt-3">Cargando la historia…</p>
       ) : error ? (
-        <p className="text-[12.5px] text-[#f0a5a5] mt-3">No se pudo abrir: {error}</p>
+        <p className="text-[13px] text-[#f0a5a5] mt-3">No se pudo abrir: {error}</p>
       ) : (
         <div className="mt-3 space-y-4">
           {/* ---------------- Ficha de fondo ---------------- */}
@@ -156,7 +156,7 @@ export function HistoriaClinica({ pacienteId, pacienteNombre, firmante, matricul
                 ))}
               </div>
             ) : fichaVacia(ficha) ? (
-              <p className="text-[12.5px] text-[#8a8a9c]">
+              <p className="text-[13px] text-[#8a8a9c]">
                 Sin ficha cargada. Es lo que da contexto a la evolución: sin antecedentes ni objetivo
                 terapéutico, el informe semestral queda en números sueltos.
               </p>
@@ -164,12 +164,12 @@ export function HistoriaClinica({ pacienteId, pacienteNombre, firmante, matricul
               <div className="space-y-2">
                 {CAMPOS.filter(c => ((ficha?.[c.k] as string) ?? '').trim()).map(c => (
                   <div key={String(c.k)}>
-                    <div className="text-[11px] text-[#8a8a9c]">{c.label}</div>
-                    <p className="text-[12.5px] text-[#ececf1] whitespace-pre-wrap">{ficha?.[c.k] as string}</p>
+                    <div className="text-[12px] text-[#8a8a9c]">{c.label}</div>
+                    <p className="text-[13px] text-[#ececf1] whitespace-pre-wrap">{ficha?.[c.k] as string}</p>
                   </div>
                 ))}
                 {ficha?.actualizado_por && (
-                  <p className="text-[11.5px] text-[#8a8a9c]">
+                  <p className="text-[12px] text-[#8a8a9c]">
                     Última edición: {ficha.actualizado_por}
                     {ficha.actualizado_en && ` · ${ficha.actualizado_en.slice(0, 10)}`}
                   </p>
@@ -214,7 +214,7 @@ export function HistoriaClinica({ pacienteId, pacienteNombre, firmante, matricul
                     placeholder="Qué se observó, qué se decidió y por qué."
                     value={nueva.texto} onChange={e => setNueva({ ...nueva, texto: e.target.value })} />
                 </div>
-                <p className="text-[11.5px] text-[#8a8a9c]">
+                <p className="text-[12px] text-[#8a8a9c]">
                   {firmante
                     ? <>Firma como <span className="text-[#a6a6b5]">{firmante}</span>{matricula ? ` · ${matricula}` : ''}.</>
                     : 'Sin director médico designado: la entrada va a quedar sin firma.'}
@@ -231,29 +231,29 @@ export function HistoriaClinica({ pacienteId, pacienteNombre, firmante, matricul
             )}
 
             {evol.length === 0 ? (
-              <p className="text-[12.5px] text-[#8a8a9c]">
+              <p className="text-[13px] text-[#8a8a9c]">
                 Sin entradas todavía. Acá va lo que escribe el profesional: no depende de que haya
                 habido una entrega, a diferencia del reporte que carga el paciente.
               </p>
             ) : (
               <div className="space-y-2">
                 {evol.map(e => (
-                  <div key={e.id} className="rounded-lg bg-[#15151d] border border-white/[0.07] px-3 py-2.5">
+                  <div key={e.id} className="rounded-xl bg-white/[0.04] border border-white/[0.07] px-3 py-2.5">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-[11.5px] px-1.5 py-0.5 rounded font-medium"
+                      <span className="text-[12px] px-1.5 py-0.5 rounded font-medium"
                         style={{ background: `${colorEvolucion(e.tipo)}22`, color: colorEvolucion(e.tipo) }}>
                         {etiquetaEvolucion(e.tipo)}
                       </span>
-                      <span className="text-[12px] text-[#8a8a9c] tabular-nums">{e.fecha}</span>
+                      <span className="text-[13px] text-[#8a8a9c] tabular-nums">{e.fecha}</span>
                       <button onClick={() => borrarEvolucion(e.id)}
                         className="ml-auto text-[#8a8a9c] hover:text-[#ff8a7a] transition-colors p-1"
                         title="Borrar (sólo administrador)">
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
-                    <p className="text-[12.5px] text-[#ececf1] whitespace-pre-wrap mt-1.5">{e.texto}</p>
+                    <p className="text-[13px] text-[#ececf1] whitespace-pre-wrap mt-1.5">{e.texto}</p>
                     {e.firmado_por && (
-                      <p className="text-[11.5px] text-[#8a8a9c] mt-1.5 flex items-center gap-1">
+                      <p className="text-[12px] text-[#8a8a9c] mt-1.5 flex items-center gap-1">
                         <FileText className="w-3 h-3" strokeWidth={1.8} />
                         {e.firmado_por}{e.matricula ? ` · ${e.matricula}` : ''}
                       </p>
@@ -264,7 +264,7 @@ export function HistoriaClinica({ pacienteId, pacienteNombre, firmante, matricul
             )}
           </div>
 
-          <p className="text-[11.5px] text-[#8a8a9c]">
+          <p className="text-[12px] text-[#8a8a9c]">
             Historia de {pacienteNombre}. Lo que el paciente reporta después de cada entrega vive
             aparte, en Seguimiento: son dos voces distintas y el informe semestral las cruza.
           </p>

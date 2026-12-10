@@ -669,8 +669,8 @@ const TABLAS: DefTabla[] = [
 // Tablas que referencian una planta: mostramos la columna con nombre legible
 const CON_PLANTA = new Set(['eventos', 'cosechas', 'riegos', 'aplicaciones'])
 
-const celdaCls = 'px-2.5 py-1.5 text-[12px] text-[#d4d4dd] border-b border-r border-white/[0.07] whitespace-nowrap'
-const inputCls = 'w-full bg-[#1c1c27] border border-[#a3e635]/50 rounded px-1.5 py-0.5 text-[16px] sm:text-[12px] text-[#ececf1] focus:outline-none focus:border-[#a3e635]/60'
+const celdaCls = 'px-2.5 py-1.5 text-[13px] text-[#d4d4dd] border-b border-r border-white/[0.07] whitespace-nowrap'
+const inputCls = 'w-full bg-[#1c1c27] border border-[#a3e635]/50 rounded px-1.5 py-0.5 text-[16px] sm:text-[14px] text-[#ececf1] focus:outline-none focus:border-[#a3e635]/60'
 
 // Fila generica: el editor sirve a cualquier tabla, asi que las columnas se
 // conocen recien en tiempo de ejecucion (las define DefTabla).
@@ -861,7 +861,7 @@ export default function PaginaTablas() {
 
     return (
       <td key={col.campo}
-        className={`${celdaCls} ${col.ancho ?? ''} cursor-text hover:bg-[#15151d] transition-colors`}
+        className={`${celdaCls} ${col.ancho ?? ''} cursor-text hover:bg-white/[0.06] transition-colors`}
         onClick={() => { setEditando({ fila: fila.id, campo: col.campo }); setValor(v == null ? '' : String(v)) }}>
         {v === null || v === undefined || v === '' ? <span className="text-[#8a8a9c]">—</span> : String(v)}
       </td>
@@ -890,12 +890,12 @@ export default function PaginaTablas() {
             <Upload className="w-3.5 h-3.5" /> <span className="hidden sm:inline">Import</span>
           </button>
           <button onClick={cargar}
-            className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1.5 rounded-xl border border-white/[0.08] bg-white/[0.04] hover:bg-[#1c1c27] transition-colors text-[#a6a6b5]"
+            className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1.5 rounded-xl border border-white/[0.08] bg-white/[0.04] hover:bg-white/[0.06] transition-colors text-[#a6a6b5]"
             title="Refrescar">
             <RefreshCw className={`w-3.5 h-3.5 ${cargando ? 'animate-spin' : ''}`} />
           </button>
           <button onClick={agregarFila}
-            className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-0 rounded-xl border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[12px] font-medium text-[#d9f99d]">
+            className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[40px] rounded-xl border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[13px] font-medium text-[#d9f99d]">
             <Plus className="w-3.5 h-3.5" /> Fila
           </button>
         </div>
@@ -916,16 +916,16 @@ export default function PaginaTablas() {
         {cargando ? (
           <div className="p-6 space-y-2">
             {Array.from({ length: 5 }).map((_, i) => (
-              <div key={i} className="h-9 bg-[#15151d] rounded animate-pulse" />
+              <div key={i} className="h-9 bg-white/[0.04] rounded animate-pulse" />
             ))}
           </div>
         ) : filas.length === 0 ? (
           <div className="py-16 text-center">
-            <div className="mx-auto w-11 h-11 rounded-full bg-[#1c1c27] border border-[#20202c] flex items-center justify-center mb-3">
+            <div className="mx-auto w-11 h-11 rounded-full bg-[#1c1c27] border border-white/[0.09] flex items-center justify-center mb-3">
               <Table2 className="w-5 h-5 text-[#8a8a9c]" />
             </div>
             <div className="font-display font-semibold text-[#d4d4dd] text-[14px]">Tabla vacía</div>
-            <div className="mt-1 text-[12px] text-[#8a8a9c]">Agregá una fila o pedíselo al chat.</div>
+            <div className="mt-1 text-[13px] text-[#8a8a9c]">Agregá una fila o pedíselo al chat.</div>
           </div>
         ) : (
           /* La tabla scrollea en SU caja, no arrastrando la pantalla.
@@ -939,13 +939,13 @@ export default function PaginaTablas() {
             <thead className="sticky top-0 bg-[#0e0e15] z-10">
               <tr>
                 {CON_PLANTA.has(tabla.id) && (
-                  <th className="px-2.5 py-2 text-[11px] text-[#8a8a9c] font-medium border-b border-r border-white/[0.07] whitespace-nowrap">Planta</th>
+                  <th className="px-2.5 py-2 text-[12px] text-[#8a8a9c] font-medium border-b border-r border-white/[0.07] whitespace-nowrap">Planta</th>
                 )}
                 {tabla.id === 'plantas' && (
-                  <th className="px-2.5 py-2 text-[11px] text-[#8a8a9c] font-medium border-b border-r border-white/[0.07] whitespace-nowrap">Variedad</th>
+                  <th className="px-2.5 py-2 text-[12px] text-[#8a8a9c] font-medium border-b border-r border-white/[0.07] whitespace-nowrap">Variedad</th>
                 )}
                 {tabla.cols.map(c => (
-                  <th key={c.campo} className="px-2.5 py-2 text-[11px] text-[#8a8a9c] font-medium border-b border-r border-white/[0.07] whitespace-nowrap">{c.titulo}</th>
+                  <th key={c.campo} className="px-2.5 py-2 text-[12px] text-[#8a8a9c] font-medium border-b border-r border-white/[0.07] whitespace-nowrap">{c.titulo}</th>
                 ))}
                 <th className="px-2 py-2 border-b border-white/[0.07] w-9" />
               </tr>
@@ -978,7 +978,7 @@ export default function PaginaTablas() {
       {modalImport && (
         <div ref={refDialogo} className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/60" onClick={() => setModalImport(false)} />
-          <div className="relative w-full max-w-lg rounded-xl bg-[#111118] border border-[#2a2a3a] shadow-2xl">
+          <div className="relative w-full max-w-lg rounded-3xl bg-[#111118] border border-white/[0.09] shadow-2xl">
             <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/[0.07]">
               <h2 className="font-display font-semibold text-[14px] text-[#ececf1]">Importar backup</h2>
               <button onClick={() => setModalImport(false)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1 text-[#8a8a9c] hover:text-[#ececf1]" aria-label="Cerrar">
@@ -986,20 +986,20 @@ export default function PaginaTablas() {
               </button>
             </div>
             <div className="p-5 space-y-3">
-              <p className="text-[12px] text-[#8f8f9f] leading-relaxed">
-                Pegá un backup exportado desde otra instancia (formato <code className="font-mono text-[11px] text-[#c4b5fd] bg-[#15151d] px-1 py-0.5 rounded">growflow-full-v1</code>).
+              <p className="text-[13px] text-[#8f8f9f] leading-relaxed">
+                Pegá un backup exportado desde otra instancia (formato <code className="font-mono text-[12px] text-[#c4b5fd] bg-white/[0.04] px-1 py-0.5 rounded">growflow-full-v1</code>).
                 Las genéticas y plantas se actualizan por nombre/apodo; los eventos y cosechas se suman sin duplicar.
               </p>
               <textarea autoFocus rows={8} value={textoImport}
                 onChange={e => setTextoImport(e.target.value)}
                 placeholder='{"formato":"growflow-full-v1","geneticas":[...],"plantas":[...]}'
-                className="w-full px-3 py-2 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[12px] font-mono text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#a3e635]/60 transition-colors resize-y" />
+                className="w-full px-3 py-2 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[13px] tabular-nums text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#a3e635]/60 transition-colors resize-y" />
               <button onClick={importar} disabled={procesando || !textoImport.trim()}
-                className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[12px] font-medium text-[#d9f99d] disabled:opacity-50">
+                className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[13px] font-medium text-[#d9f99d] disabled:opacity-50">
                 {procesando ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
                 Importar
               </button>
-              <button onClick={() => setModalImport(false)} className="w-full min-h-[44px] flex items-center justify-center rounded-lg border border-[#2a2a3a] text-[12px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">Cancelar</button>
+              <button onClick={() => setModalImport(false)} className="w-full min-h-[44px] flex items-center justify-center rounded-xl border border-white/[0.09] text-[13px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">Cancelar</button>
             </div>
           </div>
         </div>

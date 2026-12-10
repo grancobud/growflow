@@ -45,7 +45,7 @@ export function Kpi({ t, v, c, ancho }: {
   const [dato, unidad] = partir(v)
   return (
     <div className={`min-w-0 h-full min-h-[72px] flex flex-col items-center justify-center text-center
-      rounded-[10px] bg-[#15151d] border border-white/[0.07] px-2 py-3 ${ancho ?? ''}`}>
+      rounded-2xl bg-white/[0.04] border border-white/[0.07] px-2 py-3 ${ancho ?? ''}`}>
       {/* EL NUMERO NUNCA SE TRUNCA NI SE PARTE.
           Con `truncate` a 20 px, «$73.850.000» salia «$73.8…»: un importe
           cortado en un libro contable es peor que no mostrarlo, porque igual se

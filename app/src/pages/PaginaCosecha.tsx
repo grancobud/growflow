@@ -22,11 +22,11 @@ import { hoyLocal } from '../lib/fechaLocal'
 
 // Los 16px del input no son estéticos: abajo de eso iOS hace zoom al tocar el
 // campo y te deja la pantalla corrida. En desktop se achica con el sm:.
-const inputCls = 'w-full px-3 py-2.5 sm:py-2 min-h-[44px] sm:min-h-0 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[13px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#a3e635]/60 transition-colors'
+const inputCls = 'w-full px-3 py-2.5 sm:py-2 min-h-[44px] sm:min-h-[40px] rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[14px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#a3e635]/60 transition-colors'
 // Copia local del btnPrimario de lib/ui: mismo diseno pero 13px y mas alto.
 // Lleva la misma presion que el compartido a proposito — dos botones que se
 // ven identicos y responden distinto al toque se leen como un bug.
-const btnPrimario = `inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-2 min-h-[44px] sm:min-h-0 rounded-xl border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 ${presionBoton} text-[13px] font-medium text-[#d9f99d] disabled:opacity-50`
+const btnPrimario = `inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-2 min-h-[44px] sm:min-h-[40px] rounded-xl border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 ${presionBoton} text-[13px] font-medium text-[#d9f99d] disabled:opacity-50`
 
 const SIN_GEN = 'Sin genética'
 
@@ -44,7 +44,7 @@ function ChipTipo({ tipo }: { tipo?: string | null }) {
   if (!tipo) return null
   const c = COLOR_TIPO[tipo] ?? COLOR_TIPO.Desconocido
   return (
-    <span className="text-[12px] font-semibold tracking-wide rounded px-1.5 py-0.5 border flex-shrink-0" title={tipo}
+    <span className="text-[13px] font-semibold tracking-wide rounded px-1.5 py-0.5 border flex-shrink-0" title={tipo}
       style={{ color: c.text, background: c.bg, borderColor: c.border }}>{c.label}</span>
   )
 }
@@ -197,7 +197,7 @@ export default function PaginaCosecha() {
             <div className={bajadaPantalla}>Cargá los gramos que te dio cada variedad</div>
           </div>
           <div className="flex-1" />
-          <button onClick={cargar} className="p-2.5 sm:p-1.5 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] hover:bg-[#1c1c27] transition-colors text-[#a6a6b5]" title="Refrescar" aria-label="Refrescar">
+          <button onClick={cargar} className="p-2.5 sm:p-1.5 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] hover:bg-white/[0.06] transition-colors text-[#a6a6b5]" title="Refrescar" aria-label="Refrescar">
             <RefreshCw className={`w-3.5 h-3.5 ${cargando ? 'animate-spin' : ''}`} />
           </button>
         </div>
@@ -256,21 +256,21 @@ export default function PaginaCosecha() {
             Plantas a ciegas. */}
         {!cargando && sinPlantas.length > 0 && (
           <div className="mt-4 rounded-xl border border-[#1d3a5a] bg-[#38bdf8]/[0.06] p-3">
-            <p className="text-[12px] font-medium text-[#7dd3fc]">
+            <p className="text-[13px] font-medium text-[#7dd3fc]">
               ¿No encontrás una variedad que cosechaste?
             </p>
-            <p className="text-[12px] text-[#a6a6b5] leading-relaxed mt-1">
+            <p className="text-[13px] text-[#a6a6b5] leading-relaxed mt-1">
               Acá sólo aparecen las variedades que tienen <b className="text-[#c9cabf]">plantas
               cargadas</b>, porque la cosecha se registra sobre la planta. Estas{' '}
               {sinPlantas.length === 1 ? 'está' : `${sinPlantas.length} están`} en el banco pero
               todavía sin ninguna planta:
             </p>
-            <p className="text-[12px] text-[#d4d4dd] mt-1.5">
+            <p className="text-[13px] text-[#d4d4dd] mt-1.5">
               {sinPlantas.slice(0, 8).join(' · ')}
               {sinPlantas.length > 8 ? ` y ${sinPlantas.length - 8} más` : ''}
             </p>
             <Link to="/plantas"
-              className="inline-flex items-center gap-1.5 mt-2.5 px-3 py-2 min-h-[44px] sm:min-h-0 rounded-xl border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[12px] font-medium text-[#d9f99d]">
+              className="inline-flex items-center gap-1.5 mt-2.5 px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-xl border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[13px] font-medium text-[#d9f99d]">
               Cargar las plantas que cosechaste
             </Link>
           </div>
@@ -283,7 +283,7 @@ export default function PaginaCosecha() {
               <div className="px-4 py-3 border-b border-white/[0.07] flex items-center gap-2">
                 <Scale className="w-3.5 h-3.5 text-[#bef264]" />
                 <h2 className="font-display font-semibold text-[14px] text-[#ececf1]">Ranking por gramos secos</h2>
-                <span className="ml-auto text-[12px] text-[#8a8a9c] tabular-nums">{conRinde.length} de {filas.length}</span>
+                <span className="ml-auto text-[13px] text-[#8a8a9c] tabular-nums">{conRinde.length} de {filas.length}</span>
               </div>
               <ul className="divide-y divide-white/[0.07] max-h-[52dvh] lg:max-h-[calc(100vh-190px)] overflow-y-auto overscroll-contain ct-page-scroll">
                 {conRinde.map((f, i) => {
@@ -293,7 +293,7 @@ export default function PaginaCosecha() {
                     <li key={f.genetica} className="px-4 py-2.5">
                       <div className="flex items-center gap-2 mb-1.5">
                         {i === 0 && <Trophy className="w-3.5 h-3.5 text-[#f59e0b] flex-shrink-0" />}
-                        <span className="text-[12px] font-medium text-[#ececf1] truncate">{f.genetica}</span>
+                        <span className="text-[13px] font-medium text-[#ececf1] truncate">{f.genetica}</span>
                         <span className="ml-auto font-display font-bold text-[15px] text-[#d9f99d] tabular-nums flex-shrink-0">
                           {f.pesoSeco.toLocaleString('es-AR')} g
                         </span>
@@ -301,7 +301,7 @@ export default function PaginaCosecha() {
                       <div className="h-1.5 rounded-full bg-[#1c1c27] overflow-hidden">
                         <div className="h-full rounded-full bg-gradient-to-r from-[#4d7c0f] to-[#a3e635]" style={{ width: `${(f.pesoSeco / maxSeco) * 100}%` }} />
                       </div>
-                      <div className="flex flex-wrap gap-x-3 gap-y-0.5 mt-1.5 text-[12px] text-[#8a8a9c] tabular-nums">
+                      <div className="flex flex-wrap gap-x-3 gap-y-0.5 mt-1.5 text-[13px] text-[#8a8a9c] tabular-nums">
                         <span>{f.plantas.length} pl. · {porPlanta.toLocaleString('es-AR', { maximumFractionDigits: 0 })} g/pl.</span>
                         {f.pesoHumedo > 0 && <span>{Math.round((f.pesoSeco / f.pesoHumedo) * 100)}% seco/húmedo</span>}
                         {v != null && <span className="text-[#c4b5fd]">★ {v.toFixed(1)}/10</span>}
@@ -321,7 +321,7 @@ export default function PaginaCosecha() {
               </div>
             ) : filas.length === 0 ? (
               <div className="py-16 text-center">
-                <div className="mx-auto w-11 h-11 rounded-full bg-[#1c1c27] border border-[#20202c] flex items-center justify-center mb-3"><Sprout className="w-5 h-5 text-[#8a8a9c]" /></div>
+                <div className="mx-auto w-11 h-11 rounded-full bg-[#1c1c27] border border-white/[0.09] flex items-center justify-center mb-3"><Sprout className="w-5 h-5 text-[#8a8a9c]" /></div>
                 <div className="font-display font-semibold text-[#d4d4dd] text-[15px]">Sin plantas cargadas</div>
                 <div className="mt-1 text-[13px] text-[#8a8a9c]">Cargá plantas en /plantas y volvé para registrar la cosecha.</div>
               </div>
@@ -370,11 +370,11 @@ export default function PaginaCosecha() {
 function Total({ label, valor, unidad, sub }: { label: string; valor: string; unidad?: string; sub?: string }) {
   return (
     <div className="rounded-3xl bg-[#111118] border border-white/[0.07] p-3 sm:p-4">
-      <p className="text-[11px] text-[#8a8a9c] font-medium leading-tight line-clamp-2">{label}</p>
+      <p className="text-[12px] text-[#8a8a9c] font-medium leading-tight line-clamp-2">{label}</p>
       <p className="font-display font-bold text-[20px] sm:text-[26px] text-[#ececf1] mt-1 leading-none tabular-nums">
         {valor}{unidad && <span className="text-[14px] text-[#8a8a9c]"> {unidad}</span>}
       </p>
-      {sub && <p className="text-[12px] text-[#8a8a9c] mt-1 truncate">{sub}</p>}
+      {sub && <p className="text-[13px] text-[#8a8a9c] mt-1 truncate">{sub}</p>}
     </div>
   )
 }
@@ -406,9 +406,9 @@ function GrupoVariedades({ titulo, cantidad, color, subtitulo, filas, onCargar, 
   const encabezado = (
     <>
       <Layers aria-hidden className="w-3.5 h-3.5 flex-shrink-0" style={{ color }} />
-      <span className="font-display font-semibold text-[12px]" style={{ color }}>{titulo}</span>
-      <span className="text-[12px] text-[#8a8a9c] tabular-nums flex-shrink-0">{cantidad}</span>
-      {subtitulo && <span className="text-[12px] text-[#8a8a9c] truncate hidden sm:inline">· {subtitulo}</span>}
+      <span className="font-display font-semibold text-[13px]" style={{ color }}>{titulo}</span>
+      <span className="text-[13px] text-[#8a8a9c] tabular-nums flex-shrink-0">{cantidad}</span>
+      {subtitulo && <span className="text-[13px] text-[#8a8a9c] truncate hidden sm:inline">· {subtitulo}</span>}
     </>
   )
 
@@ -448,10 +448,10 @@ function GrupoVariedades({ titulo, cantidad, color, subtitulo, filas, onCargar, 
             etiqueta={`${f.pesoSeco > 0 ? 'Ver o editar' : 'Cargar'} el rinde de ${f.genetica}`}>
             <Scissors aria-hidden className="w-[18px] h-[18px] text-[#a3e635] flex-shrink-0" strokeWidth={1.8} />
             <span className="min-w-0 flex-1">
-              <span className="block font-display font-semibold text-[12px] text-[#ececf1] leading-tight [text-wrap:pretty]">
+              <span className="block font-display font-semibold text-[13px] text-[#ececf1] leading-tight [text-wrap:pretty]">
                 {f.genetica}
               </span>
-              <span className="flex items-center gap-1.5 text-[11px] text-[#8a8a9c] mt-0.5 tabular-nums flex-wrap">
+              <span className="flex items-center gap-1.5 text-[12px] text-[#8a8a9c] mt-0.5 tabular-nums flex-wrap">
                 <ChipTipo tipo={f.plantas[0]?.tipo} />
                 {/* Cuantas de las plantas ya se cosecharon, no cuantas tiene la
                     variedad: con la carga planta por planta casi nunca coinciden. */}
@@ -461,7 +461,7 @@ function GrupoVariedades({ titulo, cantidad, color, subtitulo, filas, onCargar, 
                 {f.pesoSeco > 0 && <span className="text-[#a3e635]">· {f.pesoSeco.toLocaleString('es-AR')} g</span>}
               </span>
               {f.pesoSeco > 0 && f.faltan > 0 && (
-                <span className="flex items-center gap-1 text-[11px] text-[#fcd34d] mt-0.5">
+                <span className="flex items-center gap-1 text-[12px] text-[#fcd34d] mt-0.5">
                   <Sprout aria-hidden className="w-3 h-3 flex-shrink-0" />
                   {f.faltan} sin cosechar todavía
                 </span>
@@ -510,11 +510,11 @@ function SelectorVariedad({ listas, aMedias, onElegir, onCerrar }: {
   return (
     <div ref={refDialogo1} className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/60" onClick={onCerrar} />
-      <div className="relative w-full max-w-lg max-h-[85dvh] overflow-y-auto overscroll-contain rounded-xl bg-[#111118] border border-[#2a2a3a] shadow-2xl">
+      <div className="relative w-full max-w-lg max-h-[85dvh] overflow-y-auto overscroll-contain rounded-3xl bg-[#111118] border border-white/[0.09] shadow-2xl">
         <div className="sticky top-0 bg-[#111118] flex items-center justify-between px-5 py-3.5 border-b border-white/[0.07]">
           <div className="min-w-0">
-            <h2 className="font-display font-semibold text-[14px] text-[#ececf1]">¿Qué variedad cosechaste?</h2>
-            <p className="text-[12px] text-[#8a8a9c] mt-0.5">Elegí una y después cargás el peso.</p>
+            <h2 className="font-display font-semibold text-[17px] text-[#ececf1]">¿Qué variedad cosechaste?</h2>
+            <p className="text-[13px] text-[#8a8a9c] mt-0.5">Elegí una y después cargás el peso.</p>
           </div>
           <button onClick={onCerrar} aria-label="Cerrar"
             className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1 text-[#8a8a9c] hover:text-[#ececf1]">
@@ -526,22 +526,22 @@ function SelectorVariedad({ listas, aMedias, onElegir, onCerrar }: {
           {grupos.length === 0 ? (
             /* Sin nada en floración no hay cosecha que registrar, y decir por qué
                ahorra buscar un botón que no va a aparecer. */
-            <p className="text-[12px] text-[#a6a6b5] leading-relaxed py-4 text-center">
+            <p className="text-[13px] text-[#a6a6b5] leading-relaxed py-4 text-center">
               No hay ninguna variedad lista para cosechar: para que aparezca acá tiene que tener
               plantas en floración. Cargalas en Plantas y volvé.
             </p>
           ) : grupos.map(g => (
             <div key={g.titulo}>
-              <p className="text-[11px] font-medium mb-2" style={{ color: g.color }}>
+              <p className="text-[12px] font-medium mb-2" style={{ color: g.color }}>
                 {g.titulo} · {g.filas.length}
               </p>
               <div className="space-y-1.5">
                 {g.filas.map(f => (
                   <button key={f.genetica} onClick={() => onElegir(f)}
-                    className="w-full flex items-center gap-3 text-left rounded-xl bg-[#0c0c12] border border-white/[0.09] hover:border-[#a3e635]/50 hover:bg-[#1c1c27] transition-colors px-3 py-2.5 min-h-[44px]">
+                    className="w-full flex items-center gap-3 text-left rounded-xl bg-[#0c0c12] border border-white/[0.09] hover:border-[#a3e635]/50 hover:bg-white/[0.06] transition-colors px-3 py-2.5 min-h-[44px]">
                     <span className="min-w-0 flex-1">
-                      <span className="block text-[12px] text-[#ececf1] truncate">{f.genetica}</span>
-                      <span className="block text-[11px] text-[#8a8a9c] tabular-nums">
+                      <span className="block text-[13px] text-[#ececf1] truncate">{f.genetica}</span>
+                      <span className="block text-[12px] text-[#8a8a9c] tabular-nums">
                         {f.faltan} planta{f.faltan === 1 ? '' : 's'} por pesar
                         {f.pesoSeco > 0 ? ` · ya lleva ${Math.round(f.pesoSeco)} g` : ''}
                       </span>
@@ -556,12 +556,12 @@ function SelectorVariedad({ listas, aMedias, onElegir, onCerrar }: {
           {/* La salida para el caso que trajo todo esto: la variedad no aparece
               porque no tiene plantas. */}
           <div className="pt-3 border-t border-white/[0.07]">
-            <p className="text-[12px] text-[#8a8a9c] leading-relaxed">
+            <p className="text-[13px] text-[#8a8a9c] leading-relaxed">
               ¿No está la que cosechaste? Es porque todavía no tiene plantas cargadas: la cosecha
               se registra sobre la planta.
             </p>
             <Link to="/plantas" onClick={onCerrar}
-              className="inline-flex items-center gap-1.5 mt-2 px-3 py-2 min-h-[44px] sm:min-h-0 rounded-xl border border-white/[0.08] bg-white/[0.04] hover:bg-[#1c1c27] transition-colors text-[12px] text-[#a6a6b5]">
+              className="inline-flex items-center gap-1.5 mt-2 px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-xl border border-white/[0.08] bg-white/[0.04] hover:bg-white/[0.06] transition-colors text-[13px] text-[#a6a6b5]">
               Cargar las plantas
             </Link>
           </div>
@@ -569,7 +569,7 @@ function SelectorVariedad({ listas, aMedias, onElegir, onCerrar }: {
           {/* La salida al pie, como todos los modales: la X de arriba se pierde
               cuando la lista es larga y hay que scrollear para volver a verla. */}
           <button onClick={onCerrar}
-            className="w-full px-4 py-2.5 min-h-[44px] rounded-xl border border-white/[0.08] bg-white/[0.04] hover:bg-[#1c1c27] transition-colors text-[12px] text-[#a6a6b5]">
+            className="w-full px-4 py-2.5 min-h-[44px] rounded-xl border border-white/[0.08] bg-white/[0.04] hover:bg-white/[0.06] transition-colors text-[13px] text-[#a6a6b5]">
             Cerrar
           </button>
         </div>
@@ -721,24 +721,24 @@ function ModalCarga({ fila, onCerrar, onGuardado }: { fila: FilaVariedad; onCerr
   return (
     <div ref={refDialogo2} className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/60" onClick={onCerrar} />
-      <div className="relative w-full max-w-lg max-h-[90dvh] overflow-y-auto overscroll-contain rounded-xl bg-[#111118] border border-[#2a2a3a] shadow-2xl">
+      <div className="relative w-full max-w-lg max-h-[90dvh] overflow-y-auto overscroll-contain rounded-3xl bg-[#111118] border border-white/[0.09] shadow-2xl">
         <div className="sticky top-0 bg-[#111118] flex items-center justify-between px-5 py-3.5 border-b border-white/[0.07]">
           <h2 className="font-display font-semibold text-[15px] text-[#ececf1] flex items-center gap-2">
             <Scissors className="w-4 h-4 text-[#bef264]" /> Cosecha · {fila.genetica}
           </h2>
           <button onClick={onCerrar} aria-label="Cerrar"
-            className="p-2 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:p-1 flex items-center justify-center rounded-lg text-[#8a8a9c] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors"><X className="w-5 h-5 sm:w-4 sm:h-4" /></button>
+            className="p-2 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:p-1 flex items-center justify-center rounded-xl text-[#8a8a9c] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors"><X className="w-5 h-5 sm:w-4 sm:h-4" /></button>
         </div>
 
         <div className="p-5 space-y-4">
           {/* Cosechas ya cargadas (editar / borrar) */}
           {fila.cosechas.length > 0 && (
             <div className="rounded-xl bg-[#0c0c12] border border-white/[0.09] overflow-hidden">
-              <div className="px-3 py-2 text-[11px] text-[#8a8a9c] font-medium border-b border-[#2a2a3a]">Cosechas cargadas</div>
-              <ul className="divide-y divide-[#20202c]">
+              <div className="px-3 py-2 text-[12px] text-[#8a8a9c] font-medium border-b border-white/[0.09]">Cosechas cargadas</div>
+              <ul className="divide-y divide-white/[0.09]">
                 {fila.cosechas.map(c => (
                   <li key={c.id} className={`flex items-center gap-2 px-3 py-2 ${editId === c.id ? 'bg-[#a3e635]/8' : ''}`}>
-                    <div className="min-w-0 flex-1 text-[12px] text-[#d4d4dd] truncate tabular-nums">
+                    <div className="min-w-0 flex-1 text-[13px] text-[#d4d4dd] truncate tabular-nums">
                       <span className="font-semibold text-[#d9f99d]">{(c.peso_seco_g ?? 0).toLocaleString('es-AR')} g</span>
                       <span className="text-[#8a8a9c]"> · {c.fecha}</span>
                       {c.valoracion != null && <span className="text-[#c4b5fd]"> · ★{c.valoracion}</span>}
@@ -746,9 +746,9 @@ function ModalCarga({ fila, onCerrar, onGuardado }: { fila: FilaVariedad; onCerr
                     {/* 44px y separados: en el celular median 22px y estaban
                         pegados, así que era fácil darle a Borrar queriendo Editar. */}
                     <button onClick={() => editar(c)} aria-label="Editar"
-                      className="p-2 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:p-1 flex items-center justify-center rounded-lg text-[#8a8a9c] hover:text-[#bef264] hover:bg-[#bef264]/10 transition-colors" title="Editar"><Pencil className="w-4 h-4 sm:w-3.5 sm:h-3.5" /></button>
+                      className="p-2 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:p-1 flex items-center justify-center rounded-xl text-[#8a8a9c] hover:text-[#bef264] hover:bg-[#bef264]/10 transition-colors" title="Editar"><Pencil className="w-4 h-4 sm:w-3.5 sm:h-3.5" /></button>
                     <button onClick={() => borrar(c)} aria-label="Borrar"
-                      className="p-2 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:p-1 flex items-center justify-center rounded-lg text-[#8a8a9c] hover:text-[#ff8a7a] hover:bg-[#ff8a7a]/10 transition-colors" title="Borrar"><Trash2 className="w-4 h-4 sm:w-3.5 sm:h-3.5" /></button>
+                      className="p-2 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:p-1 flex items-center justify-center rounded-xl text-[#8a8a9c] hover:text-[#ff8a7a] hover:bg-[#ff8a7a]/10 transition-colors" title="Borrar"><Trash2 className="w-4 h-4 sm:w-3.5 sm:h-3.5" /></button>
                   </li>
                 ))}
               </ul>
@@ -756,9 +756,9 @@ function ModalCarga({ fila, onCerrar, onGuardado }: { fila: FilaVariedad; onCerr
           )}
 
           {editId && (
-            <div className="flex items-center justify-between rounded-lg bg-[#a3e635]/10 border border-[#404d20] px-3 py-2">
-              <span className="text-[12px] text-[#d9f99d]">Editando una cosecha cargada</span>
-              <button onClick={resetForm} className="text-[12px] text-[#a6a6b5] hover:text-[#ececf1] underline">Cancelar</button>
+            <div className="flex items-center justify-between rounded-xl bg-[#a3e635]/10 border border-[#a3e635]/30 px-3 py-2">
+              <span className="text-[13px] text-[#d9f99d]">Editando una cosecha cargada</span>
+              <button onClick={resetForm} className="text-[13px] text-[#a6a6b5] hover:text-[#ececf1] underline">Cancelar</button>
             </div>
           )}
 
@@ -767,7 +767,7 @@ function ModalCarga({ fila, onCerrar, onGuardado }: { fila: FilaVariedad; onCerr
             <div className="flex gap-1.5 p-1 rounded-xl bg-[#0c0c12] border border-white/[0.09]">
               {(['total', 'planta'] as const).map(m => (
                 <button key={m} onClick={() => setModo(m)}
-                  className={`flex-1 px-3 py-1.5 rounded-md text-[13px] font-medium transition-colors ${modo === m ? 'bg-[#a3e635]/15 text-[#d9f99d] border border-[#404d20]' : 'text-[#a6a6b5] hover:text-[#ececf1]'}`}>
+                  className={`flex-1 px-3 py-1.5 rounded-lg text-[13px] font-medium transition-colors ${modo === m ? 'bg-[#a3e635]/15 text-[#d9f99d] border border-[#a3e635]/30' : 'text-[#a6a6b5] hover:text-[#ececf1]'}`}>
                   {m === 'total' ? 'Total variedad' : 'Por planta'}
                 </button>
               ))}
@@ -785,7 +785,7 @@ function ModalCarga({ fila, onCerrar, onGuardado }: { fila: FilaVariedad; onCerr
                 <label className={etiquetaCampo}>Peso seco (g)</label>
                 <input type="number" inputMode="decimal" className={inputCls} placeholder="480" value={seco} onChange={e => setSeco(e.target.value)} autoFocus />
               </div>
-              {!editId && <p className="text-[12px] text-[#8a8a9c] -mt-2">Se registra el total de las {fila.plantas.length} plantas de {fila.genetica}.</p>}
+              {!editId && <p className="text-[13px] text-[#8a8a9c] -mt-2">Se registra el total de las {fila.plantas.length} plantas de {fila.genetica}.</p>}
               <div>
                 <label className={etiquetaCampo}>Valoración</label>
                 <Estrellas valor={valoracion} onChange={setValoracion} />
@@ -805,13 +805,13 @@ function ModalCarga({ fila, onCerrar, onGuardado }: { fila: FilaVariedad; onCerr
                   const yaCosechada = p.fase === 'Cosechada'
                   return (
                     <div key={p.id}
-                      className={`rounded-lg p-3 border ${yaCosechada ? 'bg-[#1a1214] border-[#7a2820]' : 'bg-[#15151d] border-[#2a2a3a]'}`}>
+                      className={`rounded-xl p-3 border ${yaCosechada ? 'bg-[#1a1214] border-[#7a2820]' : 'bg-white/[0.04] border-white/[0.09]'}`}>
                       <div className="flex items-center gap-1.5 text-[13px] font-medium mb-2 min-w-0">
                         <span className={`truncate ${yaCosechada ? 'text-[#ff8a7a]' : 'text-[#ececf1]'}`}>
                           {p.codigo || p.nombre || 'Planta'}
                         </span>
                         {yaCosechada ? (
-                          <span className="text-[12px] font-semibold tracking-wide rounded px-1.5 py-0.5 border flex-shrink-0"
+                          <span className="text-[13px] font-semibold tracking-wide rounded px-1.5 py-0.5 border flex-shrink-0"
                             style={{ color: '#ff8a7a', background: 'rgba(122,40,32,0.25)', borderColor: '#7a2820' }}>
                             YA COSECHADA
                           </span>
@@ -820,8 +820,8 @@ function ModalCarga({ fila, onCerrar, onGuardado }: { fila: FilaVariedad; onCerr
                         )}
                       </div>
                       <div className="grid grid-cols-2 gap-2 items-end">
-                        <div><label className="block text-[11px] text-[#8a8a9c] font-medium mb-1">Seco g</label><input type="number" inputMode="decimal" className={inputCls} placeholder="120" value={v?.seco ?? ''} onChange={e => setPP(p.id, 'seco', e.target.value)} /></div>
-                        <div><label className="block text-[11px] text-[#8a8a9c] font-medium mb-1">Valoración ★</label>
+                        <div><label className="block text-[12px] text-[#8a8a9c] font-medium mb-1">Seco g</label><input type="number" inputMode="decimal" className={inputCls} placeholder="120" value={v?.seco ?? ''} onChange={e => setPP(p.id, 'seco', e.target.value)} /></div>
+                        <div><label className="block text-[12px] text-[#8a8a9c] font-medium mb-1">Valoración ★</label>
                           <select className={inputCls} value={v?.val ?? 0} onChange={e => setPP(p.id, 'val', Number(e.target.value))}>
                             <option value={0}>—</option>
                             {Array.from({ length: 10 }, (_, i) => i + 1).map(n => <option key={n} value={n}>{n}</option>)}
@@ -840,15 +840,15 @@ function ModalCarga({ fila, onCerrar, onGuardado }: { fila: FilaVariedad; onCerr
                   p.activa && p.fase !== 'Cosechada' && num(porPlanta[p.id]?.seco) == null).length
                 if (sinPeso === 0) return null
                 return (
-                  <label className={`flex items-start gap-2.5 mb-3 cursor-pointer rounded-lg border p-3 transition-colors ${
-                    cerrarResto ? 'border-[#78500f] bg-[#f59e0b]/10' : 'border-[#2a2a3a] bg-[#15151d]'}`}>
+                  <label className={`flex items-start gap-2.5 mb-3 cursor-pointer rounded-xl border p-3 transition-colors ${
+                    cerrarResto ? 'border-[#78500f] bg-[#f59e0b]/10' : 'border-white/[0.09] bg-white/[0.04]'}`}>
                     <input type="checkbox" checked={cerrarResto} onChange={e => setCerrarResto(e.target.checked)}
                       className="w-4 h-4 mt-0.5 accent-[#facc15] flex-shrink-0" />
                     <span className="min-w-0">
                       <span className="block text-[13px] text-[#ececf1]">
                         Dar por cosechadas las {sinPeso} planta{sinPeso !== 1 ? 's' : ''} que no pesé
                       </span>
-                      <span className={`block text-[12px] mt-0.5 leading-snug ${cerrarResto ? 'text-[#fcd34d]' : 'text-[#8a8a9c]'}`}>
+                      <span className={`block text-[13px] mt-0.5 leading-snug ${cerrarResto ? 'text-[#fcd34d]' : 'text-[#8a8a9c]'}`}>
                         {cerrarResto
                           ? `Van a salir de la sala sin rinde cargado y liberan su lugar. Tildalo sólo si cosechaste la variedad entera.`
                           : 'Dejalo sin tildar si vas a seguir cosechando el resto más adelante.'}
@@ -876,7 +876,7 @@ function Estrellas({ valor, onChange }: { valor: number; onChange: (v: number) =
           <Star className={`w-4 h-4 ${n <= valor ? 'text-[#f59e0b] fill-[#f59e0b]' : 'text-[#3a3a48]'}`} />
         </button>
       ))}
-      {valor > 0 && <span className="ml-1.5 text-[12px] text-[#c4b5fd] tabular-nums">{valor}/10</span>}
+      {valor > 0 && <span className="ml-1.5 text-[13px] text-[#c4b5fd] tabular-nums">{valor}/10</span>}
     </div>
   )
 }

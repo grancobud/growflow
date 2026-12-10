@@ -310,9 +310,9 @@ export default function PaginaPanel() {
               </div>
               <ul className="space-y-1">
                 {vencONG.map(v => (
-                  <li key={v.clave} className="text-[12px] text-[#c4c4d0] flex items-baseline gap-2">
+                  <li key={v.clave} className="text-[13px] text-[#c4c4d0] flex items-baseline gap-2">
                     <span className="text-[#ececf1]">{v.titulo}</span>
-                    <span className="font-mono tabular-nums" style={{ color: (v.dias ?? 0) < 0 ? '#ff8a7a' : '#f59e0b' }}>
+                    <span className="tabular-nums" style={{ color: (v.dias ?? 0) < 0 ? '#ff8a7a' : '#f59e0b' }}>
                       {(v.dias ?? 0) < 0 ? `vencido hace ${Math.abs(v.dias ?? 0)} d` : `en ${v.dias} d`}
                     </span>
                   </li>
@@ -333,8 +333,8 @@ export default function PaginaPanel() {
               <h3 className="font-display font-semibold text-[14px] tracking-[-0.01em] text-[#fbbf24]">
                 {alarmas.length} alarma{alarmas.length === 1 ? '' : 's'} de mantenimiento
               </h3>
-              <span className="hidden sm:inline text-[11px] text-[#a6a6b5]">— para hoy, mañana o vencidas</span>
-              <Link to="/stock" className="ml-auto text-[12px] text-[#fbbf24] hover:text-[#fde68a] font-medium flex items-center gap-1 flex-shrink-0">
+              <span className="hidden sm:inline text-[12px] text-[#a6a6b5]">— para hoy, mañana o vencidas</span>
+              <Link to="/stock" className="ml-auto text-[13px] text-[#fbbf24] hover:text-[#fde68a] font-medium flex items-center gap-1 flex-shrink-0">
                 Ver todo <ArrowRight className="w-3 h-3" />
               </Link>
             </div>
@@ -347,10 +347,10 @@ export default function PaginaPanel() {
                 return (
                   <li key={m.id} className="flex items-center gap-2.5 px-4 lg:px-5 py-2.5">
                     <Wrench className="w-3.5 h-3.5 text-[#a78bfa] flex-shrink-0" />
-                    <span className="font-medium text-[12px] text-[#ececf1] truncate">{titulo}</span>
-                    <span className="hidden sm:inline text-[11px] text-[#a6a6b5] truncate">· {m.tipo} · próx {proximoEfectivo(m) ? new Date(proximoEfectivo(m)! + 'T00:00:00').toLocaleDateString('es-AR', { day: '2-digit', month: 'short' }) : '—'}</span>
-                    <span className="ml-auto text-[12px] font-semibold flex-shrink-0" style={{ color: cuando.col }}>{cuando.txt}</span>
-                    <button onClick={() => hechoHoy(m)} className="flex-shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-md border border-[#404d20] bg-[#a3e635]/10 hover:bg-[#a3e635]/20 text-[11px] font-medium text-[#d9f99d] transition-colors" title="Marcar como hecho hoy">
+                    <span className="font-medium text-[13px] text-[#ececf1] truncate">{titulo}</span>
+                    <span className="hidden sm:inline text-[12px] text-[#a6a6b5] truncate">· {m.tipo} · próx {proximoEfectivo(m) ? new Date(proximoEfectivo(m)! + 'T00:00:00').toLocaleDateString('es-AR', { day: '2-digit', month: 'short' }) : '—'}</span>
+                    <span className="ml-auto text-[13px] font-semibold flex-shrink-0" style={{ color: cuando.col }}>{cuando.txt}</span>
+                    <button onClick={() => hechoHoy(m)} className="flex-shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-[#a3e635]/30 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 text-[12px] font-medium text-[#d9f99d] transition-colors" title="Marcar como hecho hoy">
                       <CheckCircle2 className="w-3 h-3" /> Hecho
                     </button>
                   </li>
@@ -448,9 +448,9 @@ function TarjetaCredenciales({ cred }: { cred: CredencialesDelPadron | null }) {
           {filas.map(p => {
             const d = diasHasta(String(p.reprocann_vencimiento))
             return (
-              <li key={p.id} className="text-[12px] text-[#c4c4d0] flex items-baseline gap-2">
+              <li key={p.id} className="text-[13px] text-[#c4c4d0] flex items-baseline gap-2">
                 <span className="text-[#ececf1] truncate">{nombreParaMostrar(p) || 'Sin nombre'}</span>
-                <span className="font-mono tabular-nums flex-shrink-0"
+                <span className="tabular-nums flex-shrink-0"
                   style={{ color: d < 0 ? '#ff8a7a' : '#f59e0b' }}>
                   {d < 0 ? `vencida hace ${Math.abs(d)} d` : d === 0 ? 'vence hoy' : `en ${d} d`}
                 </span>
@@ -458,10 +458,10 @@ function TarjetaCredenciales({ cred }: { cred: CredencialesDelPadron | null }) {
             )
           })}
           {resto > 0 && (
-            <li className="text-[12px] text-[#8a8a9c]">y {resto} más</li>
+            <li className="text-[13px] text-[#8a8a9c]">y {resto} más</li>
           )}
         </ul>
-        <p className="text-[11px] text-[#8a8a9c] mt-2">
+        <p className="text-[12px] text-[#8a8a9c] mt-2">
           {hayVencidas
             ? 'Lo que se le entregue a esa persona no está amparado por la 27.350. Tocá para ver la ficha.'
             : 'Todavía están vigentes: es el momento de avisarles, no cuando ya no se les pueda entregar.'}

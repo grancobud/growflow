@@ -26,7 +26,7 @@ export function FotoPrivada({ valor, className, alt = '', onClick }: {
   }, [valor])
 
   if (falló) return <div className={`${className ?? ''} bg-[#1a1a24]`} title="No se pudo cargar la foto" />
-  if (!url) return <div className={`${className ?? ''} bg-[#15151d] animate-pulse`} />
+  if (!url) return <div className={`${className ?? ''} bg-white/[0.04] animate-pulse`} />
   // EL BORDE DE LA FOTO. Sobre el #0a0a0f del fondo, una foto de una planta o de
   // un equipo —que casi siempre tiene las esquinas oscuras— no termina en ningún
   // lado: el borde se disuelve en la página y no se ve dónde arranca la imagen.

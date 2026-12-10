@@ -33,7 +33,7 @@ export function Panel({ titulo, ayuda, extra, children, className = '' }: {
         <div className="min-w-0">
           <h3 className="font-display font-semibold text-[13px] text-[#ececf1]">{titulo}</h3>
           {/* La ayuda dice cómo LEER el gráfico, no repite el título. */}
-          {ayuda && <p className="text-[12px] text-[#8a8a9c] leading-relaxed mt-0.5">{ayuda}</p>}
+          {ayuda && <p className="text-[13px] text-[#8a8a9c] leading-relaxed mt-0.5">{ayuda}</p>}
         </div>
         {extra && <div className="ml-auto flex-shrink-0">{extra}</div>}
       </div>
@@ -45,7 +45,7 @@ export function Panel({ titulo, ayuda, extra, children, className = '' }: {
 export function Vacio({ children }: { children: ReactNode }) {
   return (
     <div className="h-[120px] flex items-center justify-center text-center px-4">
-      <p className="text-[12px] text-[#8a8a9c] leading-relaxed">{children}</p>
+      <p className="text-[13px] text-[#8a8a9c] leading-relaxed">{children}</p>
     </div>
   )
 }
@@ -56,12 +56,12 @@ export function Kpi({ etiqueta, valor, pie, color = '#ececf1', icono }: {
 }) {
   return (
     <div className={`${tarjeta} p-3`}>
-      <div className="flex items-center gap-1.5 text-[11px] text-[#8a8a9c] font-medium">
+      <div className="flex items-center gap-1.5 text-[12px] text-[#8a8a9c] font-medium">
         {icono}<span className="truncate">{etiqueta}</span>
       </div>
       <div className="font-display font-bold text-[19px] sm:text-[23px] leading-none mt-1.5 tabular-nums"
         style={{ color }}>{valor}</div>
-      {pie && <div className="text-[12px] text-[#8a8a9c] mt-1 tabular-nums">{pie}</div>}
+      {pie && <div className="text-[13px] text-[#8a8a9c] mt-1 tabular-nums">{pie}</div>}
     </div>
   )
 }
@@ -102,7 +102,7 @@ export function BarrasPares({ datos, rotuloA, rotuloB, colorA = VERDE, colorB = 
 
   return (
     <div>
-      <div className="flex items-center gap-3 mb-2 text-[11px] text-[#8a8a9c]">
+      <div className="flex items-center gap-3 mb-2 text-[12px] text-[#8a8a9c]">
         <span className="flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-sm inline-block" style={{ background: colorA }} />{rotuloA}</span>
         <span className="flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-sm inline-block" style={{ background: colorB }} />{rotuloB}</span>
         <span className="ml-auto tabular-nums">máx {formato(max)}</span>
@@ -148,7 +148,7 @@ export function BarrasSimples({ datos, color = VERDE, formato = fmtNum, alto = 1
   return (
     <div>
       {rotulo && (
-        <div className="flex items-center gap-2 mb-2 text-[11px] text-[#8a8a9c]">
+        <div className="flex items-center gap-2 mb-2 text-[12px] text-[#8a8a9c]">
           <span className="flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-sm inline-block" style={{ background: color }} />{rotulo}</span>
           <span className="ml-auto tabular-nums">máx {formato(max)}</span>
         </div>
@@ -186,7 +186,7 @@ function EjeMeses({ datos }: { datos: { clave: string; etiqueta: string }[] }) {
   return (
     <div className="flex mt-1.5">
       {datos.map((d, i) => (
-        <div key={d.clave} className="flex-1 text-center text-[11px] text-[#8a8a9c] truncate">
+        <div key={d.clave} className="flex-1 text-center text-[12px] text-[#8a8a9c] truncate">
           {i % cada === 0 ? d.etiqueta : ''}
         </div>
       ))}
@@ -217,7 +217,7 @@ export function AreaAcumulada({ datos, color = LILA, formato = fmtCorto, alto = 
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-2 text-[11px] text-[#8a8a9c] tabular-nums">
+      <div className="flex items-center justify-between mb-2 text-[12px] text-[#8a8a9c] tabular-nums">
         <span>mín {formato(min)}</span><span>máx {formato(max)}</span>
       </div>
       <div className="relative" style={{ height: alto }}>
@@ -259,12 +259,12 @@ export function BarrasHorizontales({ datos, color = VERDE, formato = fmtPesos, t
     <div className="space-y-2">
       {lista.map(d => (
         <div key={d.etiqueta}>
-          <div className="flex items-baseline gap-2 text-[12px]">
+          <div className="flex items-baseline gap-2 text-[13px]">
             <span className="text-[#d4d4dd] truncate min-w-0">{d.etiqueta}</span>
-            {d.nota && <span className="text-[11px] text-[#8a8a9c] flex-shrink-0">{d.nota}</span>}
+            {d.nota && <span className="text-[12px] text-[#8a8a9c] flex-shrink-0">{d.nota}</span>}
             <span className="ml-auto text-[#ececf1] tabular-nums flex-shrink-0">{formato(d.valor)}</span>
           </div>
-          <div className="h-1.5 rounded-full bg-[#15151d] mt-1 overflow-hidden">
+          <div className="h-1.5 rounded-full bg-white/[0.04] mt-1 overflow-hidden">
             <div className="h-full rounded-full" style={{ width: `${(d.valor / max) * 100}%`, background: color }} />
           </div>
         </div>
@@ -317,7 +317,7 @@ export function Dona({ datos, total, unidad = '', colores = [VERDE, LILA, AMBAR,
       </svg>
       <ul className="min-w-0 flex-1 space-y-1">
         {gajos.map((g, i) => (
-          <li key={g.etiqueta} className="flex items-baseline gap-1.5 text-[12px]">
+          <li key={g.etiqueta} className="flex items-baseline gap-1.5 text-[13px]">
             <i className="w-2 h-2 rounded-sm flex-shrink-0" style={{ background: colores[i % colores.length] }} />
             <span className="text-[#d4d4dd] truncate">{g.etiqueta}</span>
             <span className="ml-auto text-[#8a8a9c] tabular-nums flex-shrink-0">{fmtPct(g.parte)}</span>
@@ -375,8 +375,8 @@ export function Barritas({ datos, color = LILA, alto = 90 }: {
       <div className="flex gap-1.5 mt-1.5">
         {datos.map(d => (
           <div key={d.dia} className="flex-1 text-center">
-            <div className="text-[11px] text-[#8a8a9c]">{d.dia}</div>
-            <div className="text-[11px] text-[#a6a6b5] tabular-nums">{d.n}</div>
+            <div className="text-[12px] text-[#8a8a9c]">{d.dia}</div>
+            <div className="text-[12px] text-[#a6a6b5] tabular-nums">{d.n}</div>
           </div>
         ))}
       </div>
@@ -391,7 +391,7 @@ export function BarraPartida({ partes, colores = [VERDE, LILA, AMBAR, CORAL, '#4
   if (!partes.length) return null
   return (
     <div>
-      <div className="flex h-2.5 rounded-full overflow-hidden bg-[#15151d]">
+      <div className="flex h-2.5 rounded-full overflow-hidden bg-white/[0.04]">
         {partes.map((p, i) => (
           <div key={p.etiqueta} style={{ width: `${p.parte * 100}%`, background: colores[i % colores.length] }}
             title={`${p.etiqueta}: ${fmtNum(p.n)} (${fmtPct(p.parte)})`} />
@@ -399,7 +399,7 @@ export function BarraPartida({ partes, colores = [VERDE, LILA, AMBAR, CORAL, '#4
       </div>
       <ul className="flex flex-wrap gap-x-3 gap-y-1 mt-2">
         {partes.map((p, i) => (
-          <li key={p.etiqueta} className="flex items-center gap-1.5 text-[12px] text-[#a6a6b5]">
+          <li key={p.etiqueta} className="flex items-center gap-1.5 text-[13px] text-[#a6a6b5]">
             <i className="w-2 h-2 rounded-sm" style={{ background: colores[i % colores.length] }} />
             {p.etiqueta}<span className="text-[#8a8a9c] tabular-nums">{fmtPct(p.parte)}</span>
           </li>

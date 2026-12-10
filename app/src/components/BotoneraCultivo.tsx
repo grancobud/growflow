@@ -30,14 +30,14 @@ export function BotoneraCultivo() {
     <section className={`${tarjetaLimpia} overflow-hidden`}>
       <button onClick={() => setAbierta(v => !v)}
         aria-expanded={abierta}
-        className="group w-full flex items-center gap-3 px-4 lg:px-5 py-3 min-h-[52px] text-left hover:bg-[#15151d] transition-colors">
-        <span aria-hidden className="ficha-3d w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 border border-[#2c3a1a] bg-[#a3e635]/[0.08]">
+        className="group w-full flex items-center gap-3 px-4 lg:px-5 py-3 min-h-[52px] text-left hover:bg-white/[0.06] transition-colors">
+        <span aria-hidden className="ficha-3d w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 border border-[#2c3a1a] bg-[#a3e635]/[0.08]">
           <Wrench className="w-4 h-4 text-[#a3e635]" strokeWidth={1.8} />
         </span>
         <span className={tituloSeccion}>
           ¿Qué querés hacer?
         </span>
-        <span className="px-2 py-0.5 rounded-full bg-white/[0.05] text-[12px] font-medium text-[#a6a6b5] tabular-nums">{ACCIONES_CULTIVO.length}</span>
+        <span className="px-2 py-0.5 rounded-full bg-white/[0.05] text-[13px] font-medium text-[#a6a6b5] tabular-nums">{ACCIONES_CULTIVO.length}</span>
         <ChevronDown aria-hidden
           className={`w-4 h-4 text-[#8a8a9c] ml-auto flex-shrink-0 transition-transform ${abierta ? 'rotate-180' : ''}`} />
       </button>

@@ -157,7 +157,7 @@ function DocTab(p: DocTabProps) {
     <div className="text-center py-16">
       <Zap className="w-10 h-10 text-[#30303e] mx-auto mb-3" strokeWidth={1.5} />
       <p className="text-[13px] text-[#8a8a9c] mb-4">No hay tableros cargados todavía.</p>
-      <button onClick={onNuevoTablero} className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#a3e635] text-[#0a0a0f] rounded-lg text-[12px] font-semibold hover:bg-[#bef264]">
+      <button onClick={onNuevoTablero} className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#a3e635] text-[#0a0a0f] rounded-xl text-[13px] font-semibold hover:bg-[#bef264]">
         <Plus className="w-4 h-4" />Crear primer tablero
       </button>
     </div>
@@ -169,11 +169,11 @@ function DocTab(p: DocTabProps) {
       <div className="flex flex-wrap items-center gap-2">
         {tableros.map((t: Tablero) => (
           <button key={t.id} onClick={() => setSelId(t.id)}
-            className={`px-3 py-1.5 rounded-lg text-[12px] font-medium border ${selId === t.id ? 'bg-[#a3e635]/10 border-[#a3e635]/40 text-[#ececf1]' : 'bg-[#111118] border-white/[0.07] text-[#8a8a9a] hover:border-[#2f2f3d]'}`}>
+            className={`px-3 py-1.5 rounded-xl text-[13px] font-medium border ${selId === t.id ? 'bg-[#a3e635]/10 border-[#a3e635]/40 text-[#ececf1]' : 'bg-[#111118] border-white/[0.07] text-[#8a8a9a] hover:border-[#2f2f3d]'}`}>
             {t.nombre}
           </button>
         ))}
-        <button onClick={onNuevoTablero} className="px-2.5 py-1.5 rounded-lg text-[12px] border border-dashed border-[#2f2f3d] text-[#8a8a9c] hover:text-[#a3e635] hover:border-[#a3e635]/40">
+        <button onClick={onNuevoTablero} className="px-2.5 py-1.5 rounded-xl text-[13px] border border-dashed border-[#2f2f3d] text-[#8a8a9c] hover:text-[#a3e635] hover:border-[#a3e635]/40">
           <Plus className="w-3.5 h-3.5 inline" /> Tablero
         </button>
       </div>
@@ -185,13 +185,13 @@ function DocTab(p: DocTabProps) {
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h2 className="text-[15px] font-semibold text-[#ececf1]">{sel.nombre}</h2>
-                <div className="mt-1 text-[11.5px] text-[#8a8a9c] flex flex-wrap gap-x-3 gap-y-0.5">
+                <div className="mt-1 text-[12px] text-[#8a8a9c] flex flex-wrap gap-x-3 gap-y-0.5">
                   {sel.ubicacion && <span>📍 {sel.ubicacion}</span>}
                   <span>{sel.tension === 'tri' ? 'Trifásico' : 'Monofásico'} {TENSION_LINEA}V</span>
                   {sel.acometida_a != null && <span>Acometida {fmt(sel.acometida_a, 0)}A</span>}
                 </div>
-                {sel.proteccion_general && <div className="mt-1 text-[11px] text-[#8a8a9a]">General: {sel.proteccion_general}</div>}
-                {sel.notas && <div className="mt-1 text-[11px] text-[#8a8a9c] italic">{sel.notas}</div>}
+                {sel.proteccion_general && <div className="mt-1 text-[12px] text-[#8a8a9a]">General: {sel.proteccion_general}</div>}
+                {sel.notas && <div className="mt-1 text-[12px] text-[#8a8a9c] italic">{sel.notas}</div>}
               </div>
               <div className="flex gap-1">
                 <button onClick={() => onEditTablero(sel)} className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1.5 text-[#8a8a9c] hover:text-[#a3e635]"><Pencil className="w-3.5 h-3.5" /></button>
@@ -204,7 +204,7 @@ function DocTab(p: DocTabProps) {
               <Stat label="Térmica gral. sug." valor={resumen.acometidaSugeridaA ? `${resumen.acometidaSugeridaA} A` : '—'} />
             </div>
             {resumen.corrienteTotalA > 32 && (
-              <div className="mt-2 flex items-start gap-1.5 text-[10.5px] text-[#f59e0b] bg-[#f59e0b]/5 border border-[#f59e0b]/20 rounded-lg px-2.5 py-1.5">
+              <div className="mt-2 flex items-start gap-1.5 text-[12px] text-[#f59e0b] bg-[#f59e0b]/5 border border-[#f59e0b]/20 rounded-xl px-2.5 py-1.5">
                 <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0 mt-px" />
                 <span>{fmt(resumen.corrienteTotalA, 0)}A supera lo habitual para una acometida monofásica. Considerá trifásica y validá el proyecto con un matriculado.</span>
               </div>
@@ -213,14 +213,14 @@ function DocTab(p: DocTabProps) {
 
           {/* circuitos */}
           <div className="flex items-center justify-between">
-            <h3 className="text-[12px] font-semibold text-[#8a8a9a] uppercase tracking-wide">Circuitos ({circuitos.length})</h3>
-            <button onClick={onNuevoCircuito} className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-[#a3e635] text-[#0a0a0f] rounded-lg text-[11.5px] font-semibold hover:bg-[#bef264]">
+            <h3 className="text-[13px] font-semibold text-[#8a8a9a]">Circuitos ({circuitos.length})</h3>
+            <button onClick={onNuevoCircuito} className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-[#a3e635] text-[#0a0a0f] rounded-xl text-[12px] font-semibold hover:bg-[#bef264]">
               <Plus className="w-3.5 h-3.5" />Circuito
             </button>
           </div>
 
           {!circuitos.length ? (
-            <p className="text-[12px] text-[#8a8a9c] text-center py-6">Sin circuitos. Agregá las cargas del tablero.</p>
+            <p className="text-[13px] text-[#8a8a9c] text-center py-6">Sin circuitos. Agregá las cargas del tablero.</p>
           ) : (
             <div className="space-y-2">
               {circuitos.map((c: Circuito) => {
@@ -236,21 +236,21 @@ function DocTab(p: DocTabProps) {
                         <div className="flex items-center gap-2">
                           <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: colorTipo(c.tipo) }} />
                           <span className="text-[13px] font-medium text-[#ececf1] truncate">{c.nombre}</span>
-                          <span className="text-[10px] text-[#8a8a9c] px-1.5 py-0.5 bg-[#181820] rounded">{info?.label}</span>
-                          {c.sala && <span className="text-[10px] text-[#8a8a9c]">· {c.sala}</span>}
+                          <span className="text-[12px] text-[#8a8a9c] px-1.5 py-0.5 bg-[#181820] rounded">{info?.label}</span>
+                          {c.sala && <span className="text-[12px] text-[#8a8a9c]">· {c.sala}</span>}
                         </div>
-                        <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-[#8a8a9a]">
+                        <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[12px] text-[#8a8a9a]">
                           {c.potencia_w != null && <span>{fmt(c.potencia_w, 0)} W</span>}
                           <span>I ≈ {fmt(inom)} A</span>
                           <span>Térmica: <b className="text-[#d4d4dd]">{c.proteccion || (termSug ? `${termSug}A (sug.)` : '—')}</b></span>
                           <span>Cable: <b className="text-[#d4d4dd]">{c.seccion_cable_mm2 ? `${c.seccion_cable_mm2}mm²` : (cabSug ? `${cabSug}mm² (sug.)` : '—')}</b></span>
                         </div>
                         {(c.contactor || contactor) && (
-                          <div className="mt-1 text-[10.5px] text-[#8a8a9c]">
+                          <div className="mt-1 text-[12px] text-[#8a8a9c]">
                             Contactor: <span className="text-[#9a9aad]">{c.contactor || (contactor ? 'requiere (carga inductiva)' : '—')}</span>
                           </div>
                         )}
-                        {c.notas && <div className="mt-1 text-[10.5px] text-[#8a8a9c] italic">{c.notas}</div>}
+                        {c.notas && <div className="mt-1 text-[12px] text-[#8a8a9c] italic">{c.notas}</div>}
                       </div>
                       <div className="flex gap-1 flex-shrink-0">
                         <button onClick={() => onEditCircuito(c)} className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1.5 text-[#8a8a9c] hover:text-[#a3e635]"><Pencil className="w-3.5 h-3.5" /></button>
@@ -270,8 +270,8 @@ function DocTab(p: DocTabProps) {
 
 function Stat({ label, valor }: { label: string; valor: string }) {
   return (
-    <div className="bg-[#0d0d13] border border-[#1a1a24] rounded-lg px-2.5 py-2">
-      <div className="text-[9.5px] text-[#8a8a9c] uppercase tracking-wide">{label}</div>
+    <div className="bg-white/[0.03] border border-white/[0.09] rounded-xl px-2.5 py-2">
+      <div className="text-[11px] text-[#8a8a9c]">{label}</div>
       <div className="text-[15px] font-semibold text-[#ececf1] mt-0.5">{valor}</div>
     </div>
   )
@@ -280,8 +280,8 @@ function Stat({ label, valor }: { label: string; valor: string }) {
 // --- Unifilar (SVG generado) -------------------------------------------------
 
 function UnifilarTab({ sel, circuitos, resumen }: { sel: Tablero | null; circuitos: Circuito[]; resumen: ResumenTablero }) {
-  if (!sel) return <p className="text-[12px] text-[#8a8a9c] text-center py-16">Seleccioná un tablero en la pestaña Documentación.</p>
-  if (!circuitos.length) return <p className="text-[12px] text-[#8a8a9c] text-center py-16">Este tablero no tiene circuitos para diagramar.</p>
+  if (!sel) return <p className="text-[13px] text-[#8a8a9c] text-center py-16">Seleccioná un tablero en la pestaña Documentación.</p>
+  if (!circuitos.length) return <p className="text-[13px] text-[#8a8a9c] text-center py-16">Este tablero no tiene circuitos para diagramar.</p>
 
   const rowH = 62, top = 120, busX = 130, w = 900
   const h = top + circuitos.length * rowH + 30
@@ -329,7 +329,7 @@ function UnifilarTab({ sel, circuitos, resumen }: { sel: Tablero | null; circuit
           )
         })}
       </svg>
-      <p className="text-[10px] text-[#8a8a9c] mt-2 px-1">
+      <p className="text-[12px] text-[#8a8a9c] mt-2 px-1">
         KM = contactor. Valores "sug." son orientativos (AEA 90364 simplificada). El dimensionamiento final lo valida un matriculado.
       </p>
     </div>
@@ -343,7 +343,7 @@ function GuiaTab() {
     <div className="space-y-4 max-w-[760px]">
       <Aviso />
       <Bloque titulo="Qué va en un tablero, en orden">
-        <ol className="list-decimal pl-5 space-y-1.5 text-[12px] text-[#b4b4c0]">
+        <ol className="list-decimal pl-5 space-y-1.5 text-[13px] text-[#b4b4c0]">
           <li><b className="text-[#ececf1]">Termomagnética general</b> — corta todo el tablero. Dimensionada a la suma de cargas.</li>
           <li><b className="text-[#ececf1]">Disyuntor diferencial (30 mA)</b> — protección de personas. Obligatorio.</li>
           <li><b className="text-[#ececf1]">Una térmica por circuito</b> — protege el cable de cada línea.</li>
@@ -354,28 +354,28 @@ function GuiaTab() {
       </Bloque>
 
       <Bloque titulo="Tablero de la bomba de ósmosis (diseño cerrado)">
-        <p className="text-[12px] text-[#b4b4c0] mb-2">Bomba booster 0,5 HP + ósmosis, arrancan juntas por nivel del tanque de 300 L.</p>
-        <ul className="space-y-1 text-[12px] text-[#b4b4c0]">
+        <p className="text-[13px] text-[#b4b4c0] mb-2">Bomba booster 0,5 HP + ósmosis, arrancan juntas por nivel del tanque de 300 L.</p>
+        <ul className="space-y-1 text-[13px] text-[#b4b4c0]">
           <li>• <b className="text-[#ececf1]">Sensor TLC2206</b> ultrasónico WiFi (Tuya/Smart Life) — mide el nivel.</li>
           <li>• <b className="text-[#ececf1]">Gralf GF-32-SMART</b> — interruptor WiFi riel DIN 32A con medición. Va con Smart Life, mismo ecosistema que el sensor.</li>
           <li>• <b className="text-[#ececf1]">Caja estanca + riel DIN + ficha + 2 tomas</b> — bomba y ósmosis a las tomas.</li>
           <li>• <b className="text-[#ececf1]">Caño PVC 110 mm</b> — tubo tranquilizador dentro del tanque (clave en 300 L).</li>
         </ul>
-        <div className="mt-3 bg-[#0d0d13] border border-[#1a1a24] rounded-lg p-3 text-[11px] text-[#8a8a9a] font-mono leading-relaxed">
+        <div className="mt-3 bg-white/[0.03] border border-white/[0.09] rounded-xl p-3 text-[12px] text-[#8a8a9a] tabular-nums leading-relaxed">
           Sensor TLC2206 ─(Smart Life)─► GF-32-SMART ─┬─ BOMBA 0,5 HP<br />
           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└─ ÓSMOSIS<br />
           Automatización: nivel &lt;30% → ON · nivel &gt;90% → OFF
         </div>
-        <p className="mt-2 text-[11px] text-[#8a8a9c]">Con 32A el interruptor maneja la bomba directo (no hace falta contactor). El botón manual del Gralf sirve si se cae el WiFi.</p>
+        <p className="mt-2 text-[12px] text-[#8a8a9c]">Con 32A el interruptor maneja la bomba directo (no hace falta contactor). El botón manual del Gralf sirve si se cae el WiFi.</p>
       </Bloque>
 
       <Bloque titulo="Software para diseñar el tablero (gratis)">
-        <ul className="space-y-1.5 text-[12px] text-[#b4b4c0]">
+        <ul className="space-y-1.5 text-[13px] text-[#b4b4c0]">
           <li>• <b className="text-[#ececf1]">CADe SIMU</b> — armás y <i>simulás</i> la lógica de contactores. El mejor para empezar.</li>
           <li>• <b className="text-[#ececf1]">SIMARIS Design / ABB DOC</b> — dimensiona protecciones, cables y selectividad.</li>
           <li>• <b className="text-[#ececf1]">QElectroTech</b> — el plano definitivo (open source, no ata a marca).</li>
         </ul>
-        <p className="mt-2 text-[11px] text-[#8a8a9c]">No se integran por archivo: los datos pasan a mano. Flujo: dimensionar → simular → dibujar.</p>
+        <p className="mt-2 text-[12px] text-[#8a8a9c]">No se integran por archivo: los datos pasan a mano. Flujo: dimensionar → simular → dibujar.</p>
       </Bloque>
     </div>
   )
@@ -385,7 +385,7 @@ function Aviso() {
   return (
     <div className="flex items-start gap-2 bg-[#f59e0b]/5 border border-[#f59e0b]/20 rounded-xl px-3 py-2.5">
       <AlertTriangle className="w-4 h-4 text-[#f59e0b] flex-shrink-0 mt-0.5" />
-      <p className="text-[11.5px] text-[#c9a355] leading-relaxed">
+      <p className="text-[12px] text-[#c9a355] leading-relaxed">
         Los cálculos de esta sección son <b>orientativos</b> (AEA 90364 simplificada). A partir de ~7 kW / 32 A, y en toda instalación fija,
         el proyecto debe diseñarlo y firmarlo un <b>electricista matriculado</b>. Un error de dimensionamiento no es que no funcione: es incendio.
       </p>
@@ -407,23 +407,23 @@ function Bloque({ titulo, children }: { titulo: string; children: React.ReactNod
 function ModalBase({ titulo, onCerrar, children }: { titulo: string; onCerrar: () => void; children: React.ReactNode }) {
   const refDialogo = useDialogo(onCerrar)
   return (
-    <div ref={refDialogo} className="fixed inset-0 z-50 bg-black/60 flex items-end sm:items-center justify-center p-0 sm:p-4" onClick={onCerrar}>
-      <div className="bg-[#111118] border border-white/[0.07] rounded-t-2xl sm:rounded-2xl w-full sm:max-w-md max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
+    <div ref={refDialogo} className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" onClick={onCerrar}>
+      <div className="bg-[#111118] border border-white/[0.09] rounded-t-3xl sm:rounded-3xl w-full sm:max-w-md max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
         <div className="sticky top-0 bg-[#111118] border-b border-white/[0.07] px-4 py-3 flex items-center justify-between">
-          <h3 className="text-[14px] font-semibold text-[#ececf1]">{titulo}</h3>
+          <h3 className="text-[17px] font-semibold text-[#ececf1]">{titulo}</h3>
           <button onClick={onCerrar} aria-label="Cerrar" className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1 text-[#8a8a9c] hover:text-[#ececf1]"><X className="w-4 h-4" /></button>
         </div>
         <div className="p-4 space-y-3">{children}</div>
         <div className="px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] flex justify-end">
-          <button onClick={onCerrar} className="px-4 min-h-[44px] sm:min-h-[36px] rounded-lg border border-[#2a2a38] text-[13px] text-[#d4d4dd] hover:bg-[#1f1f2b]">Cerrar</button>
+          <button onClick={onCerrar} className="px-4 min-h-[44px] sm:min-h-[36px] rounded-xl border border-white/[0.09] text-[13px] text-[#d4d4dd] hover:bg-[#1f1f2b]">Cerrar</button>
         </div>
       </div>
     </div>
   )
 }
 
-const inputCls = "w-full bg-[#0d0d13] border border-white/[0.07] rounded-lg px-3 py-2 text-[16px] sm:text-[13px] text-[#ececf1] focus:border-[#a3e635]/50 focus:outline-none min-h-[44px] sm:min-h-0"
-const labelCls = "block text-[11px] text-[#8a8a9a] mb-1"
+const inputCls = "w-full bg-white/[0.03] border border-white/[0.07] rounded-xl px-3 py-2 text-[16px] sm:text-[14px] text-[#ececf1] focus:border-[#a3e635]/50 focus:outline-none min-h-[44px] sm:min-h-[40px]"
+const labelCls = "block text-[12px] text-[#8a8a9a] mb-1"
 
 function ModalTablero({ tablero, onGuardar, onCerrar }: { tablero: Tablero | null; onGuardar: (t: Partial<Tablero>) => void; onCerrar: () => void }) {
   const [f, setF] = useState<Partial<Tablero>>(tablero ?? { nombre: '', tension: 'mono' })
@@ -441,7 +441,7 @@ function ModalTablero({ tablero, onGuardar, onCerrar }: { tablero: Tablero | nul
       </div>
       <div><label className={labelCls}>Protección general</label><input className={inputCls} value={f.proteccion_general ?? ''} onChange={e => setF({ ...f, proteccion_general: e.target.value })} placeholder="Termo 2x63A + Diferencial 30mA" /></div>
       <div><label className={labelCls}>Notas</label><textarea className={inputCls} rows={2} value={f.notas ?? ''} onChange={e => setF({ ...f, notas: e.target.value })} /></div>
-      <button onClick={() => f.nombre?.trim() ? onGuardar(f) : toast.error('El nombre es obligatorio')} className="w-full py-2.5 bg-[#a3e635] text-[#0a0a0f] rounded-lg text-[13px] font-semibold hover:bg-[#bef264]">Guardar</button>
+      <button onClick={() => f.nombre?.trim() ? onGuardar(f) : toast.error('El nombre es obligatorio')} className="w-full py-2.5 bg-[#a3e635] text-[#0a0a0f] rounded-xl text-[13px] font-semibold hover:bg-[#bef264]">Guardar</button>
     </ModalBase>
   )
 }
@@ -470,7 +470,7 @@ function ModalCircuito({ circuito, onGuardar, onCerrar }: { circuito: Circuito |
       </div>
       <div><label className={labelCls}>Contactor</label><input className={inputCls} value={f.contactor ?? ''} onChange={e => setF({ ...f, contactor: e.target.value })} placeholder="Chint NC1-0910 bobina 220V" /></div>
       <div><label className={labelCls}>Notas</label><textarea className={inputCls} rows={2} value={f.notas ?? ''} onChange={e => setF({ ...f, notas: e.target.value })} /></div>
-      <button onClick={() => f.nombre?.trim() ? onGuardar(f) : toast.error('La carga es obligatoria')} className="w-full py-2.5 bg-[#a3e635] text-[#0a0a0f] rounded-lg text-[13px] font-semibold hover:bg-[#bef264]">Guardar</button>
+      <button onClick={() => f.nombre?.trim() ? onGuardar(f) : toast.error('La carga es obligatoria')} className="w-full py-2.5 bg-[#a3e635] text-[#0a0a0f] rounded-xl text-[13px] font-semibold hover:bg-[#bef264]">Guardar</button>
     </ModalBase>
   )
 }

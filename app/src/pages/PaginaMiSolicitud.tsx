@@ -66,12 +66,12 @@ export default function PaginaMiSolicitud() {
             <h1 className="mt-2 font-display font-semibold text-[15px] text-[#ececf1]">
               Este link no muestra nada
             </h1>
-            <p className="mt-1.5 text-[12px] text-[#8a8a9c] leading-relaxed">
+            <p className="mt-1.5 text-[13px] text-[#8a8a9c] leading-relaxed">
               Puede estar incompleto: fijate de copiarlo entero, sin cortar. Si lo perdiste,
               escribile a la asociación — por privacidad no podemos buscar tu solicitud con
               tu documento.
             </p>
-            <Link to="/sumate" className="mt-3 inline-block text-[12px] text-[#d9f99d] hover:underline">
+            <Link to="/sumate" className="mt-3 inline-block text-[13px] text-[#d9f99d] hover:underline">
               Volver a empezar
             </Link>
           </section>
@@ -80,7 +80,7 @@ export default function PaginaMiSolicitud() {
             token={token} onAdjunto={() => setRefresco(n => n + 1)} />
         )}
 
-        <footer className="mt-8 text-center text-[11px] text-[#8a8a9c]">
+        <footer className="mt-8 text-center text-[12px] text-[#8a8a9c]">
           Florever Seeds Bank · trazabilidad de cultivo
         </footer>
       </div>
@@ -100,12 +100,12 @@ function Estado({ e, copiado, onCopiar, token, onAdjunto }: {
       <section className="mt-8 rounded-3xl bg-[#111118] border border-white/[0.07] p-4">
         <div className="flex items-baseline gap-2 flex-wrap">
           <h1 className="font-display font-bold text-[17px] text-[#ececf1]">{e.nombre}</h1>
-          <span className="ml-auto text-[12px] font-medium px-2 py-1 rounded-lg border"
+          <span className="ml-auto text-[13px] font-medium px-2 py-1 rounded-xl border"
             style={{ color, borderColor: `${color}55`, background: `${color}14` }}>
             {etiquetaEstado(e.estado)}
           </span>
         </div>
-        <p className="text-[12px] text-[#8a8a9c] mt-1">
+        <p className="text-[13px] text-[#8a8a9c] mt-1">
           Nos dejaste tus datos el {new Date(e.creada_en).toLocaleDateString('es-AR')}
           {e.entidad ? ` · ${e.entidad}` : ''}
         </p>
@@ -127,13 +127,13 @@ function Estado({ e, copiado, onCopiar, token, onAdjunto }: {
               : <AlertTriangle aria-hidden className="w-4 h-4 text-[#ff8a7a]" strokeWidth={1.8} />}
           <h2 className="font-display font-semibold text-[14px] text-[#ececf1]">{sigue.titulo}</h2>
         </div>
-        <p className="text-[12px] text-[#d4d4dd] mt-2 leading-relaxed">{sigue.detalle}</p>
+        <p className="text-[13px] text-[#d4d4dd] mt-2 leading-relaxed">{sigue.detalle}</p>
 
         {sigue.tuTurno && e.codigo_vinculacion && (
-          <div className="mt-3 rounded-lg border border-[#2a2a3a] bg-[#0d0d12] p-3">
+          <div className="mt-3 rounded-xl border border-white/[0.09] bg-white/[0.03] p-3">
             <div className="flex items-center gap-1.5">
               <KeyRound aria-hidden className="w-3.5 h-3.5 text-[#a3e635]" strokeWidth={1.8} />
-              <span className="text-[11px] text-[#8a8a9c] font-medium">
+              <span className="text-[12px] text-[#8a8a9c] font-medium">
                 Código de vinculación
               </span>
             </div>
@@ -142,7 +142,7 @@ function Estado({ e, copiado, onCopiar, token, onAdjunto }: {
                 {e.codigo_vinculacion}
               </code>
               <button onClick={onCopiar}
-                className="ml-auto inline-flex items-center gap-1.5 text-[12px] text-[#a6a6b5] hover:text-[#ececf1] rounded-xl border border-white/[0.08] bg-white/[0.04] px-2.5 py-2 min-h-[44px] transition-colors"
+                className="ml-auto inline-flex items-center gap-1.5 text-[13px] text-[#a6a6b5] hover:text-[#ececf1] rounded-xl border border-white/[0.08] bg-white/[0.04] px-2.5 py-2 min-h-[44px] transition-colors"
                 aria-label="Copiar el código de vinculación">
                 {copiado
                   ? <><Check className="w-3.5 h-3.5 text-[#bef264]" /> Copiado</>
@@ -161,7 +161,7 @@ function Estado({ e, copiado, onCopiar, token, onAdjunto }: {
         </div>
       )}
 
-      <p className="mt-4 text-center text-[12px] text-[#8a8a9c] leading-relaxed">
+      <p className="mt-4 text-center text-[13px] text-[#8a8a9c] leading-relaxed">
         Esta página se actualiza sola: volvé a entrar por el mismo link cuando quieras.
       </p>
     </>

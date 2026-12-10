@@ -50,7 +50,7 @@ function MarcoDialogo({ titulo, descripcion, Icon, iconBg, onCerrar, onEnter, ch
       role="dialog"
       aria-modal="true"
       aria-labelledby="confirm-titulo"
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-in fade-in duration-150"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm backdrop-blur-sm animate-in fade-in duration-150"
       onClick={(e) => e.target === e.currentTarget && onCerrar()}
       onKeyDown={(e) => {
         if (e.key === 'Escape') onCerrar()
@@ -74,7 +74,7 @@ function MarcoDialogo({ titulo, descripcion, Icon, iconBg, onCerrar, onEnter, ch
           <button
             onClick={onCerrar}
             aria-label="Cerrar"
-            className="-mt-1 -mr-1 self-start min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center rounded-lg text-surface-400 hover:text-surface-700 dark:hover:text-surface-200 hover:bg-surface-200/60 dark:hover:bg-surface-700/60 transition-colors"
+            className="-mt-1 -mr-1 self-start min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center rounded-xl text-surface-400 hover:text-surface-700 dark:hover:text-surface-200 hover:bg-surface-200/60 dark:hover:bg-surface-700/60 transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -85,7 +85,7 @@ function MarcoDialogo({ titulo, descripcion, Icon, iconBg, onCerrar, onEnter, ch
   )
 }
 
-const btnCancelar = 'px-3 py-1.5 min-h-[44px] sm:min-h-0 text-sm font-medium rounded-lg text-surface-700 dark:text-surface-300 hover:bg-surface-200/60 dark:hover:bg-surface-700/60 transition-colors'
+const btnCancelar = 'px-3 py-1.5 min-h-[44px] sm:min-h-[40px] text-sm font-medium rounded-xl text-surface-700 dark:text-surface-300 hover:bg-surface-200/60 dark:hover:bg-surface-700/60 transition-colors'
 
 /**
  * El formulario corto de `pedirDatos`.
@@ -110,7 +110,7 @@ function FormularioPedido({ opts, onResolver, refDialogo }: {
     onResolver(Object.fromEntries(opts.campos.map(c => [c.nombre, (vals[c.nombre] ?? '').trim()])))
   }
 
-  const campoCls = 'w-full mt-1 px-3 py-2 min-h-[44px] rounded-lg border border-surface-300 dark:border-surface-700 bg-white dark:bg-surface-800 text-[16px] sm:text-sm text-surface-900 dark:text-surface-100 focus:outline-none focus:border-primary-500'
+  const campoCls = 'w-full mt-1 px-3 py-2 min-h-[44px] rounded-xl border border-surface-300 dark:border-surface-700 bg-white dark:bg-surface-800 text-[16px] sm:text-sm text-surface-900 dark:text-surface-100 focus:outline-none focus:border-primary-500'
 
   return (
     <MarcoDialogo
@@ -126,7 +126,7 @@ function FormularioPedido({ opts, onResolver, refDialogo }: {
           <button
             onClick={aceptar}
             disabled={!completo}
-            className="px-3 py-1.5 min-h-[44px] sm:min-h-0 text-sm font-medium rounded-lg transition-colors bg-primary-700 hover:bg-primary-800 text-white disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-3 py-1.5 min-h-[44px] sm:min-h-[40px] text-sm font-medium rounded-xl transition-colors bg-primary-700 hover:bg-primary-800 text-white disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {opts.confirmLabel ?? 'Guardar'}
           </button>
@@ -136,7 +136,7 @@ function FormularioPedido({ opts, onResolver, refDialogo }: {
       <div className="mt-3 space-y-3">
         {opts.campos.map((c, i) => (
           <label key={c.nombre} className="block">
-            <span className="text-[12px] text-surface-500 dark:text-surface-400 font-medium">
+            <span className="text-[13px] text-surface-500 dark:text-surface-400 font-medium">
               {c.etiqueta}{c.requerido === false ? ' (opcional)' : ''}
             </span>
             {c.multilinea ? (
@@ -245,7 +245,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
               <button
                 onClick={() => cerrar(true)}
                 autoFocus
-                className={`px-3 py-1.5 min-h-[44px] sm:min-h-0 text-sm font-medium rounded-lg transition-colors ${confirmBtn}`}
+                className={`px-3 py-1.5 min-h-[44px] sm:min-h-[40px] text-sm font-medium rounded-xl transition-colors ${confirmBtn}`}
               >
                 {opts.confirmLabel ?? 'Confirmar'}
               </button>

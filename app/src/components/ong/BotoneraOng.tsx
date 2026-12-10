@@ -67,12 +67,12 @@ export function GruposOng({ grupos, activo, onCambio }: {
         return (
           <button key={g.id} role="tab" aria-selected={sel}
             onClick={() => onCambio(g.id)}
-            className={`group relative flex flex-col items-center justify-start gap-1.5 sm:gap-2 rounded-2xl px-0.5 pt-2.5 sm:pt-3 pb-2 sm:pb-2.5 min-h-[76px] sm:min-h-[92px] text-[10.5px] sm:text-[13px] leading-tight text-center font-semibold border transition-[color,background-color,border-color,box-shadow] duration-200 ${
+            className={`group relative flex flex-col items-center justify-start gap-1.5 sm:gap-2 rounded-2xl px-0.5 pt-2.5 sm:pt-3 pb-2 sm:pb-2.5 min-h-[76px] sm:min-h-[92px] text-[12px] sm:text-[13px] leading-tight text-center font-semibold border transition-[color,background-color,border-color,box-shadow] duration-200 ${
               sel
                 ? 'border-[#a3e635]/45 text-[#ecfccb] bg-[linear-gradient(180deg,rgba(163,230,53,0.18),rgba(163,230,53,0.06))] shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_8px_24px_-12px_rgba(163,230,53,0.45)]'
                 : 'border-transparent text-[#a6a6b5] hover:text-[#ececf1] hover:bg-white/[0.05] hover:border-white/[0.07]'}`}>
             <span aria-hidden className={`ficha-3d flex items-center justify-center flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-xl border ${
-              sel ? 'border-[#2c3a1a] bg-[#a3e635]/[0.10]' : 'border-white/[0.07] bg-[#15151d]'}`}>
+              sel ? 'border-[#2c3a1a] bg-[#a3e635]/[0.10]' : 'border-white/[0.07] bg-white/[0.04]'}`}>
               <Ic className={`w-[18px] h-[18px] sm:w-5 sm:h-5 ${sel ? 'text-[#a3e635]' : 'text-[#8a8a9c] group-hover:text-[#ececf1]'}`} strokeWidth={1.8} />
             </span>
             <span className="max-w-full truncate">{g.label}</span>
@@ -80,7 +80,7 @@ export function GruposOng({ grupos, activo, onCambio }: {
               // Ámbar y no rojo: son cruces para revisar, no errores. Va sobre la
               // esquina de la ficha para no cambiar la altura del botón.
               <span aria-label={`${g.badge} sin resolver`}
-                className="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 min-w-[18px] h-[18px] px-1 rounded-full text-[10px] leading-[18px] font-mono tabular-nums bg-[#fbbf24] text-[#1c1405] font-semibold">
+                className="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 min-w-[18px] h-[18px] px-1 rounded-full text-[12px] leading-[18px] tabular-nums bg-[#fbbf24] text-[#1c1405] font-semibold">
                 {g.badge}
               </span>
             )}
@@ -109,7 +109,7 @@ export function SolapasOng({ solapas, activa, onCambio }: {
         return (
           <button key={s.id} role="tab" aria-selected={sel} data-activa={sel ? '1' : undefined}
             onClick={() => onCambio(s.id)}
-            className={`group min-w-0 inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 h-[52px] sm:h-10 px-1 sm:px-3 rounded-xl border text-[11px] sm:text-[12.5px] font-medium transition-[color,background-color,border-color] duration-200 ${
+            className={`group min-w-0 inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 h-[52px] sm:h-10 px-1 sm:px-3 rounded-xl border text-[12px] sm:text-[13px] font-medium transition-[color,background-color,border-color] duration-200 ${
               sel
                 ? 'border-[#a3e635]/45 bg-[#a3e635]/[0.05] text-[#ecfccb]'
                 : 'border-white/[0.07] bg-[linear-gradient(180deg,#191922_0%,#13131a_100%)] text-[#a6a6b5] hover:text-[#ececf1] hover:border-white/[0.14]'}`}>

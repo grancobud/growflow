@@ -96,11 +96,11 @@ export default function PaginaPlanCultivo() {
           <div className="h-40 rounded-3xl bg-[#111118] border border-white/[0.07] animate-pulse" />
         ) : !vigente ? (
           <div className="py-16 text-center">
-            <div className="mx-auto w-11 h-11 rounded-full bg-[#1c1c27] border border-[#20202c] flex items-center justify-center mb-3">
+            <div className="mx-auto w-11 h-11 rounded-full bg-[#1c1c27] border border-white/[0.09] flex items-center justify-center mb-3">
               <ClipboardList className="w-5 h-5 text-[#8a8a9c]" />
             </div>
             <div className="font-display font-semibold text-[#d4d4dd] text-[14px]">Todavía no hay un plan cargado</div>
-            <p className="mt-1 text-[12.5px] text-[#8a8a9c] max-w-sm mx-auto [text-wrap:pretty]">
+            <p className="mt-1 text-[13px] text-[#8a8a9c] max-w-sm mx-auto [text-wrap:pretty]">
               Es el que se declara en REPROCANN: cuántas plantas, qué genéticas, en qué espacios.
               Con él cargado, el sistema puede avisar cuando lo que hay en la sala se separa de lo declarado.
             </p>
@@ -116,21 +116,21 @@ export default function PaginaPlanCultivo() {
                 <span className="font-display font-bold text-[26px] text-[#ececf1] tabular-nums leading-none">
                   {desvio.reales}
                 </span>
-                <span className="text-[12px] text-[#a6a6b5]">
+                <span className="text-[13px] text-[#a6a6b5]">
                   plantas en la sala
                   {desvio.previstas != null && <> · {desvio.previstas} declaradas</>}
                 </span>
               </div>
               {desvio.diferencia == null ? (
-                <p className="mt-2 text-[12.5px] text-[#8a8a9c] [text-wrap:pretty]">
+                <p className="mt-2 text-[13px] text-[#8a8a9c] [text-wrap:pretty]">
                   El plan no declara cuántas plantas, así que no hay contra qué comparar.
                 </p>
               ) : desvio.diferencia === 0 ? (
-                <p className="mt-2 text-[12.5px] text-[#bef264] flex items-center gap-1.5">
+                <p className="mt-2 text-[13px] text-[#bef264] flex items-center gap-1.5">
                   <Check className="w-3.5 h-3.5" strokeWidth={2.2} /> Coincide con lo declarado.
                 </p>
               ) : (
-                <p className="mt-2 text-[12.5px] text-[#f59e0b] flex items-start gap-1.5 [text-wrap:pretty]">
+                <p className="mt-2 text-[13px] text-[#f59e0b] flex items-start gap-1.5 [text-wrap:pretty]">
                   <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0 mt-px" />
                   {desvio.diferencia > 0
                     ? `Hay ${desvio.diferencia} más de las declaradas. Si es a propósito, el plan hay que actualizarlo y volver a declararlo.`
@@ -143,7 +143,7 @@ export default function PaginaPlanCultivo() {
               <div className="flex items-start gap-2">
                 <div className="min-w-0 flex-1">
                   <h2 className={tituloSeccion}>{vigente.nombre}</h2>
-                  <p className="text-[12px] text-[#8a8a9c] mt-0.5">
+                  <p className="text-[13px] text-[#8a8a9c] mt-0.5">
                     {vigente.desde ? `Desde ${vigente.desde}` : 'Sin fecha de inicio'}
                     {vigente.hasta ? ` · hasta ${vigente.hasta}` : ''}
                   </p>
@@ -166,7 +166,7 @@ export default function PaginaPlanCultivo() {
                   .map(([k, v]) => (
                     <div key={k}>
                       <dt className={rotuloSeccion}>{k}</dt>
-                      <dd className="text-[12px] text-[#d4d4dd] mt-0.5 [text-wrap:pretty]">{v}</dd>
+                      <dd className="text-[13px] text-[#d4d4dd] mt-0.5 [text-wrap:pretty]">{v}</dd>
                     </div>
                   ))}
               </dl>
@@ -235,16 +235,16 @@ function ModalPlan({ plan, onCerrar, onGuardado }: {
 
   return (
     <div ref={refDialogo}
-      className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4"
+      className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm p-0 sm:p-4"
       onClick={onCerrar}>
-      <div className="bg-[#0d0d12] border border-white/[0.07] w-full sm:max-w-lg sm:rounded-2xl rounded-t-2xl max-h-[92dvh] overflow-y-auto overscroll-contain"
+      <div className="bg-[#111118] border border-white/[0.09] w-full sm:max-w-lg sm:rounded-3xl rounded-t-3xl max-h-[92dvh] overflow-y-auto overscroll-contain"
         onClick={e => e.stopPropagation()}>
-        <div className="px-4 py-3 border-b border-white/[0.07] sticky top-0 bg-[#0d0d12] flex items-center gap-2">
-          <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">
+        <div className="px-4 py-3 border-b border-white/[0.07] sticky top-0 bg-[#111118] flex items-center gap-2">
+          <h3 className="font-display font-semibold text-[17px] text-[#ececf1]">
             {plan ? 'Editar el plan' : 'Nuevo plan de cultivo'}
           </h3>
           <button onClick={onCerrar} aria-label="Cerrar"
-            className="ml-auto min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center rounded-lg text-[#8a8a9c] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">
+            className="ml-auto min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center rounded-xl text-[#8a8a9c] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">
             ✕
           </button>
         </div>
@@ -283,13 +283,13 @@ function ModalPlan({ plan, onCerrar, onGuardado }: {
               onChange={e => set('notas')(e.target.value)} placeholder="Lo que no entre en los campos de arriba" />
           </div>
 
-          <p className="text-[11.5px] text-[#8a8a9c] [text-wrap:pretty]">
+          <p className="text-[12px] text-[#8a8a9c] [text-wrap:pretty]">
             Cargar el plan no crea las plantas. El plan es lo que se declara; las plantas se
             cargan como siempre, y arriba se ve si las dos cosas siguen coincidiendo.
           </p>
         </div>
 
-        <div className="px-4 py-3 border-t border-white/[0.07] flex gap-2 sticky bottom-0 bg-[#0d0d12]">
+        <div className="px-4 py-3 border-t border-white/[0.07] flex gap-2 sticky bottom-0 bg-[#111118]">
           <button onClick={onCerrar} className={btnSutil}>Cancelar</button>
           <button onClick={guardar} disabled={guardando} className={`${btnPrimario} flex-1`}>
             {guardando ? 'Guardando…' : 'Guardar'}

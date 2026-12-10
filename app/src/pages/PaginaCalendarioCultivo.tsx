@@ -21,8 +21,8 @@ import { useAnchoDesde, SM } from '../lib/useAnchoDesde'
 
 // text-[16px] en celular: iOS Safari hace zoom sobre cualquier campo con letra
 // menor y deja el formulario descuadrado. En desktop vuelve al tamaño real.
-const inputCls = 'w-full px-3 py-2.5 sm:py-2 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[12.5px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#a3e635]/60 transition-colors'
-const labelCls = 'block text-[10px] text-[#8a8a9c] font-medium mb-1'
+const inputCls = 'w-full px-3 py-2.5 sm:py-2 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[14px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#a3e635]/60 transition-colors'
+const labelCls = 'block text-[12px] text-[#8a8a9c] font-medium mb-1'
 
 const hoyISO = () => hoyLocal()
 
@@ -43,7 +43,7 @@ function renderEvento(arg: EventContentArg) {
   return (
     <div className="flex items-center gap-1 w-full min-w-0 px-1 py-[2px] leading-none">
       {Ic && <Ic className="w-3 h-3 shrink-0" strokeWidth={2} />}
-      <span className="truncate text-[11px]">{arg.event.title}</span>
+      <span className="truncate text-[12px]">{arg.event.title}</span>
     </div>
   )
 }
@@ -224,7 +224,7 @@ export default function PaginaCalendarioCultivo() {
           className="sm:hidden w-full flex items-center gap-2 px-3.5 min-h-[44px] rounded-xl border border-white/[0.08] bg-[linear-gradient(180deg,#191922_0%,#13131a_100%)] text-[13px] font-medium text-[#d4d4dd]">
           <SlidersHorizontal aria-hidden className="w-4 h-4 text-[#8a8a9c]" />
           Filtrar por tipo
-          {ocultos.size > 0 && <span className="px-1.5 rounded-full bg-[#a3e635]/15 text-[11px] text-[#d9f99d] tabular-nums">{ocultos.size} oculto{ocultos.size === 1 ? '' : 's'}</span>}
+          {ocultos.size > 0 && <span className="px-1.5 rounded-full bg-[#a3e635]/15 text-[12px] text-[#d9f99d] tabular-nums">{ocultos.size} oculto{ocultos.size === 1 ? '' : 's'}</span>}
           <ChevronDown aria-hidden className={`ml-auto w-4 h-4 text-[#8a8a9c] transition-transform ${filtrosAbiertos ? 'rotate-180' : ''}`} />
         </button>
         {/* UNA GRILLA PAREJA Y NO CHIPS SUELTOS (08/12/2026). Los chips medían
@@ -240,18 +240,18 @@ export default function PaginaCalendarioCultivo() {
             const n = conteo(t)
             return (
               <button key={t} onClick={() => toggleTipo(t)}
-                className={`relative flex flex-col items-center justify-start gap-1.5 px-1 pt-2.5 pb-2 min-h-[76px] rounded-xl border text-[11.5px] font-medium leading-tight text-center transition-[color,background-color,border-color,opacity] ${
+                className={`relative flex flex-col items-center justify-start gap-1.5 px-1 pt-2.5 pb-2 min-h-[76px] rounded-xl border text-[12px] font-medium leading-tight text-center transition-[color,background-color,border-color,opacity] ${
                   off ? 'border-white/[0.04] bg-transparent text-[#8a8a9c]'
                       : 'border-white/[0.08] bg-[linear-gradient(180deg,#191922_0%,#13131a_100%)] text-[#d4d4dd] hover:border-white/[0.16]'}`}
                 title={off ? `Mostrar ${LABEL_CAL[t]}` : `Ocultar ${LABEL_CAL[t]}`}
                 aria-pressed={!off}>
-                <span aria-hidden className="ficha-3d w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 border"
+                <span aria-hidden className="ficha-3d w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 border"
                   style={{ background: off ? '#15151d' : COLOR_CAL[t] + '1f', borderColor: off ? 'rgba(255,255,255,0.06)' : COLOR_CAL[t] + '55' }}>
                   <Ic className="w-4 h-4" strokeWidth={1.8} style={{ color: off ? '#6e6e80' : COLOR_CAL[t] }} />
                 </span>
                 <span className="w-full truncate px-0.5">{LABEL_CAL[t]}</span>
                 {n > 0 && (
-                  <span className="absolute top-1.5 right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-white/[0.08] text-[10.5px] leading-[18px] text-[#d4d4dd] tabular-nums">{n}</span>
+                  <span className="absolute top-1.5 right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-white/[0.08] text-[12px] leading-[18px] text-[#d4d4dd] tabular-nums">{n}</span>
                 )}
               </button>
             )
@@ -268,15 +268,15 @@ export default function PaginaCalendarioCultivo() {
             <div className="flex-1" />
             <div className="flex items-center gap-1 p-1 rounded-xl border border-white/[0.07] bg-[#0c0c11]">
               <button onClick={() => calRef.current?.getApi().prev()} aria-label="Mes anterior"
-                className="w-11 h-11 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center text-[#a6a6b5] hover:text-[#ececf1] hover:bg-white/[0.06] transition-colors">
+                className="w-11 h-11 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center text-[#a6a6b5] hover:text-[#ececf1] hover:bg-white/[0.06] transition-colors">
                 <ChevronLeft className="w-4 h-4" />
               </button>
               <button onClick={() => calRef.current?.getApi().today()}
-                className="h-11 sm:h-9 px-3 sm:px-3.5 rounded-lg text-[12.5px] font-medium text-[#d4d4dd] hover:text-[#ececf1] hover:bg-white/[0.06] transition-colors">
+                className="h-11 sm:h-9 px-3 sm:px-3.5 rounded-xl text-[13px] font-medium text-[#d4d4dd] hover:text-[#ececf1] hover:bg-white/[0.06] transition-colors">
                 Hoy
               </button>
               <button onClick={() => calRef.current?.getApi().next()} aria-label="Mes siguiente"
-                className="w-11 h-11 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center text-[#a6a6b5] hover:text-[#ececf1] hover:bg-white/[0.06] transition-colors">
+                className="w-11 h-11 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center text-[#a6a6b5] hover:text-[#ececf1] hover:bg-white/[0.06] transition-colors">
                 <ChevronRight className="w-4 h-4" />
               </button>
             </div>
@@ -300,14 +300,14 @@ export default function PaginaCalendarioCultivo() {
             />
           </div>
         </section>
-        <p className="text-[12px] text-[#8a8a9c] [text-wrap:pretty]">{anchoPC ? 'Tocá un día para agregar un recordatorio.' : 'Tocá un día para ver sus eventos o agregar un recordatorio.'} Las fertilizaciones, podas, cosechas y mantenimientos aparecen solos desde lo que cargás en la app; los riegos no, porque son de todos los días.</p>
+        <p className="text-[13px] text-[#8a8a9c] [text-wrap:pretty]">{anchoPC ? 'Tocá un día para agregar un recordatorio.' : 'Tocá un día para ver sus eventos o agregar un recordatorio.'} Las fertilizaciones, podas, cosechas y mantenimientos aparecen solos desde lo que cargás en la app; los riegos no, porque son de todos los días.</p>
       </div>
 
       {modal && <ModalRecordatorio rec={editRec} fechaPre={fechaPre} onCerrar={() => setModal(false)} onGuardado={() => { setModal(false); recargar() }} />}
 
       {dia && (
-        <div ref={refDia} className="fixed inset-0 z-[60] flex items-end justify-center bg-black/60" onClick={() => setDia(null)}>
-          <div className="bg-[#0d0d12] border border-white/[0.07] w-full rounded-t-2xl max-h-[80dvh] flex flex-col" onClick={e => e.stopPropagation()}>
+        <div ref={refDia} className="fixed inset-0 z-[60] flex items-end justify-center bg-black/70 backdrop-blur-sm" onClick={() => setDia(null)}>
+          <div className="bg-[#111118] border border-white/[0.09] w-full rounded-t-3xl max-h-[80dvh] flex flex-col" onClick={e => e.stopPropagation()}>
             <div className="px-4 py-3 border-b border-white/[0.07] flex items-center gap-2">
               <h2 className="font-display font-semibold text-[14px] text-[#ececf1] flex-1 first-letter:uppercase">
                 {new Date(dia + 'T00:00:00').toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' })}
@@ -316,21 +316,21 @@ export default function PaginaCalendarioCultivo() {
             </div>
             <div className="overflow-y-auto overscroll-contain">
               {eventosDelDia.length === 0
-                ? <p className="px-4 py-6 text-center text-[12px] text-[#8a8a9c]">No hay nada cargado este día.</p>
+                ? <p className="px-4 py-6 text-center text-[13px] text-[#8a8a9c]">No hay nada cargado este día.</p>
                 : <ul className="divide-y divide-white/[0.07]">
                     {eventosDelDia.map(e => {
                       const Ic = iconoCal(e.tipo)
                       return (
                         <li key={e.id}>
                           <button onClick={() => { setDia(null); setDetalle(e) }}
-                            className="w-full flex items-center gap-3 px-4 py-2.5 min-h-[52px] text-left hover:bg-[#15151d] transition-colors">
-                            <span className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 border"
+                            className="w-full flex items-center gap-3 px-4 py-2.5 min-h-[52px] text-left hover:bg-white/[0.06] transition-colors">
+                            <span className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 border"
                               style={{ background: e.color + '1a', borderColor: e.color + '40' }}>
                               <Ic className="w-4 h-4" style={{ color: e.color }} strokeWidth={2} />
                             </span>
                             <span className="min-w-0 flex-1">
                               <span className="block text-[13px] text-[#ececf1] truncate">{e.titulo}</span>
-                              <span className="block text-[11px] text-[#8a8a9c]">{LABEL_CAL[e.tipo] ?? e.tipo}</span>
+                              <span className="block text-[12px] text-[#8a8a9c]">{LABEL_CAL[e.tipo] ?? e.tipo}</span>
                             </span>
                           </button>
                         </li>
@@ -350,29 +350,29 @@ export default function PaginaCalendarioCultivo() {
       )}
 
       {detalle && (
-        <div ref={refDetalle} className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4" onClick={() => setDetalle(null)}>
-          <div className="bg-[#0d0d12] border border-white/[0.07] w-full sm:max-w-sm sm:rounded-2xl rounded-t-2xl" onClick={e => e.stopPropagation()}>
+        <div ref={refDetalle} className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm p-0 sm:p-4" onClick={() => setDetalle(null)}>
+          <div className="bg-[#111118] border border-white/[0.09] w-full sm:max-w-sm sm:rounded-3xl rounded-t-3xl" onClick={e => e.stopPropagation()}>
             <div className="px-4 py-3 border-b border-white/[0.07] flex items-center gap-2.5">
               {(() => { const Ic = iconoCal(detalle.tipo); return (
-                <span className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 border"
+                <span className="w-7 h-7 rounded-xl flex items-center justify-center flex-shrink-0 border"
                   style={{ background: detalle.color + '1a', borderColor: detalle.color + '40' }}>
                   <Ic className="w-3.5 h-3.5" style={{ color: detalle.color }} strokeWidth={2} />
                 </span>
               ) })()}
               <div className="min-w-0 flex-1">
                 <div className="font-display font-semibold text-[14px] text-[#ececf1] truncate">{detalle.titulo}</div>
-                <div className="text-[11px] text-[#8a8a9c] capitalize">{detalle.tipo} · {new Date(detalle.fecha + 'T00:00:00').toLocaleDateString('es-AR', { weekday: 'long', day: '2-digit', month: 'long' })}</div>
+                <div className="text-[12px] text-[#8a8a9c] capitalize">{detalle.tipo} · {new Date(detalle.fecha + 'T00:00:00').toLocaleDateString('es-AR', { weekday: 'long', day: '2-digit', month: 'long' })}</div>
               </div>
               <button onClick={() => setDetalle(null)} aria-label="Cerrar" className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1 text-[#8a8a9c] hover:text-[#ececf1]"><X className="w-5 h-5" /></button>
             </div>
             <div className="px-4 py-3 space-y-1.5">
-              {detalle.detalle && <p className="text-[12.5px] text-[#d4d4dd] leading-relaxed">{detalle.detalle}</p>}
-              <p className="text-[10.5px] text-[#8a8a9c]">Origen: {({ evento: 'Evento de planta', riego: 'Riego / escorrentía', aplicacion: 'Aplicación', cosecha: 'Cosecha', mantenimiento: 'Mantenimiento (Stock)', recordatorio: 'Recordatorio propio', planta: 'Ficha de planta (germinación / cosecha)' })[detalle.fuente]}</p>
+              {detalle.detalle && <p className="text-[13px] text-[#d4d4dd] leading-relaxed">{detalle.detalle}</p>}
+              <p className="text-[12px] text-[#8a8a9c]">Origen: {({ evento: 'Evento de planta', riego: 'Riego / escorrentía', aplicacion: 'Aplicación', cosecha: 'Cosecha', mantenimiento: 'Mantenimiento (Stock)', recordatorio: 'Recordatorio propio', planta: 'Ficha de planta (germinación / cosecha)' })[detalle.fuente]}</p>
             </div>
             <div className="px-4 py-3 border-t border-white/[0.07] flex justify-between gap-2">
               {detalle.fuente === 'planta'
-                ? <span className="text-[10.5px] text-[#8a8a9c] self-center">Se edita desde la ficha de la planta</span>
-                : <button onClick={borrarDetalle} className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#5a2a26] bg-[#ff8a7a]/10 hover:bg-[#ff8a7a]/20 transition-colors text-[11px] text-[#ff8a7a]"><Trash2 className="w-3.5 h-3.5" /> Borrar</button>}
+                ? <span className="text-[12px] text-[#8a8a9c] self-center">Se edita desde la ficha de la planta</span>
+                : <button onClick={borrarDetalle} className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-[#5a2a26] bg-[#ff8a7a]/10 hover:bg-[#ff8a7a]/20 transition-colors text-[12px] text-[#ff8a7a]"><Trash2 className="w-3.5 h-3.5" /> Borrar</button>}
               {detalle.fuente === 'recordatorio'
                 ? <button onClick={editarDetalle} className={btnPrimario}><Pencil className="w-3.5 h-3.5" /> Editar</button>
                 : <button onClick={() => setDetalle(null)} className={btnSutil}>Cerrar</button>}
@@ -414,9 +414,9 @@ function ModalRecordatorio({ rec, fechaPre, onCerrar, onGuardado }: { rec: Recor
   }
 
   return (
-    <div ref={refDialogo} className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4" onClick={onCerrar}>
-      <div className="bg-[#0d0d12] border border-white/[0.07] w-full sm:max-w-md sm:rounded-2xl rounded-t-2xl max-h-[92vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
-        <div className="sticky top-0 bg-[#0d0d12] border-b border-white/[0.07] px-4 py-3 flex items-center justify-between">
+    <div ref={refDialogo} className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm p-0 sm:p-4" onClick={onCerrar}>
+      <div className="bg-[#111118] border border-white/[0.09] w-full sm:max-w-md sm:rounded-3xl rounded-t-3xl max-h-[92vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
+        <div className="sticky top-0 bg-[#111118] border-b border-white/[0.07] px-4 py-3 flex items-center justify-between">
           <h2 className="font-display font-bold text-[15px] text-[#ececf1]">{rec ? 'Editar recordatorio' : 'Nuevo recordatorio'}</h2>
           <button onClick={onCerrar} aria-label="Cerrar" className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1 text-[#8a8a9c] hover:text-[#ececf1]"><X className="w-5 h-5" /></button>
         </div>
@@ -447,8 +447,8 @@ function ModalRecordatorio({ rec, fechaPre, onCerrar, onGuardado }: { rec: Recor
           )}
           <div><label className={labelCls}>Notas</label><textarea rows={2} className={inputCls + ' resize-none'} value={f.notas ?? ''} onChange={e => set('notas', e.target.value)} /></div>
         </div>
-        <div className="sticky bottom-0 bg-[#0d0d12] border-t border-white/[0.07] px-4 py-3 flex justify-between gap-2">
-          <div>{rec && <button onClick={borrar} className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#5a2a26] bg-[#ff8a7a]/10 hover:bg-[#ff8a7a]/20 transition-colors text-[11px] text-[#ff8a7a]"><Trash2 className="w-3.5 h-3.5" /> Borrar</button>}</div>
+        <div className="sticky bottom-0 bg-[#111118] border-t border-white/[0.07] px-4 py-3 flex justify-between gap-2">
+          <div>{rec && <button onClick={borrar} className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-[#5a2a26] bg-[#ff8a7a]/10 hover:bg-[#ff8a7a]/20 transition-colors text-[12px] text-[#ff8a7a]"><Trash2 className="w-3.5 h-3.5" /> Borrar</button>}</div>
           <div className="flex gap-2">
             <button onClick={onCerrar} className={btnSutil}>Cancelar</button>
             <button onClick={guardar} disabled={guardando} className={btnPrimario}>{guardando ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Plus className="w-3.5 h-3.5" />}{rec ? 'Guardar' : 'Crear'}</button>

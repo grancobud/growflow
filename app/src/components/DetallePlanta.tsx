@@ -210,23 +210,23 @@ export default function DetallePlanta({ planta, onCerrar, onCambio }: {
   return (
     <div ref={refDialogo} className="fixed inset-0 z-50 flex items-stretch sm:items-center justify-center sm:p-4">
       <div className="absolute inset-0 bg-black/70" onClick={onCerrar} />
-      <div className="relative w-full sm:max-w-lg sm:max-h-[88dvh] flex flex-col bg-[#111118] sm:rounded-xl border-y sm:border border-[#2a2a3a] shadow-2xl">
+      <div className="relative w-full sm:max-w-lg sm:max-h-[88dvh] flex flex-col bg-[#111118] sm:rounded-3xl border-y sm:border border-white/[0.09] shadow-2xl">
         {/* Header */}
         <div className="flex items-center gap-3 px-5 py-3.5 border-b border-white/[0.07] flex-shrink-0">
           <div className="min-w-0 flex-1">
             <h2 className="font-display font-bold text-[16px] text-[#ececf1] truncate">{planta.nombre}</h2>
-            <p className="text-[12px] text-[#8a8a9c] truncate">
+            <p className="text-[13px] text-[#8a8a9c] truncate">
               {planta.genetica ?? 'Sin genética'}{planta.dias_de_vida != null ? ` · día ${planta.dias_de_vida}` : ''} · {etiquetaFase(planta.fase)}
             </p>
             {/* La ficha es el unico lugar con espacio para explicar por que el
                 sistema cuenta una fase que nadie escribio. */}
             {faseFueDerivada(planta) && (
-            <p className="text-[11px] text-[#f59e0b] truncate">
+            <p className="text-[12px] text-[#f59e0b] truncate">
               Automática: se cuenta en floración por edad. En la ficha figura {planta.fase_guardada}.</p>
             )}
           </div>
           <button onClick={() => fileRef.current?.click()} disabled={subiendo}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[12px] font-medium text-[#d9f99d] disabled:opacity-50">
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[13px] font-medium text-[#d9f99d] disabled:opacity-50">
             {subiendo ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Camera className="w-3.5 h-3.5" />}
             <span className="hidden sm:inline">Foto</span>
           </button>
@@ -241,15 +241,15 @@ export default function DetallePlanta({ planta, onCerrar, onCambio }: {
         <div className="px-5 py-3 border-b border-white/[0.07] flex-shrink-0 space-y-2.5">
           <div className="flex items-center gap-2 flex-wrap">
             {planta.codigo && (
-              <span className="inline-flex items-center gap-1.5 rounded-md bg-[#15151d] border border-[#2a2a3a] px-2 py-1 font-mono text-[12px] text-[#d9f99d]">
+              <span className="inline-flex items-center gap-1.5 rounded-lg bg-white/[0.04] border border-white/[0.09] px-2 py-1 tabular-nums text-[13px] text-[#d9f99d]">
                 {planta.codigo}
               </span>
             )}
-            <button onClick={() => setMostrarQR(v => !v)} className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-white/[0.08] bg-white/[0.04] hover:border-[#404d20] text-[12px] text-[#a6a6b5] hover:text-[#ececf1] transition-colors">
+            <button onClick={() => setMostrarQR(v => !v)} className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-white/[0.08] bg-white/[0.04] hover:border-[#a3e635]/30 text-[13px] text-[#a6a6b5] hover:text-[#ececf1] transition-colors">
               <QrCode className="w-3.5 h-3.5" /> {mostrarQR ? 'Ocultar QR' : 'Ver QR'}
             </button>
             {planta.codigo && (
-              <Link to={`/p/${planta.codigo}`} className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-white/[0.08] bg-white/[0.04] hover:border-[#404d20] text-[12px] text-[#a6a6b5] hover:text-[#ececf1] transition-colors">
+              <Link to={`/p/${planta.codigo}`} className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-white/[0.08] bg-white/[0.04] hover:border-[#a3e635]/30 text-[13px] text-[#a6a6b5] hover:text-[#ececf1] transition-colors">
                 <ExternalLink className="w-3.5 h-3.5" /> Historia completa
               </Link>
             )}
@@ -257,15 +257,15 @@ export default function DetallePlanta({ planta, onCerrar, onCambio }: {
           {mostrarQR && planta.codigo && (
             <div className="flex items-center gap-3 py-1">
               <QR value={urlQR} size={110} />
-              <div className="text-[11px] text-[#8f8f9f] leading-relaxed">
+              <div className="text-[12px] text-[#8f8f9f] leading-relaxed">
                 Escaneá este QR con la cámara del teléfono para abrir la historia clínica de la planta.
-                <div className="font-mono text-[#8a8a9c] mt-1 break-all">{urlQR}</div>
+                <div className="tabular-nums text-[#8a8a9c] mt-1 break-all">{urlQR}</div>
               </div>
             </div>
           )}
           <div className="flex items-center gap-2">
             <IdCard className="w-3.5 h-3.5 text-[#a78bfa] flex-shrink-0" />
-            <span className="text-[11px] text-[#8a8a9c]">Paciente</span>
+            <span className="text-[12px] text-[#8a8a9c]">Paciente</span>
             <div className="flex-1 min-w-0">
               <SelectorPersona personas={pacientes} valor={pacienteId || null}
                 placeholder="Buscar, o dejar sin asignar…"
@@ -275,14 +275,14 @@ export default function DetallePlanta({ planta, onCerrar, onCambio }: {
           </div>
           <div className="grid grid-cols-2 gap-2">
             <div>
-              <label className="block text-[11px] text-[#8a8a9c] font-medium mb-1">Fecha de cosecha</label>
+              <label className="block text-[12px] text-[#8a8a9c] font-medium mb-1">Fecha de cosecha</label>
               <input type="date" value={fechas.cosecha} onChange={e => guardarFecha('fecha_cosecha', e.target.value)}
-                className="w-full px-2 py-1.5 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[12px] text-[#ececf1] focus:outline-none focus:border-[#a3e635]/60" />
+                className="w-full px-2 py-1.5 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[13px] text-[#ececf1] focus:outline-none focus:border-[#a3e635]/60" />
             </div>
             <div>
-              <label className="block text-[11px] text-[#8a8a9c] font-medium mb-1">Fecha de envasado</label>
+              <label className="block text-[12px] text-[#8a8a9c] font-medium mb-1">Fecha de envasado</label>
               <input type="date" value={fechas.envasado} onChange={e => guardarFecha('fecha_envasado', e.target.value)}
-                className="w-full px-2 py-1.5 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[12px] text-[#ececf1] focus:outline-none focus:border-[#a3e635]/60" />
+                className="w-full px-2 py-1.5 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[13px] text-[#ececf1] focus:outline-none focus:border-[#a3e635]/60" />
             </div>
           </div>
         </div>
@@ -293,14 +293,14 @@ export default function DetallePlanta({ planta, onCerrar, onCambio }: {
             <div className="py-10 text-center"><Loader2 className="w-5 h-5 text-[#bef264] animate-spin mx-auto" /></div>
           ) : items.length === 0 ? (
             <div className="py-12 text-center">
-              <div className="mx-auto w-10 h-10 rounded-full bg-[#1c1c27] border border-[#20202c] flex items-center justify-center mb-2">
+              <div className="mx-auto w-10 h-10 rounded-full bg-[#1c1c27] border border-white/[0.09] flex items-center justify-center mb-2">
                 <Sprout className="w-5 h-5 text-[#8a8a9c]" />
               </div>
-              <p className="text-[12px] text-[#8f8f9f]">Sin eventos todavía</p>
-              <p className="text-[12px] text-[#8a8a9c] mt-1">Sacá una foto o registrá riegos y podas.</p>
+              <p className="text-[13px] text-[#8f8f9f]">Sin eventos todavía</p>
+              <p className="text-[13px] text-[#8a8a9c] mt-1">Sacá una foto o registrá riegos y podas.</p>
             </div>
           ) : (
-            <ol className="relative border-l border-[#2a2a3a] ml-2">
+            <ol className="relative border-l border-white/[0.09] ml-2">
               {items.map(it => {
                 const cfg = ICONO[it.tipo] ?? (it.esCosecha ? { Ic: Scale, color: '#f59e0b' } : ICONO.Nota)
                 return (
@@ -310,14 +310,14 @@ export default function DetallePlanta({ planta, onCerrar, onCambio }: {
                       <cfg.Ic className="w-2 h-2" style={{ color: cfg.color }} />
                     </span>
                     <div className="flex items-baseline gap-2">
-                      <span className="text-[12px] font-semibold text-[#ececf1]">{it.esCosecha ? 'Cosecha' : it.tipo}</span>
-                      <span className="text-[11px] text-[#8a8a9c] tabular-nums font-mono">{fmt(it.fecha)}</span>
+                      <span className="text-[13px] font-semibold text-[#ececf1]">{it.esCosecha ? 'Cosecha' : it.tipo}</span>
+                      <span className="text-[12px] text-[#8a8a9c] tabular-nums">{fmt(it.fecha)}</span>
                       {/* Un evento del grupo o del lote se ve en TODAS sus
                           plantas. Sin este cartel parecería que se registró en
                           ésta, y no se entendería por qué borrarlo lo saca de
                           las otras 59. */}
                       {it.nivel && it.nivel !== 'planta' && (
-                        <span className="text-[11px] px-1.5 py-0.5 rounded border border-[#38bdf8]/40 bg-[#38bdf8]/10 text-[#7dd3fc] whitespace-nowrap">
+                        <span className="text-[12px] px-1.5 py-0.5 rounded border border-[#38bdf8]/40 bg-[#38bdf8]/10 text-[#7dd3fc] whitespace-nowrap">
                           {it.nivel === 'grupo' ? 'todo el grupo' : 'todo el lote'}
                           {it.nivelNombre ? ` · ${it.nivelNombre}` : ''}
                         </span>
@@ -346,34 +346,34 @@ export default function DetallePlanta({ planta, onCerrar, onCambio }: {
                       <div className="mt-2 rounded-xl border border-white/[0.08] bg-white/[0.04] p-2.5 space-y-2">
                         <input type="date" value={borrador.fecha}
                           onChange={e => setBorrador(b => ({ ...b, fecha: e.target.value }))}
-                          className="w-full bg-[#1c1c27] border border-[#2a2a3a] rounded px-2 py-2 min-h-[44px] sm:min-h-0 text-[16px] sm:text-[12px] text-[#ececf1] focus:outline-none focus:border-[#a3e635]/50" />
+                          className="w-full bg-[#1c1c27] border border-white/[0.09] rounded px-2 py-2 min-h-[44px] sm:min-h-0 text-[16px] sm:text-[14px] text-[#ececf1] focus:outline-none focus:border-[#a3e635]/50" />
                         <input type="text" value={borrador.detalle}
                           onChange={e => setBorrador(b => ({ ...b, detalle: e.target.value }))}
                           placeholder={it.tipo === 'Aplicacion' ? 'Notas' : 'Detalle'}
-                          className="w-full bg-[#1c1c27] border border-[#2a2a3a] rounded px-2 py-2 min-h-[44px] sm:min-h-0 text-[16px] sm:text-[12px] text-[#ececf1] focus:outline-none focus:border-[#a3e635]/50" />
+                          className="w-full bg-[#1c1c27] border border-white/[0.09] rounded px-2 py-2 min-h-[44px] sm:min-h-0 text-[16px] sm:text-[14px] text-[#ececf1] focus:outline-none focus:border-[#a3e635]/50" />
                         {it.tipo === 'Aplicacion' && (
-                          <p className="text-[11px] text-[#8a8a9c] leading-snug">
+                          <p className="text-[12px] text-[#8a8a9c] leading-snug">
                             En una aplicación esto edita las <b>notas</b>. Producto, dosis y
                             categoría se corrigen desde <i>Tablas</i>.
                           </p>
                         )}
                         <div className="flex gap-1.5">
                           <button onClick={() => guardarEdicion(it)}
-                            className="flex-1 px-3 py-2 min-h-[44px] sm:min-h-0 rounded border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[12px] font-medium text-[#d9f99d]">
+                            className="flex-1 px-3 py-2 min-h-[44px] sm:min-h-0 rounded border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[13px] font-medium text-[#d9f99d]">
                             Guardar
                           </button>
                           <button onClick={() => setEditando(null)}
-                            className="px-3 py-2 min-h-[44px] sm:min-h-0 rounded border border-[#2a2a3a] bg-[#15151d] hover:bg-[#1c1c27] transition-colors text-[12px] text-[#a6a6b5]">
+                            className="px-3 py-2 min-h-[44px] sm:min-h-0 rounded border border-white/[0.09] bg-white/[0.04] hover:bg-white/[0.06] transition-colors text-[13px] text-[#a6a6b5]">
                             Cancelar
                           </button>
                         </div>
                       </div>
                     ) : (
-                      it.detalle && <p className="text-[12px] text-[#a6a6b5] mt-0.5 leading-snug">{it.detalle}</p>
+                      it.detalle && <p className="text-[13px] text-[#a6a6b5] mt-0.5 leading-snug">{it.detalle}</p>
                     )}
                     {it.foto_url && (
                       <FotoPrivada valor={it.foto_url} onClick={() => setVisor(it.foto_url)}
-                        className="mt-2 rounded-lg border border-white/[0.07] max-h-44 object-cover cursor-zoom-in" />
+                        className="mt-2 rounded-xl border border-white/[0.07] max-h-44 object-cover cursor-zoom-in" />
                     )}
                   </li>
                 )
@@ -386,7 +386,7 @@ export default function DetallePlanta({ planta, onCerrar, onCambio }: {
       {/* Visor de foto */}
       {visor && (
         <div className="absolute inset-0 z-10 bg-black/90 flex items-center justify-center p-4" onClick={() => setVisor(null)}>
-          <FotoPrivada valor={visor} className="max-w-full max-h-full rounded-lg" />
+          <FotoPrivada valor={visor} className="max-w-full max-h-full rounded-xl" />
           <button className="absolute top-4 right-4 text-white/80 hover:text-white" onClick={() => setVisor(null)} aria-label="Cerrar">
             <X className="w-6 h-6" />
           </button>

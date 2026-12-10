@@ -19,7 +19,7 @@ import {
   type AsientoCaja, type Dispensa, type DocumentoONG, type CategoriaCaja,
 } from '../../lib/ong'
 
-const inputCls = 'px-2 py-1 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[12px] text-[#ececf1] focus:outline-none focus:border-[#38bdf8]/60 min-h-[44px] sm:min-h-0'
+const inputCls = 'px-2 py-1 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[14px] text-[#ececf1] focus:outline-none focus:border-[#38bdf8]/60 min-h-[44px] sm:min-h-[40px]'
 // El signo va ANTES del peso: `$-592.821` se lee como un precio raro y no como
 // una deuda. Es el mismo menos —U+2212, no un guion— que usa el libro de caja.
 const pesos = (n: number) => {
@@ -105,7 +105,7 @@ export function Movimientos({ caja, dispensas, documentos = [] }: {
           <Wallet className="w-4 h-4 text-[#38bdf8]" strokeWidth={1.8} />
           <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">Movimientos</h3>
         </div>
-        <p className="text-[12px] text-[#8a8a9c] mb-3">
+        <p className="text-[13px] text-[#8a8a9c] mb-3">
           Lo que entró y lo que salió en el período. El saldo de abajo es lo que
           hay hoy y no depende del filtro.
         </p>
@@ -113,10 +113,10 @@ export function Movimientos({ caja, dispensas, documentos = [] }: {
         <div className="flex items-end gap-2 flex-wrap">
           {ATAJOS.map(a => (
             <button key={a.id} onClick={() => aplicar(a.id)}
-              className={`px-3 py-2 min-h-[44px] sm:min-h-0 rounded-lg border text-[12px] transition-colors ${
+              className={`px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-xl border text-[13px] transition-colors ${
                 activo === a.id
                   ? 'border-[#38bdf8]/50 bg-[#38bdf8]/10 text-[#7dd3fc]'
-                  : 'border-[#2a2a3a] bg-[#15151d] text-[#a6a6b5] hover:text-[#ececf1]'}`}>
+                  : 'border-white/[0.09] bg-white/[0.04] text-[#a6a6b5] hover:text-[#ececf1]'}`}>
               {a.label}
             </button>
           ))}
@@ -133,12 +133,12 @@ export function Movimientos({ caja, dispensas, documentos = [] }: {
               input de fecha, y en 375 px «Hasta» se salia de la tarjeta. */}
           <div className="flex gap-2 w-full sm:w-auto sm:ml-auto">
             <label className="flex-1 min-w-0 sm:flex-none">
-              <span className="block text-[11px] text-[#8a8a9c] font-medium mb-1">Desde</span>
+              <span className="block text-[12px] text-[#8a8a9c] font-medium mb-1">Desde</span>
               <input type="date" value={desde} onChange={e => setDesde(e.target.value)}
                 className={`${inputCls} w-full`} />
             </label>
             <label className="flex-1 min-w-0 sm:flex-none">
-              <span className="block text-[11px] text-[#8a8a9c] font-medium mb-1">Hasta</span>
+              <span className="block text-[12px] text-[#8a8a9c] font-medium mb-1">Hasta</span>
               <input type="date" value={hasta} onChange={e => setHasta(e.target.value)}
                 className={`${inputCls} w-full`} />
             </label>
@@ -157,7 +157,7 @@ export function Movimientos({ caja, dispensas, documentos = [] }: {
         //
         // Ahora dice cuándo fue el último movimiento y lleva ahí de un toque.
         <div className={`${tarjeta} text-center py-8`}>
-          <p className="text-[12px] text-[#8a8a9c]">
+          <p className="text-[13px] text-[#8a8a9c]">
             {ultimoDia
               ? `Sin movimientos hoy. El último fue el ${fechaLarga(ultimoDia)}.`
               : 'No hay ningún movimiento cargado todavía.'}
@@ -181,7 +181,7 @@ export function Movimientos({ caja, dispensas, documentos = [] }: {
       {r.asientos > 0 && (
         <div className={tarjeta}>
           <div className="flex items-baseline justify-between gap-3 flex-wrap">
-            <span className="text-[12px] text-[#a6a6b5]">
+            <span className="text-[13px] text-[#a6a6b5]">
               Resultado del período · {r.asientos} asiento{r.asientos === 1 ? '' : 's'}
             </span>
             <span className="text-[16px] font-semibold tabular-nums"
@@ -193,7 +193,7 @@ export function Movimientos({ caja, dispensas, documentos = [] }: {
       )}
 
       <div className={tarjeta}>
-        <div className="text-[11px] text-[#8a8a9c] font-medium mb-2">
+        <div className="text-[12px] text-[#8a8a9c] font-medium mb-2">
           Saldo acumulado · todo el historial
         </div>
         {/* «Sin discriminar» aparece cuando hay, y con eso las tarjetas vuelven
@@ -225,14 +225,14 @@ export function Movimientos({ caja, dispensas, documentos = [] }: {
             tenga que hacer esa cuenta. */}
         {acumulado.netoOtros !== 0 && (
           <div className="flex items-baseline justify-between gap-3 mt-2 pt-2 border-t border-white/[0.07]">
-            <span className="text-[12px] text-[#a6a6b5]">Saldo total</span>
+            <span className="text-[13px] text-[#a6a6b5]">Saldo total</span>
             <span className="text-[16px] font-semibold tabular-nums"
               style={{ color: acumulado.neto >= 0 ? '#ececf1' : '#ff8a7a' }}>
               {pesos(acumulado.neto)}
             </span>
           </div>
         )}
-        <p className="text-[11px] text-[#8a8a9c] mt-2">
+        <p className="text-[12px] text-[#8a8a9c] mt-2">
           Es lo que tenés que poder mostrar si te piden arqueo: entradas menos
           salidas, sobre {acumulado.asientos} asientos.
           {acumulado.netoOtros !== 0 && ' «Sin discriminar» son los asientos sin medio de pago '
@@ -245,7 +245,7 @@ export function Movimientos({ caja, dispensas, documentos = [] }: {
         <div className={tarjeta}>
           <div className="flex items-center gap-2 mb-2">
             <Package className="w-4 h-4 text-[#a78bfa]" strokeWidth={1.8} />
-            <span className="text-[12px] font-medium text-[#ececf1]">Entregas del período</span>
+            <span className="text-[13px] font-medium text-[#ececf1]">Entregas del período</span>
           </div>
           <div className="grid grid-cols-3 gap-2">
             <Caja t="Entregas" v={String(dispRango.length)} c="#a78bfa" />
@@ -253,13 +253,13 @@ export function Movimientos({ caja, dispensas, documentos = [] }: {
             <Caja t="Aporte" v={pesos(aporte)} c="#a78bfa" />
           </div>
           {otrasUnidades > 0 && (
-            <p className="text-[11px] text-[#8a8a9c] mt-2">
+            <p className="text-[12px] text-[#8a8a9c] mt-2">
               {otrasUnidades} entrega{otrasUnidades === 1 ? '' : 's'} fuera del total en
               gramos (aceite, accesorios): no se miden en gramos.
             </p>
           )}
           {prom.porEntrega != null && (
-            <p className="text-[11px] text-[#8a8a9c] mt-2">
+            <p className="text-[12px] text-[#8a8a9c] mt-2">
               Promedio {pesos(prom.porEntrega)} por entrega, sobre las {prom.conAporte} que
               aportaron{prom.sinAporte > 0 && `; las otras ${prom.sinAporte} son consumo interno, merma o saldo inicial y no aportan`}.
             </p>
@@ -275,7 +275,7 @@ export function Movimientos({ caja, dispensas, documentos = [] }: {
               De qué entró y en qué se fue
             </h3>
           </div>
-          <p className="text-[12px] text-[#8a8a9c] mb-3">
+          <p className="text-[13px] text-[#8a8a9c] mb-3">
             Del período elegido. En las salidas es la categoría del gasto; en las
             entradas, la variedad que se entregó — así lo lleva el libro diario.
           </p>
@@ -294,7 +294,7 @@ export function Movimientos({ caja, dispensas, documentos = [] }: {
               Retiros por socio
             </h3>
           </div>
-          <p className="text-[12px] text-[#8a8a9c] mb-3">
+          <p className="text-[13px] text-[#8a8a9c] mb-3">
             Retribución cobrada por cada socio, sobre todo el historial —
             {' '}{pesos(retirado)} en total. No depende del filtro de arriba.
           </p>
@@ -303,15 +303,15 @@ export function Movimientos({ caja, dispensas, documentos = [] }: {
               const pct = retirado > 0 ? (r.total / retirado) * 100 : 0
               return (
                 <div key={r.socio}>
-                  <div className="flex items-baseline gap-2 text-[12px]">
+                  <div className="flex items-baseline gap-2 text-[13px]">
                     <span className="text-[#ececf1] truncate min-w-0 flex-1">{r.socio}</span>
-                    <span className="text-[11px] text-[#8a8a9c] shrink-0">
+                    <span className="text-[12px] text-[#8a8a9c] shrink-0">
                       {r.pagos} pago{r.pagos === 1 ? '' : 's'}
                     </span>
                     <span className="tabular-nums text-[#d4d4dd] shrink-0 w-[104px] text-right">
                       {pesos(r.total)}
                     </span>
-                    <span className="tabular-nums text-[11px] text-[#8a8a9c] shrink-0 w-[42px] text-right">
+                    <span className="tabular-nums text-[12px] text-[#8a8a9c] shrink-0 w-[42px] text-right">
                       {pct.toFixed(1)}%
                     </span>
                   </div>
@@ -336,10 +336,10 @@ function Bloque({ titulo, icono, color, total, d }: {
     <div className={tarjeta}>
       <div className="flex items-center gap-1.5 mb-2" style={{ color }}>
         {icono}
-        <span className="text-[12px] font-medium">{titulo}</span>
+        <span className="text-[13px] font-medium">{titulo}</span>
         <span className="ml-auto text-[15px] font-semibold tabular-nums">{pesos(total)}</span>
       </div>
-      <div className="space-y-1 text-[12px]">
+      <div className="space-y-1 text-[13px]">
         <Fila l="Efectivo" v={pesos(d.efectivo)} />
         <Fila l="Transferencia" v={pesos(d.transferencia)} />
         {/* `otros` sólo aparece si hay: la planilla contempla dos medios, pero en
@@ -363,7 +363,7 @@ function Ranking({ titulo, filas, color }: {
   const total = filas.reduce((s, x) => s + x.monto, 0)
   return (
     <div>
-      <div className="text-[11px] mb-2" style={{ color }}>
+      <div className="text-[12px] mb-2" style={{ color }}>
         {titulo} · {pesos(total)}
       </div>
       <div className="space-y-1.5">
@@ -371,9 +371,9 @@ function Ranking({ titulo, filas, color }: {
           const pct = total > 0 ? (x.monto / total) * 100 : 0
           return (
             <div key={x.categoria}>
-              <div className="flex items-baseline gap-2 text-[12px]">
+              <div className="flex items-baseline gap-2 text-[13px]">
                 <span className="text-[#d4d4dd] truncate min-w-0 flex-1">{x.categoria}</span>
-                <span className="text-[11px] text-[#8a8a9c] shrink-0">{x.asientos}</span>
+                <span className="text-[12px] text-[#8a8a9c] shrink-0">{x.asientos}</span>
                 <span className="tabular-nums text-[#d4d4dd] shrink-0">{pesos(x.monto)}</span>
               </div>
               <div className="mt-1 h-1 rounded-full bg-[#1f1f2b] overflow-hidden">
@@ -383,7 +383,7 @@ function Ranking({ titulo, filas, color }: {
           )
         })}
         {resto.length > 0 && (
-          <div className="flex items-baseline gap-2 text-[12px] text-[#8a8a9c] pt-1">
+          <div className="flex items-baseline gap-2 text-[13px] text-[#8a8a9c] pt-1">
             <span className="truncate min-w-0 flex-1">y {resto.length} categoría{resto.length === 1 ? '' : 's'} más</span>
             <span className="tabular-nums shrink-0">{pesos(restoMonto)}</span>
           </div>
@@ -417,9 +417,9 @@ function Fila({ l, v }: { l: string; v: string }) {
  */
 function Caja({ t, v, c }: { t: string; v: string; c: string }) {
   return (
-    <div className="h-full flex flex-col justify-between gap-1 rounded-lg px-2 py-2 text-center border"
+    <div className="h-full flex flex-col justify-between gap-1 rounded-xl px-2 py-2 text-center border"
       style={{ borderColor: `${c}44`, background: `${c}11` }}>
-      <div className="text-[11px] text-[#8a8a9c] font-medium">{t}</div>
+      <div className="text-[12px] text-[#8a8a9c] font-medium">{t}</div>
       <div className="text-[13px] font-semibold tabular-nums" style={{ color: c }}>{v}</div>
     </div>
   )

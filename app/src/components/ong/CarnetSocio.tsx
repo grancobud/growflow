@@ -34,26 +34,26 @@ const fmt = (f?: string | null) =>
 /** La tarjeta. Se usa en pantalla y se vuelve a dibujar para imprimir. */
 function Tarjeta({ c }: { c: Datos }) {
   return (
-    <div className="rounded-xl border border-[#2a2a3a] bg-gradient-to-br from-[#15151d] to-[#101016] p-4"
+    <div className="rounded-xl border border-white/[0.09] bg-gradient-to-br from-[#15151d] to-[#101016] p-4"
       style={{ aspectRatio: '85.6 / 54' }}>
       <div className="flex h-full gap-3">
         <div className="flex-1 min-w-0 flex flex-col">
-          <p className="text-[9px] text-[#8a8a9c] truncate">
+          <p className="text-[11px] text-[#8a8a9c] truncate">
             {c.entidad ?? '— falta la razón social —'}
           </p>
           <p className="mt-2 text-[15px] leading-tight text-[#ececf1] font-display font-semibold break-words">
             {c.nombre}
           </p>
-          <p className="mt-1 text-[12px] text-[#a6a6b5]">
+          <p className="mt-1 text-[13px] text-[#a6a6b5]">
             {c.dni ? `DNI ${c.dni}` : <span className="text-[#ff8a7a]">— falta el DNI —</span>}
           </p>
           <div className="mt-auto">
-            <p className="text-[12px] font-mono" style={{ color: colorDe(c.estado) }}>
+            <p className="text-[13px] tabular-nums" style={{ color: colorDe(c.estado) }}>
               {labelCredencial(c.estado)}
               {c.reprocannNro && <span className="text-[#a6a6b5]"> · {c.reprocannNro}</span>}
             </p>
             {c.vencimiento && (
-              <p className="text-[9px] text-[#8a8a9c]">
+              <p className="text-[11px] text-[#8a8a9c]">
                 {c.estado === 'vencida' ? 'Venció el' : 'Vence el'} {fmt(c.vencimiento)}
               </p>
             )}
@@ -62,10 +62,10 @@ function Tarjeta({ c }: { c: Datos }) {
         <div className="shrink-0 flex flex-col items-center justify-between">
           {c.qr
             ? <div className="bg-white p-1 rounded"><QR value={c.qr} size={72} /></div>
-            : <div className="w-[80px] h-[80px] rounded border border-dashed border-[#3a3a4a] grid place-items-center text-[8px] text-[#8a8a9c] text-center px-1">
+            : <div className="w-[80px] h-[80px] rounded border border-dashed border-[#3a3a4a] grid place-items-center text-[11px] text-[#8a8a9c] text-center px-1">
                 sin código
               </div>}
-          <p className="mt-1 font-mono text-[12px] text-[#d9f99d]">{c.codigo ?? '—'}</p>
+          <p className="mt-1 tabular-nums text-[13px] text-[#d9f99d]">{c.codigo ?? '—'}</p>
         </div>
       </div>
     </div>
@@ -130,8 +130,8 @@ export function CarnetSocio({ paciente, entidad, onCerrar }: {
   }
 
   return (
-    <div ref={refDialogo} className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4">
-      <div className="w-full sm:max-w-md bg-[#0f0f16] border border-[#2a2a3a] rounded-t-2xl sm:rounded-2xl p-4 max-h-[90vh] overflow-y-auto">
+    <div ref={refDialogo} className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm p-0 sm:p-4">
+      <div className="w-full sm:max-w-md bg-[#111118] border border-white/[0.09] rounded-t-3xl sm:rounded-3xl p-4 max-h-[90vh] overflow-y-auto">
         {/* Las DOS salidas: la X acá arriba y el botón al pie. En un teléfono la
             X queda lejos del pulgar, y el botón de abajo a veces no se ve sin
             scrollear. */}
@@ -150,7 +150,7 @@ export function CarnetSocio({ paciente, entidad, onCerrar }: {
         <Tarjeta c={c} />
 
         {!habilitaRetiro(c) && (
-          <p className="mt-3 flex gap-2 text-[12px] text-[#ff8a7a]">
+          <p className="mt-3 flex gap-2 text-[13px] text-[#ff8a7a]">
             <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" strokeWidth={1.8} />
             <span>
               {c.estado === 'vencida'
@@ -161,13 +161,13 @@ export function CarnetSocio({ paciente, entidad, onCerrar }: {
         )}
 
         {c.faltantes.length > 0 && (
-          <p className="mt-2 text-[12px] text-[#8a8a9c]">
+          <p className="mt-2 text-[13px] text-[#8a8a9c]">
             Sale incompleto: falta {c.faltantes.join(', ')}. Se imprime igual —la persona es socia— y
             el hueco queda a la vista para que alguien lo complete.
           </p>
         )}
 
-        <p className="mt-3 text-[12px] text-[#8a8a9c]">
+        <p className="mt-3 text-[13px] text-[#8a8a9c]">
           El QR lleva el código del socio: se lee con el escáner de la app y trae su ficha.
         </p>
 

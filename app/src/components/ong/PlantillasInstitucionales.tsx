@@ -252,7 +252,7 @@ export function PlantillasInstitucionales({
           </button>
         )}
       </div>
-      <p className="text-[12px] text-[#8a8a9c] mt-2">
+      <p className="text-[13px] text-[#8a8a9c] mt-2">
         Los instrumentos que pide la Resolución 1780 y que hasta acá eran sólo un tilde en la lista de
         requisitos. Se completan con lo que ya está cargado; lo que falte queda marcado entre corchetes.
       </p>
@@ -266,22 +266,22 @@ export function PlantillasInstitucionales({
               if (AUTOMATICAS.indexOf(p.id) >= 0) { generar(p.id); return }
               setAbierta(p.id); setQuien(''); setDato('')
             }}
-            className="text-left rounded-lg bg-[#15151d] border border-white/[0.07] hover:border-[#404d20] px-3 py-2.5 min-h-[44px] transition-colors">
-            <p className="text-[12px] text-[#ececf1]">{p.label}</p>
-            <p className="text-[11px] text-[#8a8a9c] leading-snug mt-0.5">{p.detalle}</p>
+            className="text-left rounded-xl bg-white/[0.04] border border-white/[0.07] hover:border-[#a3e635]/30 px-3 py-2.5 min-h-[44px] transition-colors">
+            <p className="text-[13px] text-[#ececf1]">{p.label}</p>
+            <p className="text-[12px] text-[#8a8a9c] leading-snug mt-0.5">{p.detalle}</p>
           </button>
         ))}
       </div>
 
       {abierta && cfg && (
-        <div ref={refDialogo} className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4"
+        <div ref={refDialogo} className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm p-0 sm:p-4"
           onClick={() => setAbierta(null)}>
-          <div className="bg-[#0d0d12] border border-white/[0.07] w-full sm:max-w-md sm:rounded-2xl rounded-t-2xl max-h-[92dvh] overflow-y-auto overscroll-contain"
+          <div className="bg-[#111118] border border-white/[0.09] w-full sm:max-w-md sm:rounded-3xl rounded-t-3xl max-h-[92dvh] overflow-y-auto overscroll-contain"
             onClick={e => e.stopPropagation()}>
             <div className="px-4 py-3 border-b border-white/[0.07] flex items-center gap-2">
               <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">{cfg.label}</h3>
               <button onClick={() => setAbierta(null)} aria-label="Cerrar"
-                className="ml-auto min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center rounded-lg text-[#8a8a9c] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">
+                className="ml-auto min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center rounded-xl text-[#8a8a9c] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">
                 <X className="w-4 h-4" />
               </button>
             </div>
@@ -309,14 +309,14 @@ export function PlantillasInstitucionales({
               )}
 
               {abierta === 'geneticas' && (
-                <p className="text-[12px] text-[#8a8a9c] leading-relaxed">
+                <p className="text-[13px] text-[#8a8a9c] leading-relaxed">
                   Se van a declarar las {variedades.length} variedad{variedades.length === 1 ? '' : 'es'} cargadas
                   en Genéticas, con el perfil de cada ficha.
                 </p>
               )}
 
               {esDesignacion && (
-                <p className="text-[12px] text-[#8a8a9c] leading-relaxed">
+                <p className="text-[13px] text-[#8a8a9c] leading-relaxed">
                   {ultimaCD
                     ? `Va a remitir al Acta de Comisión Directiva N° ${ultimaCD.numero} del ${ultimaCD.fecha}.`
                     : 'No hay actas de Comisión Directiva cargadas: el documento va a salir sin la referencia al acta, que es lo que prueba dónde se resolvió.'}

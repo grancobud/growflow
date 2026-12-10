@@ -141,7 +141,7 @@ export function PuestaEnMarcha({
   if (error) {
     return (
       <div className="rounded-3xl bg-[#111118] border border-white/[0.07] p-3 sm:p-4">
-        <p className="text-[12px] text-[#8a8a9c]">
+        <p className="text-[13px] text-[#8a8a9c]">
           No se pudo leer el estado de la puesta en marcha: {error}
         </p>
       </div>
@@ -152,7 +152,7 @@ export function PuestaEnMarcha({
     return (
       <div className="rounded-3xl bg-[#111118] border border-white/[0.07] p-3 sm:p-4 flex items-center gap-2">
         <Loader2 className="w-3.5 h-3.5 animate-spin text-[#8a8a9c]" />
-        <span className="text-[12px] text-[#8a8a9c]">Viendo qué tenés cargado…</span>
+        <span className="text-[13px] text-[#8a8a9c]">Viendo qué tenés cargado…</span>
       </div>
     )
   }
@@ -164,11 +164,11 @@ export function PuestaEnMarcha({
     <div className="rounded-3xl bg-[#111118] border border-white/[0.07] overflow-hidden">
       <div className="px-3.5 py-3 border-b border-white/[0.07] flex items-center justify-between gap-3 flex-wrap">
         <div>
-          <p className="text-[12px] text-[#ececf1] font-medium">{titulo}</p>
-          <p className="text-[12px] text-[#8a8a9c] mt-0.5">{bajada}</p>
+          <p className="text-[13px] text-[#ececf1] font-medium">{titulo}</p>
+          <p className="text-[13px] text-[#8a8a9c] mt-0.5">{bajada}</p>
         </div>
         <div className="flex items-center gap-2">
-          <div className="h-1.5 w-24 rounded-full bg-[#15151d] overflow-hidden">
+          <div className="h-1.5 w-24 rounded-full bg-white/[0.04] overflow-hidden">
             <div className="h-full w-full bg-[#a3e635] origin-left transition-transform"
               style={{ transform: `scaleX(${hechos / pasos.length})` }} />
           </div>
@@ -182,15 +182,15 @@ export function PuestaEnMarcha({
         {pasos.map(p => (
           <li key={p.que}>
             <Link to={p.ruta}
-              className="flex items-center gap-2.5 px-3.5 py-2.5 min-h-[44px] hover:bg-[#15151d] transition-colors group">
+              className="flex items-center gap-2.5 px-3.5 py-2.5 min-h-[44px] hover:bg-white/[0.06] transition-colors group">
               {p.listo
                 ? <Check className="w-4 h-4 text-[#a3e635] flex-shrink-0" strokeWidth={2.4} />
                 : <Circle className="w-4 h-4 text-[#6e6e80] flex-shrink-0" strokeWidth={1.8} />}
-              <span className="text-[12px] flex-shrink-0"
+              <span className="text-[13px] flex-shrink-0"
                 style={{ color: p.listo ? '#a6a6b5' : '#ececf1' }}>
                 {p.que}
               </span>
-              <span className="text-[12px] text-[#8a8a9c] truncate ml-auto text-right">
+              <span className="text-[13px] text-[#8a8a9c] truncate ml-auto text-right">
                 {p.detalle}
               </span>
               <ArrowUpRight className="w-3.5 h-3.5 text-[#6e6e80] group-hover:text-[#a3e635] flex-shrink-0 transition-colors" />

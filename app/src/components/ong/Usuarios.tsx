@@ -33,7 +33,7 @@ import { btnPrimario, btnSutil, btnIcono, rotuloSeccion, etiquetaCampo } from '.
 import { confirmarAccion, confirmarBorrado } from '../../lib/confirmar'
 
 const campo = 'w-full min-h-[44px] px-3 rounded-xl bg-[#0c0c12] border border-white/[0.09] ' +
-  'text-[13px] text-[#ececf1] placeholder:text-[#8a8a9c] focus:border-[#404d20] focus:outline-none'
+  'text-[13px] text-[#ececf1] placeholder:text-[#8a8a9c] focus:border-[#a3e635]/30 focus:outline-none'
 
 export function Usuarios({ miId }: { miId: string | null }) {
   const [lista, setLista] = useState<Usuario[]>([])
@@ -124,14 +124,14 @@ export function Usuarios({ miId }: { miId: string | null }) {
     } catch (err) { toast.error(err instanceof Error ? err.message : 'No se pudo eliminar') }
   }
 
-  if (cargando) return <p className="text-[12px] text-[#8a8a9c]">Cargando…</p>
+  if (cargando) return <p className="text-[13px] text-[#8a8a9c]">Cargando…</p>
 
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-start gap-2">
         <div className="flex-1 min-w-0">
           <h2 className="text-[15px] font-medium text-[#ececf1]">Usuarios</h2>
-          <p className="mt-1 text-[12px] leading-relaxed text-[#a6a6b5]">
+          <p className="mt-1 text-[13px] leading-relaxed text-[#a6a6b5]">
             Quién puede entrar y qué ve cada uno. El rol decide las pantallas que se le
             muestran; lo que puede leer de verdad lo decide la base, con las mismas reglas.
           </p>
@@ -159,7 +159,7 @@ export function Usuarios({ miId }: { miId: string | null }) {
               className={campo}>
               {ROLES_ASIGNABLES.map(r => <option key={r.id} value={r.id}>{r.label}</option>)}
             </select>
-            <p className="mt-1.5 text-[12px] leading-relaxed text-[#8a8a9c]">
+            <p className="mt-1.5 text-[13px] leading-relaxed text-[#8a8a9c]">
               {ROLES_ASIGNABLES.find(r => r.id === rol)?.que}
             </p>
           </div>
@@ -171,7 +171,7 @@ export function Usuarios({ miId }: { miId: string | null }) {
               Cancelar
             </button>
           </div>
-          <p className="text-[12px] leading-relaxed text-[#8a8a9c]">
+          <p className="text-[13px] leading-relaxed text-[#8a8a9c]">
             Le llega un mail con un enlace donde elige su contraseña. Vos no la ves ni la fijás.
           </p>
         </form>
@@ -180,18 +180,18 @@ export function Usuarios({ miId }: { miId: string | null }) {
       <div className="space-y-2">
         {lista.map(u => (
           <div key={u.id}
-            className={`rounded-lg border p-3 ${u.activo
-              ? 'border-[#2a2a3a] bg-[#15151d]' : 'border-[#2a2a3a]/60 bg-[#101017] opacity-60'}`}>
+            className={`rounded-xl border p-3 ${u.activo
+              ? 'border-white/[0.09] bg-white/[0.04]' : 'border-[#2a2a3a]/60 bg-[#101017] opacity-60'}`}>
             <div className="flex flex-wrap items-start gap-2">
               <div className="flex-1 min-w-0">
                 <p className="text-[13px] font-medium text-[#ececf1] break-words">
                   {u.nombre_completo}
-                  {u.id === miId && <span className="ml-1.5 text-[12px] text-[#a3e635]">· vos</span>}
+                  {u.id === miId && <span className="ml-1.5 text-[13px] text-[#a3e635]">· vos</span>}
                 </p>
-                <p className="mt-0.5 flex items-center gap-1 text-[12px] text-[#8a8a9c] break-all">
+                <p className="mt-0.5 flex items-center gap-1 text-[13px] text-[#8a8a9c] break-all">
                   <Mail className="w-3 h-3 flex-shrink-0" /> {u.email ?? '—'}
                 </p>
-                <p className="mt-0.5 flex items-center gap-1 text-[12px] text-[#8a8a9c]">
+                <p className="mt-0.5 flex items-center gap-1 text-[13px] text-[#8a8a9c]">
                   <Clock className="w-3 h-3 flex-shrink-0" /> {cuandoEntro(u.ultimo_acceso)}
                   {!u.activo && <span className="text-[#f0a5a5]">· desactivado</span>}
                 </p>
@@ -218,7 +218,7 @@ export function Usuarios({ miId }: { miId: string | null }) {
                 <div className="w-full sm:w-auto sm:ml-auto flex gap-2">
                   <select value={u.rol} onChange={e => cambiarRol(u, e.target.value as RolUsuario)}
                     aria-label={`Rol de ${u.nombre_completo}`}
-                    className="flex-1 min-w-0 sm:flex-none min-h-[44px] px-2 rounded-lg bg-[#0f0f16] border border-[#2a2a3a] text-[12px] text-[#ececf1]">
+                    className="flex-1 min-w-0 sm:flex-none min-h-[44px] px-2 rounded-xl bg-[#0f0f16] border border-white/[0.09] text-[13px] text-[#ececf1]">
                     {ROLES_ASIGNABLES.map(r => <option key={r.id} value={r.id}>{r.label}</option>)}
                     {!ROLES_ASIGNABLES.some(r => r.id === u.rol) &&
                       <option value={u.rol}>{u.rol}</option>}

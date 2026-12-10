@@ -147,13 +147,13 @@ export function Catalogo({ lotes, pedidos, dispensas = [], geneticas, gramosCose
           <p className="font-display font-semibold text-[13px] text-[#7dd3fc]">
             Cosechaste {Math.round(sinLotear).toLocaleString('es-AR')} g que todavía no son un lote
           </p>
-          <p className="text-[12px] text-[#a6a6b5] leading-relaxed mt-1">
+          <p className="text-[13px] text-[#a6a6b5] leading-relaxed mt-1">
             Para poder entregar ese material hace falta cargarlo como lote: la entrega se anota
             contra un <b className="text-[#c9cabf]">código de lote</b>, así que mientras no exista
             no aparece en el desplegable al anotar una dispensa.
           </p>
           <button type="button" onClick={loteDeCosecha}
-            className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-0 rounded-xl border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[12px] font-medium text-[#d9f99d]">
+            className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-xl border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[13px] font-medium text-[#d9f99d]">
             <Plus className="w-3.5 h-3.5" /> Cargar el lote de la cosecha
           </button>
         </div>
@@ -181,23 +181,23 @@ export function Catalogo({ lotes, pedidos, dispensas = [], geneticas, gramosCose
             { l: 'Vale en stock', v: `$${Math.round(r.enStock).toLocaleString('es-AR')}`, c: '#38bdf8' },
             { l: 'Invertido', v: `$${Math.round(r.invertido).toLocaleString('es-AR')}`, c: '#8a8a9c' },
           ].map(k => (
-            <div key={k.l} className="rounded-lg bg-[#15151d] border border-white/[0.07] px-3 py-2">
-              <p className="text-[11px] text-[#8a8a9c] font-medium">{k.l}</p>
+            <div key={k.l} className="rounded-xl bg-white/[0.04] border border-white/[0.07] px-3 py-2">
+              <p className="text-[12px] text-[#8a8a9c] font-medium">{k.l}</p>
               <p className="font-display font-semibold text-[17px] mt-0.5" style={{ color: k.c ?? '#ececf1' }}>{k.v}</p>
             </div>
           ))}
         </div>
         {r.sinCosto > 0 && (
-          <p className="text-[11px] text-[#8a8a9c] mt-2">
+          <p className="text-[12px] text-[#8a8a9c] mt-2">
             {r.sinCosto} lote{r.sinCosto === 1 ? '' : 's'} sin costo cargado: no
             entran a esos dos totales.
           </p>
         )}
 
         {r.sinAnalisis > 0 && (
-          <div className="mt-3 flex items-start gap-2 rounded-lg bg-[#fbbf24]/10 border border-[#fbbf24]/30 px-3 py-2">
+          <div className="mt-3 flex items-start gap-2 rounded-xl bg-[#fbbf24]/10 border border-[#fbbf24]/30 px-3 py-2">
             <AlertTriangle className="w-3.5 h-3.5 text-[#fbbf24] mt-0.5 flex-shrink-0" />
-            <p className="text-[12px] text-[#d4d4dd] leading-snug">
+            <p className="text-[13px] text-[#d4d4dd] leading-snug">
               {r.sinAnalisis} lote{r.sinAnalisis === 1 ? '' : 's'} sin informe cromatográfico cargado.
               La Resolución 1780 pide un análisis por cada lote producido.
             </p>
@@ -205,7 +205,7 @@ export function Catalogo({ lotes, pedidos, dispensas = [], geneticas, gramosCose
         )}
       </div>
 
-      <label className="flex items-center gap-2 text-[12px] text-[#a6a6b5] px-1 min-h-[44px] sm:min-h-0">
+      <label className="flex items-center gap-2 text-[13px] text-[#a6a6b5] px-1 min-h-[44px] sm:min-h-0">
         <input type="checkbox" checked={soloActivos} onChange={e => setSoloActivos(e.target.checked)}
           className="w-4 h-4 accent-[#a3e635]" />
         Mostrar sólo lo que tiene material
@@ -218,7 +218,7 @@ export function Catalogo({ lotes, pedidos, dispensas = [], geneticas, gramosCose
               que la lista esconde los vacios los dos casos llegan acá. Decir
               «todavía no hay lotes cargados» cuando hay veinte agotados manda a
               cargar de cero a alguien que en realidad tiene que reponer. */}
-          <p className="text-[12px] text-[#8a8a9c] mt-2 max-w-md mx-auto leading-relaxed">
+          <p className="text-[13px] text-[#8a8a9c] mt-2 max-w-md mx-auto leading-relaxed">
             {lotes.length === 0
               ? 'Todavía no hay lotes cargados. Un lote es una partida ya fraccionada y lista para dispensar; es lo que el paciente ve en el portal y lo que después figura en el comprobante.'
               : `Los ${lotes.length} lotes cargados están agotados o retirados: no queda material para entregar. Cuando entre material nuevo, cargalo como lote.`}
@@ -235,15 +235,15 @@ export function Catalogo({ lotes, pedidos, dispensas = [], geneticas, gramosCose
                 <div className="flex items-start gap-2">
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <p className="font-mono text-[13px] text-[#ececf1]">{l.codigo}</p>
-                      <span className="text-[11px] px-1.5 py-0.5 rounded bg-[#15151d] border border-[#2a2a3a] text-[#a6a6b5]">
+                      <p className="tabular-nums text-[13px] text-[#ececf1]">{l.codigo}</p>
+                      <span className="text-[12px] px-1.5 py-0.5 rounded bg-white/[0.04] border border-white/[0.09] text-[#a6a6b5]">
                         {l.producto}
                       </span>
                       {l.activo === false && (
-                        <span className="text-[11px] px-1.5 py-0.5 rounded bg-[#15151d] text-[#8a8a9c]">inactivo</span>
+                        <span className="text-[12px] px-1.5 py-0.5 rounded bg-white/[0.04] text-[#8a8a9c]">inactivo</span>
                       )}
                     </div>
-                    <p className="text-[12px] text-[#8a8a9c] mt-1">
+                    <p className="text-[13px] text-[#8a8a9c] mt-1">
                       {gen?.nombre ?? 'sin genética asignada'}
                       {l.fecha_elaboracion ? ` · elaborado ${l.fecha_elaboracion}` : ''}
                     </p>
@@ -259,20 +259,20 @@ export function Catalogo({ lotes, pedidos, dispensas = [], geneticas, gramosCose
                 <div className="mt-3">
                   <div className="flex items-end justify-between gap-2">
                     <p className="font-display font-semibold text-[20px] text-[#a3e635] leading-none">
-                      {Math.round(d.disponible)} <span className="text-[12px] text-[#8a8a9c] font-normal">{d.sufijo} disponibles</span>
+                      {Math.round(d.disponible)} <span className="text-[13px] text-[#8a8a9c] font-normal">{d.sufijo} disponibles</span>
                     </p>
-                    <p className="text-[11px] text-[#8a8a9c]">de {Math.round(d.totales)} {d.sufijo}</p>
+                    <p className="text-[12px] text-[#8a8a9c]">de {Math.round(d.totales)} {d.sufijo}</p>
                   </div>
-                  <div className="mt-2 h-1.5 rounded-full bg-[#15151d] overflow-hidden flex">
+                  <div className="mt-2 h-1.5 rounded-full bg-white/[0.04] overflow-hidden flex">
                     <div className="bg-[#a3e635]" style={{ width: `${pct}%` }} />
                     <div className="bg-[#a78bfa]" style={{ width: `${d.totales > 0 ? (d.reservado / d.totales) * 100 : 0}%` }} />
                   </div>
-                  <p className="text-[11px] text-[#8a8a9c] mt-1.5">
+                  <p className="text-[12px] text-[#8a8a9c] mt-1.5">
                     {Math.round(d.reservado)} {d.sufijo} reservados · {Math.round(d.entregado)} {d.sufijo} entregados
                   </p>
                 </div>
 
-                <div className="mt-3 pt-3 border-t border-white/[0.07] flex items-center gap-3 flex-wrap text-[12px]">
+                <div className="mt-3 pt-3 border-t border-white/[0.07] flex items-center gap-3 flex-wrap text-[13px]">
                   {l.fecha_analisis ? (
                     <span className="inline-flex items-center gap-1 text-[#a6a6b5]">
                       <FlaskConical className="w-3 h-3 text-[#a3e635]" />
@@ -422,15 +422,15 @@ function ModalLote({ lote, geneticas, lotes, pedidos, dispensas, documentos, onC
   }
 
   return (
-    <div ref={refDialogo} className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4" onClick={onCerrar}>
-      <div className="bg-[#0d0d12] border border-white/[0.07] w-full sm:max-w-lg sm:rounded-2xl rounded-t-2xl max-h-[92dvh] overflow-y-auto overscroll-contain"
+    <div ref={refDialogo} className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm p-0 sm:p-4" onClick={onCerrar}>
+      <div className="bg-[#111118] border border-white/[0.09] w-full sm:max-w-lg sm:rounded-3xl rounded-t-3xl max-h-[92dvh] overflow-y-auto overscroll-contain"
         onClick={e => e.stopPropagation()}>
         <div className="px-4 py-3 border-b border-white/[0.07] flex items-center gap-2">
           <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">
             {f.id ? `Lote ${f.codigo}` : 'Nuevo lote'}
           </h3>
           <button onClick={onCerrar} aria-label="Cerrar"
-            className="ml-auto min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center rounded-lg text-[#8a8a9c] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">
+            className="ml-auto min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center rounded-xl text-[#8a8a9c] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -442,7 +442,7 @@ function ModalLote({ lote, geneticas, lotes, pedidos, dispensas, documentos, onC
                 readOnly={bloqueado} aria-readonly={bloqueado}
                 onChange={e => set('codigo', e.target.value)} />
               {bloqueado
-                ? <p className="mt-1 text-[11px] leading-snug text-[#c9a227]">
+                ? <p className="mt-1 text-[12px] leading-snug text-[#c9a227]">
                     Este lote ya tiene movimientos, así que el código no se toca: las entregas
                     lo encuentran por el código, y cambiarlo las dejaría apuntando a la nada.
                   </p>
@@ -474,7 +474,7 @@ function ModalLote({ lote, geneticas, lotes, pedidos, dispensas, documentos, onC
               onChange={e => set('unidad', e.target.value)}>
               {UNIDADES.map(u => <option key={u.valor} value={u.valor}>{u.label}</option>)}
             </select>
-            <span className="block mt-1 text-[11px] text-[#8a8a9c]">
+            <span className="block mt-1 text-[12px] text-[#8a8a9c]">
               Gramos para flor. Unidades para aceite, papeles o accesorios: eso no
               entra al balance de materia vegetal.
             </span></label>
@@ -502,7 +502,7 @@ function ModalLote({ lote, geneticas, lotes, pedidos, dispensas, documentos, onC
           )}
 
           {margen != null && (
-            <p className="text-[12px] text-[#8a8a9c] -mt-1">
+            <p className="text-[13px] text-[#8a8a9c] -mt-1">
               Margen por gramo:{' '}
               <span className={margen >= 0 ? 'text-[#a3e635]' : 'text-[#ff8a7a]'}>
                 ${margen.toLocaleString('es-AR')}
@@ -540,7 +540,7 @@ function ModalLote({ lote, geneticas, lotes, pedidos, dispensas, documentos, onC
           </div>
 
           <div className="pt-2 border-t border-white/[0.07]">
-            <p className="text-[12px] text-[#8a8a9c] mb-2">
+            <p className="text-[13px] text-[#8a8a9c] mb-2">
               Informe cromatográfico. La 1780 lo pide por lote producido; los valores de la ficha de
               la genética son estimados y no lo reemplazan.
             </p>
@@ -565,7 +565,7 @@ function ModalLote({ lote, geneticas, lotes, pedidos, dispensas, documentos, onC
           <label><span className={etiquetaCampo}>Notas</span>
             <input className={inputFormulario} value={f.notas ?? ''} onChange={e => set('notas', e.target.value)} /></label>
 
-          <label className="flex items-center gap-2 text-[12px] text-[#a6a6b5] pt-1 min-h-[44px] sm:min-h-0">
+          <label className="flex items-center gap-2 text-[13px] text-[#a6a6b5] pt-1 min-h-[44px] sm:min-h-0">
             <input type="checkbox" checked={f.activo !== false} onChange={e => set('activo', e.target.checked)}
               className="w-4 h-4 accent-[#a3e635]" />
             Activo (aparece en el catálogo para reservar)

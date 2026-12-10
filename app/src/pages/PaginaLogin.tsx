@@ -79,12 +79,12 @@ export default function PaginaLogin({ onLogin }: Props) {
         <motion.div
           initial={{ opacity: 0 }} animate={{ opacity: 1 }}
           transition={{ delay: 0.12, duration: DURACION.pantalla }}
-          className="relative space-y-3 border-t border-[#1f1f2b] pt-6"
+          className="relative space-y-3 border-t border-white/[0.09] pt-6"
         >
           {FEATURES.map(f => (
             <div key={f.texto} className="flex items-center gap-3">
               <f.icono className="w-4 h-4 flex-shrink-0" style={{ color: f.color }} strokeWidth={1.8} />
-              <span className="text-[12px] text-[#a6a6b5]">{f.texto}</span>
+              <span className="text-[13px] text-[#a6a6b5]">{f.texto}</span>
             </div>
           ))}
         </motion.div>
@@ -123,7 +123,7 @@ export default function PaginaLogin({ onLogin }: Props) {
               className="mb-4 rounded-xl bg-[#2a1f14] border border-[#5c4420] px-4 py-3 flex gap-2.5"
             >
               <AlertTriangle className="w-4 h-4 text-[#f0b775] shrink-0 mt-0.5" strokeWidth={1.8} />
-              <div className="text-[12px] leading-relaxed">
+              <div className="text-[13px] leading-relaxed">
                 {ENLACE_VENCIDO ? (
                   <>
                     <p className="text-[#ececf1] font-medium">Ese enlace ya venció</p>
@@ -147,36 +147,36 @@ export default function PaginaLogin({ onLogin }: Props) {
           )}
 
           {/* Card form */}
-          <div className="rounded-xl bg-[#101016] border border-[#1f1f2b] overflow-hidden">
-            <div className="px-5 sm:px-6 py-4 border-b border-[#1f1f2b]">
-              <p className="text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium">Bienvenido de vuelta</p>
+          <div className="rounded-xl bg-[#101016] border border-white/[0.09] overflow-hidden">
+            <div className="px-5 sm:px-6 py-4 border-b border-white/[0.09]">
+              <p className="text-[12px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium">Bienvenido de vuelta</p>
               <h2 className="font-display font-bold tracking-tight text-[18px] sm:text-[19px] text-[#ececf1] mt-1 leading-tight">Iniciar sesión</h2>
             </div>
 
             <form onSubmit={handleSubmit} className="px-5 sm:px-6 py-5 space-y-4" noValidate>
               <div>
-                <label htmlFor="email" className="block text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium mb-1.5">Usuario</label>
+                <label htmlFor="email" className="block text-[12px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium mb-1.5">Usuario</label>
                 <div className="relative">
                   <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#8a8a9c] pointer-events-none" strokeWidth={1.8} />
                   <input
                     id="email" type="text" value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="admin"
-                    className="w-full pl-9 pr-3 py-2.5 sm:py-2 bg-[#0a0a0f] border border-[#1f1f2b] hover:border-[#2a2a3a] focus:border-[#404d20] rounded-md text-[16px] sm:text-[12px] text-[#ececf1] placeholder:text-[#8a8a9c] focus:outline-none focus:ring-1 focus:ring-[#a3e635]/40 transition-colors"
+                    className="w-full pl-9 pr-3 py-2.5 sm:py-2 bg-[#0a0a0f] border border-white/[0.09] hover:border-white/[0.09] focus:border-[#a3e635]/30 rounded-lg text-[16px] sm:text-[14px] text-[#ececf1] placeholder:text-[#8a8a9c] focus:outline-none focus:ring-1 focus:ring-[#a3e635]/40 transition-colors"
                     required autoComplete="email" autoFocus
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="password" className="block text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium mb-1.5">Contraseña</label>
+                <label htmlFor="password" className="block text-[12px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium mb-1.5">Contraseña</label>
                 <div className="relative">
                   <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#8a8a9c] pointer-events-none" strokeWidth={1.8} />
                   <input
                     id="password" type={showPassword ? 'text' : 'password'} value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full pl-9 pr-12 sm:pr-10 py-2.5 sm:py-2 bg-[#0a0a0f] border border-[#1f1f2b] hover:border-[#2a2a3a] focus:border-[#404d20] rounded-md text-[16px] sm:text-[12px] text-[#ececf1] placeholder:text-[#8a8a9c] focus:outline-none focus:ring-1 focus:ring-[#a3e635]/40 transition-colors"
+                    className="w-full pl-9 pr-12 sm:pr-10 py-2.5 sm:py-2 bg-[#0a0a0f] border border-white/[0.09] hover:border-white/[0.09] focus:border-[#a3e635]/30 rounded-lg text-[16px] sm:text-[14px] text-[#ececf1] placeholder:text-[#8a8a9c] focus:outline-none focus:ring-1 focus:ring-[#a3e635]/40 transition-colors"
                     required autoComplete="current-password"
                   />
                   <button
@@ -192,7 +192,7 @@ export default function PaginaLogin({ onLogin }: Props) {
               {error && (
                 <motion.div
                   initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }}
-                  className="px-3 py-2 rounded-md bg-[#7a2820]/15 border border-[#7a2820]/50 text-[11px] text-[#ff8a7a]"
+                  className="px-3 py-2 rounded-lg bg-[#7a2820]/15 border border-[#7a2820]/50 text-[12px] text-[#ff8a7a]"
                 >
                   {error}
                 </motion.div>
@@ -200,7 +200,7 @@ export default function PaginaLogin({ onLogin }: Props) {
 
               <button
                 type="submit" disabled={cargando || !email || !password}
-                className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-2 min-h-[44px] sm:min-h-0 rounded-md border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 active:bg-[#a3e635]/15 transition-colors text-[12px] font-medium text-[#d9f99d] disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-2 min-h-[44px] sm:min-h-[40px] rounded-lg border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 active:bg-[#a3e635]/15 transition-colors text-[13px] font-medium text-[#d9f99d] disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <LogIn className="w-3.5 h-3.5" strokeWidth={1.8} />
                 {cargando ? 'Ingresando…' : 'Ingresar'}
@@ -208,8 +208,8 @@ export default function PaginaLogin({ onLogin }: Props) {
             </form>
           </div>
 
-          <div className="mt-4 pt-3 border-t border-[#1f1f2b] text-[10px] text-[#8a8a9c] text-center font-mono tabular-nums">
-            GrowFlow · trazabilidad de cultivo
+          <div className="mt-4 pt-3 border-t border-white/[0.09] text-[12px] text-[#8a8a9c] text-center tabular-nums">
+            Florever Seeds Bank · trazabilidad de cultivo
           </div>
         </motion.div>
       </div>

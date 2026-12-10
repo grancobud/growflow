@@ -65,7 +65,7 @@ export function Economia({ caja, documentos, saldos, fijosCargadosMes }: {
     return (
       <div className={`${tarjeta} text-center py-8`}>
         <Wallet className="w-7 h-7 text-[#2a2a3a] mx-auto" strokeWidth={1.5} />
-        <p className="text-[12px] text-[#8a8a9c] mt-2">
+        <p className="text-[13px] text-[#8a8a9c] mt-2">
           Todavía no hay movimientos de caja cargados.
         </p>
       </div>
@@ -81,7 +81,7 @@ export function Economia({ caja, documentos, saldos, fijosCargadosMes }: {
             Cómo viene la plata
           </h3>
         </div>
-        <p className="text-[12px] text-[#8a8a9c] mb-3">
+        <p className="text-[13px] text-[#8a8a9c] mb-3">
           {t.meses} meses, desde {serie[0].mes} hasta {serie[serie.length - 1].mes}.
         </p>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 auto-rows-fr">
@@ -94,7 +94,7 @@ export function Economia({ caja, documentos, saldos, fijosCargadosMes }: {
         {/* El margen sobre lo movido dice más que el resultado solo: $587.500
             suena a mucho hasta que se ve que es el 0,9% de lo que pasó. */}
         {t.entro > 0 && (
-          <p className="text-[11px] text-[#8a8a9c] mt-2">
+          <p className="text-[12px] text-[#8a8a9c] mt-2">
             El resultado es el {((t.neto / t.entro) * 100).toFixed(1)}% de lo que entró
             {t.enRojo > 0 && `, y ${t.enRojo} de los ${t.meses} meses cerraron en negativo`}.
             {deuda > t.neto && t.neto > 0 && ' La deuda con proveedores es mayor que todo lo acumulado.'}
@@ -113,17 +113,17 @@ export function Economia({ caja, documentos, saldos, fijosCargadosMes }: {
               Gastos fijos
             </h3>
           </div>
-          <p className="text-[12px] text-[#8a8a9c] mb-3">
+          <p className="text-[13px] text-[#8a8a9c] mb-3">
             Los que aparecen en 3 meses o más: el piso que hay que juntar todos
             los meses antes de cualquier otra cosa — unos {pesos(piso)}.
           </p>
           <div className="space-y-1.5">
             {fijos.slice(0, 10).map(x => (
-              <div key={x.concepto} className="flex items-baseline gap-2 text-[12px]">
+              <div key={x.concepto} className="flex items-baseline gap-2 text-[13px]">
                 <span className="text-[#d4d4dd] truncate min-w-0 flex-1">{x.concepto}</span>
-                <span className="text-[11px] text-[#8a8a9c] shrink-0">{x.meses} meses</span>
+                <span className="text-[12px] text-[#8a8a9c] shrink-0">{x.meses} meses</span>
                 <span className="tabular-nums text-[#a6a6b5] shrink-0 w-[86px] text-right">
-                  {pesos(x.promedioMensual)}<span className="text-[11px] text-[#8a8a9c]">/mes</span>
+                  {pesos(x.promedioMensual)}<span className="text-[12px] text-[#8a8a9c]">/mes</span>
                 </span>
                 <span className="tabular-nums text-[#d4d4dd] shrink-0 w-[92px] text-right">{pesos(x.total)}</span>
               </div>
@@ -140,7 +140,7 @@ export function Economia({ caja, documentos, saldos, fijosCargadosMes }: {
               Lo que Econometría supone vs. lo que se gastó
             </h3>
           </div>
-          <p className="text-[12px] text-[#8a8a9c] mb-3">
+          <p className="text-[13px] text-[#8a8a9c] mb-3">
             Econometría calcula el costo por gramo con costos cargados a mano.
             Estos son los comprobantes reales de los últimos {contraste.meses} meses.
           </p>
@@ -151,7 +151,7 @@ export function Economia({ caja, documentos, saldos, fijosCargadosMes }: {
           {/* El 15% es el umbral en que la diferencia deja de ser ruido de un mes
               flojo y pasa a mover el costo por gramo de forma visible. */}
           {contraste.brechaPct != null && Math.abs(contraste.brechaPct) > 15 && (
-            <p className="text-[12px] text-[#fbbf24] mt-2 leading-relaxed">
+            <p className="text-[13px] text-[#fbbf24] mt-2 leading-relaxed">
               Se carga un {Math.abs(contraste.brechaPct).toFixed(0)}%
               {contraste.brecha > 0 ? ' más' : ' menos'} de lo que se gasta
               {' '}({contraste.brecha > 0 ? '+' : '−'}{pesos(Math.abs(contraste.brecha))} por mes).
@@ -177,10 +177,10 @@ export function Economia({ caja, documentos, saldos, fijosCargadosMes }: {
               const pct = t.salio > 0 ? (x.monto / t.salio) * 100 : 0
               return (
                 <div key={x.categoria}>
-                  <div className="flex items-baseline gap-2 text-[12px]">
+                  <div className="flex items-baseline gap-2 text-[13px]">
                     <span className="text-[#d4d4dd] truncate min-w-0 flex-1">{x.categoria}</span>
                     <span className="tabular-nums text-[#a6a6b5] shrink-0">{pesos(x.monto)}</span>
-                    <span className="tabular-nums text-[11px] text-[#8a8a9c] shrink-0 w-[40px] text-right">
+                    <span className="tabular-nums text-[12px] text-[#8a8a9c] shrink-0 w-[40px] text-right">
                       {pct.toFixed(1)}%
                     </span>
                   </div>
@@ -210,7 +210,7 @@ function BarrasMensuales({ serie }: { serie: ReturnType<typeof serieMensual> }) 
 
   return (
     <div className={tarjeta}>
-      <div className="text-[11px] text-[#8a8a9c] font-medium mb-3">
+      <div className="text-[12px] text-[#8a8a9c] font-medium mb-3">
         Entró y salió, mes a mes
       </div>
       <div className="overflow-x-auto">
@@ -233,14 +233,14 @@ function BarrasMensuales({ serie }: { serie: ReturnType<typeof serieMensual> }) 
         </svg>
         <div className="flex min-w-[280px]">
           {serie.map(m => (
-            <div key={m.mes} className="text-center text-[11px] text-[#8a8a9c]"
+            <div key={m.mes} className="text-center text-[12px] text-[#8a8a9c]"
               style={{ width: `${W}%` }} title={m.mes}>
               {etiquetaMes(m.mes)}
             </div>
           ))}
         </div>
       </div>
-      <div className="flex items-center gap-3 mt-2 text-[11px] text-[#8a8a9c]">
+      <div className="flex items-center gap-3 mt-2 text-[12px] text-[#8a8a9c]">
         <span className="flex items-center gap-1">
           <span className="w-2 h-2 rounded-sm bg-[#a3e635]" /> entró
         </span>
@@ -273,7 +273,7 @@ function LineaAcumulado({ serie }: { serie: ReturnType<typeof serieMensual> }) {
   return (
     <div className={tarjeta}>
       <div className="flex items-baseline justify-between gap-2 mb-3">
-        <span className="text-[11px] text-[#8a8a9c] font-medium">
+        <span className="text-[12px] text-[#8a8a9c] font-medium">
           Acumulado
         </span>
         <span className="text-[13px] font-semibold tabular-nums" style={{ color }}>
@@ -287,7 +287,7 @@ function LineaAcumulado({ serie }: { serie: ReturnType<typeof serieMensual> }) {
         <path d={d} fill="none" stroke={color} strokeWidth="0.7"
           vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
       </svg>
-      <p className="text-[11px] text-[#8a8a9c] mt-1">
+      <p className="text-[12px] text-[#8a8a9c] mt-1">
         La línea punteada es el cero. Máximo {corto(max)}, mínimo {corto(min)}.
       </p>
     </div>

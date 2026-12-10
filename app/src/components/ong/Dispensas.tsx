@@ -370,7 +370,7 @@ export function Dispensas({ dispensas, pacientes, asociados, geneticas, costoPor
           <button onClick={nuevaDispensa}
             className={`${btnPrimario} flex-shrink-0`}><Plus className="w-3.5 h-3.5" /> Registrar</button>
         </div>
-        <p className="text-[12px] text-[#8a8a9c] mt-2">
+        <p className="text-[13px] text-[#8a8a9c] mt-2">
           Sólo se dispensa a pacientes con REPROCANN vinculado a esta ONG. Lo que entrega el paciente es un
           <b className="text-[#a6a6b5]"> reembolso de costos operativos</b>, no un precio: por encima del costo real
           deja de ser reembolso y empieza a parecerse a una venta.
@@ -388,15 +388,15 @@ export function Dispensas({ dispensas, pacientes, asociados, geneticas, costoPor
         {/* Un costo en 0 no es "gratis" sino "todavía no se pudo calcular": sin
             gramos cosechados o sin costos cargados no hay contra qué comparar. */}
         {hayCosto && r.aportePorGramo != null ? (
-          <p className="text-[12px] mt-2"
+          <p className="text-[13px] mt-2"
             style={{ color: r.aportePorGramo > costoPorGramo! * 1.05 ? '#ff8a7a' : '#8a8a9c' }}>
-            Tu costo real de producción es <b className="font-mono">{fmtPesos(costoPorGramo!)}/g</b>.
+            Tu costo real de producción es <b className="tabular-nums">{fmtPesos(costoPorGramo!)}/g</b>.
             {r.aportePorGramo > costoPorGramo! * 1.05
               ? ' El reembolso lo está superando: por encima del costo real deja de ser reembolso.'
               : ' El reembolso está por debajo del costo, como corresponde.'}
           </p>
         ) : dispensas.length > 0 && (
-          <p className="text-[12px] text-[#8a8a9c] mt-2">
+          <p className="text-[13px] text-[#8a8a9c] mt-2">
             Todavía no se puede comparar contra el costo: falta cargar costos o gramos cosechados en Econometría.
           </p>
         )}
@@ -411,27 +411,27 @@ export function Dispensas({ dispensas, pacientes, asociados, geneticas, costoPor
             <HandCoins className="w-4 h-4 text-[#facc15]" strokeWidth={1.8} />
             <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">Quedan a deber</h3>
           </div>
-          <p className="text-[12px] text-[#8a8a9c] mb-3">
+          <p className="text-[13px] text-[#8a8a9c] mb-3">
             {deudores.length} {deudores.length === 1 ? 'socio' : 'socios'} ·{' '}
             {deudores.reduce((t, v) => t + v.gramos, 0).toLocaleString('es-AR')} g retirados sin aporte
-            {totalAdeudado > 0 && <> · <span className="font-mono text-[#facc15]">{fmtPesos(totalAdeudado)}</span> declarados</>}.
+            {totalAdeudado > 0 && <> · <span className="tabular-nums text-[#facc15]">{fmtPesos(totalAdeudado)}</span> declarados</>}.
             {gramosSinDeclarar > 0 && <>
               {' '}Hay <span className="text-[#c9cabf]">{gramosSinDeclarar.toLocaleString('es-AR')} g</span>{' '}
               sin monto acordado: se cuentan en gramos y no en pesos. Deducirlos de la tarifa daría
               un número que nadie firmó.
             </>}
           </p>
-          <div className="divide-y divide-[#2a2a3a]">
+          <div className="divide-y divide-white/[0.09]">
             {deudores.slice(0, 10).map(v => (
               <div key={v.paciente_id} className="flex items-center justify-between gap-3 py-2">
                 <div className="min-w-0">
                   <p className="text-[13px] text-[#ececf1] truncate">{nombrePaciente(v.paciente_id)}</p>
-                  <p className="text-[12px] text-[#8a8a9c]">
+                  <p className="text-[13px] text-[#8a8a9c]">
                     {v.saldo != null
-                      ? <span className="font-mono text-[#facc15]">{fmtPesos(v.saldo)}</span>
-                      : <span className="font-mono text-[#facc15]">{v.gramos.toLocaleString('es-AR')} g</span>}
+                      ? <span className="tabular-nums text-[#facc15]">{fmtPesos(v.saldo)}</span>
+                      : <span className="tabular-nums text-[#facc15]">{v.gramos.toLocaleString('es-AR')} g</span>}
                     {' '}en {v.retiros} {v.retiros === 1 ? 'retiro' : 'retiros'} · último {v.ultimo}
-                    {v.pagado > 0 && <> · ya pagó <span className="font-mono text-[#d9f99d]">{fmtPesos(v.pagado)}</span></>}
+                    {v.pagado > 0 && <> · ya pagó <span className="tabular-nums text-[#d9f99d]">{fmtPesos(v.pagado)}</span></>}
                     {v.saldo != null && v.gramosSinDeclarar > 0 &&
                       <> · y {v.gramosSinDeclarar.toLocaleString('es-AR')} g sin monto acordado</>}
                   </p>
@@ -441,7 +441,7 @@ export function Dispensas({ dispensas, pacientes, asociados, geneticas, costoPor
             ))}
           </div>
           {deudores.length > 10 && (
-            <p className="text-[12px] text-[#8a8a9c] mt-2">
+            <p className="text-[13px] text-[#8a8a9c] mt-2">
               y {deudores.length - 10} más.
             </p>
           )}
@@ -457,7 +457,7 @@ export function Dispensas({ dispensas, pacientes, asociados, geneticas, costoPor
             <Scale className="w-4 h-4 text-[#38bdf8]" strokeWidth={1.8} />
             <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">Balance de materia</h3>
           </div>
-          <p className="text-[12px] text-[#8a8a9c] mb-3">
+          <p className="text-[13px] text-[#8a8a9c] mb-3">
             De lo que entró a lo entregado. La diferencia es el stock que deberías tener.
           </p>
           <div className="flex items-stretch gap-2 flex-wrap sm:flex-nowrap">
@@ -470,7 +470,7 @@ export function Dispensas({ dispensas, pacientes, asociados, geneticas, costoPor
           </div>
           {/* De dónde salió lo ingresado. Sin esto, una entidad que compra el
               material ve un total que no puede explicar contra sus cosechas. */}
-          <p className="text-[11px] text-[#8a8a9c] mt-2">
+          <p className="text-[12px] text-[#8a8a9c] mt-2">
             {Math.round(bal.cosechado).toLocaleString('es-AR')} g cosechados
             {' · '}
             {Math.round(bal.comprado).toLocaleString('es-AR')} g comprados a terceros
@@ -478,7 +478,7 @@ export function Dispensas({ dispensas, pacientes, asociados, geneticas, costoPor
           {/* Lo que no se mide en gramos queda afuera del balance a propósito.
               Se dice, para que el número no parezca incompleto sin explicación. */}
           {bal.fueraDeBalance > 0 && (
-            <p className="text-[11px] text-[#8a8a9c] mt-1">
+            <p className="text-[12px] text-[#8a8a9c] mt-1">
               {bal.fueraDeBalance} entrega{bal.fueraDeBalance === 1 ? '' : 's'} fuera de este balance
               (aceite, accesorios): no se miden en gramos.
             </p>
@@ -488,13 +488,13 @@ export function Dispensas({ dispensas, pacientes, asociados, geneticas, costoPor
               <div className="mt-3 h-1.5 rounded-full bg-[#1f1f2b] overflow-hidden">
                 <div className="h-full rounded-full bg-[#a78bfa]" style={{ width: `${Math.min(100, bal.pctDispensado)}%` }} />
               </div>
-              <p className="text-[11px] text-[#8a8a9c] mt-1">
+              <p className="text-[12px] text-[#8a8a9c] mt-1">
                 Entregaste el {bal.pctDispensado.toFixed(1)}% de lo que ingresó.
               </p>
             </>
           )}
           {bal.inconsistente && (
-            <p className="flex items-start gap-1.5 text-[12px] text-[#ff8a7a] mt-2">
+            <p className="flex items-start gap-1.5 text-[13px] text-[#ff8a7a] mt-2">
               <XCircle className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" />
               Entregaste más de lo que ingresó. No es posible: puede faltar cargar
               lotes comprados, o haber un error en cosechas o dispensas.
@@ -526,18 +526,18 @@ export function Dispensas({ dispensas, pacientes, asociados, geneticas, costoPor
                   <div className="min-w-0 flex-1">
                     <p className="font-display font-semibold text-[13px] text-[#ececf1]">
                       {nombrePaciente(d.paciente_id)}
-                      <span className="text-[#d9f99d] font-mono"> · {d.gramos} g</span>
+                      <span className="text-[#d9f99d] tabular-nums"> · {d.gramos} g</span>
                       <span className="text-[#8a8a9c] font-normal"> · {fmtFecha(d.fecha)}</span>
                     </p>
-                    <div className="flex flex-wrap gap-2 mt-1.5 text-[11px]">
-                      <span className="px-1.5 py-0.5 rounded border border-[#2a2a3a] bg-[#15151d] text-[#a6a6b5]">{d.producto}</span>
-                      {gen && <span className="px-1.5 py-0.5 rounded border border-[#2a2a3a] bg-[#15151d] text-[#a6a6b5]">{gen}</span>}
-                      <span className="px-1.5 py-0.5 rounded border border-[#2a2a3a] bg-[#15151d] text-[#a6a6b5]">{d.modalidad}</span>
-                      {d.con_receta && <span className="px-1.5 py-0.5 rounded border border-[#404d20] bg-[#a3e635]/10 text-[#bef264]">con receta</span>}
-                      {d.aporte != null && <span className="px-1.5 py-0.5 rounded border border-[#2a2a3a] bg-[#15151d] text-[#facc15]">{fmtPesos(d.aporte)}</span>}
+                    <div className="flex flex-wrap gap-2 mt-1.5 text-[12px]">
+                      <span className="px-1.5 py-0.5 rounded border border-white/[0.09] bg-white/[0.04] text-[#a6a6b5]">{d.producto}</span>
+                      {gen && <span className="px-1.5 py-0.5 rounded border border-white/[0.09] bg-white/[0.04] text-[#a6a6b5]">{gen}</span>}
+                      <span className="px-1.5 py-0.5 rounded border border-white/[0.09] bg-white/[0.04] text-[#a6a6b5]">{d.modalidad}</span>
+                      {d.con_receta && <span className="px-1.5 py-0.5 rounded border border-[#a3e635]/30 bg-[#a3e635]/10 text-[#bef264]">con receta</span>}
+                      {d.aporte != null && <span className="px-1.5 py-0.5 rounded border border-white/[0.09] bg-white/[0.04] text-[#facc15]">{fmtPesos(d.aporte)}</span>}
                     </div>
                     {avisos.map((a, i) => (
-                      <p key={i} className="flex items-start gap-1.5 text-[12px] mt-1.5"
+                      <p key={i} className="flex items-start gap-1.5 text-[13px] mt-1.5"
                         style={{ color: a.nivel === 'error' ? '#ff8a7a' : '#f59e0b' }}>
                         {a.nivel === 'error' ? <XCircle className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" /> : <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" />}
                         {a.texto}
@@ -619,10 +619,10 @@ export function Dispensas({ dispensas, pacientes, asociados, geneticas, costoPor
                 <Receipt className="w-3.5 h-3.5" /> Darle número
               </button>
             )}
-            <div className="flex rounded-lg border border-[#2a2a3a] overflow-hidden">
+            <div className="flex rounded-xl border border-white/[0.09] overflow-hidden">
               {(['recibo', 'comprobante'] as const).map(v => (
                 <button key={v} onClick={() => setVista(v)}
-                  className={`px-2.5 py-2 sm:py-1 min-h-[44px] sm:min-h-0 text-[12px] font-medium transition-colors ${
+                  className={`px-2.5 py-2 sm:py-1 min-h-[44px] sm:min-h-0 text-[13px] font-medium transition-colors ${
                     vista === v ? 'bg-[#a3e635]/15 text-[#d9f99d]' : 'text-[#8a8a9c] hover:text-[#d4d4dd]'}`}>
                   {v === 'recibo' ? 'Recibo' : 'Comprobante'}
                 </button>
@@ -666,7 +666,7 @@ export function Dispensas({ dispensas, pacientes, asociados, geneticas, costoPor
                   se cargue la entrega «sin especificar», que es justamente lo
                   que despues no descuenta de ningun lado. */}
               {lotesOfrecidos.length === 0 && lotes.length > 0 && (
-                <span className="mt-1 block text-[12px] text-[#f59e0b]">
+                <span className="mt-1 block text-[13px] text-[#f59e0b]">
                   Los {lotes.length} lotes cargados ya se entregaron enteros. Si esta entrega sale
                   de material nuevo, cargá primero el lote de ingreso.
                 </span>
@@ -723,7 +723,7 @@ export function Dispensas({ dispensas, pacientes, asociados, geneticas, costoPor
                   <span className="text-[13px] text-[#a6a6b5]">Se lo lleva y queda debiendo</span>
                 </label>
                 {quedaADeber && (
-                  <p className="mt-1 text-[12px] text-[#8a8a9c]">
+                  <p className="mt-1 text-[13px] text-[#8a8a9c]">
                     Se registra como <span className="text-[#d9f99d]">{labelMovimiento(tipoQueSeVaAGuardar).toLowerCase()}</span>.
                     {tipoQueSeVaAGuardar === 'retribucion_en_especie'
                       ? ' No genera deuda: es parte del pago de quien trabaja.'
@@ -742,10 +742,10 @@ export function Dispensas({ dispensas, pacientes, asociados, geneticas, costoPor
                       value={form.aporte_esperado ?? ''}
                       placeholder={quienRetira?.aporte_acordado_g ? undefined : 'Si no se acordó un monto, dejalo vacío'}
                       onChange={e => setForm({ ...form, aporte_esperado: e.target.value === '' ? null : +e.target.value })} />
-                    <span className="text-[12px] text-[#8a8a9c]">
+                    <span className="text-[13px] text-[#8a8a9c]">
                       {form.aporte_esperado == null
                         ? 'Vacío es «no se acordó cuánto», que no es lo mismo que cero. El retiro se registra igual y el saldo queda en gramos.'
-                        : <>Queda debiendo <span className="font-mono text-[#facc15]">{fmtPesos(form.aporte_esperado)}</span>.</>}
+                        : <>Queda debiendo <span className="tabular-nums text-[#facc15]">{fmtPesos(form.aporte_esperado)}</span>.</>}
                     </span>
                   </label>
                 )}
@@ -774,7 +774,7 @@ export function Dispensas({ dispensas, pacientes, asociados, geneticas, costoPor
                 <AyudaCampo id="entregar" campo="Medio de pago" /></label>
               {esMixto && (
                 <div className="col-span-2 rounded-xl border border-white/[0.08] bg-white/[0.04] p-3">
-                  <p className="text-[12px] text-[#a6a6b5] leading-relaxed mb-2.5">
+                  <p className="text-[13px] text-[#a6a6b5] leading-relaxed mb-2.5">
                     Cuánto entró por cada medio. Cada uno va a la caja como su
                     propia fila, que es lo que permite arquear el efectivo por
                     separado del banco.
@@ -792,7 +792,7 @@ export function Dispensas({ dispensas, pacientes, asociados, geneticas, costoPor
                       </label>
                     ))}
                   </div>
-                  <p className="text-[12px] text-[#d4d4dd] mt-2.5 pt-2.5 border-t border-white/[0.07] tabular-nums">
+                  <p className="text-[13px] text-[#d4d4dd] mt-2.5 pt-2.5 border-t border-white/[0.07] tabular-nums">
                     Total: <b className="text-[#bef264]">{fmtPesos(Number(form.aporte) || 0)}</b>
                   </p>
                 </div>
@@ -806,8 +806,8 @@ export function Dispensas({ dispensas, pacientes, asociados, geneticas, costoPor
             <label><span className={etiquetaCampo}>Entregado por</span>
               <input className={inputFormulario} value={form.entregado_por ?? ''} onChange={e => setForm({ ...form, entregado_por: e.target.value })} /></label>
             <button type="button" onClick={() => setForm({ ...form, con_receta: !form.con_receta })}
-              className="inline-flex items-center gap-2 text-[12px] text-[#d4d4dd] min-h-[44px] sm:min-h-0">
-              <span className="w-4 h-4 rounded border flex items-center justify-center text-[11px] text-[#07070b]"
+              className="inline-flex items-center gap-2 text-[13px] text-[#d4d4dd] min-h-[44px] sm:min-h-0">
+              <span className="w-4 h-4 rounded border flex items-center justify-center text-[12px] text-[#07070b]"
                 style={form.con_receta ? { background: '#a3e635', borderColor: '#a3e635' } : { borderColor: '#2a2a3a' }}>
                 {form.con_receta ? '✓' : ''}
               </span>
@@ -816,10 +816,10 @@ export function Dispensas({ dispensas, pacientes, asociados, geneticas, costoPor
             <AyudaCampo id="entregar" campo="Con receta" />
 
             {avisosForm.length > 0 && (
-              <div className="rounded-lg border p-2.5 space-y-1"
+              <div className="rounded-xl border p-2.5 space-y-1"
                 style={{ background: 'rgba(122,40,32,0.08)', borderColor: '#5a3a30' }}>
                 {avisosForm.map((a, i) => (
-                  <p key={i} className="text-[12px]" style={{ color: a.nivel === 'error' ? '#ff8a7a' : '#f59e0b' }}>{a.texto}</p>
+                  <p key={i} className="text-[13px]" style={{ color: a.nivel === 'error' ? '#ff8a7a' : '#f59e0b' }}>{a.texto}</p>
                 ))}
               </div>
             )}
@@ -833,15 +833,15 @@ export function Dispensas({ dispensas, pacientes, asociados, geneticas, costoPor
 
 function Caja({ t, v, c }: { t: string; v: string; c: string }) {
   return (
-    <div className="flex-1 min-w-[92px] rounded-lg bg-[#15151d] border border-white/[0.07] px-3 py-2.5 text-center">
-      <div className="text-[11px] text-[#8a8a9c] font-medium">{t}</div>
-      <div className="text-[16px] font-mono tabular-nums font-bold mt-1" style={{ color: c }}>{v}</div>
+    <div className="flex-1 min-w-[92px] rounded-xl bg-white/[0.04] border border-white/[0.07] px-3 py-2.5 text-center">
+      <div className="text-[12px] text-[#8a8a9c] font-medium">{t}</div>
+      <div className="text-[16px] tabular-nums font-bold mt-1" style={{ color: c }}>{v}</div>
     </div>
   )
 }
 
 function Flecha({ signo = '−' }: { signo?: string }) {
-  return <div className="flex items-center text-[#8a8a9c] text-[15px] font-mono px-0.5">{signo}</div>
+  return <div className="flex items-center text-[#8a8a9c] text-[15px] tabular-nums px-0.5">{signo}</div>
 }
 
 
@@ -859,16 +859,16 @@ function Modal({ titulo, onCerrar, onGuardar, children }: {
 }) {
   const refDialogo = useDialogo(onCerrar)
   return (
-    <div ref={refDialogo} className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-3" onClick={onCerrar}>
-      <div className="bg-[#111118] border border-[#2a2a3a] rounded-xl w-full max-w-lg max-h-[85dvh] overflow-y-auto overscroll-contain" onClick={e => e.stopPropagation()}>
+    <div ref={refDialogo} className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3" onClick={onCerrar}>
+      <div className="bg-[#111118] border border-white/[0.09] rounded-3xl w-full max-w-lg max-h-[85dvh] overflow-y-auto overscroll-contain" onClick={e => e.stopPropagation()}>
         <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.07] sticky top-0 bg-[#111118]">
-          <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">{titulo}</h3>
+          <h3 className="font-display font-semibold text-[17px] text-[#ececf1]">{titulo}</h3>
           <button onClick={onCerrar} aria-label="Cerrar"
             className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center text-[#8f8f9f] hover:text-[#ececf1] text-lg">×</button>
         </div>
         <div className="p-4">{children}</div>
         <div className="px-4 py-3 border-t border-white/[0.07] sticky bottom-0 bg-[#111118] flex gap-2">
-          <button onClick={onCerrar} className="min-h-[44px] px-4 flex items-center justify-center rounded-lg border border-[#2a2a3a] text-[12px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">
+          <button onClick={onCerrar} className="min-h-[44px] px-4 flex items-center justify-center rounded-xl border border-white/[0.09] text-[13px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">
             {onGuardar ? 'Cancelar' : 'Cerrar'}
           </button>
           {onGuardar && (

@@ -134,7 +134,7 @@ export default function Layout() {
               <Sidebar colapsado={false} />
               <div className="px-3 pb-4">
                 <button onClick={() => setMobileOpen(false)}
-                  className="w-full min-h-[44px] flex items-center justify-center rounded-lg border border-surface-300 dark:border-surface-700 text-[12px] text-surface-600 dark:text-surface-300 hover:bg-surface-200/60 dark:hover:bg-surface-800">
+                  className="w-full min-h-[44px] flex items-center justify-center rounded-xl border border-surface-300 dark:border-surface-700 text-[13px] text-surface-600 dark:text-surface-300 hover:bg-surface-200/60 dark:hover:bg-surface-800">
                   Cerrar
                 </button>
               </div>
@@ -179,7 +179,7 @@ export default function Layout() {
       {/* Skip link para accesibilidad - oculto hasta focus */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[999] focus:px-4 focus:py-2 focus:bg-primary-700 focus:text-white focus:rounded-lg focus:shadow-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[999] focus:px-4 focus:py-2 focus:bg-primary-700 focus:text-white focus:rounded-xl focus:shadow-lg"
       >
         Saltar al contenido
       </a>

@@ -166,7 +166,7 @@ export default function PaginaManual() {
           <div className="relative flex-1 sm:flex-none sm:w-64 min-w-[150px]">
             <Search className="w-3.5 h-3.5 text-[#8a8a9c] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input value={busca} onChange={e => setBusca(e.target.value)}
-              className={`w-full pl-8 pr-8 py-2 sm:text-[12px] ${campoBase}`}
+              className={`w-full pl-8 pr-8 py-2 sm:text-[13px] ${campoBase}`}
               placeholder="Buscar en el manual" aria-label="Buscar en el manual" />
             {busca && (
               <button onClick={() => setBusca('')} aria-label="Limpiar búsqueda"
@@ -194,7 +194,7 @@ export default function PaginaManual() {
 
         {/* CUÁNTO LLEVÁS LEÍDO. Un hilo de 2px, no una barra: informa sin
             competir con el texto, que es a lo que se vino. */}
-        <div className="h-0.5 bg-[#15151d]" aria-hidden="true">
+        <div className="h-0.5 bg-white/[0.04]" aria-hidden="true">
           <div className="h-full bg-[#a3e635] transition-[width] duration-150 ease-out"
             style={{ width: `${progreso * 100}%` }} />
         </div>
@@ -212,7 +212,7 @@ export default function PaginaManual() {
 
         <div ref={contenedor} className="min-w-0 flex flex-col gap-3">
           {busca && (
-            <p className="text-[12px] text-[#8a8a9c] pb-1">
+            <p className="text-[13px] text-[#8a8a9c] pb-1">
               {visibles.length === 0
                 ? `No hay nada sobre "${busca}" en el manual.`
                 : `Mostrando los capítulos que mencionan "${busca}".`}
@@ -241,10 +241,10 @@ function CajonIndice({ grupos, activo, activoSub, onIr, onCerrar }: {
   const refDialogo = useDialogo(onCerrar)
   return (
     <div ref={refDialogo}
-      className="fixed inset-0 z-50 bg-black/70 flex items-end justify-center lg:hidden">
-      <div className="w-full max-h-[82vh] overflow-y-auto bg-[#0d0d12] border-t border-white/[0.07] rounded-t-2xl">
-        <div className="px-4 py-3 border-b border-white/[0.07] flex items-center gap-2 sticky top-0 bg-[#0d0d12] z-10">
-          <h2 className="font-display font-semibold text-[14px] text-[#ececf1] flex-1">
+      className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end justify-center lg:hidden">
+      <div className="w-full max-h-[82vh] overflow-y-auto bg-[#111118] border-t border-white/[0.09] rounded-t-3xl">
+        <div className="px-4 py-3 border-b border-white/[0.07] flex items-center gap-2 sticky top-0 bg-[#111118] z-10">
+          <h2 className="font-display font-semibold text-[17px] text-[#ececf1] flex-1">
             Contenido del manual
           </h2>
           <button onClick={onCerrar} aria-label="Cerrar" className={btnSutil}>
@@ -258,7 +258,7 @@ function CajonIndice({ grupos, activo, activoSub, onIr, onCerrar }: {
             cierra el cajón, pero eso sirve para ir a algún lado: acá hace falta
             poder salir SIN ir a ningún lado, y con el pulgar, que llega al
             borde de abajo y no a la X de arriba. */}
-        <div className="px-4 py-3 border-t border-white/[0.07] sticky bottom-0 bg-[#0d0d12]">
+        <div className="px-4 py-3 border-t border-white/[0.07] sticky bottom-0 bg-[#111118]">
           <button onClick={onCerrar} className={`${btnSutil} w-full justify-center`}>
             Cerrar
           </button>
@@ -299,13 +299,13 @@ function Inline({ texto }: { texto: string }) {
                  renglones justo en la pantalla que la persona vino a LEER, asi
                  que el area crece por afuera y el dibujo no se mueve un pixel.
                  Es el mismo idioma del «Gestionar» del panel. */
-              className="relative after:absolute after:-inset-y-2.5 after:content-[''] sm:after:hidden inline-flex items-center gap-1 font-mono text-[0.88em] px-1.5 py-0.5 rounded bg-[#1e2a12] border border-[#404d20] text-[#bef264] hover:bg-[#26340f] hover:border-[#5a6d2c] transition-colors break-words">
+              className="relative after:absolute after:-inset-y-2.5 after:content-[''] sm:after:hidden inline-flex items-center gap-1 tabular-nums text-[0.88em] px-1.5 py-0.5 rounded bg-[#1e2a12] border border-[#a3e635]/30 text-[#bef264] hover:bg-[#26340f] hover:border-[#5a6d2c] transition-colors break-words">
               {t.v}
               <ArrowUpRight className="w-3 h-3 flex-shrink-0 opacity-70" />
             </Link>
           )
           return (
-            <code key={i} className="font-mono text-[0.88em] px-1.5 py-0.5 rounded bg-[#15151d] border border-white/[0.07] text-[#bef264] break-words">
+            <code key={i} className="font-mono text-[0.88em] px-1.5 py-0.5 rounded bg-white/[0.04] border border-white/[0.07] text-[#bef264] break-words">
               {t.v}
             </code>
           )
@@ -342,7 +342,7 @@ function RenderBloque({ b }: { b: Bloque }) {
         return (
           <h2 id={b.id} className="mt-9 pt-5 border-t border-white/[0.07] scroll-mt-24">
             {numero && (
-              <span className="block font-mono text-[12px] tracking-[0.12em] text-[#8a8a9c] mb-1">
+              <span className="block tabular-nums text-[13px] tracking-[0.12em] text-[#8a8a9c] mb-1">
                 {numero}
               </span>
             )}
@@ -388,11 +388,11 @@ function RenderBloque({ b }: { b: Bloque }) {
       const alerta = /^\s*⚠/.test(b.texto)
       const limpio = alerta ? b.texto.replace(/^\s*⚠️?\s*/, '') : b.texto
       return (
-        <div className={`rounded-lg px-3.5 py-3 max-w-[68ch] border border-l-2 ${
+        <div className={`rounded-xl px-3.5 py-3 max-w-[68ch] border border-l-2 ${
           alerta
             ? 'bg-[#191207] border-[#3a2c10] border-l-[#f59e0b]'
             : 'bg-[#111118] border-white/[0.07] border-l-[#a3e635]'}`}>
-          <p className={`text-[12px] sm:text-[13px] leading-relaxed flex gap-2 ${
+          <p className={`text-[13px] sm:text-[13px] leading-relaxed flex gap-2 ${
             alerta ? 'text-[#e5cfa4]' : 'text-[#a6a6b5]'}`}>
             {alerta && (
               <AlertTriangle className="w-3.5 h-3.5 text-[#f59e0b] flex-shrink-0 mt-0.5" strokeWidth={1.8} />
@@ -406,11 +406,11 @@ function RenderBloque({ b }: { b: Bloque }) {
     case 'tabla':
       return (
         <div className="overflow-x-auto rounded-3xl bg-[#111118] border border-white/[0.07]">
-          <table className="w-full border-collapse text-[12px] min-w-[520px]">
+          <table className="w-full border-collapse text-[13px] min-w-[520px]">
             <thead>
               <tr>
                 {b.encabezados.map((h, i) => (
-                  <th key={i} className="text-left px-3.5 py-2.5 bg-[#15151d] border-b border-white/[0.07] text-[11px] text-[#8a8a9c] font-medium whitespace-nowrap">
+                  <th key={i} className="text-left px-3.5 py-2.5 bg-white/[0.04] border-b border-white/[0.07] text-[12px] text-[#8a8a9c] font-medium whitespace-nowrap">
                     <Inline texto={h} />
                   </th>
                 ))}
@@ -424,7 +424,7 @@ function RenderBloque({ b }: { b: Bloque }) {
                   alternadas porque varias tienen cuatro columnas anchas, donde
                   el ojo se pasa de renglón. */}
               {b.filas.map((f, i) => (
-                <tr key={i} className={`${i % 2 ? 'bg-[#0e0e14]' : ''} hover:bg-[#15151d] transition-colors`}>
+                <tr key={i} className={`${i % 2 ? 'bg-[#0e0e14]' : ''} hover:bg-white/[0.06] transition-colors`}>
                   {f.map((c, j) => (
                     <td key={j} className={`px-3.5 py-2.5 border-b border-white/[0.07] align-top leading-snug last:border-r-0 ${
                       j === 0 ? 'text-[#d4d4dd]' : 'text-[#b8b8c4]'}`}>
