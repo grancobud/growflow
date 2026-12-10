@@ -241,7 +241,7 @@ export function Seguimiento({ dispensas, feedbacks, pacientes, entidad = null, d
         )}
 
         {bloqueados.length > 0 && (
-          <div className="rounded-xl bg-[#7a2820]/10 border border-[#7a2820] p-2.5 mt-3">
+          <div className="rounded-2xl bg-[#7a2820]/10 border border-[#7a2820] p-2.5 mt-3">
             <p className="flex items-start gap-1.5 text-[13px] text-[#ff8a7a] leading-relaxed">
               <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0 mt-px" strokeWidth={1.8} />
               <span>
@@ -258,7 +258,7 @@ export function Seguimiento({ dispensas, feedbacks, pacientes, entidad = null, d
             persona elige a quién le carga el reporte. */}
         {faltaLaEntrega && (
           <div id="elegir-entrega"
-            className="rounded-xl bg-[#5a4a20]/15 border border-[#5a4a20] p-2.5 mt-3">
+            className="rounded-2xl bg-[#5a4a20]/15 border border-[#5a4a20] p-2.5 mt-3">
             <p className="flex items-start gap-1.5 text-[13px] text-[#fbbf24] leading-relaxed">
               <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0 mt-px" strokeWidth={1.8} />
               <span>
@@ -324,11 +324,11 @@ export function Seguimiento({ dispensas, feedbacks, pacientes, entidad = null, d
                   <div key={f.id} className="rounded-xl bg-white/[0.04] border border-white/[0.07] px-3 py-2">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="text-[13px] text-[#ececf1]">{nombre(f.paciente_id)}</span>
-                      <span className="text-[12px] px-1.5 py-0.5 rounded bg-[#1f1f2b] text-[#a6a6b5]">
+                      <span className="text-[12px] px-2 py-0.5 rounded-full bg-[#1f1f2b] text-[#a6a6b5]">
                         Alivio {f.escala_alivio}/5 · {esc?.label}
                       </span>
                       {adversos.length > 0 && (
-                        <span className="text-[12px] px-1.5 py-0.5 rounded bg-[#f59e0b]/15 text-[#fbbf24]">
+                        <span className="text-[12px] px-2 py-0.5 rounded-full bg-[#f59e0b]/15 text-[#fbbf24]">
                           {adversos.join(', ')}
                         </span>
                       )}
@@ -504,7 +504,7 @@ function PanelMedico({ pacientes, dispensas, feedbacks, entidad, directorMedico,
           suelta se lee como un error. */}
       <div className="flex items-center gap-2 flex-wrap">
         <Activity className="w-4 h-4 flex-shrink-0 text-[#f472b6]" strokeWidth={1.8} />
-        <h3 className="font-display font-semibold text-[16px] text-[#ececf1] flex-1 basis-[200px] min-w-0 truncate">Panel del Director Médico</h3>
+        <h3 className="font-display font-semibold text-[16px] text-[#ececf1] flex-1 basis-[200px] min-w-0">Panel del Director Médico</h3>
         <select value={periodo} onChange={e => setPeriodo(e.target.value)}
           className="flex-shrink-0 px-2 py-1.5 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[14px] text-[#ececf1] min-h-[44px] sm:min-h-[40px]">
           {periodos.map(p => <option key={p} value={p}>{p}</option>)}
@@ -540,12 +540,12 @@ function PanelMedico({ pacientes, dispensas, feedbacks, entidad, directorMedico,
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-[13px] text-[#ececf1]">{nombreParaMostrar(s.paciente)}</span>
                     {s.paciente.patologia && (
-                      <span className="text-[12px] px-1.5 py-0.5 rounded bg-[#1f1f2b] text-[#a6a6b5]">
+                      <span className="text-[12px] px-2 py-0.5 rounded-full bg-[#1f1f2b] text-[#a6a6b5]">
                         {s.paciente.patologia}
                       </span>
                     )}
                     {t && (
-                      <span className="text-[12px] px-1.5 py-0.5 rounded font-medium"
+                      <span className="text-[12px] px-2 py-0.5 rounded-full font-medium"
                         style={t === 'mejora' ? { background: 'rgba(163,230,53,0.14)', color: '#bef264' }
                           : t === 'empeora' ? { background: 'rgba(122,40,32,0.2)', color: '#ff8a7a' }
                           : { background: '#1f1f2b', color: '#a6a6b5' }}>

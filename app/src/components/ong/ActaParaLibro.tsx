@@ -358,15 +358,13 @@ export function VisorDocumento({
             )}
             <button onClick={imprimir} className={btnPrimario}><Printer className="w-3.5 h-3.5" /> Imprimir</button>
             <button onClick={onCerrar} aria-label="Cerrar"
-              className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center rounded-xl text-[#8a8a9c] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">
-              <X className="w-4 h-4" />
-            </button>
+              className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors"><X className="w-4 h-4" /></button>
           </div>
         </div>
 
         <div className="p-4">
           {faltan.length > 0 && (
-            <div className="rounded-xl bg-[#5a4a20]/15 border border-[#5a4a20] p-2.5 mb-3">
+            <div className="rounded-2xl bg-[#5a4a20]/15 border border-[#5a4a20] p-2.5 mb-3">
               <p className="text-[13px] text-[#fbbf24] leading-relaxed">
                 Falta cargar {faltan.join(', ')}. En el texto queda marcado entre corchetes: completalo a mano
                 o cargá el dato y volvé a abrir esto.
@@ -374,13 +372,13 @@ export function VisorDocumento({
             </div>
           )}
           {/* Serif y ancho de lectura: es un documento, no una pantalla */}
-          <pre className="whitespace-pre-wrap font-serif text-[13px] leading-[1.75] text-[#d4d4dd] bg-[#0a0a0f] rounded-xl border border-white/[0.07] p-4 overflow-x-auto">
+          <pre className="whitespace-pre-wrap font-serif text-[13px] leading-[1.75] text-[#d4d4dd] bg-[#0a0a0f] rounded-2xl border border-white/[0.07] p-4 overflow-x-auto">
             {texto}
           </pre>
           {nota && <p className="text-[12px] text-[#8a8a9c] mt-2 leading-relaxed">{nota}</p>}
         </div>
-        <div className="px-4 py-3 border-t border-white/[0.07] sticky bottom-0 bg-[#111118]">
-          <button onClick={onCerrar} className="w-full min-h-[44px] flex items-center justify-center rounded-xl border border-white/[0.09] text-[13px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">Cerrar</button>
+        <div className="px-4 py-3 border-t border-white/[0.07] sticky bottom-0 bg-[#111118] rounded-b-3xl">
+          <button onClick={onCerrar} className="w-full min-h-[44px] flex items-center justify-center rounded-xl border border-white/[0.09] text-[14px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">Cerrar</button>
         </div>
       </div>
     </div>

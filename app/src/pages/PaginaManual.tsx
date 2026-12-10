@@ -151,8 +151,8 @@ export default function PaginaManual() {
 
   return (
     <div ref={scroller} className="flex-1 min-h-0 overflow-y-auto bg-[#0a0a0f] text-[#d4d4dd] font-sans">
-      <div ref={refHeader} className="cabecera-pantalla sticky top-0 z-40 border-b border-white/[0.07]">
-        <div className="flex items-center gap-3 flex-wrap px-3 sm:px-6 py-3">
+      <div ref={refHeader} className="cabecera-pantalla overflow-hidden mx-3 sm:mx-6 rounded-3xl sticky top-3 sm:top-4 mt-4 sm:mt-6 z-40 border border-white/[0.07]">
+        <div className="flex items-center gap-3 flex-wrap p-4">
           {/* En el telefono el titulo va en su propio renglon: compartiendolo con
               el buscador, el subtitulo quedaba en una columna de cuatro palabras. */}
           <div className="min-w-0 basis-full sm:basis-auto sm:flex-1">
@@ -247,9 +247,7 @@ function CajonIndice({ grupos, activo, activoSub, onIr, onCerrar }: {
           <h2 className="font-display font-semibold text-[17px] text-[#ececf1] flex-1">
             Contenido del manual
           </h2>
-          <button onClick={onCerrar} aria-label="Cerrar" className={btnSutil}>
-            <X className="w-4 h-4" />
-          </button>
+          <button onClick={onCerrar} aria-label="Cerrar" className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors"><X className="w-4 h-4" /></button>
         </div>
         <div className="p-3">
           <IndiceManual grupos={grupos} activo={activo} activoSub={activoSub} onIr={onIr} />
@@ -299,13 +297,13 @@ function Inline({ texto }: { texto: string }) {
                  renglones justo en la pantalla que la persona vino a LEER, asi
                  que el area crece por afuera y el dibujo no se mueve un pixel.
                  Es el mismo idioma del «Gestionar» del panel. */
-              className="relative after:absolute after:-inset-y-2.5 after:content-[''] sm:after:hidden inline-flex items-center gap-1 tabular-nums text-[0.88em] px-1.5 py-0.5 rounded bg-[#1e2a12] border border-[#a3e635]/30 text-[#bef264] hover:bg-[#26340f] hover:border-[#5a6d2c] transition-colors break-words">
+              className="relative after:absolute after:-inset-y-2.5 after:content-[''] sm:after:hidden inline-flex items-center gap-1 tabular-nums text-[0.92em] px-1.5 py-0.5 rounded bg-[#1e2a12] border border-[#a3e635]/30 text-[#bef264] hover:bg-[#26340f] hover:border-[#5a6d2c] transition-colors break-words">
               {t.v}
               <ArrowUpRight className="w-3 h-3 flex-shrink-0 opacity-70" />
             </Link>
           )
           return (
-            <code key={i} className="font-mono text-[0.88em] px-1.5 py-0.5 rounded bg-white/[0.04] border border-white/[0.07] text-[#bef264] break-words">
+            <code key={i} className="font-mono text-[0.92em] px-1.5 py-0.5 rounded bg-white/[0.04] border border-white/[0.07] text-[#bef264] break-words">
               {t.v}
             </code>
           )

@@ -227,7 +227,7 @@ export default function PaginaAmbiente() {
   return (
     <div className="flex-1 flex flex-col min-h-0 bg-[#0a0a0f] text-[#d4d4dd] font-sans overflow-hidden">
       <div className="flex-1 overflow-auto">
-        <section className={`${cabecera} sm:mx-[max(1.5rem,calc((100%-720px)/2))]!`}>
+        <section className={`${cabecera}`}>
           <h1 className={tituloPantalla}>Ambiente</h1>
           <p className={bajadaPantalla}>{salas.length ? <>Sala <span className="text-[#d9f99d]">{salas.filter(x => x.activa).map(x => x.nombre).join(', ')}</span></> : 'Temperatura, humedad y VPD de la sala'}</p>
           <nav aria-label="Secciones de Ambiente" className="mt-4 grid grid-cols-5 gap-1 rounded-2xl bg-black/30 p-1">
@@ -240,7 +240,9 @@ export default function PaginaAmbiente() {
           </nav>
         </section>
         {tab === 'envivo' ? (
-          <div className="max-w-3xl mx-auto w-full"><AmbienteEnVivo /></div>
+          <div className="w-full"><SalaEnVivo /></div>
+        ) : tab === 'registro' ? (
+          <div className="w-full"><HistoriaAmbiente rangos={rangos} /></div>
         ) : cargando ? (
           <div className="p-6 space-y-2">
             {Array.from({ length: 3 }).map((_, i) => (
@@ -253,7 +255,7 @@ export default function PaginaAmbiente() {
           // "Crear la primera sala" sin efecto visible.
           <SinSalas onIr={() => setTab('salas')} />
         ) : (
-          <div className="p-3 sm:p-6 max-w-3xl mx-auto space-y-4">
+          <div className="p-3 sm:p-6 space-y-4">
 
             {/* EN QUE SALA. Se muestra SIEMPRE, tambien con una sola.
                 Antes aparecia solo si habia dos o mas, y era la clase de
@@ -335,7 +337,7 @@ export default function PaginaAmbiente() {
                   </div>
 
                   {previa && (
-                    <div className="mt-4 rounded-xl border border-white/[0.08] bg-white/[0.04] p-3">
+                    <div className="mt-4 rounded-2xl border border-white/[0.08] bg-white/[0.04] p-3">
                       <div className="text-[12px] text-[#8a8a9c] mb-2">
                         Con esos dos números, en {ETAPA_LABEL[etapa].toLowerCase()}:
                       </div>
@@ -787,12 +789,12 @@ function UltimasLecturas({ lecturas, onBorrar, onGuardar, fmt }: {
             </div>
             </div>
             <button onClick={() => abrir(l)}
-              className="p-2 sm:p-1.5 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 inline-flex items-center justify-center rounded text-[#8a8a9c] hover:text-[#d9f99d] transition-colors shrink-0"
+              className="inline-flex items-center justify-center shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] rounded-xl border border-white/[0.07] bg-white/[0.03] text-[#a6a6b5] transition-colors hover:text-[#d9f99d]"
               title="Corregir lectura">
               <Pencil className="w-3 h-3" />
             </button>
             <button onClick={() => onBorrar(l)}
-              className="p-2 sm:p-1.5 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 inline-flex items-center justify-center rounded text-[#8a8a9c] hover:text-[#f87171] transition-colors shrink-0"
+              className="inline-flex items-center justify-center shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] rounded-xl border border-white/[0.07] bg-white/[0.03] text-[#a6a6b5] transition-colors hover:text-[#f87171]"
               title="Borrar lectura">
               <Trash2 className="w-3 h-3" />
             </button>

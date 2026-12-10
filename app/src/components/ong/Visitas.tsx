@@ -146,7 +146,7 @@ export function Visitas({ visitas, padron, nombreUsuario, onCambio }: {
         ) : (
           <ul className="mt-3 space-y-2">
             {filtradas.slice(0, tope).map(v => (
-              <li key={v.id} className="group rounded-xl border border-white/[0.07] bg-[#111118] p-3">
+              <li key={v.id} className="group rounded-2xl border border-white/[0.07] bg-[#111118] p-3">
                 <div className="flex items-start gap-2">
                   <div className="min-w-0 flex-1">
                     <p className="text-[13px] font-medium text-[#ececf1] truncate">
@@ -256,9 +256,7 @@ function ModalVisita({ visita, padron, onCerrar, onGuardado }: {
             {f.id ? 'Editar la visita' : 'Nueva visita'}
           </h3>
           <button onClick={onCerrar} aria-label="Cerrar"
-            className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center rounded-xl text-[#8a8a9c] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">
-            <X className="w-4 h-4" />
-          </button>
+            className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors"><X className="w-4 h-4" /></button>
         </div>
 
         <div className="p-4 space-y-4 overflow-y-auto">

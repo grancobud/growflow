@@ -113,9 +113,7 @@ function ModalPrueba({ dias, vence, onCerrar }: { dias: number; vence?: string |
       >
         <div className="sticky top-0 flex items-center justify-between border-b border-[#1f1f2b] bg-[#0d0d12] px-4 py-3">
           <h2 className="font-display text-[15px] font-bold text-[#ececf1]">Tu prueba gratis de 15 días</h2>
-          <button onClick={onCerrar} aria-label="Cerrar" className="min-h-[44px] min-w-[44px] p-1 text-[#8a8a9c] hover:text-[#ececf1] sm:min-h-0 sm:min-w-0">
-            <X className="h-5 w-5" />
-          </button>
+          <button onClick={onCerrar} aria-label="Cerrar" className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors"><X className="w-4 h-4" /></button>
         </div>
         <div className="space-y-5 p-4">
           <div className="rounded-xl border border-[#404d20] bg-[#a3e635]/[0.06] px-4 py-3 text-[13px] text-[#ececf1]">

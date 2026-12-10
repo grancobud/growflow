@@ -13,8 +13,7 @@ import { GuiaDelFormulario } from './GuiaDelFormulario'
 import { useAbrirAlLlegar } from '../../lib/useAbrirAlLlegar'
 import {
   Users, Plus, Pencil, Trash2, Tags, Coins, ClipboardCheck, Receipt,
-  CheckCircle2, AlertTriangle, XCircle, HelpCircle, Check, ArrowRight,
-} from 'lucide-react'
+  CheckCircle2, AlertTriangle, XCircle, HelpCircle, Check, ArrowRight, X } from 'lucide-react'
 import { CadenaDeJustificacion } from './CadenaDeJustificacion'
 import type { DatosCadena } from '../../lib/cadenaDeJustificacion'
 import { rindePorPlanta } from '../../lib/rindeDeGeneticas'
@@ -34,7 +33,7 @@ import { Kpi } from './Kpi'
 import { SelectorPersona } from './SelectorPersona'
 import { hoyLocal } from '../../lib/fechaLocal'
 
-const fmtPesos = (n: number) => '$' + Math.round(n).toLocaleString('es-AR')
+const fmtPesos = (n: number) => (Math.round(n) < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('es-AR')
 
 export function Asociados({ asociados, categorias, cuotas, actas, pacientes, cuotasEmitidas, onCambio }: {
   asociados: Asociado[]; categorias: CategoriaSocio[]; cuotas: Cuota[]
@@ -119,7 +118,7 @@ export function Asociados({ asociados, categorias, cuotas, actas, pacientes, cuo
                   className="w-full text-left rounded-xl bg-white/[0.04] border border-white/[0.07] px-3 py-2 hover:border-[#a3e635]/30 min-h-[44px]">
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-[13px] text-[#ececf1]">{c.categoria || 'Todas las categorías'}</span>
-                    <span className="text-[12px] px-1.5 py-0.5 rounded bg-[#1f1f2b] text-[#a6a6b5]">{c.tipo ?? 'social'}</span>
+                    <span className="text-[12px] px-2 py-0.5 rounded-full bg-[#1f1f2b] text-[#a6a6b5]">{c.tipo ?? 'social'}</span>
                     <span className="w-full sm:w-auto sm:ml-auto mt-1 sm:mt-0 text-[15px] sm:text-[13px] tabular-nums text-[#d9f99d]">{fmtPesos(c.valor)}</span>
                   </div>
                   <p className="text-[12px] mt-0.5" style={{ color: acta ? '#8a8a9c' : '#ff8a7a' }}>
@@ -378,7 +377,7 @@ function Cobranza({ asociados, cuotas, cuotasEmitidas, onCambio }: {
                   {c.pagada && <Check className="w-3 h-3 text-[#07070b]" />}
                 </span>
                 <span className="text-[13px] text-[#ececf1] truncate">{nombre(c.asociado_id)}</span>
-                <span className="text-[12px] px-1.5 py-0.5 rounded bg-[#1f1f2b] text-[#a6a6b5] flex-shrink-0">{c.tipo}</span>
+                <span className="text-[12px] px-2 py-0.5 rounded-full bg-[#1f1f2b] text-[#a6a6b5] flex-shrink-0">{c.tipo}</span>
                 <span className="ml-auto text-[13px] tabular-nums flex-shrink-0"
                   style={{ color: c.pagada ? '#bef264' : '#8a8a9c' }}>{fmtPesos(c.monto)}</span>
               </button>
@@ -624,7 +623,7 @@ export function Coherencia(props: {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline gap-2 flex-wrap">
                     <span className="text-[13px] font-medium text-[#ececf1]">{c.titulo}</span>
-                    <span className="text-[12px] px-1.5 py-0.5 rounded" style={{ color, background: `${color}1a` }}>{label}</span>
+                    <span className="text-[12px] px-2 py-0.5 rounded-full" style={{ color, background: `${color}1a` }}>{label}</span>
                     {/* Ver la nota del mismo caso en PaginaONG (Vencimientos):
                         con `ml-auto` a secas el valor cae solo al renglon de
                         abajo pegado a la derecha, sin columna que lo sostenga. */}
@@ -688,11 +687,11 @@ function Modal({ titulo, onCerrar, children }: { titulo: string; onCerrar: () =>
         <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.07] sticky top-0 bg-[#111118]">
           <h3 className="font-display font-semibold text-[17px] text-[#ececf1]">{titulo}</h3>
           <button onClick={onCerrar} aria-label="Cerrar"
-            className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center text-[#8f8f9f] hover:text-[#ececf1] text-lg">×</button>
+            className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors"><X className="w-4 h-4" /></button>
         </div>
         <div className="p-4">{children}</div>
-        <div className="px-4 py-3 border-t border-white/[0.07] sticky bottom-0 bg-[#111118]">
-          <button onClick={onCerrar} className="w-full min-h-[44px] flex items-center justify-center rounded-xl border border-white/[0.09] text-[13px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">Cerrar</button>
+        <div className="px-4 py-3 border-t border-white/[0.07] sticky bottom-0 bg-[#111118] rounded-b-3xl">
+          <button onClick={onCerrar} className="w-full min-h-[44px] flex items-center justify-center rounded-xl border border-white/[0.09] text-[14px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">Cerrar</button>
         </div>
       </div>
     </div>

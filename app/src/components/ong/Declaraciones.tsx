@@ -180,7 +180,7 @@ export function Declaraciones({ ddjj, traslados, pacientes, asociados = [], cult
           </P>
         </Ayuda>
 
-        <div className="rounded-xl bg-white/[0.04] border border-white/[0.07] p-3 mt-3">
+        <div className="rounded-2xl bg-white/[0.04] border border-white/[0.07] p-3 mt-3">
           <div className="text-[12px] text-[#8a8a9c] font-medium mb-2">
             Lo que la app sabe hoy · período {periodo} · cierra el {finDeSemestre(periodo)}
           </div>
@@ -295,7 +295,7 @@ export function Declaraciones({ ddjj, traslados, pacientes, asociados = [], cult
           <p className="text-[13px] text-[#8a8a9c] text-center py-5">Sin traslados registrados.</p>
         ) : (
           <>
-          <div className="rounded-xl bg-white/[0.04] border border-white/[0.07] p-3 mt-3">
+          <div className="rounded-2xl bg-white/[0.04] border border-white/[0.07] p-3 mt-3">
             <div className="text-[12px] text-[#8a8a9c] font-medium mb-2">
               Los {traslados.length} traslados registrados
             </div>
@@ -315,10 +315,10 @@ export function Declaraciones({ ddjj, traslados, pacientes, asociados = [], cult
                   style={{ borderColor: rev.ok ? '#1f1f2b' : '#7a2820' }}>
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-[13px] text-[#ececf1]">{t.fecha}</span>
-                    <span className="text-[12px] px-1.5 py-0.5 rounded bg-[#1f1f2b] text-[#a6a6b5]">
+                    <span className="text-[12px] px-2 py-0.5 rounded-full bg-[#1f1f2b] text-[#a6a6b5]">
                       {t.cantidad ?? '—'} {u.unidad}
                     </span>
-                    {pac && <span className="text-[12px] px-1.5 py-0.5 rounded bg-[#38bdf8]/15 text-[#38bdf8]">{nombreParaMostrar(pac)}</span>}
+                    {pac && <span className="text-[12px] px-2 py-0.5 rounded-full bg-[#38bdf8]/15 text-[#38bdf8]">{nombreParaMostrar(pac)}</span>}
                     <div className="w-full sm:w-auto sm:ml-auto flex gap-1">
                       <button onClick={() => setDoc({ t, tipo: t.paciente_id ? 'domicilio' : 'interno' })}
                         className={btnSutil} title={t.paciente_id ? 'DDJJ de transporte a domicilio' : 'Guía de tránsito interno'}
@@ -429,9 +429,7 @@ function Modal({ titulo, onCerrar, children, onGuardar }: {
         <div className="px-4 py-3 border-b border-white/[0.07] sticky top-0 bg-[#111118] flex items-center gap-2">
           <h3 className="font-display font-semibold text-[17px] text-[#ececf1]">{titulo}</h3>
           <button onClick={onCerrar} aria-label="Cerrar"
-            className="ml-auto min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center rounded-xl text-[#8a8a9c] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">
-            <X className="w-4 h-4" />
-          </button>
+            className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors ml-auto"><X className="w-4 h-4" /></button>
         </div>
         <div className="p-4 space-y-3">{children}</div>
         <div className="px-4 py-3 border-t border-white/[0.07] flex gap-2 sticky bottom-0 bg-[#111118]">
@@ -581,7 +579,7 @@ function ModalTraslado({ form, setForm, pacientes, onCambio }: {
 
       {/* Validación en vivo: si algo no cierra conviene verlo antes de guardar */}
       {rev.motivos.length > 0 && (
-        <div className="rounded-xl bg-[#7a2820]/10 border border-[#7a2820] p-2.5 space-y-1">
+        <div className="rounded-2xl bg-[#7a2820]/10 border border-[#7a2820] p-2.5 space-y-1">
           {rev.motivos.map(m => (
             <p key={m} className="flex items-start gap-1.5 text-[13px] text-[#ff8a7a]">
               <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0 mt-px" strokeWidth={1.8} />{m}

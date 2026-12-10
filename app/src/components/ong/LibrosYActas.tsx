@@ -6,7 +6,7 @@ import { useAbrirAlLlegar } from '../../lib/useAbrirAlLlegar'
 import { useAvanzarFlujo } from '../../lib/useAvanzarFlujo'
 import { GuiaDelFormulario, AyudaCampo } from './GuiaDelFormulario'
 import { toast } from 'sonner'
-import { BookMarked, Plus, Pencil, Trash2, FileText, AlertTriangle, Check } from 'lucide-react'
+import { BookMarked, Plus, Pencil, Trash2, FileText, AlertTriangle, Check, X } from 'lucide-react'
 import {
   ongService, TIPOS_LIBRO, TIPOS_ACTA, ESTADOS_ACTA, ocupacionLibro,
   UMBRAL_RUBRICA_NUEVA, revisarCorrelatividad,
@@ -86,7 +86,7 @@ export function Libros({ libros, onCambio }: { libros: Libro[]; onCambio: () => 
                         {l.rubricado ? <Check className="w-3 h-3" /> : <AlertTriangle className="w-3 h-3" />}
                         {l.rubricado ? `Rubricado ${fmtFecha(l.fecha_rubrica)}` : 'Sin rúbrica'}
                       </span>
-                      {l.digital && <span className="text-[12px] px-1.5 py-0.5 rounded bg-[#38bdf8]/10 text-[#38bdf8] border border-[#1e3a4a]">Digital</span>}
+                      {l.digital && <span className="text-[12px] px-2 py-0.5 rounded-full bg-[#38bdf8]/10 text-[#38bdf8] border border-[#1e3a4a]">Digital</span>}
                     </div>
                     {ocup != null && (
                       <div className="mt-2">
@@ -241,7 +241,7 @@ export function Actas({ actas, libros, asociados = [], autoridades = [], entidad
       </div>
 
       {problemas.length > 0 && (
-        <div className="rounded-xl border p-3 sm:p-4" style={{ background: 'rgba(122,40,32,0.10)', borderColor: '#7a2820' }}>
+        <div className="rounded-2xl border p-3 sm:p-4" style={{ background: 'rgba(122,40,32,0.10)', borderColor: '#7a2820' }}>
           <div className="flex items-center gap-2 mb-1">
             <AlertTriangle className="w-4 h-4 text-[#ff8a7a]" />
             <h4 className="font-display font-semibold text-[13px] text-[#ff8a7a]">Problemas de correlatividad</h4>
@@ -415,11 +415,11 @@ function Modal({ titulo, onCerrar, children }: { titulo: string; onCerrar: () =>
         <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.07] sticky top-0 bg-[#111118]">
           <h3 className="font-display font-semibold text-[17px] text-[#ececf1]">{titulo}</h3>
           <button onClick={onCerrar} aria-label="Cerrar"
-            className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center text-[#8f8f9f] hover:text-[#ececf1] text-lg">×</button>
+            className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors"><X className="w-4 h-4" /></button>
         </div>
         <div className="p-4">{children}</div>
-        <div className="px-4 py-3 border-t border-white/[0.07] sticky bottom-0 bg-[#111118]">
-          <button onClick={onCerrar} className="w-full min-h-[44px] flex items-center justify-center rounded-xl border border-white/[0.09] text-[13px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">Cerrar</button>
+        <div className="px-4 py-3 border-t border-white/[0.07] sticky bottom-0 bg-[#111118] rounded-b-3xl">
+          <button onClick={onCerrar} className="w-full min-h-[44px] flex items-center justify-center rounded-xl border border-white/[0.09] text-[14px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">Cerrar</button>
         </div>
       </div>
     </div>

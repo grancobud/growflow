@@ -139,9 +139,7 @@ export function CarnetSocio({ paciente, entidad, onCerrar }: {
           <IdCard className="w-4 h-4 text-[#a3e635]" strokeWidth={1.8} />
           <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">Carnet de socio</h3>
           <button onClick={onCerrar} aria-label="Cerrar"
-            className="ml-auto w-11 h-11 -mr-2 grid place-items-center text-[#8a8a9c] hover:text-[#ececf1]">
-            <X className="w-4 h-4" strokeWidth={1.8} />
-          </button>
+            className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors ml-auto"><X className="w-4 h-4" /></button>
         </div>
 
         {/* El QR con un id, para poder copiar el mismo SVG al imprimir. */}

@@ -74,10 +74,8 @@ function MarcoDialogo({ titulo, descripcion, Icon, iconBg, onCerrar, onEnter, ch
           <button
             onClick={onCerrar}
             aria-label="Cerrar"
-            className="-mt-1 -mr-1 self-start min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] flex items-center justify-center rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white transition-colors"
-          >
-            <X className="w-4 h-4" />
-          </button>
+            className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors"
+          ><X className="w-4 h-4" /></button>
         </div>
         <div className="px-5 pb-5 flex justify-end gap-2">{pie}</div>
       </div>

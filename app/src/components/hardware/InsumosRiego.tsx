@@ -12,7 +12,7 @@ import {
 } from '../../lib/instalaciones'
 
 const SISTEMA = 'Riego'
-const card = 'rounded-xl bg-[#111119] border border-white/[0.07] p-4 sm:p-5'
+const card = 'rounded-3xl bg-[#111118] border border-white/[0.07] p-4 sm:p-5'
 const inp = 'w-full bg-white/[0.04] border border-white/[0.07] rounded-lg px-2 py-1.5 text-[16px] sm:text-[14px] text-[#ececf1] focus:border-[#a3e635]/30 outline-none'
 const btnIcono = 'flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 rounded-xl hover:bg-[#1f1f2b] transition-colors'
 
@@ -265,7 +265,7 @@ function FormOferta({ itemId, provs, oferta, onListo, onCancelar }: {
     } catch (e) { toast.error(String(e)) }
   }
   return (
-    <div className="rounded-xl bg-[#111118] border border-white/[0.07] p-2.5">
+    <div className="rounded-2xl bg-[#111118] border border-white/[0.07] p-2.5">
       <div className="flex items-start gap-2">
         {f.imagen
           ? <img src={f.imagen} alt="" className="w-16 h-16 rounded-xl object-cover border border-white/[0.09] flex-shrink-0" />

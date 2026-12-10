@@ -334,7 +334,7 @@ export default function PaginaInsumosFaltantes() {
         {/* Lista */}
         <div className={`order-1 lg:order-2 min-w-0 ${totalPendiente > 0 ? '' : 'lg:col-span-2'}`}>
         {cargando ? (
-          <div className="space-y-2">{Array.from({ length: 3 }).map((_, i) => <div key={i} className="h-14 bg-[#111118] border border-white/[0.07] rounded-xl animate-pulse" />)}</div>
+          <div className="space-y-2">{Array.from({ length: 3 }).map((_, i) => <div key={i} className="h-14 bg-[#111118] border border-white/[0.07] rounded-3xl animate-pulse" />)}</div>
         ) : ordenados.length === 0 ? (
           <div className="py-16 text-center">
             <div className="mx-auto w-11 h-11 rounded-full bg-[#1c1c27] border border-white/[0.09] flex items-center justify-center mb-3"><PackageX className="w-5 h-5 text-[#8a8a9c]" /></div>
@@ -348,7 +348,7 @@ export default function PaginaInsumosFaltantes() {
               // romper el listado completo.
               const cp = COLOR_PRIORIDAD[f.prioridad] ?? COLOR_PRIORIDAD.media
               return (
-                <li key={f.id} className={`rounded-xl border px-4 py-3 flex items-start gap-3 transition-colors sm:min-h-[130px] ${f.comprado ? 'bg-white/[0.03] border-white/[0.09] opacity-60' : 'bg-[#111118] border-white/[0.07] hover:border-[#a3e635]/30'}`}>
+                <li key={f.id} className={`rounded-3xl border p-4 flex items-start gap-3 transition-colors sm:min-h-[130px] ${f.comprado ? 'bg-white/[0.03] border-white/[0.09] opacity-60' : 'bg-[#111118] border-white/[0.07] hover:border-[#a3e635]/30'}`}>
                   {/* El cuadrito sigue midiendo 24 px, pero el área que responde
                       al dedo es de 44: el padding la agranda y el margen negativo
                       lo compensa para que no empuje al resto de la fila. */}
@@ -363,24 +363,24 @@ export default function PaginaInsumosFaltantes() {
                   <div className="min-w-0 flex-1">
                     {/* Línea 1: nombre + prioridad */}
                     <div className="flex items-center gap-2 min-w-0">
-                      <button onClick={() => setDetalle(f)} className={`text-[13px] font-semibold truncate text-left min-w-0 hover:text-[#bef264] transition-colors ${f.comprado ? 'line-through text-[#8a8a9c]' : 'text-[#ececf1]'}`} title="Ver ficha">{f.nombre}</button>
-                      <span className="text-[12px] font-semibold tracking-wide rounded px-1.5 py-0.5 border flex-shrink-0" style={{ color: cp.text, background: cp.bg, borderColor: cp.border }}>{cp.label}</span>
+                      <button onClick={() => setDetalle(f)} className={`font-display text-[15px] font-semibold truncate text-left min-w-0 hover:text-[#bef264] transition-colors ${f.comprado ? 'line-through text-[#8a8a9c]' : 'text-[#ececf1]'}`} title="Ver ficha">{f.nombre}</button>
+                      <span className="text-[12px] font-semibold tracking-wide rounded-full px-2 py-0.5 border flex-shrink-0" style={{ color: cp.text, background: cp.bg, borderColor: cp.border }}>{cp.label}</span>
                     </div>
                     {/* Línea 2 (RESALTADA): cantidad · precio · link */}
                     <div className="flex items-center gap-2 flex-wrap mt-1">
                       {f.cantidad != null && (
-                        <span className="text-[12px] font-medium text-[#c4b5fd] bg-[#8b5cf6]/10 border border-[#463a66] rounded px-1.5 py-0.5 tabular-nums">
+                        <span className="text-[12px] font-medium text-[#c4b5fd] bg-[#8b5cf6]/10 border border-[#463a66] rounded-full px-2 py-0.5 tabular-nums">
                           {f.cantidad.toLocaleString('es-AR')} {f.unidad ?? ''}
                         </span>
                       )}
                       {f.precio != null && (
-                        <span className="text-[13px] font-bold text-[#d9f99d] bg-[#a3e635]/10 border border-[#a3e635]/30 rounded px-1.5 py-0.5 tabular-nums">
+                        <span className="text-[13px] font-bold text-[#d9f99d] bg-[#a3e635]/10 border border-[#a3e635]/30 rounded-full px-2 py-0.5 tabular-nums">
                           ${f.precio.toLocaleString('es-AR')}
                         </span>
                       )}
                       {f.link && (
                         <a href={/^https?:\/\//.test(f.link) ? f.link : `https://${f.link}`} target="_blank" rel="noreferrer"
-                          className="inline-flex items-center gap-1 text-[12px] font-medium text-[#38bdf8] hover:text-[#7dd3fc] bg-[#38bdf8]/10 border border-[#1e3a4a] rounded px-1.5 py-0.5">
+                          className="inline-flex items-center gap-1 text-[12px] font-medium text-[#38bdf8] hover:text-[#7dd3fc] bg-[#38bdf8]/10 border border-[#1e3a4a] rounded-full px-2 py-0.5">
                           <ExternalLink className="w-3 h-3" /> Comprar
                         </a>
                       )}
@@ -388,16 +388,16 @@ export default function PaginaInsumosFaltantes() {
                     {/* Descripción (segundo plano, resumida — ficha completa en el modal) */}
                     {f.nota && (
                       <div className="mt-1">
-                        <p className="text-[12px] text-[#6a6a78] leading-snug line-clamp-2 break-words">{f.nota}</p>
+                        <p className="text-[13px] text-[#8a8a9c] leading-snug line-clamp-2 break-words">{f.nota}</p>
                         <button onClick={() => setDetalle(f)} className="text-[12px] text-[#38bdf8] hover:text-[#7dd3fc] mt-0.5">ver ficha</button>
                       </div>
                     )}
                   </div>
                   <div className="flex flex-col gap-1 flex-shrink-0">
-                    <button onClick={() => editar(f)} className="p-2 sm:p-1.5 text-[#8a8a9c] hover:text-[#bef264] hover:bg-white/[0.06] rounded-xl transition-colors" title="Editar" aria-label="Editar">
+                    <button onClick={() => editar(f)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#bef264] transition-colors" title="Editar" aria-label="Editar">
                       <Pencil className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                     </button>
-                    <button onClick={() => borrar(f)} className="p-2 sm:p-1.5 text-[#8a8a9c] hover:text-[#ff8a7a] hover:bg-white/[0.06] rounded-xl transition-colors" title="Quitar" aria-label="Quitar">
+                    <button onClick={() => borrar(f)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ff8a7a] transition-colors" title="Quitar" aria-label="Quitar">
                       <Trash2 className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                     </button>
                   </div>
@@ -432,9 +432,9 @@ export default function PaginaInsumosFaltantes() {
                 </div>
               )}
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[12px] font-semibold tracking-wide rounded px-1.5 py-0.5 border" style={{ color: (COLOR_PRIORIDAD[detalle.prioridad] ?? COLOR_PRIORIDAD.media).text, background: (COLOR_PRIORIDAD[detalle.prioridad] ?? COLOR_PRIORIDAD.media).bg, borderColor: (COLOR_PRIORIDAD[detalle.prioridad] ?? COLOR_PRIORIDAD.media).border }}>{(COLOR_PRIORIDAD[detalle.prioridad] ?? COLOR_PRIORIDAD.media).label}</span>
-                {detalle.cantidad != null && <span className="text-[13px] font-medium text-[#c4b5fd] bg-[#8b5cf6]/10 border border-[#463a66] rounded px-1.5 py-0.5 tabular-nums">{detalle.cantidad.toLocaleString('es-AR')} {detalle.unidad ?? ''}</span>}
-                {detalle.precio != null && <span className="text-[13px] font-bold text-[#d9f99d] bg-[#a3e635]/10 border border-[#a3e635]/30 rounded px-2 py-0.5 tabular-nums">${detalle.precio.toLocaleString('es-AR')}</span>}
+                <span className="text-[12px] font-semibold tracking-wide rounded-full px-2 py-0.5 border" style={{ color: (COLOR_PRIORIDAD[detalle.prioridad] ?? COLOR_PRIORIDAD.media).text, background: (COLOR_PRIORIDAD[detalle.prioridad] ?? COLOR_PRIORIDAD.media).bg, borderColor: (COLOR_PRIORIDAD[detalle.prioridad] ?? COLOR_PRIORIDAD.media).border }}>{(COLOR_PRIORIDAD[detalle.prioridad] ?? COLOR_PRIORIDAD.media).label}</span>
+                {detalle.cantidad != null && <span className="text-[13px] font-medium text-[#c4b5fd] bg-[#8b5cf6]/10 border border-[#463a66] rounded-full px-2 py-0.5 tabular-nums">{detalle.cantidad.toLocaleString('es-AR')} {detalle.unidad ?? ''}</span>}
+                {detalle.precio != null && <span className="text-[13px] font-bold text-[#d9f99d] bg-[#a3e635]/10 border border-[#a3e635]/30 rounded-full px-2 py-0.5 tabular-nums">${detalle.precio.toLocaleString('es-AR')}</span>}
               </div>
               {detalle.link && (
                 <a href={/^https?:\/\//.test(detalle.link) ? detalle.link : `https://${detalle.link}`} target="_blank" rel="noreferrer"

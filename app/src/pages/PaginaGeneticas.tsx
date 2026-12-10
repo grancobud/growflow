@@ -314,11 +314,11 @@ function Modal({ titulo, onCerrar, children }: { titulo: string; onCerrar: () =>
       <div className="relative w-full max-w-2xl max-h-[90dvh] overflow-y-auto overscroll-contain rounded-3xl bg-[#111118] border border-white/[0.09] shadow-2xl">
         <div className="sticky top-0 bg-[#111118] flex items-center justify-between px-5 py-3.5 border-b border-white/[0.07]">
           <h2 className="font-display font-semibold text-[17px] text-[#ececf1]">{titulo}</h2>
-          <button onClick={onCerrar} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ececf1]" aria-label="Cerrar"><X className="w-4 h-4" /></button>
+          <button onClick={onCerrar} className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors" aria-label="Cerrar"><X className="w-4 h-4" /></button>
         </div>
         <div className="p-5">{children}</div>
-        <div className="px-4 py-3 border-t border-white/[0.07] sticky bottom-0 bg-[#111118]">
-          <button onClick={onCerrar} className="w-full min-h-[44px] flex items-center justify-center rounded-xl border border-white/[0.09] text-[12px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">Cerrar</button>
+        <div className="px-4 py-3 border-t border-white/[0.07] sticky bottom-0 bg-[#111118] rounded-b-3xl">
+          <button onClick={onCerrar} className="w-full min-h-[44px] flex items-center justify-center rounded-xl border border-white/[0.09] text-[14px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">Cerrar</button>
         </div>
       </div>
     </div>
@@ -457,7 +457,7 @@ function ModalGeneticaFicha({ genetica, onCerrar, onGuardado }: {
         </div>
         <div><label className={etiquetaCampo}>Linaje / Cruza</label><input className={inputFormulario} placeholder="Chem's Sister x Sour Dubb x Chocolate Diesel" value={form.linaje} onChange={e => set('linaje', e.target.value)} /></div>
 
-        <div className="pt-2 border-t border-white/[0.07]"><div className="text-[12px] text-[#a78bfa] mb-2">Cannabinoides y tiempos</div></div>
+        <div className="pt-2 border-t border-white/[0.07]"><div className="font-display font-semibold text-[15px] text-[#ececf1] mb-2">Cannabinoides y tiempos</div></div>
         <div className="grid grid-cols-3 gap-3">
           <div><label className={etiquetaCampo}>THC %</label><input className={inputFormulario} type="number" step="0.1" placeholder="25" value={form.thc} onChange={e => set('thc', e.target.value)} /></div>
           <div><label className={etiquetaCampo}>CBD %</label><input className={inputFormulario} type="number" step="0.1" placeholder="0.1" value={form.cbd} onChange={e => set('cbd', e.target.value)} /></div>
@@ -465,7 +465,7 @@ function ModalGeneticaFicha({ genetica, onCerrar, onGuardado }: {
           <div><label className={etiquetaCampo}>Flora (días)</label><input className={inputFormulario} type="number" placeholder="63" value={form.flora} onChange={e => set('flora', e.target.value)} /></div>
         </div>
 
-        <div className="pt-2 border-t border-white/[0.07]"><div className="text-[12px] text-[#a78bfa] mb-2">Cultivo</div></div>
+        <div className="pt-2 border-t border-white/[0.07]"><div className="font-display font-semibold text-[15px] text-[#ececf1] mb-2">Cultivo</div></div>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div><label className={etiquetaCampo}>Altura</label><select className={inputFormulario} value={form.altura} onChange={e => set('altura', e.target.value)}><option value="">—</option>{ALTURAS.map(a => <option key={a} value={a}>{a}</option>)}</select></div>
           <div><label className={etiquetaCampo}>Dificultad</label><select className={inputFormulario} value={form.dificultad} onChange={e => set('dificultad', e.target.value)}><option value="">—</option>{DIFICULTADES.map(a => <option key={a} value={a}>{a}</option>)}</select></div>
@@ -482,12 +482,12 @@ function ModalGeneticaFicha({ genetica, onCerrar, onGuardado }: {
           <div><label className={etiquetaCampo}>Resistencia</label><input className={inputFormulario} placeholder="Hongos / plagas" value={form.resistencia} onChange={e => set('resistencia', e.target.value)} /></div>
         </div>
 
-        <div className="pt-2 border-t border-white/[0.07]"><div className="text-[12px] text-[#a78bfa] mb-2">Perfil y usos</div></div>
+        <div className="pt-2 border-t border-white/[0.07]"><div className="font-display font-semibold text-[15px] text-[#ececf1] mb-2">Perfil y usos</div></div>
         <div><label className={etiquetaCampo}>Terpenos / Aroma</label><input className={inputFormulario} placeholder="Mirceno, limoneno · cítrico, pino" value={form.terpenos} onChange={e => set('terpenos', e.target.value)} /></div>
         <div><label className={etiquetaCampo}>Efectos</label><input className={inputFormulario} placeholder="Relajante, corporal, sedante" value={form.efectos} onChange={e => set('efectos', e.target.value)} /></div>
         <div><label className={etiquetaCampo}>Usos medicinales</label><input className={inputFormulario} placeholder="Dolor crónico, insomnio, apetito" value={form.usos} onChange={e => set('usos', e.target.value)} /></div>
 
-        <div className="pt-2 border-t border-white/[0.07]"><div className="text-[12px] text-[#a78bfa] mb-2">Foto</div></div>
+        <div className="pt-2 border-t border-white/[0.07]"><div className="font-display font-semibold text-[15px] text-[#ececf1] mb-2">Foto</div></div>
         {MODO_DEMO && <p className="text-[12px] text-[#f59e0b] -mt-1">Modo demo: la foto queda en este navegador.</p>}
         <div className="flex items-center gap-3 flex-wrap">
           {fotoUrl && <FotoPrivada valor={fotoUrl} className="w-14 h-14 rounded-xl object-cover border border-white/[0.09]" />}

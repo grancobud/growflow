@@ -8,7 +8,7 @@
 
 import { useState, useMemo, useCallback } from 'react'
 import { toast } from 'sonner'
-import { HandCoins, Plus, Pencil, Trash2, AlertTriangle, XCircle, Scale, Receipt, Undo2 } from 'lucide-react'
+import { HandCoins, Plus, Pencil, Trash2, AlertTriangle, XCircle, Scale, Receipt, Undo2, X } from 'lucide-react'
 import {
   ongService, revisarDispensa, resumirDispensas, balanceMateria, saldoDeLotes, PRODUCTOS_DISPENSA,
   MEDIOS_PAGO, resumirAcciones, tipoDeMovimiento, labelMovimiento, deudaPorSocio,
@@ -36,7 +36,7 @@ import { useConfirm } from '../../hooks/useConfirm'
 import { Kpi } from './Kpi'
 import { hoyLocal } from '../../lib/fechaLocal'
 
-const fmtPesos = (n: number) => '$' + Math.round(n).toLocaleString('es-AR')
+const fmtPesos = (n: number) => (Math.round(n) < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('es-AR')
 
 /**
  * Como se lee el saldo de un lote en el desplegable.
@@ -773,7 +773,7 @@ export function Dispensas({ dispensas, pacientes, asociados, geneticas, costoPor
                 </select>
                 <AyudaCampo id="entregar" campo="Medio de pago" /></label>
               {esMixto && (
-                <div className="col-span-2 rounded-xl border border-white/[0.08] bg-white/[0.04] p-3">
+                <div className="col-span-2 rounded-2xl border border-white/[0.08] bg-white/[0.04] p-3">
                   <p className="text-[13px] text-[#a6a6b5] leading-relaxed mb-2.5">
                     Cuánto entró por cada medio. Cada uno va a la caja como su
                     propia fila, que es lo que permite arquear el efectivo por
@@ -805,18 +805,18 @@ export function Dispensas({ dispensas, pacientes, asociados, geneticas, costoPor
             </div>
             <label><span className={etiquetaCampo}>Entregado por</span>
               <input className={inputFormulario} value={form.entregado_por ?? ''} onChange={e => setForm({ ...form, entregado_por: e.target.value })} /></label>
-            <button type="button" onClick={() => setForm({ ...form, con_receta: !form.con_receta })}
-              className="inline-flex items-center gap-2 text-[13px] text-[#d4d4dd] min-h-[44px] sm:min-h-0">
-              <span className="w-4 h-4 rounded border flex items-center justify-center text-[12px] text-[#07070b]"
+            <div className="relative pr-8"><button type="button" onClick={() => setForm({ ...form, con_receta: !form.con_receta })}
+              className="inline-flex items-center gap-2.5 text-left text-[14px] text-[#d4d4dd] min-h-[44px] sm:min-h-0">
+              <span className="w-5 h-5 flex-shrink-0 rounded-[7px] border flex items-center justify-center text-[12px] text-[#07070b]"
                 style={form.con_receta ? { background: '#a3e635', borderColor: '#a3e635' } : { borderColor: '#2a2a3a' }}>
                 {form.con_receta ? '✓' : ''}
               </span>
               Respaldada con receta (necesario arriba de {TOPE_TRASLADO_INDIVIDUAL_G} g)
             </button>
-            <AyudaCampo id="entregar" campo="Con receta" />
+            <AyudaCampo id="entregar" campo="Con receta" /></div>
 
             {avisosForm.length > 0 && (
-              <div className="rounded-xl border p-2.5 space-y-1"
+              <div className="rounded-2xl border p-2.5 space-y-1"
                 style={{ background: 'rgba(122,40,32,0.08)', borderColor: '#5a3a30' }}>
                 {avisosForm.map((a, i) => (
                   <p key={i} className="text-[13px]" style={{ color: a.nivel === 'error' ? '#ff8a7a' : '#f59e0b' }}>{a.texto}</p>
@@ -864,7 +864,7 @@ function Modal({ titulo, onCerrar, onGuardar, children }: {
         <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.07] sticky top-0 bg-[#111118]">
           <h3 className="font-display font-semibold text-[17px] text-[#ececf1]">{titulo}</h3>
           <button onClick={onCerrar} aria-label="Cerrar"
-            className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center text-[#8f8f9f] hover:text-[#ececf1] text-lg">×</button>
+            className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors"><X className="w-4 h-4" /></button>
         </div>
         <div className="p-4">{children}</div>
         <div className="px-4 py-3 border-t border-white/[0.07] sticky bottom-0 bg-[#111118] flex gap-2">

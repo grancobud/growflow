@@ -1,3 +1,4 @@
+import { btnPrimario } from '../../lib/ui'
 // Emitir de una vez los recibos que nunca se emitieron.
 //
 // Al 23/08/2026 había 1.241 entregas cargadas y CERO recibos. Se numeraron 846
@@ -83,7 +84,7 @@ export function EmitirRecibosPendientes({
     ? Math.round((avance.hechos + avance.fallados.length) / avance.total * 100) : 0
 
   return (
-    <div className="rounded-xl bg-[#111118] border border-[#f59e0b]/30 p-3 sm:p-4">
+    <div className="rounded-2xl bg-[#111118] border border-[#f59e0b]/30 p-3 sm:p-4">
       <div className="flex items-start gap-2">
         <Receipt size={15} className="text-[#f59e0b] mt-0.5 shrink-0" />
         <div className="min-w-0">
@@ -131,9 +132,7 @@ export function EmitirRecibosPendientes({
       )}
 
       <button onClick={emitir} disabled={corriendo}
-        className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-xl border
-          border-[#f59e0b]/40 bg-[#f59e0b]/10 hover:bg-[#f59e0b]/20 px-3 py-2 min-h-[44px]
-          sm:min-h-0 text-[13px] font-medium text-[#f59e0b] disabled:opacity-50 transition-colors">
+        className={`${btnPrimario} mt-3`}>
         <Receipt size={13} />
         {corriendo ? 'Emitiendo…' : `Emitir los ${pendientes.length}`}
       </button>

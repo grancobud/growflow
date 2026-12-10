@@ -61,7 +61,7 @@ export function EscanerQR({ onLeido, onCerrar }: {
         </div>
 
         {error ? (
-          <div className="rounded-xl bg-[#111118] border border-[#ff8a7a]/30 p-4">
+          <div className="rounded-3xl bg-[#111118] border border-[#ff8a7a]/30 p-4">
             <p className="text-[13px] text-[#ff8a7a]">{error}</p>
             <p className="text-[13px] text-[#8a8a9c] mt-2">
               Podés escribir el código a mano en el buscador: es el que figura arriba del QR.

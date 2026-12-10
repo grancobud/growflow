@@ -86,7 +86,7 @@ const CAL_CSS = `
 .gf-cal .fc-daygrid-day-frame { overflow:hidden; }
 .gf-cal .fc { color:#cfcfda; font-family:inherit; }
 .gf-cal .fc .fc-col-header-cell { background:#0c0c11; border-bottom:1px solid rgba(255,255,255,0.06) !important; }
-.gf-cal .fc .fc-col-header-cell-cushion { color:#8a8a9c; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.12em; text-decoration:none; padding:10px 4px; }
+.gf-cal .fc .fc-col-header-cell-cushion { color:#8a8a9c; font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.12em; text-decoration:none; padding:10px 4px; }
 .gf-cal .fc .fc-daygrid-day-top { flex-direction:row; padding:6px 6px 2px; }
 .gf-cal .fc .fc-daygrid-day-number { color:#c4c4d0; font-size:12.5px; font-weight:500; text-decoration:none; padding:0; width:26px; height:26px; display:flex; align-items:center; justify-content:center; border-radius:999px; font-variant-numeric:tabular-nums; }
 .gf-cal .fc .fc-day-today .fc-daygrid-day-number { background:#a3e635; color:#0a0a0f; font-weight:700; box-shadow:0 0 0 3px rgba(163,230,53,0.18); }
@@ -97,12 +97,12 @@ const CAL_CSS = `
 .gf-cal .fc .fc-daygrid-day { cursor:pointer; transition:background-color .15s ease; }
 .gf-cal .fc .fc-daygrid-day:not(.fc-day-other):hover { background:rgba(255,255,255,0.025); }
 .gf-cal .fc-theme-standard td, .gf-cal .fc-theme-standard th { border-color:rgba(255,255,255,0.06); }
-.gf-cal .fc-daygrid-event { border-style:solid !important; border-width:0 0 0 3px !important; border-radius:6px; padding:3px 6px; margin:2px 5px; font-size:11px; font-weight:500; cursor:pointer; transition:filter .12s ease; }
+.gf-cal .fc-daygrid-event { border-style:solid !important; border-width:0 0 0 3px !important; border-radius:6px; padding:3px 6px; margin:2px 5px; font-size:12px; font-weight:500; cursor:pointer; transition:filter .12s ease; }
 .gf-cal-angosto .fc-daygrid-event { border-width:0 !important; }
 .gf-cal .fc-daygrid-event:hover { filter:brightness(1.3); }
 .gf-cal .fc .fc-daygrid-day-frame { min-height:72px; }
 @media (min-width: 640px) { .gf-cal .fc .fc-daygrid-day-frame { min-height:104px; } }
-.gf-cal .fc .fc-more-link { color:#a6a6b5; font-size:11px; font-weight:500; padding-left:6px; }
+.gf-cal .fc .fc-more-link { color:#a6a6b5; font-size:12px; font-weight:500; padding-left:6px; }
 `
 
 export default function PaginaCalendarioCultivo() {
@@ -197,7 +197,7 @@ export default function PaginaCalendarioCultivo() {
   return (
     <div className="flex-1 overflow-y-auto bg-[#0a0a0f] text-[#d4d4dd] font-sans">
       <style>{CAL_CSS}</style>
-      <div className={`${cabecera} sm:mx-[max(1.5rem,calc((100%-1072px)/2))]!`}>
+      <div className={`${cabecera}`}>
         {/* La misma cabecera que el Panel y la Sala: título grande, el dato del
             mes abajo y la acción principal a la derecha. */}
         <div className="flex items-center gap-3 sm:gap-4">
@@ -214,7 +214,7 @@ export default function PaginaCalendarioCultivo() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1120px] px-3 sm:px-6 pt-4 sm:pt-6 pb-24 space-y-4">
+      <div className="w-full px-3 sm:px-6 pt-4 sm:pt-6 pb-24 space-y-4">
         {/* Filtros por tipo: chips con el ícono en el color del tipo. Tocar uno
             lo oculta; el chip queda apagado para que se vea qué falta.
             EN EL CELULAR VAN DETRÁS DE UN BOTÓN: los nueve chips eran cuatro
@@ -312,7 +312,7 @@ export default function PaginaCalendarioCultivo() {
               <h2 className="font-display font-semibold text-[16px] text-[#ececf1] flex-1 first-letter:uppercase">
                 {new Date(dia + 'T00:00:00').toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' })}
               </h2>
-              <button onClick={() => setDia(null)} aria-label="Cerrar" className="min-h-[44px] min-w-[44px] flex items-center justify-center text-[#8a8a9c] hover:text-[#ececf1]"><X className="w-5 h-5" /></button>
+              <button onClick={() => setDia(null)} aria-label="Cerrar" className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors"><X className="w-4 h-4" /></button>
             </div>
             <div className="overflow-y-auto overscroll-contain">
               {eventosDelDia.length === 0
@@ -363,7 +363,7 @@ export default function PaginaCalendarioCultivo() {
                 <div className="font-display font-semibold text-[14px] text-[#ececf1] truncate">{detalle.titulo}</div>
                 <div className="text-[12px] text-[#8a8a9c] capitalize">{detalle.tipo} · {new Date(detalle.fecha + 'T00:00:00').toLocaleDateString('es-AR', { weekday: 'long', day: '2-digit', month: 'long' })}</div>
               </div>
-              <button onClick={() => setDetalle(null)} aria-label="Cerrar" className="min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ececf1]"><X className="w-5 h-5" /></button>
+              <button onClick={() => setDetalle(null)} aria-label="Cerrar" className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors"><X className="w-4 h-4" /></button>
             </div>
             <div className="px-4 py-3 space-y-1.5">
               {detalle.detalle && <p className="text-[13px] text-[#d4d4dd] leading-relaxed">{detalle.detalle}</p>}
@@ -418,7 +418,7 @@ function ModalRecordatorio({ rec, fechaPre, onCerrar, onGuardado }: { rec: Recor
       <div className="bg-[#111118] border border-white/[0.09] w-full sm:max-w-md sm:rounded-3xl rounded-t-3xl max-h-[92vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
         <div className="sticky top-0 bg-[#111118] border-b border-white/[0.07] px-4 py-3 flex items-center justify-between">
           <h2 className="font-display font-semibold text-[16px] text-[#ececf1]">{rec ? 'Editar recordatorio' : 'Nuevo recordatorio'}</h2>
-          <button onClick={onCerrar} aria-label="Cerrar" className="min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ececf1]"><X className="w-5 h-5" /></button>
+          <button onClick={onCerrar} aria-label="Cerrar" className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors"><X className="w-4 h-4" /></button>
         </div>
         <div className="p-4 space-y-3">
           <div><label className={labelCls}>Título *</label><input className={inputCls} value={f.titulo ?? ''} onChange={e => set('titulo', e.target.value)} placeholder="Ej: Regar carpa, Cambiar solución, Revisar pH" /></div>

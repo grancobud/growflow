@@ -23,7 +23,7 @@ import { pedirTexto } from '../../lib/pedirDatos'
 
 // text-[16px] en celular: iOS Safari hace zoom sobre cualquier campo con letra
 // menor y deja el formulario descuadrado. En desktop vuelve al tamaño real.
-const fmt = (n: number) => '$' + Math.round(n).toLocaleString('es-AR')
+const fmt = (n: number) => (Math.round(n) < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('es-AR')
 
 const escapeHtml = (s: string) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!))
 
@@ -368,7 +368,7 @@ function ModalOfertas({ item, proveedores, onCerrar, onCambio }: {
             <h2 className="font-display font-semibold text-[16px] text-[#ececf1] truncate flex items-center gap-2"><Tag className="w-4 h-4 text-[#fbbf24]" /> Ofertas · {item.nombre}</h2>
             <div className="text-[12px] text-[#8a8a9c]">Cargá cada cotización con su foto y elegí ⭐ la de mejor precio</div>
           </div>
-          <button onClick={onCerrar} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ececf1]" aria-label="Cerrar"><X className="w-5 h-5" /></button>
+          <button onClick={onCerrar} className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors" aria-label="Cerrar"><X className="w-4 h-4" /></button>
         </div>
         <div className="p-4 space-y-3">
           {cargando ? (
@@ -403,8 +403,8 @@ function ModalOfertas({ item, proveedores, onCerrar, onCambio }: {
           )}
           <button onClick={() => setEdit('nueva')} className={`${btnSutil} w-full justify-center`}><Plus className="w-3.5 h-3.5" /> Agregar oferta</button>
         </div>
-        <div className="px-4 py-3 border-t border-white/[0.07] sticky bottom-0 bg-[#111118]">
-          <button onClick={onCerrar} className="w-full min-h-[44px] flex items-center justify-center rounded-xl border border-white/[0.09] text-[13px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">Cerrar</button>
+        <div className="px-4 py-3 border-t border-white/[0.07] sticky bottom-0 bg-[#111118] rounded-b-3xl">
+          <button onClick={onCerrar} className="w-full min-h-[44px] flex items-center justify-center rounded-xl border border-white/[0.09] text-[14px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">Cerrar</button>
         </div>
       </div>
 
@@ -884,7 +884,7 @@ function ModalShell({ titulo, children, onCerrar, onGuardar, guardando }: { titu
       <div className="bg-[#111118] border border-white/[0.09] w-full sm:max-w-lg sm:rounded-3xl rounded-t-3xl max-h-[92dvh] overflow-y-auto overscroll-contain" onClick={e => e.stopPropagation()}>
         <div className="sticky top-0 bg-[#111118] border-b border-white/[0.07] px-4 py-3 flex items-center justify-between">
           <h2 className="font-display font-semibold text-[16px] text-[#ececf1]">{titulo}</h2>
-          <button onClick={onCerrar} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ececf1]" aria-label="Cerrar"><X className="w-5 h-5" /></button>
+          <button onClick={onCerrar} className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors" aria-label="Cerrar"><X className="w-4 h-4" /></button>
         </div>
         <div className="p-4 space-y-3">{children}</div>
         <div className="sticky bottom-0 bg-[#111118] border-t border-white/[0.07] px-4 py-3 flex justify-end gap-2">

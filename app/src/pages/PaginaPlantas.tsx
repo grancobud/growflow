@@ -36,7 +36,7 @@ function ChipTipo({ tipo }: { tipo?: string | null }) {
   if (!tipo) return null
   const c = COLOR_TIPO[tipo] ?? COLOR_TIPO.Desconocido
   return (
-    <span className="text-[12px] font-semibold tracking-wide rounded px-1.5 py-0.5 border" title={tipo}
+    <span className="text-[12px] font-semibold tracking-wide rounded-full px-2 py-0.5 border" title={tipo}
       style={{ color: c.text, background: c.bg, borderColor: c.border }}>{c.label}</span>
   )
 }
@@ -425,7 +425,7 @@ export default function PaginaPlantas() {
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0 flex-1">
                         <button onClick={() => setDetalle(p)}
-                          className={`font-display font-semibold text-[14px] text-[#ececf1] truncate hover:text-[#bef264] transition-colors text-left ${nombreTocable}`}
+                          className={`font-display font-semibold text-[16px] text-[#ececf1] truncate block max-w-full hover:text-[#bef264] transition-colors text-left ${nombreTocable}`}
                           title="Ver línea de tiempo">{p.nombre}</button>
                         <p className="text-[13px] text-[#8a8a9c] truncate mt-0.5">
                           {p.genetica ?? 'Sin genética'}{p.banco ? ` · ${p.banco}` : ''}
@@ -446,7 +446,7 @@ export default function PaginaPlantas() {
                             y se corta ahi. */}
                         <div className="flex items-center gap-1.5 mt-1 min-w-0">
                           <span className="flex-shrink-0"><ChipTipo tipo={p.tipo} /></span>
-                          {p.codigo && <span className="tabular-nums text-[12px] text-[#8a8a9c] bg-white/[0.04] border border-white/[0.09] rounded px-1.5 py-0.5 flex-shrink-0">{p.codigo}</span>}
+                          {p.codigo && <span className="tabular-nums text-[12px] text-[#8a8a9c] bg-white/[0.04] border border-white/[0.09] rounded-full px-2 py-0.5 flex-shrink-0">{p.codigo}</span>}
                           {p.paciente_nombre && <span className="text-[12px] text-[#a78bfa] truncate min-w-0" title={p.paciente_nombre}>· {p.paciente_nombre}</span>}
                         </div>
                       </div>
@@ -463,7 +463,7 @@ export default function PaginaPlantas() {
                         {etiquetaFase(p.fase)}{faseFueDerivada(p) ? '*' : ''}
                       </span>
                       <button onClick={() => eliminarPlanta(p)}
-                        className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1 -mr-1 text-[#8a8a9c] hover:text-[#ff8a7a] hover:bg-white/[0.06] rounded transition-colors flex-shrink-0"
+                        className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ff8a7a] transition-colors"
                         title="Borrar planta">
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -495,7 +495,7 @@ export default function PaginaPlantas() {
                         tarjetas vecinas. Pegada a los datos, que miden lo mismo
                         en todas, las barras se alinean; el aire sobrante queda
                         abajo y el historial, al pie de la tarjeta. */}
-                    <div className="pt-3 grid grid-cols-4 gap-1.5 @md:flex @md:flex-wrap">
+                    <div className="pt-3 grid grid-cols-4 gap-1.5">
                       <button onClick={() => registrarEvento(p.id, 'Riego')} className={btnSutil} title="Registrar riego" aria-label="Registrar riego">
                         <Droplets aria-hidden className="w-3.5 h-3.5 text-[#38bdf8]" /> <span className="hidden @md:inline">Riego</span>
                       </button>
@@ -513,7 +513,7 @@ export default function PaginaPlantas() {
                       <select
                         value={p.fase_guardada ?? p.fase}
                         onChange={e => cambiarFase(p.id, e.target.value as FasePlanta)}
-                        className="col-span-3 w-full @md:w-auto px-2 py-1.5 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[14px] text-[#a6a6b5] focus:outline-none focus:border-[#a3e635]/60 cursor-pointer min-h-[44px] sm:min-h-[40px] sm:max-w-none"
+                        className="col-span-2 w-full px-2 py-1.5 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[14px] text-[#a6a6b5] focus:outline-none focus:border-[#a3e635]/60 cursor-pointer min-h-[44px] sm:min-h-[40px] sm:max-w-none"
                         title="Cambiar fase" aria-label="Cambiar fase">
                         {FASES.map(f => <option key={f} value={f}>{etiquetaFase(f)}</option>)}
                       </select>
@@ -618,7 +618,7 @@ function CosechaRapida({ onGuardar }: { onGuardar: (pesoSeco: number, valoracion
   }
   if (!abierto) {
     return (
-      <button onClick={() => setAbierto(true)} className={`${btnSutil} col-span-2 border-[#a3e635]/30 text-[#d9f99d]`} title="Registrar cosecha (peso seco)" aria-label="Registrar cosecha">
+      <button onClick={() => setAbierto(true)} className={`${btnSutil} col-span-2 border-[#a3e635]/30 text-[#d9f99d] whitespace-nowrap`} title="Registrar cosecha (peso seco)" aria-label="Registrar cosecha">
         <Scissors className="w-3.5 h-3.5 text-[#bef264]" /> Cosecha
       </button>
     )
@@ -646,13 +646,11 @@ function Modal({ titulo, onCerrar, children }: { titulo: string; onCerrar: () =>
       <div className="relative w-full max-w-md rounded-3xl bg-[#111118] border border-white/[0.09] shadow-2xl">
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/[0.07]">
           <h2 className="font-display font-semibold text-[16px] text-[#ececf1]">{titulo}</h2>
-          <button onClick={onCerrar} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ececf1]" aria-label="Cerrar">
-            <X className="w-4 h-4" />
-          </button>
+          <button onClick={onCerrar} className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors" aria-label="Cerrar"><X className="w-4 h-4" /></button>
         </div>
         <div className="p-5">{children}</div>
-        <div className="px-4 py-3 border-t border-white/[0.07] sticky bottom-0 bg-[#111118]">
-          <button onClick={onCerrar} className="w-full min-h-[44px] flex items-center justify-center rounded-xl border border-white/[0.09] text-[13px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">Cerrar</button>
+        <div className="px-4 py-3 border-t border-white/[0.07] sticky bottom-0 bg-[#111118] rounded-b-3xl">
+          <button onClick={onCerrar} className="w-full min-h-[44px] flex items-center justify-center rounded-xl border border-white/[0.09] text-[14px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">Cerrar</button>
         </div>
       </div>
     </div>

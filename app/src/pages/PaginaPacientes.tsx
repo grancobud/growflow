@@ -365,7 +365,7 @@ export default function PaginaPacientes({ embebida = false, prefill = null, onPr
                     </div>
 
                     <div className="mt-3 flex gap-1.5 [&>button:not(:last-child)]:flex-1 [&>button]:px-2">
-                      <button onClick={() => setDetalle(p)} className={btnSutil}><User className="w-3.5 h-3.5" /> Ver ficha</button>
+                      <button onClick={() => setDetalle(p)} className={btnSutil}><User className="w-3.5 h-3.5" /> Ficha</button>
                       <button onClick={() => setCarnet(p)} className={btnSutil}
                         title="El carnet que la persona muestra en la sede"><IdCard className="w-3.5 h-3.5" /> Carnet</button>
                       {puedeEditar && <button onClick={() => { setEditar(p); setModalForm(true) }} className={btnSutil}><Pencil className="w-3.5 h-3.5" /> Editar</button>}
@@ -422,7 +422,7 @@ function ResumenHabilitaciones({ pacientes }: { pacientes: Paciente[] }) {
        —el violeta significa «paciente» en el resto de la app— y un solo acento
        es lo que el sistema declara. La jerarquia la hace el tamanio, que se
        queda. */
-    <div className="mb-4 rounded-xl border border-[#a3e635]/30 bg-[#111118] p-4">
+    <div className="mb-4 rounded-3xl border border-[#a3e635]/30 bg-[#111118] p-4">
       {/* MOBILE PRIMERO, y las dos cifras en celda como los KPI.
           Era `justify-between` con `flex-wrap`: en el escritorio dejaba el
           titulo a un lado y los numeros al otro, pero en el telefono envuelve y
@@ -492,7 +492,7 @@ function Modal({ titulo, ancho = 'max-w-lg', onCerrar, accion, children }: {
       <div className={`relative w-full ${ancho} max-h-[90dvh] overflow-y-auto overscroll-contain rounded-xl bg-[#111118] border border-white/[0.09] shadow-2xl`}>
         <div className="sticky top-0 bg-[#111118] flex items-center justify-between px-5 py-3.5 border-b border-white/[0.07]">
           <h2 className="font-display font-semibold text-[17px] text-[#ececf1]">{titulo}</h2>
-          <button onClick={onCerrar} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ececf1]" aria-label="Cerrar"><X className="w-4 h-4" /></button>
+          <button onClick={onCerrar} className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors" aria-label="Cerrar"><X className="w-4 h-4" /></button>
         </div>
         <div className="p-5">{children}</div>
         <div className="px-4 py-3 border-t border-white/[0.07] sticky bottom-0 bg-[#111118] flex gap-2">
@@ -520,7 +520,7 @@ function AyudaReprocann({ estado }: { estado: string }) {
   if (!paso) return null
   const vencido = estado === 'Vencido'
   return (
-    <div className="rounded-xl border border-[#a78bfa]/30 bg-[#a78bfa]/5 p-3 space-y-2">
+    <div className="rounded-2xl border border-[#a78bfa]/30 bg-[#a78bfa]/5 p-3 space-y-2">
       <p className="text-[13px] text-[#c4b5fd] leading-relaxed">
         {vencido
           ? 'La credencial está vencida. La renovación se hace en el mismo lugar que el trámite original, y hasta que esté al día la entrega no queda amparada por la 27.350.'
@@ -861,7 +861,7 @@ function ModalPaciente({ paciente, prefill = null, padron = [], onCerrar, onGuar
         </div>
         <div><label className={etiquetaCampo}>Domicilio</label><input className={inputFormulario} value={form.domicilio} onChange={e => set('domicilio', e.target.value)} /></div>
 
-        <div className="pt-2 border-t border-white/[0.07]"><div className="text-[12px] text-[#a78bfa] mb-2">REPROCANN</div></div>
+        <div className="pt-2 border-t border-white/[0.07]"><div className="font-display font-semibold text-[15px] text-[#ececf1] mb-2">REPROCANN</div></div>
         <div className="grid grid-cols-2 gap-3">
           <div><label className={etiquetaCampo}>N° de registro</label><input className={inputFormulario} {...sinAutocorreccion} value={form.reprocann_nro} onChange={e => set('reprocann_nro', e.target.value)} /><AyudaCampo id="paciente" campo="N° de registro" /></div>
           {/* EL CODIGO DE VINCULACION ES DE ESTA PERSONA, y va acá porque acá es
@@ -926,14 +926,14 @@ function ModalPaciente({ paciente, prefill = null, padron = [], onCerrar, onGuar
           </p>
         <AyudaCampo id="paciente" campo="Tope mensual (g)" /></div>
 
-        <div className="pt-2 border-t border-white/[0.07]"><div className="text-[12px] text-[#a78bfa] mb-2">Datos médicos (opcional)</div></div>
+        <div className="pt-2 border-t border-white/[0.07]"><div className="font-display font-semibold text-[15px] text-[#ececf1] mb-2">Datos médicos (opcional)</div></div>
         <div><label className={etiquetaCampo}>Patología / Indicación</label><input className={inputFormulario} placeholder="Dolor crónico, epilepsia, insomnio..." value={form.patologia} onChange={e => set('patologia', e.target.value)} /><AyudaCampo id="paciente" campo="Patología / Indicación" /></div>
         <div className="grid grid-cols-2 gap-3">
           <div><label className={etiquetaCampo}>Médico tratante</label><input className={inputFormulario} value={form.medico_tratante} onChange={e => set('medico_tratante', e.target.value)} /><AyudaCampo id="paciente" campo="Médico tratante" /></div>
           <div><label className={etiquetaCampo}>Matrícula</label><input className={inputFormulario} {...sinAutocorreccion} value={form.matricula_medico} onChange={e => set('matricula_medico', e.target.value)} /></div>
         </div>
 
-        <div className="pt-2 border-t border-white/[0.07]"><div className="text-[12px] text-[#a78bfa] mb-2">Adjuntos</div></div>
+        <div className="pt-2 border-t border-white/[0.07]"><div className="font-display font-semibold text-[15px] text-[#ececf1] mb-2">Adjuntos</div></div>
         {MODO_DEMO && <p className="text-[12px] text-[#f59e0b] -mt-1">Modo demo: los archivos quedan en este navegador (límite de tamaño).</p>}
         <div className="grid grid-cols-2 gap-3">
           <div>
@@ -959,7 +959,7 @@ function ModalPaciente({ paciente, prefill = null, padron = [], onCerrar, onGuar
         {!paciente && <OjoDelFormulario id="paciente" />}
 
         {avisos.length > 0 && (
-          <div className="rounded-xl border border-[#f59e0b]/40 bg-[#f59e0b]/[0.07] p-3 space-y-2">
+          <div className="rounded-2xl border border-[#f59e0b]/40 bg-[#f59e0b]/[0.07] p-3 space-y-2">
             <p className="text-[12px] text-[#f59e0b] font-medium">
               {avisos.length === 1 ? 'Revisá esto antes de guardar' : 'Revisá esto antes de guardar'}
             </p>

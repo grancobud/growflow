@@ -16,14 +16,15 @@ export const AMBAR = '#fbbf24'
 export const GRIS = '#8a8a9c'
 export const REJILLA = '#1f1f2b'
 
-export const fmtPesos = (n: number) => '$' + Math.round(n).toLocaleString('es-AR')
+export const fmtPesos = (n: number) => (Math.round(n) < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('es-AR')
 
 /** $1.234.567 no entra en un eje: ahí va $1,2 M. */
 export const fmtCorto = (n: number) => {
   const a = Math.abs(n)
-  if (a >= 1_000_000) return `$${(n / 1_000_000).toFixed(a >= 10_000_000 ? 0 : 1).replace('.', ',')} M`
-  if (a >= 1_000) return `$${Math.round(n / 1000)} k`
-  return `$${Math.round(n)}`
+  const s = Math.round(n) < 0 ? '-$' : '$'
+  if (a >= 1_000_000) return `${s}${(a / 1_000_000).toFixed(a >= 10_000_000 ? 0 : 1).replace('.', ',')} M`
+  if (a >= 1_000) return `${s}${Math.round(a / 1000)} k`
+  return `${s}${Math.round(a)}`
 }
 
 export const fmtNum = (n: number) => Math.round(n).toLocaleString('es-AR')

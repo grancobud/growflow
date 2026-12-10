@@ -142,7 +142,7 @@ function FichaDelLegajo({ d, onEditar, onBorrar }: {
           {d.vigente ? 'Vigente' : 'Reemplazado'}
         </span>
         {d.persona_juridica && (
-          <span className="text-[12px] px-1.5 py-0.5 rounded bg-[#1f1f2b] text-[#a6a6b5] truncate max-w-full">
+          <span className="text-[12px] px-2 py-0.5 rounded-full bg-[#1f1f2b] text-[#a6a6b5] truncate max-w-full">
             {d.persona_juridica}
           </span>
         )}
@@ -215,9 +215,7 @@ function FormDelLegajo({ form, setForm, onCambio }: {
           <h3 className="font-display font-semibold text-[17px] text-[#ececf1] flex-1">
             {form.id ? 'Editar papel' : 'Cargar papel institucional'}
           </h3>
-          <button onClick={() => setForm(null)} aria-label="Cerrar" className={btnSutil}>
-            <X className="w-4 h-4" />
-          </button>
+          <button onClick={() => setForm(null)} aria-label="Cerrar" className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors"><X className="w-4 h-4" /></button>
         </div>
 
         <div className="p-4 space-y-3">

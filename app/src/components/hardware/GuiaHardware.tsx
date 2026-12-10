@@ -5,7 +5,7 @@
 import { Cpu, Thermometer, Zap, Boxes, Radio, Wrench, Wallet, FileCode, ChevronRight, Hammer, Monitor, ListChecks, Cable, Users, Rocket, Network, Droplets, ShieldAlert, ToggleLeft } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
-const card = 'rounded-xl bg-[#111119] border border-white/[0.07] p-4 sm:p-5'
+const card = 'rounded-3xl bg-[#111118] border border-white/[0.07] p-4 sm:p-5'
 const th = 'text-left font-medium py-1.5 px-2 text-[12px] text-[#8a8a9c] border-b border-white/[0.07]'
 const td = 'py-1.5 px-2 text-[13px] text-[#d4d4dd] border-b border-[#17171f] align-top'
 
@@ -43,7 +43,7 @@ const chip = (t: string, color = '#a3e635') => (
 
 export default function GuiaHardware() {
   return (
-    <div className="space-y-4 max-w-[1100px]">
+    <div className="space-y-4">
       {/* Intro */}
       <div className={card}>
         <p className="text-[13px] text-[#d4d4dd] leading-relaxed">
@@ -85,7 +85,7 @@ export default function GuiaHardware() {
           ]}
         />
         <p className="text-[12px] text-[#8a8a9c] mt-2"><b>¿8 o 16 relés?</b> Esta sala usa exactamente <b>8 canales</b> (K1-K8, ver pinout) → la placa de 8 directo del ESP32 alcanza y es más simple (menos componentes = menos puntos de falla). La de 16 + MCP23017 es el upgrade cuando sumes válvulas de riego por cama o más equipos. Cada relé cierra la bobina de un contactor (o directo el CO₂/electroválvula, que son &lt;1A).</p>
-        <div className="mt-2 rounded-xl bg-[#7dd3fc]/[0.06] border border-[#7dd3fc]/25 p-2.5">
+        <div className="mt-2 rounded-2xl bg-[#7dd3fc]/[0.06] border border-[#7dd3fc]/25 p-2.5">
           <p className="text-[12px] text-[#d4d4dd]"><b className="text-[#7dd3fc]">Truco de foros — jumper JD-VCC:</b> las placas optoacopladas traen un jumper que une la alimentación de las bobinas (JD-VCC) con la de la lógica (VCC). <b>Sacalo</b>: JD-VCC a los 5V de la fuente, VCC al 3.3V del ESP32, GND separados. Así el optoacoplador aísla <i>de verdad</i>: los picos que meten las bobinas al conmutar no llegan al micro (causa #1 de ESP32 que se reinician o GPIOs quemados en estos builds). De paso el LED del opto se enciende bien con lógica 3.3V.</p>
         </div>
         <p className="text-[12px] text-[#8a8a9c] mt-2">Precios relevados jul 2026: Candy-HO (Villa Martelli, candy-ho.com) y MercadoLibre. Los «≈» son rangos de mercado — verificar antes de comprar.</p>
@@ -93,7 +93,7 @@ export default function GuiaHardware() {
 
       {/* Contactores */}
       <Seccion icon={Boxes} titulo="2 · Contactores y protección — dimensionado para TU sala" sub="El relé chico cierra la bobina; el contactor maneja la potencia. 6 contactores">
-        <div className="rounded-xl bg-[#e0685c]/[0.08] border border-[#e0685c]/30 p-3 mb-3">
+        <div className="rounded-2xl bg-[#e0685c]/[0.08] border border-[#e0685c]/30 p-3 mb-3">
           <p className="text-[13px] text-[#f0a89f]"><b>⚡ Instalación MONOFÁSICA (lo que hay).</b> Total ≈ <b>13,8 kW (~63A)</b>: luces 4,84 kW + AC 6,5 (~30A) + deshumi + 2 vent + 2 bombas ½HP. Todo el equipo es monofásico (bombas ½HP y AC incluidos), así que <b>entra en una línea</b>, pero es carga alta → hay que dimensionarla: <b>cable de acometida 16 mm²+, térmica general ~63A + disyuntor diferencial 30mA, y contratar la potencia con la distribuidora.</b> Clave: <b>escalonar</b> el encendido desde el ESP32 (no arrancar AC + todas las luces + bombas al mismo tiempo) para no clavar el pico. El matriculado tiene que <b>verificar que la acometida/medidor aguanten ~63A</b>; si la distribuidora no te da esa potencia en monofásico, hay que bajar simultaneidad (no correr todo junto) o evaluar trifásica más adelante.</p>
         </div>
         <Tabla
@@ -109,18 +109,18 @@ export default function GuiaHardware() {
           ]}
         />
         <p className="text-[12px] text-[#8a8a9c] mt-2"><b>Total: 6 contactores</b> (2 luces 25A + AC 40A + deshumi 16A + vent 16A + bomba riego 16A) + breaker por grupo + general. El CO₂ va por relé directo. <b>Total sala ≈ 13,8 kW (~63A) en MONOFÁSICO</b> — cable 16 mm²+, térmica general ~63A y cargas escalonadas desde el ESP32. La <b>2ª bomba ½HP</b> (recirculación de la cisterna) va <b>manual, NO al tablero</b> — suma a los 13,8 kW totales de la instalación pero no ocupa canal ni contactor.</p>
-        <div className="mt-2 rounded-xl bg-[#e0685c]/[0.08] border border-[#e0685c]/30 p-2.5">
+        <div className="mt-2 rounded-2xl bg-[#e0685c]/[0.08] border border-[#e0685c]/30 p-2.5">
           <p className="text-[12px] text-[#f0a89f]"><b>Disyuntor diferencial 30mA = obligatorio, no opcional.</b> Sala de cultivo = agua + humedad + 220V. La térmica te protege el cable (sobrecarga/corto); el diferencial te protege <b>a vos</b>: corta en milisegundos ante una fuga a tierra (un equipo con carcasa electrificada, un cable pelado en el riego). BAW/Sica 2x63A 30mA ≈ <b>$23.000-32.000</b> — es lo más barato del tablero y lo más importante.</p>
         </div>
         <p className="text-[12px] text-[#8a8a9c] mt-2">Precios de referencia (jul 2026): contactor 25A (Chint/BAW/Sica) ≈$25.000-40.000 · contactor 40A ≈$40.000-60.000 · térmica 2x63A ≈$20.000-35.000 · breakers de grupo (C10/C16/C32) ≈$8.000-15.000 c/u. Todo en ML / casas de electricidad; el matriculado suele conseguirlos mejor.</p>
-        <div className="mt-2 rounded-xl bg-[#f0a35e]/[0.07] border border-[#f0a35e]/25 p-3">
+        <div className="mt-2 rounded-2xl bg-[#f0a35e]/[0.07] border border-[#f0a35e]/25 p-3">
           <p className="text-[13px] text-[#e0b48a]"><b>Luces divididas en 2 grupos a propósito:</b> los 12 drivers de LED prendiendo TODOS juntos generan un pico de arranque (inrush) que puede soldar los contactos de un solo contactor. Se dividen en grupos y se <b>escalonan</b> — el ESP32 los prende con 1-2 seg de diferencia (fácil con <span className="tabular-nums">delay</span> en ESPHome). Regla: contactor = corriente × 1.5. Nunca el AC/luces directo al relé.</p>
         </div>
       </Seccion>
 
       {/* Sensor principal SCD41 */}
       <Seccion icon={Thermometer} titulo="3 · Sensor principal — el «THC» de Growcast" sub="Un solo chip = CO₂ + Temperatura + Humedad + VPD">
-        <div className="rounded-xl bg-[#111118] border border-[#a3e635]/30 p-3 mb-3">
+        <div className="rounded-2xl bg-[#111118] border border-[#a3e635]/30 p-3 mb-3">
           <div className="flex items-center gap-2 mb-1.5">
             <span className="font-display font-semibold text-[13px] text-[#d9f99d]">Sensirion SCD41</span>
             {chip('elegido')}
@@ -138,7 +138,7 @@ export default function GuiaHardware() {
             ]}
           />
         </div>
-        <div className="rounded-xl bg-[#f0a35e]/[0.07] border border-[#f0a35e]/25 p-3 mb-2">
+        <div className="rounded-2xl bg-[#f0a35e]/[0.07] border border-[#f0a35e]/25 p-3 mb-2">
           <p className="text-[13px] text-[#e0b48a]"><b>Por qué apagar la autocalibración (ASC):</b> el algoritmo asume que el punto MÁS BAJO de CO₂ que vio en 7 días es «aire exterior» (400 ppm) y se recalibra contra eso. En una sala enriquecida nunca bajás a 400 → el sensor se corre solo y te miente cada semana. En ESPHome: <span className="tabular-nums">automatic_self_calibration: false</span>. A cambio, calibrás a mano 1-2 veces al año con <b>FRC</b> (forced recalibration): sensor 3+ minutos al aire libre (CO₂ estable ≈420 ppm) y forzás la recalibración a ese valor desde ESPHome. El <span className="tabular-nums">temperature_offset</span> de fábrica es 4°C (autocalentamiento del chip) — ajustalo comparando contra un termómetro de referencia pegado al sensor.</p>
         </div>
         <p className="text-[12px] text-[#8a8a9c]">⚠️ Algunos módulos rotulan «41» pero traen SCD40. Al conectarlo, ESPHome reporta el chip y su rango — verificar ahí.</p>
@@ -146,7 +146,7 @@ export default function GuiaHardware() {
 
       {/* Multi-sensor */}
       <Seccion icon={Radio} titulo="4 · Varios sensores POR CABLE (multi-punto / mapa de calor)" sub="Growcast lleva el sensor por cable y lejos (bus hasta 500m). Clave: el I²C NO viaja lejos — elegí el bus según la distancia">
-        <div className="rounded-xl bg-[#f0a35e]/[0.07] border border-[#f0a35e]/25 p-3 mb-3">
+        <div className="rounded-2xl bg-[#f0a35e]/[0.07] border border-[#f0a35e]/25 p-3 mb-3">
           <p className="text-[13px] text-[#e0b48a]"><b>Regla de distancia:</b> <b>I²C</b> (SCD41/SHT31/BH1750) anda solo <b>dentro de la caja / &lt;1-2m</b>, NO sirve para tirar el sensor lejos. Para lejos por cable: <b>1-Wire</b> (DS18B20, decenas de metros) o <b>RS485</b> (nodos remotos, cientos de metros — lo que usa Growcast).</p>
         </div>
         <Tabla
@@ -162,7 +162,7 @@ export default function GuiaHardware() {
             [<b>ADS1115</b>, 'Sensores analógicos (EC/pH — futuro)', 'I²C', '≈$8.000-10.000 (ML)'],
           ]}
         />
-        <div className="mt-3 rounded-xl bg-[#a78bfa]/[0.06] border border-[#a78bfa]/25 p-3">
+        <div className="mt-3 rounded-2xl bg-[#a78bfa]/[0.06] border border-[#a78bfa]/25 p-3">
           <p className="text-[13px] text-[#d4d4dd] mb-1.5"><b className="text-[#c4b5fd]">Recomendación para tu sala:</b></p>
           <ul className="space-y-1 text-[13px] text-[#d4d4dd]">
             <li>• <b>Mapa de calor</b> = grilla de <b>DS18B20 por cable</b> (temperatura en muchos puntos, todos en un cable) → hecho para esto.</li>
@@ -194,14 +194,14 @@ export default function GuiaHardware() {
             ['Gabinete chico por nodo', 'Proteger el sensor remoto', '≈$4.000-8.000'],
           ]}
         />
-        <div className="mt-3 rounded-xl bg-[#7dd3fc]/[0.06] border border-[#7dd3fc]/25 p-3">
+        <div className="mt-3 rounded-2xl bg-[#7dd3fc]/[0.06] border border-[#7dd3fc]/25 p-3">
           <p className="text-[13px] text-[#d4d4dd] mb-1.5"><b className="text-[#7dd3fc]">Firmware (2 opciones, las dos funcionan por cable):</b></p>
           <ul className="space-y-1 text-[13px] text-[#d4d4dd]">
             <li>• <b>Modbus (100% fiel):</b> el nodo expone el SCD41 por Modbus; el ESP32 principal lo lee con ESPHome (<span className="tabular-nums">modbus_controller</span>).</li>
             <li>• <b>Nodo ESPHome:</b> el nodo también corre ESPHome. Más simple de configurar.</li>
           </ul>
         </div>
-        <div className="mt-3 rounded-xl bg-[#a3e635]/[0.06] border border-[#a3e635]/30 p-3">
+        <div className="mt-3 rounded-2xl bg-[#a3e635]/[0.06] border border-[#a3e635]/30 p-3">
           <p className="text-[13px] text-[#d4d4dd]"><b className="text-[#a3e635]">Para probar que funciona:</b> armá <b>UN nodo sensor + el controlador</b> por un tramo de cable y comprobá que el SCD41 remoto se lee en el principal. Si ese enlace RS485 anda, agregar los demás es enchufarlos al mismo cable.</p>
         </div>
       </Seccion>
@@ -221,7 +221,7 @@ export default function GuiaHardware() {
 
       {/* Riego multi-cama */}
       <Seccion icon={Droplets} titulo="5b · Riego de las 3 camas (fertirriego)" sub="Tu esquema: UNA electroválvula para las 3 camas en paralelo + bomba. Válvula por cama = upgrade opcional">
-        <div className="rounded-xl bg-[#a3e635]/[0.06] border border-[#a3e635]/30 p-3 mb-3">
+        <div className="rounded-2xl bg-[#a3e635]/[0.06] border border-[#a3e635]/30 p-3 mb-3">
           <p className="text-[13px] text-[#d4d4dd]"><b className="text-[#a3e635]">Tu diseño (cerrado):</b> <b>UNA sola electroválvula</b> RPE 1" NC 220V para todo el riego — abre y las <b>3 camas riegan EN PARALELO</b> al mismo tiempo. El manifold reparte <i>después</i> de la válvula; las llaves manuales por cama son solo para balancear caudal. Total riego = <b>2 canales</b>: K6 (bomba, contactor) + K7 (válvula, relé directo). Simple y suficiente: mismas plantas, mismo sustrato, misma receta → no hay motivo para regar las camas por separado.</p>
         </div>
         <Tabla
@@ -237,11 +237,11 @@ export default function GuiaHardware() {
             ['Fuente 12/24V + drivers', 'Alimentar los solenoides (solo si vas a válvulas DC)', 'separada de la lógica 5V', '≈$12.000-20.000'],
           ]}
         />
-        <div className="mt-3 rounded-xl bg-[#f0a35e]/[0.07] border border-[#f0a35e]/25 p-3">
+        <div className="mt-3 rounded-2xl bg-[#f0a35e]/[0.07] border border-[#f0a35e]/25 p-3">
           <p className="text-[13px] text-[#e0b48a]"><b>Ojo con la cantidad de salidas (solo si migrás a válvula por cama):</b> con TU esquema de 1 válvula sobran salidas — riego completo = 2 canales. Pero si un día vas a válvula independiente por cama, ahí sí se acaban los 8 relés → <b>expansión</b>: placa de 16 + MCP23017, o <b>nodos RS485 cerca de las camas</b> (como los módulos expansores de Growcast). Bomba y solenoides siempre por relé/MOSFET, no al GPIO.</p>
         </div>
         <p className="text-[12px] text-[#8a8a9c] mt-2">Growcast soporta sensores de sustrato METER (TEROS 12 = humedad + temp + EC del sustrato) — la referencia si querés riego por humedad de verdad, no solo por horario.</p>
-        <div className="mt-3 rounded-xl bg-[#a3e635]/[0.06] border border-[#a3e635]/30 p-3">
+        <div className="mt-3 rounded-2xl bg-[#a3e635]/[0.06] border border-[#a3e635]/30 p-3">
           <p className="text-[13px] text-[#d4d4dd] mb-1.5"><b className="text-[#a3e635]">Cómo riega Growcast (de su código): CROP STEERING, no un timer.</b> Su sección de riego tiene 3 modos:</p>
           <ul className="space-y-1 text-[13px] text-[#d4d4dd]">
             <li>• <b>Irrigation (fases P0/P1/P2):</b> <b>P0</b> = dryback inicial (deja secar al prender las luces) → <b>P1</b> = shots frecuentes para cargar a capacidad de campo (On/Off/repeticiones) → <b>P2</b> = shots de mantenimiento. Sincronizado con el fotoperiodo (isLightSync).</li>
@@ -254,7 +254,7 @@ export default function GuiaHardware() {
 
       {/* CO2 seguridad */}
       <Seccion icon={ShieldAlert} titulo="5c · CO₂ — inyección y SEGURIDAD" sub="El CO₂ mal manejado es peligroso (asfixiante) y se desperdicia. Reglas clave">
-        <div className="rounded-xl bg-[#e0685c]/[0.08] border border-[#e0685c]/30 p-3 mb-3">
+        <div className="rounded-2xl bg-[#e0685c]/[0.08] border border-[#e0685c]/30 p-3 mb-3">
           <p className="text-[13px] text-[#f0a89f]"><b>🚨 Interlock obligatorio:</b> el CO₂ NUNCA se inyecta con el extractor prendido — es tirar el gas (y la plata) afuera. ESPHome lo resuelve nativo con <span className="tabular-nums">interlock:</span> entre los dos switches. <b>Tu caso:</b> sala SELLADA con AC, sin extractor (confirmado) → el interlock hoy no aplica; queda anotado para el día que sumes extracción. En sala sellada el CO₂ rinde al máximo: no se escapa nada.</p>
         </div>
         <Tabla
@@ -402,7 +402,7 @@ climate: ...`}</pre>
 
         {/* Fig 1 — cadena de control */}
         <p className="text-[12px] text-[#a6a6b5] mb-1 font-semibold">1 · La cadena de control — cómo el ESP32 prende un equipo de 220V</p>
-        <div className="overflow-x-auto rounded-xl bg-[#0a0a0f] border border-white/[0.07] p-3 mb-1">
+        <div className="overflow-x-auto rounded-2xl bg-[#0a0a0f] border border-white/[0.07] p-3 mb-1">
           <svg viewBox="0 0 920 210" className="w-full min-w-[660px]" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <marker id="arA" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#8f8f9f" /></marker>
@@ -443,7 +443,7 @@ climate: ...`}</pre>
 
         {/* Fig 2 — tablero por dentro */}
         <p className="text-[12px] text-[#a6a6b5] mb-1 font-semibold">2 · El tablero por dentro — cómo ordenar el gabinete</p>
-        <div className="overflow-x-auto rounded-xl bg-[#0a0a0f] border border-white/[0.07] p-3 mb-1">
+        <div className="overflow-x-auto rounded-2xl bg-[#0a0a0f] border border-white/[0.07] p-3 mb-1">
           <svg viewBox="0 0 740 560" className="w-full min-w-[560px]" xmlns="http://www.w3.org/2000/svg">
             {/* gabinete */}
             <rect x="8" y="8" width="724" height="544" rx="12" fill="#0d0d13" stroke="#5c5c6b" strokeWidth="1.5" />
@@ -522,7 +522,7 @@ climate: ...`}</pre>
           ]}
         />
         <p className="text-[12px] text-[#8a8a9c] mt-2">Todos los pines de relé son salidas seguras (no strapping, no solo-entrada). La placa de relés es activa en LOW → en ESPHome van con <span className="tabular-nums">inverted: true</span> y <span className="tabular-nums">restore_mode: ALWAYS_OFF</span>.</p>
-        <div className="mt-2 rounded-xl bg-[#f0a35e]/[0.07] border border-[#f0a35e]/25 p-2.5">
+        <div className="mt-2 rounded-2xl bg-[#f0a35e]/[0.07] border border-[#f0a35e]/25 p-2.5">
           <p className="text-[12px] text-[#e0b48a] font-semibold mb-1.5">Recomendaciones de la comunidad (foros HA / Random Nerd / DroneBot) — y el porqué:</p>
           <ul className="space-y-1 text-[12px] text-[#e0b48a]">
             <li>• <b>Jumper JD-VCC afuera</b>: bobinas de relé a los 5V de la fuente, lógica al 3.3V del ESP32 → el opto aísla de verdad y los picos de conmutación no resetean el micro (ver sección 1).</li>
@@ -703,7 +703,7 @@ climate:
 # Luces 7:00 ON / 3:00 OFF (script.execute: prender_luces), AC si
 # Temp > 24° — con 'on_time:' (time) y 'on_value_range:' (sensor).`}</pre>
         <p className="text-[12px] text-[#8a8a9c] mt-2">⚠️ La sintaxis de ESPHome evoluciona (ej. <span className="tabular-nums">one_wire</span>/<span className="tabular-nums">dallas_temp</span>). Validá con <span className="tabular-nums">esphome config</span> antes de flashear. Los <span className="tabular-nums">address</span> de los DS18B20 salen del log del primer arranque (I²C/1-Wire scan).</p>
-        <div className="mt-2 rounded-xl bg-[#7dd3fc]/[0.06] border border-[#7dd3fc]/25 p-2.5">
+        <div className="mt-2 rounded-2xl bg-[#7dd3fc]/[0.06] border border-[#7dd3fc]/25 p-2.5">
           <p className="text-[12px] text-[#d4d4dd]"><b className="text-[#7dd3fc]">Por qué cada línea rara:</b> <span className="tabular-nums">reboot_timeout: 0s</span> — el default de ESPHome reinicia el ESP32 si pasa 15 min sin cliente API conectado (está pensado para vivir pegado a Home Assistant); acá corre solo, así que se apaga esa lógica. <span className="tabular-nums">ap:</span> + <span className="tabular-nums">captive_portal:</span> — si tu WiFi muere, el ESP32 levanta su propia red y entrás igual, sin escalera ni reflasheo. <span className="tabular-nums">restore_mode: ALWAYS_OFF</span> — después de un corte de luz nada arranca solo; la automatización re-evalúa y prende lo que corresponda.</p>
         </div>
       </Seccion>
@@ -741,7 +741,7 @@ climate:
             </tbody>
           </table>
         </div>
-        <div className="mt-3 rounded-xl bg-[#7dd3fc]/[0.06] border border-[#7dd3fc]/25 p-3">
+        <div className="mt-3 rounded-2xl bg-[#7dd3fc]/[0.06] border border-[#7dd3fc]/25 p-3">
           <p className="text-[13px] text-[#d4d4dd]"><b className="text-[#7dd3fc]">Conclusión:</b> este diseño está por encima del build hobby promedio (ESP32 + 1 sensor + 2 relés directos) y a la altura de los pro (HAGR/OpenGrowBox), con dos cosas que casi nadie tiene: <b>contactores de verdad para 220V</b> y <b>mapa de calor multipunto</b>. Validado por firmware + foros + el Growcast físico real.</p>
         </div>
       </Seccion>
@@ -769,7 +769,7 @@ climate:
             </div>
           ))}
         </div>
-        <div className="mt-3 rounded-xl bg-[#f0a35e]/[0.07] border border-[#f0a35e]/25 p-3">
+        <div className="mt-3 rounded-2xl bg-[#f0a35e]/[0.07] border border-[#f0a35e]/25 p-3">
           <p className="text-[13px] text-[#e0b48a] font-semibold mb-1">Método (importante):</p>
           <ul className="space-y-1 text-[13px] text-[#d4d4dd]">
             <li>• <b>Prototipá en el banco ANTES de tocar 220V</b> — ESP32 + SCD41 en protoboard por USB, leyendo en ESPHome.</li>
@@ -777,7 +777,7 @@ climate:
             <li>• <b>Dejá tu Growcast puesto</b> hasta que el clon corra un ciclo entero. No lo saques antes.</li>
           </ul>
         </div>
-        <div className="mt-3 rounded-xl bg-[#a3e635]/[0.06] border border-[#a3e635]/30 p-3">
+        <div className="mt-3 rounded-2xl bg-[#a3e635]/[0.06] border border-[#a3e635]/30 p-3">
           <p className="text-[13px] text-[#d4d4dd]"><b className="text-[#a3e635]">Estrategia software:</b> Firmware = ESPHome (no escribir propio). Automatizaciones = robarle a HAGR la lógica de VPD/CO₂ (ya probada). Plataforma visual = Home Assistant + OpenGrowBox (gratis, tu «app de Growcast») + growflow (trazabilidad + IA).</p>
         </div>
       </Seccion>

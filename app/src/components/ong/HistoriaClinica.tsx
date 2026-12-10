@@ -193,7 +193,7 @@ export function HistoriaClinica({ pacienteId, pacienteNombre, firmante, matricul
             </div>
 
             {nueva && (
-              <div className="rounded-xl bg-[#0c0c12] border border-white/[0.09] p-3 mb-3 space-y-2.5">
+              <div className="rounded-2xl bg-[#0c0c12] border border-white/[0.09] p-3 mb-3 space-y-2.5">
                 <div className="grid grid-cols-2 gap-2">
                   <div>
                     <label className={labelCls}>Tipo</label>
@@ -240,7 +240,7 @@ export function HistoriaClinica({ pacienteId, pacienteNombre, firmante, matricul
                 {evol.map(e => (
                   <div key={e.id} className="rounded-xl bg-white/[0.04] border border-white/[0.07] px-3 py-2.5">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-[12px] px-1.5 py-0.5 rounded font-medium"
+                      <span className="text-[12px] px-2 py-0.5 rounded-full font-medium"
                         style={{ background: `${colorEvolucion(e.tipo)}22`, color: colorEvolucion(e.tipo) }}>
                         {etiquetaEvolucion(e.tipo)}
                       </span>

@@ -86,7 +86,7 @@ export function GruposOng({ grupos, activo, onCambio }: {
               // Ámbar y no rojo: son cruces para revisar, no errores. Va sobre la
               // esquina de la ficha para no cambiar la altura del botón.
               <span aria-label={`${g.badge} sin resolver`}
-                className="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 min-w-[18px] h-[18px] px-1 rounded-full text-[12px] leading-[18px] tabular-nums bg-[#fbbf24] text-[#1c1405] font-semibold">
+                className="absolute top-1 sm:top-1.5 left-1/2 ml-2 min-w-[18px] h-[18px] px-1 rounded-full text-[12px] leading-[18px] tabular-nums bg-[#fbbf24] text-[#1c1405] font-semibold">
                 {g.badge}
               </span>
             )}

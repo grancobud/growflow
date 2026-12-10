@@ -44,7 +44,7 @@ function ChipTipo({ tipo }: { tipo?: string | null }) {
   if (!tipo) return null
   const c = COLOR_TIPO[tipo] ?? COLOR_TIPO.Desconocido
   return (
-    <span className="text-[13px] font-semibold tracking-wide rounded px-1.5 py-0.5 border flex-shrink-0" title={tipo}
+    <span className="text-[13px] font-semibold tracking-wide rounded-full px-2 py-0.5 border flex-shrink-0" title={tipo}
       style={{ color: c.text, background: c.bg, borderColor: c.border }}>{c.label}</span>
   )
 }
@@ -255,7 +255,7 @@ export default function PaginaCosecha() {
             Se dice donde se la busca, en vez de mandar a recorrer Genéticas y
             Plantas a ciegas. */}
         {!cargando && sinPlantas.length > 0 && (
-          <div className="mt-4 rounded-xl border border-[#1d3a5a] bg-[#38bdf8]/[0.06] p-3">
+          <div className="mt-4 rounded-2xl border border-[#1d3a5a] bg-[#38bdf8]/[0.06] p-3">
             <p className="text-[13px] font-medium text-[#7dd3fc]">
               ¿No encontrás una variedad que cosechaste?
             </p>
@@ -317,7 +317,7 @@ export default function PaginaCosecha() {
           <div className={conRinde.length > 0 ? '' : 'lg:col-span-2'}>
             {cargando ? (
               <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
-                {Array.from({ length: 6 }).map((_, i) => <div key={i} className="h-[74px] bg-[#111118] border border-white/[0.07] rounded-xl animate-pulse" />)}
+                {Array.from({ length: 6 }).map((_, i) => <div key={i} className="h-[74px] bg-[#111118] border border-white/[0.07] rounded-3xl animate-pulse" />)}
               </div>
             ) : filas.length === 0 ? (
               <div className="py-16 text-center">
@@ -517,9 +517,7 @@ function SelectorVariedad({ listas, aMedias, onElegir, onCerrar }: {
             <p className="text-[13px] text-[#8a8a9c] mt-0.5">Elegí una y después cargás el peso.</p>
           </div>
           <button onClick={onCerrar} aria-label="Cerrar"
-            className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ececf1]">
-            <X className="w-4 h-4" />
-          </button>
+            className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors"><X className="w-4 h-4" /></button>
         </div>
 
         <div className="p-4 space-y-4">
@@ -727,7 +725,7 @@ function ModalCarga({ fila, onCerrar, onGuardado }: { fila: FilaVariedad; onCerr
             <Scissors className="w-4 h-4 text-[#bef264]" /> Cosecha · {fila.genetica}
           </h2>
           <button onClick={onCerrar} aria-label="Cerrar"
-            className="p-2 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:p-1 flex items-center justify-center rounded-xl text-[#8a8a9c] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors"><X className="w-5 h-5 sm:w-4 sm:h-4" /></button>
+            className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors"><X className="w-4 h-4" /></button>
         </div>
 
         <div className="p-5 space-y-4">
@@ -811,7 +809,7 @@ function ModalCarga({ fila, onCerrar, onGuardado }: { fila: FilaVariedad; onCerr
                           {p.codigo || p.nombre || 'Planta'}
                         </span>
                         {yaCosechada ? (
-                          <span className="text-[13px] font-semibold tracking-wide rounded px-1.5 py-0.5 border flex-shrink-0"
+                          <span className="text-[13px] font-semibold tracking-wide rounded-full px-2 py-0.5 border flex-shrink-0"
                             style={{ color: '#ff8a7a', background: 'rgba(122,40,32,0.25)', borderColor: '#7a2820' }}>
                             YA COSECHADA
                           </span>

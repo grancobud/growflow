@@ -100,7 +100,7 @@ export default function PaginaTablero() {
         {/* Una sola fila que scrollea: en 375px «Guía & compras» se partía en
             dos renglones y quedaba separada de su ícono. */}
         <div className={`${pestanas} mt-4 sm:w-fit max-w-full`}>
-          {([['doc', 'Documentación', FileText], ['unifilar', 'Unifilar', Cable], ['guia', 'Guía & compras', ShoppingCart]] as const).map(([id, label, Icon]) => (
+          {([['doc', 'Documentación', FileText], ['unifilar', 'Unifilar', Cable], ['guia', 'Guía', ShoppingCart]] as const).map(([id, label, Icon]) => (
             <button key={id} onClick={() => setTab(id)}
               className={pestana(tab === id)}>
               <Icon className="w-3.5 h-3.5" strokeWidth={1.8} />{label}
@@ -151,7 +151,7 @@ function DocTab(p: DocTabProps) {
   const { cargando, tableros, sel, selId, setSelId, circuitos, resumen,
     onNuevoTablero, onEditTablero, onBorrarTablero, onNuevoCircuito, onEditCircuito, onBorrarCircuito } = p
 
-  if (cargando) return <div className="space-y-2">{Array.from({ length: 3 }).map((_, i) => <div key={i} className="h-16 bg-[#111118] border border-white/[0.07] rounded-xl animate-pulse" />)}</div>
+  if (cargando) return <div className="space-y-2">{Array.from({ length: 3 }).map((_, i) => <div key={i} className="h-16 bg-[#111118] border border-white/[0.07] rounded-3xl animate-pulse" />)}</div>
 
   if (!tableros.length) return (
     <div className="text-center py-16">
@@ -186,7 +186,7 @@ function DocTab(p: DocTabProps) {
               <div>
                 <h2 className="font-display text-[17px] font-semibold text-white">{sel.nombre}</h2>
                 <div className="mt-1 text-[12px] text-[#8a8a9c] flex flex-wrap gap-x-3 gap-y-0.5">
-                  {sel.ubicacion && <span>📍 {sel.ubicacion}</span>}
+                  {sel.ubicacion && <span>{sel.ubicacion}</span>}
                   <span>{sel.tension === 'tri' ? 'Trifásico' : 'Monofásico'} {TENSION_LINEA}V</span>
                   {sel.acometida_a != null && <span>Acometida {fmt(sel.acometida_a, 0)}A</span>}
                 </div>
@@ -194,8 +194,8 @@ function DocTab(p: DocTabProps) {
                 {sel.notas && <div className="mt-1 text-[12px] text-[#8a8a9c] italic">{sel.notas}</div>}
               </div>
               <div className="flex gap-1">
-                <button onClick={() => onEditTablero(sel)} className="min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#a3e635]"><Pencil className="w-3.5 h-3.5" /></button>
-                <button onClick={() => onBorrarTablero(sel.id)} className="min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ef4444]"><Trash2 className="w-3.5 h-3.5" /></button>
+                <button onClick={() => onEditTablero(sel)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#a3e635]"><Pencil className="w-3.5 h-3.5" /></button>
+                <button onClick={() => onBorrarTablero(sel.id)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ef4444]"><Trash2 className="w-3.5 h-3.5" /></button>
               </div>
             </div>
             <div className="mt-3 grid grid-cols-3 gap-2">
@@ -236,7 +236,7 @@ function DocTab(p: DocTabProps) {
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: colorTipo(c.tipo) }} />
                           <span className="text-[15px] font-semibold text-[#ececf1]">{c.nombre}</span>
-                          <span className="text-[12px] text-[#8a8a9c] px-1.5 py-0.5 bg-[#181820] rounded">{info?.label}</span>
+                          <span className="text-[12px] text-[#8a8a9c] px-2 py-0.5 bg-[#181820] rounded-full">{info?.label}</span>
                           {c.sala && <span className="text-[12px] text-[#8a8a9c]">· {c.sala}</span>}
                         </div>
                         <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[12px] text-[#8a8a9a]">
@@ -253,8 +253,8 @@ function DocTab(p: DocTabProps) {
                         {c.notas && <div className="mt-1 text-[12px] text-[#8a8a9c] italic">{c.notas}</div>}
                       </div>
                       <div className="flex gap-1 flex-shrink-0">
-                        <button onClick={() => onEditCircuito(c)} className="min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#a3e635]"><Pencil className="w-3.5 h-3.5" /></button>
-                        <button onClick={() => onBorrarCircuito(c.id)} className="min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ef4444]"><Trash2 className="w-3.5 h-3.5" /></button>
+                        <button onClick={() => onEditCircuito(c)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#a3e635]"><Pencil className="w-3.5 h-3.5" /></button>
+                        <button onClick={() => onBorrarCircuito(c.id)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ef4444]"><Trash2 className="w-3.5 h-3.5" /></button>
                       </div>
                     </div>
                   </div>
@@ -288,7 +288,7 @@ function UnifilarTab({ sel, circuitos, resumen }: { sel: Tablero | null; circuit
 
   return (
     <div className="bg-[#111118] border border-white/[0.07] rounded-3xl p-4 overflow-x-auto">
-      <svg viewBox={`0 0 ${w} ${h}`} className="min-w-[720px] w-full" style={{ fontFamily: 'inherit' }}>
+      <svg viewBox={`0 0 ${w} ${h}`} className="min-w-[640px] w-full" style={{ fontFamily: 'inherit' }}>
         {/* acometida */}
         <text x={busX} y={26} fill="#ececf1" fontSize="14" fontWeight="700">{sel.nombre}</text>
         <text x={busX} y={44} fill="#a6a6b5" fontSize="11">{sel.tension === 'tri' ? 'Trifásico' : 'Monofásico'} {TENSION_LINEA}V · {fmt(resumen.potenciaTotalW / 1000, 1)}kW · {fmt(resumen.corrienteTotalA, 0)}A</text>
@@ -340,7 +340,7 @@ function UnifilarTab({ sel, circuitos, resumen }: { sel: Tablero | null; circuit
 
 function GuiaTab() {
   return (
-    <div className="space-y-4 max-w-[760px]">
+    <div className="space-y-4">
       <Aviso />
       <Bloque titulo="Qué va en un tablero, en orden">
         <ol className="list-decimal pl-5 space-y-1.5 text-[13px] text-[#b4b4c0]">
@@ -361,7 +361,7 @@ function GuiaTab() {
           <li>• <b className="text-[#ececf1]">Caja estanca + riel DIN + ficha + 2 tomas</b> — bomba y ósmosis a las tomas.</li>
           <li>• <b className="text-[#ececf1]">Caño PVC 110 mm</b> — tubo tranquilizador dentro del tanque (clave en 300 L).</li>
         </ul>
-        <div className="mt-3 bg-white/[0.03] border border-white/[0.09] rounded-xl p-3 text-[12px] text-[#8a8a9a] tabular-nums leading-relaxed">
+        <div className="mt-3 bg-white/[0.03] border border-white/[0.09] rounded-2xl p-3 text-[12px] text-[#8a8a9a] tabular-nums leading-relaxed">
           Sensor TLC2206 ─(Smart Life)─► GF-32-SMART ─┬─ BOMBA 0,5 HP<br />
           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└─ ÓSMOSIS<br />
           Automatización: nivel &lt;30% → ON · nivel &gt;90% → OFF
@@ -411,7 +411,7 @@ function ModalBase({ titulo, onCerrar, children }: { titulo: string; onCerrar: (
       <div className="bg-[#111118] border border-white/[0.09] rounded-t-3xl sm:rounded-3xl w-full sm:max-w-md max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
         <div className="sticky top-0 bg-[#111118] border-b border-white/[0.07] px-4 py-3 flex items-center justify-between">
           <h3 className="text-[17px] font-semibold text-[#ececf1]">{titulo}</h3>
-          <button onClick={onCerrar} aria-label="Cerrar" className="min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ececf1]"><X className="w-4 h-4" /></button>
+          <button onClick={onCerrar} aria-label="Cerrar" className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors"><X className="w-4 h-4" /></button>
         </div>
         <div className="p-4 space-y-3">{children}</div>
         <div className="px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] flex justify-end">

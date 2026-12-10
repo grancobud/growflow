@@ -42,7 +42,7 @@ import { useAbrirAlLlegar } from '../lib/useAbrirAlLlegar'
 
 // text-[16px] en mobile: evita el zoom automático de iOS Safari al enfocar.
 
-const fmt = (n: number) => '$' + Math.round(n).toLocaleString('es-AR')
+const fmt = (n: number) => (Math.round(n) < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('es-AR')
 
 export default function PaginaEconometria() {
   // La pestaña sale de la URL: /stock es la ruta vieja del inventario y hay
@@ -198,7 +198,7 @@ export default function PaginaEconometria() {
   return (
     <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden ct-page-scroll bg-[#0a0a0f] text-[#d4d4dd] font-sans">
       <div className={cabecera}>
-        <div className="flex items-center flex-wrap gap-2 sm:gap-x-4 pt-3">
+        <div className="flex items-center flex-wrap gap-2 sm:gap-x-4">
           <div className="min-w-0">
             <h1 className={tituloPantalla}>
               Econometría
@@ -501,7 +501,7 @@ function ModalCosto({ costo, tipoInicial, onCerrar, onGuardado }: { costo: Costo
       <div className="bg-[#111118] border border-white/[0.09] w-full sm:max-w-lg sm:rounded-3xl rounded-t-3xl max-h-[92dvh] overflow-y-auto overscroll-contain" onClick={e => e.stopPropagation()}>
         <div className="sticky top-0 bg-[#111118] border-b border-white/[0.07] px-4 py-3 flex items-center justify-between">
           <h2 className="font-display font-semibold text-[16px] text-[#ececf1]">{costo ? 'Editar costo' : 'Nuevo costo'}</h2>
-          <button onClick={onCerrar} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ececf1]" aria-label="Cerrar"><X className="w-5 h-5" /></button>
+          <button onClick={onCerrar} className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors" aria-label="Cerrar"><X className="w-4 h-4" /></button>
         </div>
         <div className="p-4 space-y-3">
           <div className="grid grid-cols-2 gap-2">

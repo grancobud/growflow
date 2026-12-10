@@ -255,7 +255,7 @@ export default function PaginaPanel() {
           el Panel se centra en vez de estirarse. El mismo tope va en la cabecera
           y en el cuerpo, para que el saludo y las tarjetas arranquen en la misma
           línea vertical. */}
-      <div className={`${cabecera} sm:mx-[max(1.5rem,calc((100%-1072px)/2))]!`}>
+      <div className={`${cabecera}`}>
         <div className="flex items-center gap-3 sm:gap-4">
           <div className="min-w-0">
             {/* Un saludo y la fecha, no la marca: la marca ya esta en el menu
@@ -276,7 +276,7 @@ export default function PaginaPanel() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1120px] px-3 sm:px-6 pt-4 sm:pt-6 pb-20 space-y-4 sm:space-y-6">
+      <div className="w-full px-3 sm:px-6 pt-4 sm:pt-6 pb-20 space-y-4 sm:space-y-6">
         {/* LA RUTINA DE APERTURA VA PRIMERO, arriba de los vencimientos y de las
             alarmas. No es que importe mas: es que es lo que se hace TODOS los
             dias, y lo otro son excepciones. Una pantalla que abre con la

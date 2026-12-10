@@ -80,7 +80,7 @@ function ComoSacarlo() {
   const boton = 'inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-xl border text-[13px] font-medium transition-colors'
 
   return (
-    <div className="mt-3 rounded-xl border border-[#1d3a5a] bg-[#38bdf8]/[0.06] p-3">
+    <div className="mt-3 rounded-2xl border border-[#1d3a5a] bg-[#38bdf8]/[0.06] p-3">
       <p className="text-[13px] font-medium text-[#7dd3fc] mb-1.5">¿Cómo saco el REPROCANN?</p>
       <p className="text-[13px] text-[#a6a6b5] leading-relaxed">
         El trámite lo aprueba el Ministerio de Salud, pero antes <b className="font-medium text-[#c9cabf]">un
@@ -248,13 +248,13 @@ export function FormularioSolicitud() {
       } catch { /* el link sigue a la vista para copiarlo a mano */ }
     }
     return (
-      <section className="rounded-xl border border-[#a3e635]/30 bg-[#a3e635]/5 p-4">
+      <section className="rounded-2xl border border-[#a3e635]/30 bg-[#a3e635]/5 p-4">
         <div className="flex items-center gap-2">
           <Check aria-hidden className="w-4 h-4 text-[#bef264]" />
           <h2 className={tituloCls}>Listo, tus datos llegaron</h2>
         </div>
 
-        <div className="mt-3 flex items-start gap-2 rounded-xl border border-[#5a4a20] bg-[#5a4a20]/15 p-3">
+        <div className="mt-3 flex items-start gap-2 rounded-2xl border border-[#5a4a20] bg-[#5a4a20]/15 p-3">
           <AlertTriangle aria-hidden className="w-4 h-4 text-[#fbbf24] flex-shrink-0 mt-px" />
           <p className="text-[13px] text-[#d4d4dd] leading-relaxed">
             <b className="text-[#fbbf24]">Guardá este link.</b> Es el único que te muestra cómo va
@@ -263,7 +263,7 @@ export function FormularioSolicitud() {
           </p>
         </div>
 
-        <div className="mt-3 rounded-xl border border-white/[0.09] bg-white/[0.03] p-3">
+        <div className="mt-3 rounded-2xl border border-white/[0.09] bg-white/[0.03] p-3">
           <p className={etiquetaCampo}>Tu link</p>
           <code className="block text-[13px] font-mono text-[#d9f99d] break-all leading-relaxed">{url}</code>
           <button onClick={copiar}
@@ -513,7 +513,7 @@ export function FormularioSolicitud() {
         {/* Alto acotado y scroll propio: el texto entero son ~1.200 caracteres y
             suelto empuja el botón de enviar fuera de la primera pantalla en un
             teléfono. Acotado se ve que hay más y se puede recorrer. */}
-        <div className="mt-3 max-h-56 overflow-y-auto rounded-xl border border-white/[0.09] bg-[#111118] p-3 space-y-3">
+        <div className="mt-3 max-h-56 overflow-y-auto rounded-2xl border border-white/[0.09] bg-[#111118] p-3 space-y-3">
           {CONSENTIMIENTOS.map(c => (
             <div key={c.campo}>
               <p className="text-[13px] font-medium text-[#ececf1] leading-snug">{c.titulo}</p>
@@ -533,7 +533,7 @@ export function FormularioSolicitud() {
       </section>
 
       {error && (
-        <p className="flex items-start gap-1.5 text-[13px] text-[#ff8a7a] rounded-xl bg-[#7a2820]/15 border border-[#7a2820] p-2.5 leading-relaxed">
+        <p className="flex items-start gap-1.5 text-[13px] text-[#ff8a7a] rounded-2xl bg-[#7a2820]/15 border border-[#7a2820] p-2.5 leading-relaxed">
           <AlertTriangle aria-hidden className="w-3.5 h-3.5 flex-shrink-0 mt-px" />{error}
         </p>
       )}

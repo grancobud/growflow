@@ -43,7 +43,7 @@ const FALTA = (que: string) => AUSENTE + que
  */
 const sinHuecos = (lineas: string[]) =>
   lineas.filter(l => !l.includes(AUSENTE)).join('\n').replace(/^\n+/, '')
-const fmtPesos = (n: number) => '$' + Math.round(n).toLocaleString('es-AR')
+const fmtPesos = (n: number) => (Math.round(n) < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('es-AR')
 
 /**
  * La leyenda que va al pie de todo recibo por reembolso. Va textual: es lo que

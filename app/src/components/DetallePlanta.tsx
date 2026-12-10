@@ -232,9 +232,7 @@ export default function DetallePlanta({ planta, onCerrar, onCambio }: {
           </button>
           <input ref={fileRef} type="file" accept="image/*" capture="environment" className="hidden"
             onChange={e => { const f = e.target.files?.[0]; if (f) subirFoto(f); e.target.value = '' }} />
-          <button onClick={onCerrar} className="p-1 text-[#8a8a9c] hover:text-[#ececf1]" aria-label="Cerrar">
-            <X className="w-5 h-5" />
-          </button>
+          <button onClick={onCerrar} className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors" aria-label="Cerrar"><X className="w-4 h-4" /></button>
         </div>
 
         {/* Codigo / QR / paciente */}
@@ -343,7 +341,7 @@ export default function DetallePlanta({ planta, onCerrar, onCambio }: {
                     </div>
 
                     {editando === it.id ? (
-                      <div className="mt-2 rounded-xl border border-white/[0.08] bg-white/[0.04] p-2.5 space-y-2">
+                      <div className="mt-2 rounded-2xl border border-white/[0.08] bg-white/[0.04] p-2.5 space-y-2">
                         <input type="date" value={borrador.fecha}
                           onChange={e => setBorrador(b => ({ ...b, fecha: e.target.value }))}
                           className="w-full bg-[#1c1c27] border border-white/[0.09] rounded-xl px-3 py-2 min-h-[44px] sm:min-h-0 text-[16px] sm:text-[14px] text-[#ececf1] focus:outline-none focus:border-[#a3e635]/50" />

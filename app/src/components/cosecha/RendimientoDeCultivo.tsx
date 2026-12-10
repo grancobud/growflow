@@ -35,7 +35,7 @@ const ACENTO = '#a3e635'
 const TENUE = '#2a2a3a'
 
 const fmtG = (n: number) => Math.round(n).toLocaleString('es-AR')
-const fmtPesos = (n: number) => '$' + Math.round(n).toLocaleString('es-AR')
+const fmtPesos = (n: number) => (Math.round(n) < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('es-AR')
 const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
 const MESES_LARGO = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
   'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
@@ -254,7 +254,7 @@ function Sparkline({ datos, color }: { datos: number[]; color: string }) {
   return (
     <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="w-full h-[14px] my-1 overflow-visible"
       aria-hidden="true">
-      <polyline points={pts} fill="none" stroke={color} strokeWidth="6"
+      <polyline points={pts} fill="none" stroke={color} strokeWidth="2"
         vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round" opacity=".55" />
       {/* El último punto en sólido: es el valor que está arriba en grande */}
       <circle cx="100" cy={100 - ((datos[datos.length - 1] - min) / rango) * 100} r="7"

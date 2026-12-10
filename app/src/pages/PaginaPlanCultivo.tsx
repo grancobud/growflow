@@ -14,7 +14,7 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import { toast } from 'sonner'
-import { ClipboardList, Plus, AlertTriangle, Check } from 'lucide-react'
+import { ClipboardList, Plus, AlertTriangle, Check, X } from 'lucide-react'
 import { planService, planVigente, desvioDePlantas, type PlanCultivo } from '../lib/planCultivo'
 import { cultivoService } from '../lib/cultivo'
 import { useAuth } from '../hooks/useAuth'
@@ -76,7 +76,7 @@ export default function PaginaPlanCultivo() {
 
   return (
     <div className="flex-1 min-h-0 overflow-y-auto bg-[#0a0a0f] text-[#d4d4dd] font-sans">
-      <div className={`${cabecera} sm:mx-[max(1.5rem,calc((100%-720px)/2))]!`}>
+      <div className={`${cabecera}`}>
         <div className="flex items-center gap-2">
           <div className="min-w-0">
             <h1 className={tituloPantalla}>Plan de cultivo</h1>
@@ -91,11 +91,11 @@ export default function PaginaPlanCultivo() {
         </div>
       </div>
 
-      <div className="px-3 sm:px-6 py-4 pb-20 max-w-3xl mx-auto space-y-4">
+      <div className="px-3 sm:px-6 py-4 pb-20 space-y-4">
         {cargando ? (
           <div className="h-40 rounded-3xl bg-[#111118] border border-white/[0.07] animate-pulse" />
         ) : !vigente ? (
-          <div className="py-16 text-center">
+          <div className="rounded-3xl bg-[#111118] border border-white/[0.07] px-4 py-14 text-center">
             <div className="mx-auto w-11 h-11 rounded-full bg-[#1c1c27] border border-white/[0.09] flex items-center justify-center mb-3">
               <ClipboardList className="w-5 h-5 text-[#8a8a9c]" />
             </div>
@@ -244,9 +244,7 @@ function ModalPlan({ plan, onCerrar, onGuardado }: {
             {plan ? 'Editar el plan' : 'Nuevo plan de cultivo'}
           </h3>
           <button onClick={onCerrar} aria-label="Cerrar"
-            className="ml-auto min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center rounded-xl text-[#8a8a9c] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">
-            ✕
-          </button>
+            className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors ml-auto"><X className="w-4 h-4" /></button>
         </div>
 
         <div className="p-4 space-y-3">

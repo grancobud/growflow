@@ -177,7 +177,7 @@ export function ImportarFormulario({ onImportado }: { onImportado: () => void })
 
       {tabla && (
         <>
-          <div className="rounded-xl border border-white/[0.07] bg-white/[0.03] p-3">
+          <div className="rounded-2xl border border-white/[0.07] bg-white/[0.03] p-3">
             <div className="text-[13px] font-medium text-[#a6a6b5] mb-2">
               Qué columna alimenta cada campo
             </div>
@@ -200,7 +200,7 @@ export function ImportarFormulario({ onImportado }: { onImportado: () => void })
             </div>
           </div>
 
-          <div className="rounded-xl border border-white/[0.07] bg-white/[0.03] p-3 text-[13px] space-y-1">
+          <div className="rounded-2xl border border-white/[0.07] bg-white/[0.03] p-3 text-[13px] space-y-1">
             <div className="flex items-center gap-1.5 text-[#a3e635]">
               <CheckCircle2 className="w-3.5 h-3.5" />
               {aImportar.length} para importar

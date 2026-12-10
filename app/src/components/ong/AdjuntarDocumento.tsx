@@ -117,7 +117,7 @@ export function AdjuntarDocumento({
         </label>
 
         {error && (
-          <p className="flex items-start gap-1.5 text-[13px] text-[#ff8a7a] rounded-xl bg-[#7a2820]/15 border border-[#7a2820] p-2.5 leading-relaxed">
+          <p className="flex items-start gap-1.5 text-[13px] text-[#ff8a7a] rounded-2xl bg-[#7a2820]/15 border border-[#7a2820] p-2.5 leading-relaxed">
             <AlertTriangle aria-hidden className="w-3.5 h-3.5 flex-shrink-0 mt-px" />{error}
           </p>
         )}

@@ -9,7 +9,7 @@ import { instalacionesService, type ItemInstalacion } from '../../lib/instalacio
 
 const fmt = (n: number | null | undefined) => n != null ? '$' + Number(n).toLocaleString('es-AR') : '—'
 
-const card = 'rounded-xl bg-[#111119] border border-white/[0.07] p-4 sm:p-5'
+const card = 'rounded-3xl bg-[#111118] border border-white/[0.07] p-4 sm:p-5'
 
 function Seccion({ icon: Icon, titulo, sub, children }: { icon: LucideIcon; titulo: string; sub?: string; children: React.ReactNode }) {
   return (
@@ -91,14 +91,14 @@ function ComponentesReales() {
 
 export default function GuiaRiego() {
   return (
-    <div className="space-y-4 max-w-[1100px]">
+    <div className="space-y-4">
       {/* Intro */}
       <div className={card}>
         <p className="text-[13px] text-[#d4d4dd] leading-relaxed">
           Sección de <b className="text-[#7dd3fc]">riego</b> del controlador propio — válvulas por cama, bomba, sensores de sustrato y el motor de
           <b> crop steering (P0/P1/P2)</b> como el de Growcast. Todo controlado por el ESP32 + ESPHome, integrado al Hardware DIY.
         </p>
-        <p className="text-[12px] text-[#8a8a9c] mt-2 border-t border-white/[0.07] pt-2">🚧 Estructura inicial — se va completando con el detalle real de tu instalación.</p>
+        <p className="text-[12px] text-[#8a8a9c] mt-2 border-t border-white/[0.07] pt-2">Estructura inicial — se va completando con el detalle real de tu instalación.</p>
       </div>
 
       {/* Componentes reales cargados en Insumos */}
@@ -113,7 +113,7 @@ export default function GuiaRiego() {
             { f: 'P2 — Mantenimiento', c: '#7dd3fc', d: 'Shots espaciados durante el día para mantener la humedad objetivo.' },
             { f: 'Dryback por sensor', c: '#a78bfa', d: 'Con sensor de sustrato: riega cuando la humedad cae X% del objetivo (targetHumidity + dryback%).' },
           ].map((p, i) => (
-            <div key={i} className="rounded-3xl bg-[#111118] border border-white/[0.07] p-4">
+            <div key={i} className="rounded-2xl bg-white/[0.04] border border-white/[0.07] p-4">
               <p className="font-display font-semibold text-[13px]" style={{ color: p.c }}>{p.f}</p>
               <p className="text-[13px] text-[#d4d4dd] mt-0.5">{p.d}</p>
             </div>

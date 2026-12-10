@@ -39,7 +39,7 @@ import { confirmarBorrado } from '../../lib/confirmar'
 import { Kpi } from './Kpi'
 import { hoyLocal } from '../../lib/fechaLocal'
 
-const fmtPesos = (n: number) => '$' + Math.round(n).toLocaleString('es-AR')
+const fmtPesos = (n: number) => (Math.round(n) < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('es-AR')
 
 export function Documentos({ documentos, asociados, pacientes, dispensas, caja, entidad = null, autoridades = [], variedades = [], actas = [], lotes = [], onCambio }: {
   documentos: DocumentoONG[]; asociados: Asociado[]; pacientes: Paciente[]
@@ -315,9 +315,9 @@ function Ficha({ d, asociados, pacientes, onEditar, onBorrar, onVer }: {
         {d.monto != null && (
           <span className="text-[13px] tabular-nums font-bold text-[#facc15]">{fmtPesos(d.monto)}</span>
         )}
-        {d.proveedor && <span className="text-[12px] px-1.5 py-0.5 rounded bg-[#1f1f2b] text-[#a6a6b5]">{d.proveedor}</span>}
-        {d.categoria && <span className="text-[12px] px-1.5 py-0.5 rounded bg-[#1f1f2b] text-[#a6a6b5]">{d.categoria}</span>}
-        {aNombreDe && <span className="text-[12px] px-1.5 py-0.5 rounded bg-[#38bdf8]/15 text-[#38bdf8]">{aNombreDe}</span>}
+        {d.proveedor && <span className="text-[12px] px-2 py-0.5 rounded-full bg-[#1f1f2b] text-[#a6a6b5]">{d.proveedor}</span>}
+        {d.categoria && <span className="text-[12px] px-2 py-0.5 rounded-full bg-[#1f1f2b] text-[#a6a6b5]">{d.categoria}</span>}
+        {aNombreDe && <span className="text-[12px] px-2 py-0.5 rounded-full bg-[#38bdf8]/15 text-[#38bdf8]">{aNombreDe}</span>}
       </div>
 
       {/* Un documento emitido guarda su TEXTO COMPLETO en notas. Volcarlo acá
@@ -432,9 +432,7 @@ function FormDocumento({ form, setForm, asociados, pacientes, dispensas, documen
             {form.id ? 'Editar documento' : esGasto ? 'Nuevo comprobante de gasto' : 'Nuevo documento emitido'}
           </h3>
           <button onClick={() => setForm(null)} aria-label="Cerrar"
-            className="ml-auto min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center rounded-xl text-[#8a8a9c] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">
-            <X className="w-4 h-4" />
-          </button>
+            className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors ml-auto"><X className="w-4 h-4" /></button>
         </div>
         <div className="p-4 space-y-3">
           {/* Cada lado de la pantalla tiene su guia: emitir una constancia y

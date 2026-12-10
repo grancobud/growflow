@@ -20,7 +20,7 @@ import { fechaLocal, hoyLocal } from '../lib/fechaLocal'
 
 // text-[16px] en celular: iOS Safari hace zoom sobre cualquier campo con letra
 // menor y deja el formulario descuadrado. En desktop vuelve al tamaño real.
-const fmtPesos = (n: number) => '$' + Math.round(n).toLocaleString('es-AR')
+const fmtPesos = (n: number) => (Math.round(n) < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('es-AR')
 
 type Estilo = { text: string; bg: string; border: string; icono: LucideIcon }
 const CAT: Record<CategoriaInsumo, Estilo> = {
@@ -193,10 +193,10 @@ export default function PaginaStockInsumos({ embebida = false, tabExterna, onAla
       ) : tab === 'inventario' ? (
         <div className={embebida ? "" : "px-3 sm:px-6 py-4 pb-24"}>
           <div className="flex flex-wrap items-center gap-2 mb-4">
-            <div className="relative">
+            <div className="relative w-full sm:w-[260px]">
               <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#8a8a9c]" />
               <input value={busqueda} onChange={e => setBusqueda(e.target.value)} placeholder="Buscar nombre / marca"
-                className="pl-8 pr-3 py-2 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[14px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#a3e635]/60 min-h-[44px] sm:min-h-[40px] w-[180px]" />
+                className="pl-8 pr-3 py-2 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[14px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#a3e635]/60 min-h-[44px] sm:min-h-[40px] w-full" />
             </div>
             <button onClick={() => setFiltroCat('Todos')}
               className={`px-2.5 py-1.5 min-h-[44px] sm:min-h-[40px] rounded-full text-[13px] border transition-colors ${filtroCat === 'Todos' ? 'border-[#a3e635]/30 bg-[#a3e635]/12 text-[#d9f99d]' : 'border-white/[0.09] bg-[#111118] text-[#a6a6b5] hover:text-[#ececf1]'}`}>
@@ -215,7 +215,7 @@ export default function PaginaStockInsumos({ embebida = false, tabExterna, onAla
           </div>
 
           {insumosFiltrados.length === 0 ? (
-            <div className="py-16 text-center">
+            <div className="rounded-3xl bg-[#111118] border border-white/[0.07] px-4 py-14 text-center">
               <div className="mx-auto w-11 h-11 rounded-full bg-[#1c1c27] border border-white/[0.09] flex items-center justify-center mb-3"><Boxes className="w-5 h-5 text-[#8a8a9c]" /></div>
               <div className="font-display font-semibold text-[#ececf1] text-[17px]">{insumos.length === 0 ? 'Inventario vacío' : 'Sin resultados'}</div>
               <div className="mt-1 text-[13px] text-[#8a8a9c]">{insumos.length === 0 ? 'Agregá tu primer equipo, fertilizante o herramienta.' : 'Probá con otra búsqueda o categoría.'}</div>
@@ -251,7 +251,7 @@ export default function PaginaStockInsumos({ embebida = false, tabExterna, onAla
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
-                          <h3 className="font-display font-semibold text-[16px] text-[#ececf1] truncate">{i.nombre}</h3>
+                          <h3 className="font-display font-semibold text-[16px] text-[#ececf1] line-clamp-2">{i.nombre}</h3>
                           {bajo && <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[12px] font-medium bg-[#ff8a7a]/12 border border-[#5a2a26] text-[#ff8a7a] flex-shrink-0"><AlertTriangle className="w-2.5 h-2.5" /> Reponer</span>}
                         </div>
                         <div className="text-[12px] text-[#8a8a9c] truncate">
@@ -330,7 +330,7 @@ export default function PaginaStockInsumos({ embebida = false, tabExterna, onAla
             </div>
           )}
           {mantesOrdenados.length === 0 ? (
-            <div className="py-16 text-center">
+            <div className="rounded-3xl bg-[#111118] border border-white/[0.07] px-4 py-14 text-center">
               <div className="mx-auto w-11 h-11 rounded-full bg-[#1c1c27] border border-white/[0.09] flex items-center justify-center mb-3"><Wrench className="w-5 h-5 text-[#8a8a9c]" /></div>
               <div className="font-display font-semibold text-[#ececf1] text-[17px]">Sin mantenimientos cargados</div>
               <div className="mt-1 text-[13px] text-[#8a8a9c]">Registrá limpiezas, recargas de CO2, cambios de filtro y su frecuencia.</div>
@@ -350,11 +350,11 @@ export default function PaginaStockInsumos({ embebida = false, tabExterna, onAla
                   else badge = { label: `En ${dias}d`, text: '#bef264', bg: 'rgba(163,230,53,0.12)', border: '#404d20' }
                 }
                 return (
-                  <div key={m.id} className={`rounded-3xl p-4 flex items-start gap-3 transition-colors ${esAlarma ? 'bg-[#15120c] border border-[#5a4a20] ring-1 ring-[#fbbf24]/25' : 'bg-[#111118] border border-white/[0.07] hover:border-[#a3e635]/30'}`}>
+                  <div key={m.id} className={`rounded-3xl p-4 flex flex-wrap items-start gap-3 transition-colors ${esAlarma ? 'bg-[#15120c] border border-[#5a4a20] ring-1 ring-[#fbbf24]/25' : 'bg-[#111118] border border-white/[0.07] hover:border-[#a3e635]/30'}`}>
                     <div className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 border ${esAlarma ? 'bg-[#f59e0b]/12 border-[#5a4a20]' : 'bg-white/[0.04] border-white/[0.09]'}`}>
                       {esAlarma ? <BellRing className="w-4 h-4 text-[#fbbf24]" /> : <CalendarClock className="w-4 h-4 text-[#a78bfa]" />}
                     </div>
-                    <div className="min-w-0 flex-1">
+                    <div className="min-w-0 flex-1 basis-[200px]">
                       <div className="flex items-center gap-2 flex-wrap">
                         <h3 className="font-display font-semibold text-[16px] text-[#ececf1] truncate">{titulo}</h3>
                         <span className="px-2 py-0.5 rounded-full text-[12px] bg-white/[0.04] border border-white/[0.09] text-[#a6a6b5]">{m.tipo}</span>
@@ -368,7 +368,7 @@ export default function PaginaStockInsumos({ embebida = false, tabExterna, onAla
                       </div>
                       {m.notas && <p className="mt-1.5 text-[13px] text-[#a6a6b5] leading-relaxed">{m.notas}</p>}
                     </div>
-                    <div className="flex flex-col gap-1 flex-shrink-0">
+                    <div className="flex gap-1.5 w-full justify-end sm:w-auto">
                       <button onClick={() => hechoHoy(m)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#bef264] hover:bg-white/[0.06] rounded-xl transition-colors" title="Marcar hecho hoy"><CheckCircle2 className="w-3.5 h-3.5" /></button>
                       <button onClick={() => { setEditMant(m); setModalMant(true) }} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#d9f99d] hover:bg-white/[0.06] rounded-xl transition-colors" title="Editar"><Pencil className="w-3.5 h-3.5" /></button>
                       <button onClick={() => borrarMant(m)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ff8a7a] hover:bg-white/[0.06] rounded-xl transition-colors" title="Borrar"><Trash2 className="w-3.5 h-3.5" /></button>
@@ -420,7 +420,7 @@ export function ModalInsumo({ insumo, onCerrar, onGuardado }: { insumo: Insumo |
       <div className="bg-[#111118] border border-white/[0.09] w-full sm:max-w-lg sm:rounded-3xl rounded-t-3xl max-h-[92dvh] overflow-y-auto overscroll-contain" onClick={e => e.stopPropagation()}>
         <div className="sticky top-0 bg-[#111118] border-b border-white/[0.07] px-4 py-3 flex items-center justify-between">
           <h2 className="font-display font-semibold text-[16px] text-[#ececf1]">{insumo ? 'Editar insumo' : 'Nuevo insumo'}</h2>
-          <button onClick={onCerrar} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ececf1]" aria-label="Cerrar"><X className="w-5 h-5" /></button>
+          <button onClick={onCerrar} className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors" aria-label="Cerrar"><X className="w-4 h-4" /></button>
         </div>
         <div className="p-4 space-y-3">
           <div>
@@ -499,7 +499,7 @@ function ModalMant({ mant, insumos, onCerrar, onGuardado }: { mant: Mantenimient
       <div className="bg-[#111118] border border-white/[0.09] w-full sm:max-w-lg sm:rounded-3xl rounded-t-3xl max-h-[92dvh] overflow-y-auto overscroll-contain" onClick={e => e.stopPropagation()}>
         <div className="sticky top-0 bg-[#111118] border-b border-white/[0.07] px-4 py-3 flex items-center justify-between">
           <h2 className="font-display font-semibold text-[16px] text-[#ececf1]">{mant ? 'Editar mantenimiento' : 'Nuevo mantenimiento'}</h2>
-          <button onClick={onCerrar} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ececf1]" aria-label="Cerrar"><X className="w-5 h-5" /></button>
+          <button onClick={onCerrar} className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors" aria-label="Cerrar"><X className="w-4 h-4" /></button>
         </div>
         <div className="p-4 space-y-3">
           <div>
@@ -568,7 +568,7 @@ export function ModalVerInsumo({ insumo, onCerrar, onEditar }: {
             </span>
             <span className="truncate">{i.nombre}</span>
           </h2>
-          <button onClick={onCerrar} className="min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ececf1] flex-shrink-0" aria-label="Cerrar"><X className="w-5 h-5" /></button>
+          <button onClick={onCerrar} className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors" aria-label="Cerrar"><X className="w-4 h-4" /></button>
         </div>
         <div className="p-4 space-y-4">
           <div className="flex items-center gap-2 flex-wrap">

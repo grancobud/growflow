@@ -19,7 +19,7 @@ import {
 } from '../../lib/ong'
 import { Kpi } from './Kpi'
 
-const pesos = (n: number) => `$${Math.round(n).toLocaleString('es-AR')}`
+const pesos = (n: number) => (Math.round(n) < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('es-AR')
 /** Para los ejes: $12.400.000 no entra en una etiqueta de gráfico. */
 const corto = (n: number) => {
   const a = Math.abs(n)

@@ -89,7 +89,7 @@ function BarraTabs({ sub, setSub }: { sub: SubTab; setSub: (s: SubTab) => void }
   const elegir = (id: SubTab) => { setSub(id); setAbierto(false) }
 
   return (
-    <div className="-mt-1 -mx-1">
+    <div>
       <div data-barra-tabs
         className="flex flex-wrap gap-1 items-stretch rounded-2xl bg-black/30 border border-white/[0.07] p-1">
         {TABS_FIJAS.map(id => {
@@ -586,7 +586,7 @@ function Disp({ tiene }: { tiene: boolean }) {
 /** Familias de presets, para no mostrarlos como una bolsa plana de 18 chips. */
 const GRUPOS_PRESET = [
   { id: 'base', etiqueta: 'Base', color: 'text-[#8a8a9c]', test: (id: string) => !/^(ryano_|co2_)/.test(id) },
-  { id: 'ryano', etiqueta: 'Ryanodine', color: 'text-[#c4b5fd]', test: (id: string) => id.startsWith('ryano_') },
+  { id: 'ryano', etiqueta: 'Ryanodine', color: 'text-[#a6a6b5]', test: (id: string) => id.startsWith('ryano_') },
   { id: 'co2', etiqueta: 'Mi plan', color: 'text-[#a3e635]/70', test: (id: string) => id.startsWith('co2_') },
 ]
 
@@ -702,7 +702,7 @@ function CalcTab(p: CalcTabProps) {
               placeholder="Guardar el perfil actual como…"
               className="flex-1 min-w-0 bg-white/[0.04] border border-white/[0.07] rounded-xl px-2.5 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 text-[16px] sm:text-[14px] text-[#ececf1] placeholder:text-[#4a4a58] focus:border-[#a3e635]/30 outline-none" />
             <button onClick={guardarPerfil} disabled={guardando}
-              className="flex items-center gap-1.5 px-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 rounded-xl text-[14px] font-medium bg-[#a3e635]/15 border border-[#a3e635]/30 text-[#d9f99d] hover:bg-[#a3e635]/25 transition-colors disabled:opacity-50 flex-shrink-0">
+              className="flex items-center gap-1.5 px-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 rounded-xl text-[14px] font-semibold bg-gradient-to-b from-[#bef264] to-[#a3e635] border border-transparent text-[#0a0a0f] hover:brightness-105 transition-colors disabled:opacity-50 flex-shrink-0">
               <Save className="w-3.5 h-3.5" strokeWidth={1.8} /> Guardar
             </button>
           </div>
@@ -775,7 +775,7 @@ function CalcTab(p: CalcTabProps) {
             </div>
 
             <div className="flex items-center gap-1 flex-shrink-0">
-              <span className="text-[13px] tabular-nums px-2 py-1 sm:py-0.5 rounded border border-[#a3e635]/30 bg-[#a3e635]/10 text-[#d9f99d]">EC ≈ {ec}</span>
+              <span className="text-[13px] tabular-nums px-2.5 py-1 rounded-full border border-[#a3e635]/30 bg-[#a3e635]/10 text-[#d9f99d]">EC ≈ {ec}</span>
               <Info><b className="text-[#d9f99d]">EC estimada</b> (electroconductividad): cuán fuerte queda la solución. Es lo que vas a medir con el lápiz de EC.<br /><span className="text-[#a3e635]">Coco: veg 1.2–1.8, flora 1.8–2.4. Si te da mucho más, bajá las dosis.</span></Info>
             </div>
 
@@ -811,7 +811,7 @@ function CalcTab(p: CalcTabProps) {
                         <Disp tiene={conProveedor.has(d.sal.id)} />
                         <span className="text-[13px] text-[#d4d4dd] flex-1 min-w-0 truncate">{d.sal.nombre}</span>
                         {!conProveedor.has(d.sal.id) && (
-                          <span className="flex-shrink-0 text-[12px] text-[#facc15] bg-[#facc15]/10 border border-[#facc15]/25 rounded px-1 py-px">falta</span>
+                          <span className="flex-shrink-0 text-[12px] text-[#facc15] bg-[#facc15]/10 border border-[#facc15]/25 rounded-full px-2 py-0.5">falta</span>
                         )}
                         <span className="text-[14px] tabular-nums font-bold text-[#ececf1]">
                           {gv >= 0.01 ? gv.toFixed(2) : gv >= 0.001 ? gv.toFixed(4) : gv.toFixed(6)} <span className="text-[#8a8a9c] font-normal">{litros === 1 ? 'g/L' : 'g'}</span>
@@ -970,7 +970,7 @@ function SustanciasTab({ salesTodas, activas, setActivas, recargarCustoms, recar
             }`} title="Muestra solo las sales que tienen proveedor cargado">
             {soloConPrecio ? '✓ Solo con proveedor' : 'Mostrar todas'}
           </button>
-          <button onClick={() => setForm(f => !f)} className="flex items-center gap-1 px-2 py-1 rounded-xl text-[13px] bg-[#a3e635]/15 border border-[#a3e635]/30 text-[#d9f99d] hover:bg-[#a3e635]/25 transition-colors">
+          <button onClick={() => setForm(f => !f)} className="flex items-center gap-1 px-2 py-1 rounded-xl text-[13px] bg-gradient-to-b from-[#bef264] to-[#a3e635] border border-transparent text-[#0a0a0f] hover:brightness-105 transition-colors">
             <Plus className="w-3.5 h-3.5" /> Nueva
           </button>
         </div>
@@ -1016,10 +1016,10 @@ function SustanciasTab({ salesTodas, activas, setActivas, recargarCustoms, recar
                       const txt = u ? (u.marcas.length >= 4 ? 'Base · casi todas las marcas'
                         : u.marcas.length ? 'Para clonar: ' + u.marcas.join(' · ')
                         : u.presets.length ? 'Recetas base' : null) : null
-                      if (txt) return <span className="inline-block text-[12px] px-1.5 py-0.5 rounded mt-1 bg-[#7dd3fc]/12 text-[#7dd3fc] font-medium">🎯 {txt}</span>
+                      if (txt) return <span className="inline-block text-[12px] px-2 py-0.5 rounded-full mt-1 bg-[#7dd3fc]/12 text-[#7dd3fc] font-medium">🎯 {txt}</span>
                       // aditivos DIY: qué producto se clona/hace con ellos
                       const diy = CLON_ADITIVO[s.id]
-                      if (diy) return <span className="inline-block text-[12px] px-1.5 py-0.5 rounded mt-1 bg-[#7dd3fc]/12 text-[#7dd3fc] font-medium">🎯 Para clonar/hacer: {diy}</span>
+                      if (diy) return <span className="inline-block text-[12px] px-2 py-0.5 rounded-full mt-1 bg-[#7dd3fc]/12 text-[#7dd3fc] font-medium">🎯 Para clonar/hacer: {diy}</span>
                       return null
                     })()}
                   </button>
@@ -1106,7 +1106,7 @@ function FichaSal({ sal, onSaved, onDelete }: { sal: Sal; onSaved: () => void; o
             <Trash2 className="w-3.5 h-3.5" /> Eliminar
           </button>
         )}
-        <button onClick={guardarFicha} disabled={saving} className="flex items-center gap-1.5 px-3 py-2.5 sm:py-1.5 min-h-[44px] sm:min-h-[40px] rounded-xl text-[14px] font-medium bg-[#a3e635]/15 border border-[#a3e635]/30 text-[#d9f99d] hover:bg-[#a3e635]/25 disabled:opacity-50">
+        <button onClick={guardarFicha} disabled={saving} className="flex items-center gap-1.5 px-3 py-2.5 sm:py-1.5 min-h-[44px] sm:min-h-[40px] rounded-xl text-[14px] font-semibold bg-gradient-to-b from-[#bef264] to-[#a3e635] border border-transparent text-[#0a0a0f] hover:brightness-105 disabled:opacity-50">
           <Save className="w-3.5 h-3.5" /> Guardar ficha
         </button>
       </div>
@@ -1149,7 +1149,7 @@ function NuevaSustancia({ onClose, onSaved }: { onClose: () => void; onSaved: ()
   }
 
   return (
-    <div className="rounded-xl bg-white/[0.04] border border-[#a3e635]/30 p-3 mb-2 space-y-3">
+    <div className="rounded-2xl bg-white/[0.04] border border-[#a3e635]/30 p-3 mb-2 space-y-3">
       <div className="flex items-center justify-between flex-wrap gap-2">
         <p className="text-[13px] text-[#d9f99d] font-medium">Nueva sustancia — composición en {comercial ? 'óxidos (etiqueta)' : '%W/W'}</p>
         <label className="flex items-center gap-1.5 text-[13px] text-[#c4b5fd]">
@@ -1186,7 +1186,7 @@ function NuevaSustancia({ onClose, onSaved }: { onClose: () => void; onSaved: ()
       </div>
       <div className="flex gap-2 justify-end">
         <button onClick={onClose} className="px-3 py-1.5 rounded-xl text-[14px] text-[#8f8f9f] hover:text-[#d4d4dd]">Cancelar</button>
-        <button onClick={guardar} disabled={saving} className="px-3 py-2.5 sm:py-1.5 min-h-[44px] sm:min-h-[40px] rounded-xl text-[14px] font-medium bg-[#a3e635]/15 border border-[#a3e635]/30 text-[#d9f99d] hover:bg-[#a3e635]/25 disabled:opacity-50">Agregar</button>
+        <button onClick={guardar} disabled={saving} className="px-3 py-2.5 sm:py-1.5 min-h-[44px] sm:min-h-[40px] rounded-xl text-[14px] font-semibold bg-gradient-to-b from-[#bef264] to-[#a3e635] border border-transparent text-[#0a0a0f] hover:brightness-105 disabled:opacity-50">Agregar</button>
       </div>
     </div>
   )
@@ -1466,7 +1466,7 @@ function PanelEconomiaClon({ ficha, diyPorLitro }: { ficha?: FichaComercial; diy
   if (filas.length === 0) return null
 
   return (
-    <div className="w-full sm:w-[230px] rounded-xl bg-white/[0.04] border border-white/[0.07] p-3">
+    <div className="w-full sm:w-[230px] rounded-2xl bg-white/[0.04] border border-white/[0.07] p-3">
       {ahorro != null && (
         <div className="text-center pb-2.5 mb-2.5 border-b border-white/[0.07]">
           <div className="tabular-nums font-bold text-[22px] leading-none"
@@ -1541,7 +1541,7 @@ function ColMicros({ titulo, sub, dosis, litros, resolucion, acento, elegida, on
             <div key={d.sal.id} className="flex items-center gap-2 bg-white/[0.04] border border-white/[0.07] rounded-xl px-2.5 py-1.5">
               {conProveedor && <Disp tiene={!falta} />}
               <span className="text-[13px] text-[#d4d4dd] flex-1 min-w-0 truncate">{d.sal.nombre}</span>
-              {falta && <span className="flex-shrink-0 text-[12px] text-[#facc15] bg-[#facc15]/10 border border-[#facc15]/25 rounded px-1 py-px">falta</span>}
+              {falta && <span className="flex-shrink-0 text-[12px] text-[#facc15] bg-[#facc15]/10 border border-[#facc15]/25 rounded-full px-2 py-0.5">falta</span>}
               <span className="text-[13px] tabular-nums font-bold text-[#ececf1]">{fmtG(d.gramosPorL, litros, resolucion)} <span className="text-[#8a8a9c] font-normal">{litros === 1 ? 'g/L' : 'g'}</span></span>
             </div>
             )
@@ -1632,7 +1632,7 @@ function HoclDilucionCalc() {
   const rindeL = Math.round(litrosStock * 1000 / dosisMlL)   // 1 L de stock = 1000 mL → /dosis = L de riego
   const num = (n: number) => n.toLocaleString('es-AR', { maximumFractionDigits: 1 })
   return (
-    <div className="mt-3 rounded-xl bg-[#111118] border border-[#2f5a72]/60 p-3">
+    <div className="mt-3 rounded-2xl bg-[#111118] border border-[#2f5a72]/60 p-3">
       <p className="text-[14px] text-[#7dd3fc] font-semibold mb-1">🧴 Calculadora de dilución HOCl (clon de Cleanse)</p>
       <p className="text-[13px] text-[#8a8a9c] mb-3">Con el generador de HOCl en polvo (ej. Binal BioMax) armás el stock y lo dosificás en el riego. Misma dosis que el Cleanse.</p>
       <div className="flex flex-wrap items-end gap-4 mb-3">
@@ -1861,7 +1861,7 @@ function HipoclorosoTab() {
           </div>
         </div>
 
-        <div className="rounded-xl bg-[#111118] border border-[#7dd3fc]/20 p-3 mb-2">
+        <div className="rounded-2xl bg-[#111118] border border-[#7dd3fc]/20 p-3 mb-2">
           <p className="text-[13px] text-[#a6a6b5]">Poné en {num(litros)} L de agua:</p>
           <p className="text-[22px] tabular-nums font-bold text-[#7dd3fc] mt-0.5">{num(gramos)} g <span className="text-[14px] text-[#8a8a9c]">de Binal BioMax</span></p>
           <p className="text-[13px] text-[#8a8a9c] mt-0.5">= {num(gPorL)} g/L → ~{num(ppm)} ppm de HOCl</p>
@@ -2194,7 +2194,7 @@ function SuperBioTab() {
         </div>
         <p className="text-[13px] text-[#a6a6b5] mb-3">La forma práctica: hacé UNA <b className="text-[#d9f99d]">solución stock de aminoácidos</b> y dosificás por mL. Rinde muchos sprays.</p>
 
-        <div className="rounded-xl bg-[#111118] border border-[#3d5720]/50 p-3 mb-3">
+        <div className="rounded-2xl bg-[#111118] border border-[#3d5720]/50 p-3 mb-3">
           <p className="text-[13px] text-[#d9f99d] font-semibold mb-2">🧪 Solución stock de aminoácidos (hacés 1 vez)</p>
           <p className="text-[13px] text-[#a6a6b5] mb-2">En <b>250 mL de agua tibia (~40 °C, sin cloro)</b> disolvé, de a uno, revolviendo:</p>
           <div className="space-y-1 mb-2">
@@ -2320,9 +2320,9 @@ function compatPar(a: Sal, b: Sal): { nivel: CompatNivel; motivo: string } {
   return { nivel: 'ok', motivo: 'Compatibles: se pueden concentrar en la misma botella.' }
 }
 const COMPAT_UI: Record<CompatNivel, { bg: string; em: string }> = {
-  ok: { bg: '#16351f', em: '🟢' },
-  warn: { bg: '#3a2e10', em: '🟡' },
-  bad: { bg: '#3a1416', em: '🔴' },
+  ok: { bg: 'rgba(163,230,53,0.07)', em: '#a3e635' },
+  warn: { bg: 'rgba(251,191,36,0.10)', em: '#fbbf24' },
+  bad: { bg: 'rgba(255,138,122,0.12)', em: '#ff8a7a' },
 }
 function MatrizCompatibilidad({ sales }: { sales: Sal[] }) {
   const lista = sales.slice(0, 14) // acotar para que la grilla sea legible
@@ -2340,10 +2340,10 @@ function MatrizCompatibilidad({ sales }: { sales: Sal[] }) {
         <table className="border-collapse text-[13px]">
           <thead>
             <tr>
-              <th className="sticky left-0 z-10 bg-[#15151d] p-1"></th>
+              <th className="sticky left-0 z-10 bg-[#111118] p-1"></th>
               {lista.map(s => (
                 <th key={s.id} className="p-1 align-bottom">
-                  <div className="text-[#a6a6b5] font-medium whitespace-nowrap" style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)', height: 84 }} title={s.nombre}>{abrev(s)}</div>
+                  <div className="text-[#a6a6b5] font-medium whitespace-nowrap" style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)', height: 118 }} title={s.nombre}>{abrev(s)}</div>
                 </th>
               ))}
             </tr>
@@ -2351,14 +2351,14 @@ function MatrizCompatibilidad({ sales }: { sales: Sal[] }) {
           <tbody>
             {lista.map(fila => (
               <tr key={fila.id}>
-                <th className="sticky left-0 z-10 bg-[#15151d] text-right pr-2 py-1 text-[#d4d4dd] font-medium whitespace-nowrap max-w-[130px] truncate" title={fila.nombre}>{abrev(fila)}</th>
+                <th className="sticky left-0 z-10 bg-[#111118] text-right pr-2 py-1 text-[#d4d4dd] font-medium whitespace-nowrap max-w-[130px] truncate" title={fila.nombre}>{abrev(fila)}</th>
                 {lista.map(col => {
                   if (fila.id === col.id) return <td key={col.id} className="text-center text-[#3a3a48] w-8 h-8 border border-white/[0.07]">—</td>
                   const { nivel, motivo } = compatPar(fila, col)
                   const ui = COMPAT_UI[nivel]
                   return (
                     <td key={col.id} className="text-center w-8 h-8 border border-white/[0.07] cursor-help" style={{ backgroundColor: ui.bg }} title={`${fila.nombre} + ${col.nombre}: ${motivo}`}>
-                      {ui.em}
+                      <span className="inline-block w-2.5 h-2.5 rounded-full align-middle" style={{ background: ui.em }} />
                     </td>
                   )
                 })}
@@ -2368,9 +2368,9 @@ function MatrizCompatibilidad({ sales }: { sales: Sal[] }) {
         </table>
       </div>
       <div className="flex flex-wrap gap-3 mt-3 text-[13px] text-[#a6a6b5]">
-        <span>🟢 Compatibles</span>
-        <span>🟡 Reduce solubilidad / cuidado de pH</span>
-        <span>🔴 Incompatible — separá en bidones</span>
+        <span className="inline-flex items-center gap-1.5"><i className="w-2.5 h-2.5 rounded-full bg-[#a3e635]" />Compatibles</span>
+        <span className="inline-flex items-center gap-1.5"><i className="w-2.5 h-2.5 rounded-full bg-[#fbbf24]" />Reduce solubilidad / cuidado de pH</span>
+        <span className="inline-flex items-center gap-1.5"><i className="w-2.5 h-2.5 rounded-full bg-[#ff8a7a]" />Incompatible — separá en bidones</span>
       </div>
       <p className="text-[12px] text-[#8a8a9c] mt-1">Basada en la tabla profesional de compatibilidad de fertirriego (IPNI) + las reglas del concentrado (Ca no va con sulfatos/fosfatos/carbonatos en stock).</p>
     </div>
@@ -2427,7 +2427,7 @@ function BotellasGrid({ concentrados, resolucion, conProveedor }: { concentrados
                         className="flex-shrink-0 w-1.5 h-1.5 rounded-full" style={{ background: falta ? '#facc15' : '#4ade80' }} />
                     )}
                     <span className="text-[13px] text-[#d4d4dd] flex-1 min-w-0 truncate">{it.sal.nombre}</span>
-                    {falta && <span className="flex-shrink-0 text-[12px] text-[#facc15] bg-[#facc15]/10 border border-[#facc15]/25 rounded px-1 py-px">falta</span>}
+                    {falta && <span className="flex-shrink-0 text-[12px] text-[#facc15] bg-[#facc15]/10 border border-[#facc15]/25 rounded-full px-2 py-0.5">falta</span>}
                     <span className="text-[14px] tabular-nums font-bold text-[#ececf1]">
                       {it.mlSiLiquido != null ? `${it.mlSiLiquido} mL` : `${gv} g`}
                     </span>
@@ -2653,7 +2653,7 @@ function ProveedoresTab({ salesTodas, recargarInventario, recargarProveedores }:
         <label className="text-[13px] text-[#a6a6b5] block mt-2">Nota
           <input value={form.nota} onChange={e => setForm(v => ({ ...v, nota: e.target.value }))} placeholder="ej. pedir por WhatsApp, mínimo 5 kg…" className={`${inp} mt-1`} />
         </label>
-        <button onClick={guardar} disabled={guardando} className="mt-3 flex items-center gap-1.5 px-3 py-2.5 sm:py-1.5 min-h-[44px] sm:min-h-[40px] rounded-xl text-[14px] font-medium bg-[#a3e635]/15 border border-[#a3e635]/30 text-[#d9f99d] hover:bg-[#a3e635]/25 transition-colors disabled:opacity-50">
+        <button onClick={guardar} disabled={guardando} className="mt-3 flex items-center gap-1.5 px-3 py-2.5 sm:py-1.5 min-h-[44px] sm:min-h-[40px] rounded-xl text-[14px] font-semibold bg-gradient-to-b from-[#bef264] to-[#a3e635] border border-transparent text-[#0a0a0f] hover:brightness-105 transition-colors disabled:opacity-50">
           <Store className="w-3.5 h-3.5" strokeWidth={1.8} /> Guardar proveedor
         </button>
       </div>
@@ -2688,7 +2688,7 @@ function ProveedoresTab({ salesTodas, recargarInventario, recargarProveedores }:
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5">
                         <span className="text-[14px] font-semibold text-[#ececf1] truncate">{p.nombre_local}</span>
-                        <span className="text-[12px] px-1.5 py-0.5 rounded font-medium" style={{ color: calColor(p.calidad), background: `${calColor(p.calidad)}18` }}>{p.calidad}</span>
+                        <span className="text-[12px] px-2 py-0.5 rounded-full font-medium" style={{ color: calColor(p.calidad), background: `${calColor(p.calidad)}18` }}>{p.calidad}</span>
                         <button onClick={e => { e.stopPropagation(); toggleElegido(p) }} title={p.elegido ? 'Precio de referencia (clic para quitar)' : 'Usar este precio para calcular el costo'}
                           className="ml-auto p-0.5 rounded hover:scale-110 transition-transform" style={{ color: p.elegido ? '#facc15' : '#8a8a9c' }}>
                           <Star className="w-4 h-4" strokeWidth={1.8} fill={p.elegido ? '#facc15' : 'none'} />
@@ -2723,7 +2723,7 @@ function ProveedoresTab({ salesTodas, recargarInventario, recargarProveedores }:
               <Store className="w-4 h-4 text-[#a3e635]" strokeWidth={1.8} />
               <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">Ficha del proveedor</h3>
               <span className="text-[12px] text-[#8a8a9c]">· {salNombre(detalle.sal_id)}</span>
-              <button onClick={() => setDetalle(null)} aria-label="Cerrar" className="ml-auto p-1 rounded text-[#8a8a9c] hover:text-[#d4d4dd]"><X className="w-4 h-4" strokeWidth={1.8} /></button>
+              <button onClick={() => setDetalle(null)} aria-label="Cerrar" className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors ml-auto"><X className="w-4 h-4" /></button>
             </div>
 
             {/* imagen grande */}
@@ -2777,7 +2777,7 @@ function ProveedoresTab({ salesTodas, recargarInventario, recargarProveedores }:
             </div>
 
             <div className="flex gap-2 mt-3">
-              <button onClick={guardarEdicion} disabled={guardando} className="flex items-center gap-1.5 px-3 py-2.5 sm:py-1.5 min-h-[44px] sm:min-h-[40px] rounded-xl text-[14px] font-medium bg-[#a3e635]/15 border border-[#a3e635]/30 text-[#d9f99d] hover:bg-[#a3e635]/25 disabled:opacity-50">
+              <button onClick={guardarEdicion} disabled={guardando} className="flex items-center gap-1.5 px-3 py-2.5 sm:py-1.5 min-h-[44px] sm:min-h-[40px] rounded-xl text-[14px] font-semibold bg-gradient-to-b from-[#bef264] to-[#a3e635] border border-transparent text-[#0a0a0f] hover:brightness-105 disabled:opacity-50">
                 <Save className="w-3.5 h-3.5" strokeWidth={1.8} /> Guardar cambios
               </button>
               <button onClick={() => setDetalle(null)} className="px-3 py-1.5 rounded-xl text-[14px] text-[#8f8f9f] border border-white/[0.07] hover:text-[#d4d4dd]">Cerrar</button>
@@ -3043,7 +3043,7 @@ function RatiosTab({ ratios, res, costo, proveedores }: { ratios: Ratios; res: R
   return (
     <div className="space-y-4">
     {redundancias.length > 0 && (
-      <div className="rounded-xl border border-[#facc15]/40 bg-[#facc15]/[0.06] p-3">
+      <div className="rounded-2xl border border-[#facc15]/40 bg-[#facc15]/[0.06] p-3">
         <div className="flex items-center gap-2 mb-1.5">
           <span className="text-[14px]">⚠️</span>
           <h3 className="font-display font-semibold text-[16px] text-[#facc15]">Quelatos redundantes</h3>
@@ -3219,11 +3219,11 @@ function ClonarTab({ productos, onUsar, irA }: { productos: Sal[]; onUsar: (p: P
         </div>
         {prod && (
           <>
-            <div className="mt-3 rounded-xl bg-white/[0.04] border border-white/[0.07] p-3">
+            <div className="mt-3 rounded-2xl bg-white/[0.04] border border-white/[0.07] p-3">
               <p className="text-[12px] text-[#8a8a9c] mb-2">Perfil resultante (ppm a esa dosis)</p>
               <div className="flex flex-wrap gap-1.5">
                 {ELEMENTOS.filter(e => (perfil[e.key] ?? 0) > 0).map(e => (
-                  <span key={e.key} className="text-[13px] tabular-nums px-2 py-0.5 rounded bg-[#111118] border border-white/[0.07] text-[#d4d4dd]">
+                  <span key={e.key} className="text-[13px] tabular-nums px-2 py-0.5 rounded-full bg-[#111118] border border-white/[0.07] text-[#d4d4dd]">
                     {e.key} {perfil[e.key]}
                   </span>
                 ))}
@@ -3232,11 +3232,11 @@ function ClonarTab({ productos, onUsar, irA }: { productos: Sal[]; onUsar: (p: P
             </div>
             {esAditivo ? (
               // Los aditivos (hormona de enraizado, sanitizante) NO se clonan con sales: se mandan a su herramienta propia.
-              <div className="mt-3 rounded-xl bg-[#111118] border border-[#463a66]/50 p-3">
+              <div className="mt-3 rounded-2xl bg-[#111118] border border-[#463a66]/50 p-3">
                 {esEnraizante ? (
                   <>
                     <p className="text-[14px] text-[#d4d4dd] mb-2">🌱 <b className="text-[#d9f99d]">{prod.nombre}</b> es una <b>hormona de enraizado</b> (IBA), no un nutriente. Para hacerlo casero usá la calculadora de gel dedicada:</p>
-                    <button onClick={() => irA('enraizado')} className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-[14px] font-medium bg-[#a3e635]/15 border border-[#a3e635]/30 text-[#d9f99d] hover:bg-[#a3e635]/25">
+                    <button onClick={() => irA('enraizado')} className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-[14px] font-semibold bg-gradient-to-b from-[#bef264] to-[#a3e635] border border-transparent text-[#0a0a0f] hover:brightness-105">
                       <Sprout className="w-3.5 h-3.5" /> Ir a Gel de enraizado
                     </button>
                   </>
@@ -3269,7 +3269,7 @@ function ClonarTab({ productos, onUsar, irA }: { productos: Sal[]; onUsar: (p: P
 
 // ===================== ESTABILIZANTES =====================
 
-const fmtPesos = (n: number) => `$${Math.round(n).toLocaleString('es-AR')}`
+const fmtPesos = (n: number) => (Math.round(n) < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('es-AR')
 /**
  * Pesos con la precisión que haga falta: el costo de un litro de riego hecho
  * con sales puede ser de centavos, y redondeado a entero se lee "$0", o sea
@@ -3376,7 +3376,7 @@ function EstabilizantesTab({ dosis }: { dosis: ResultadoSal[] }) {
               <div key={info.id} className="rounded-xl bg-white/[0.04] border border-white/[0.07] px-3 py-2">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="text-[14px] font-medium" style={{ color: nombreColor }}>{info.nombre}</span>
-                  <span className="text-[12px] px-1.5 py-0.5 rounded font-medium" style={{ color: badge.c, background: badge.bg }}>{badge.t}</span>
+                  <span className="text-[12px] px-2 py-0.5 rounded-full font-medium" style={{ color: badge.c, background: badge.bg }}>{badge.t}</span>
                   <span className="ml-auto text-[14px] tabular-nums font-bold" style={{ color: info.nivel === 'evitar' ? '#ff8a7a' : '#ececf1' }}>
                     {info.nivel === 'evitar' ? '— no usar —' : (cantidad != null ? `${cantidad} ${u}` : info.dosis)}
                   </span>
@@ -3437,7 +3437,7 @@ function PHTab({ agua }: { agua: Perfil }) {
             </select></label>
         </div>
         {r && ag && (
-          <div className="mt-4 rounded-xl p-4 border border-[#a3e635]/30 bg-[#a3e635]/08">
+          <div className="mt-4 rounded-2xl p-4 border border-[#a3e635]/30 bg-[#a3e635]/08">
             <p className="text-[12px] text-[#bef264] mb-1">{subir ? 'Subir' : 'Bajar'} pH · agregar</p>
             <p className="font-display font-bold tabular-nums leading-none text-[#d9f99d]" style={{ fontSize: 30 }}>
               {r.cantidad} <span className="text-[15px] opacity-70">{r.unidad}</span>

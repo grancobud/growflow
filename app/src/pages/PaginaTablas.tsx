@@ -895,7 +895,7 @@ export default function PaginaTablas() {
           </button>
           <button onClick={agregarFila}
             className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[40px] rounded-2xl border border-transparent bg-gradient-to-b from-[#bef264] to-[#a3e635] hover:brightness-105 transition-colors text-[13px] font-semibold text-[#0a0a0f]">
-            <Plus className="w-3.5 h-3.5" /> Fila
+            <Plus className="w-3.5 h-3.5" /><span className="max-sm:hidden">Fila</span>
           </button>
         </div>
         {/* Solapas */}
@@ -980,13 +980,11 @@ export default function PaginaTablas() {
           <div className="relative w-full max-w-lg rounded-3xl bg-[#111118] border border-white/[0.09] shadow-2xl">
             <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/[0.07]">
               <h2 className="font-display font-semibold text-[16px] text-[#ececf1]">Importar backup</h2>
-              <button onClick={() => setModalImport(false)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ececf1]" aria-label="Cerrar">
-                <X className="w-4 h-4" />
-              </button>
+              <button onClick={() => setModalImport(false)} className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors" aria-label="Cerrar"><X className="w-4 h-4" /></button>
             </div>
             <div className="p-5 space-y-3">
               <p className="text-[13px] text-[#8f8f9f] leading-relaxed">
-                Pegá un backup exportado desde otra instancia (formato <code className="font-mono text-[12px] text-[#c4b5fd] bg-white/[0.04] px-1 py-0.5 rounded">growflow-full-v1</code>).
+                Pegá un backup exportado desde otra instancia (formato <code className="font-mono text-[12px] text-[#c4b5fd] bg-white/[0.04] px-2 py-0.5 rounded-full">growflow-full-v1</code>).
                 Las genéticas y plantas se actualizan por nombre/apodo; los eventos y cosechas se suman sin duplicar.
               </p>
               <textarea autoFocus rows={8} value={textoImport}

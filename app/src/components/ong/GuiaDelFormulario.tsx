@@ -19,7 +19,7 @@ export function GuiaDelFormulario({ id }: { id: string }) {
   if (!g) return null
 
   return (
-    <div className="rounded-xl bg-[#0c0c12] border border-white/[0.09] p-3 mb-4">
+    <div className="rounded-2xl bg-[#0c0c12] border border-white/[0.09] p-3 mb-4">
       <div className="flex items-start gap-2">
         <Info aria-hidden className="w-3.5 h-3.5 text-[#a3e635] flex-shrink-0 mt-0.5" />
         <div className="min-w-0">
@@ -100,7 +100,7 @@ export function OjoDelFormulario({ id }: { id: string }) {
   const ojo = guiaDe(id)?.ojo
   if (!ojo) return null
   return (
-    <div className="flex items-start gap-2 rounded-xl bg-[#f59e0b]/8 border border-[#f59e0b]/25 p-2.5 mt-1">
+    <div className="flex items-start gap-2 rounded-2xl bg-[#f59e0b]/8 border border-[#f59e0b]/25 p-2.5 mt-1">
       <AlertTriangle aria-hidden className="w-3.5 h-3.5 text-[#f59e0b] flex-shrink-0 mt-0.5" />
       <p className="text-[13px] text-[#d4d4dd] leading-relaxed">{ojo}</p>
     </div>

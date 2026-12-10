@@ -76,7 +76,7 @@ export function PasosAlta({ compacto = false, omitir = [] }: {
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="text-[13px] font-medium text-[#ececf1]">{p.titulo}</span>
                 {p.opcional && (
-                  <span className="text-[12px] text-[#8a8a9c] font-medium border border-white/[0.09] rounded px-1.5 py-0.5">
+                  <span className="text-[12px] text-[#8a8a9c] font-medium border border-white/[0.09] rounded-full px-2 py-0.5">
                     opcional · pago
                   </span>
                 )}

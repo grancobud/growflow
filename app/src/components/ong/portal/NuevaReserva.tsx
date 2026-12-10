@@ -178,7 +178,7 @@ export function NuevaReserva({
             <FichaHabilitacion estado={estado} />
 
             {estado.mandatoPendiente && estado.asociado && (
-              <div className="rounded-xl bg-[#0c0c12] border border-white/[0.09] p-3 space-y-2">
+              <div className="rounded-2xl bg-[#0c0c12] border border-white/[0.09] p-3 space-y-2">
                 <p className="text-[13px] text-[#d4d4dd] leading-relaxed">
                   <FileSignature className="w-3.5 h-3.5 inline text-[#a3e635] mr-1" />
                   Hace falta la Declaración Jurada de Vinculación Exclusiva y Mandato de Gestión
@@ -305,7 +305,7 @@ export function NuevaReserva({
 function FichaHabilitacion({ estado }: { estado: ReturnType<typeof evaluarPaciente> }) {
   const { cupo } = estado
   return (
-    <div className="rounded-xl bg-white/[0.04] border border-white/[0.07] p-3">
+    <div className="rounded-2xl bg-white/[0.04] border border-white/[0.07] p-3">
       <div className="flex items-center gap-2">
         {estado.puedeReservar
           ? <ShieldCheck className="w-4 h-4 text-[#a3e635]" strokeWidth={1.8} />
@@ -372,9 +372,7 @@ function Marco({ titulo, onCerrar, pie, children }: {
           {/* La X vive en el marco, no en el pie: el pie lo arma cada uso y
               puede no traer ningun boton que cierre. */}
           <button onClick={onCerrar} aria-label="Cerrar"
-            className="ml-auto min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center rounded-xl text-[#8a8a9c] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">
-            <X className="w-4 h-4" />
-          </button>
+            className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors ml-auto"><X className="w-4 h-4" /></button>
         </div>
         <div className="p-4 space-y-3">{children}</div>
         <div className="px-4 py-3 border-t border-white/[0.07] flex gap-2 sticky bottom-0 bg-[#111118]">

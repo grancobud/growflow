@@ -19,7 +19,7 @@ import type { DocumentoGenerado } from './documentosLegales'
 import { fechaEnLetras } from './actaTexto'
 
 const FALTA = (q: string) => `[${q}]`
-const pesos = (n: number) => `$${Math.round(n).toLocaleString('es-AR')}`
+const pesos = (n: number) => (Math.round(n) < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('es-AR')
 
 function cabecera(e: Entidad | null): string {
   return [

@@ -136,9 +136,7 @@ export function ModalArqueo({ esperado, onCerrar, onListo }: {
               ocupa casi todo el alto y el pie puede quedar debajo del teclado:
               la salida tiene que estar donde el pulgar llega sin scrollear. */}
           <button onClick={onCerrar} aria-label="Cerrar"
-            className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center rounded-xl text-[#8a8a9c] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors flex-shrink-0">
-            <X className="w-4 h-4" />
-          </button>
+            className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors"><X className="w-4 h-4" /></button>
         </div>
 
         <div className="p-4">

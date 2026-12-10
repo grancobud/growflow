@@ -10,7 +10,7 @@ import {
   type EtapaPlan, type Sal, type Perfil, type Proveedor,
 } from '../../lib/nutrientes'
 
-const money = (n: number) => '$' + Math.round(n).toLocaleString('es-AR')
+const money = (n: number) => (Math.round(n) < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('es-AR')
 const card = 'rounded-3xl bg-[#111118] border border-white/[0.07]'
 
 /** Precio por mL de cada comercial, tomado del proveedor marcado como referencia. */

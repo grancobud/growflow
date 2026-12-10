@@ -307,9 +307,7 @@ function ModalQR({ pedido, lote, nombre, onCerrar }: {
       <div className="relative bg-[#111118] border border-white/[0.09] rounded-3xl p-5 text-center max-w-xs w-full"
         onClick={e => e.stopPropagation()}>
         <button onClick={onCerrar} aria-label="Cerrar"
-          className="absolute top-1 right-1 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-[#8a8a9c] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">
-          <X className="w-4 h-4" />
-        </button>
+          className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors absolute top-3 right-3"><X className="w-4 h-4" /></button>
         <QR value={pedido.codigo_reserva} size={168} />
         <p className="tabular-nums text-[14px] text-[#ececf1] mt-3">{pedido.codigo_reserva}</p>
         <p className="text-[13px] text-[#a6a6b5] mt-1">{nombre}</p>
@@ -407,13 +405,11 @@ function ModalEntrega({
             Entregar {pedido.codigo_reserva}
           </h3>
           <button onClick={onCerrar} aria-label="Cerrar"
-            className="ml-auto min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center rounded-xl text-[#8a8a9c] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">
-            <X className="w-4 h-4" />
-          </button>
+            className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors ml-auto"><X className="w-4 h-4" /></button>
         </div>
 
         <div className="p-4 space-y-3">
-          <div className="rounded-xl bg-white/[0.04] border border-white/[0.07] p-3 space-y-1">
+          <div className="rounded-2xl bg-white/[0.04] border border-white/[0.07] p-3 space-y-1">
             <p className="text-[13px] text-[#ececf1]">{paciente ? nombreParaMostrar(paciente) : 'sin paciente'}</p>
             <p className="text-[13px] text-[#8a8a9c]">
               DNI {paciente?.dni ?? '—'} · REPROCANN {paciente?.reprocann_nro ?? '—'}

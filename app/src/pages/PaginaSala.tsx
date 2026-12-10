@@ -794,9 +794,9 @@ export default function PaginaSala() {
         {/* Misma cabecera que el Panel: título en 19/24 con tracking negativo y
             el dato del día abajo, chico. Es la segunda pantalla que más se abre
             y tenía el título de 17 px que el Panel ya dejó atrás. */}
-        <div className="flex items-center gap-3 sm:gap-4 flex-wrap">
+        <div className="flex items-start gap-3 sm:gap-4">
           <div className="min-w-0">
-            <h1 className={tituloPantalla}>Sala de riego</h1>
+            <h1 className={tituloPantalla}>Sala</h1>
             <div className={bajadaPantalla}>
               <span className="text-[#34c97a] font-semibold tabular-nums">{regadasHoy}</span> de <span className="tabular-nums">{plantas.length}</span> regadas hoy
             </div>
@@ -978,7 +978,7 @@ export default function PaginaSala() {
             </span>
             {grupos.map(g => (
               <button key={g.id} onClick={() => regarGrupo(g)}
-                className="flex-1 sm:flex-none min-w-0 inline-flex items-center justify-center sm:justify-start gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-xl border border-[#38bdf8]/40 bg-[#38bdf8]/10 hover:bg-[#38bdf8]/20 transition-colors text-[13px] text-[#7dd3fc]">
+                className="basis-full sm:basis-auto min-w-0 inline-flex items-center justify-center sm:justify-start gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-xl border border-[#38bdf8]/40 bg-[#38bdf8]/10 hover:bg-[#38bdf8]/20 transition-colors text-[13px] text-[#7dd3fc]">
                 <Droplets aria-hidden className="w-3.5 h-3.5 shrink-0" />
                 <span className="truncate">{g.nombre}</span>
                 <span className="text-[#8a8a9c] shrink-0">
@@ -992,7 +992,7 @@ export default function PaginaSala() {
                 los usa es el lugar donde se los crea. */}
             {/* `flex-1` como los botones de grupo de al lado: sin el, «Grupo A»
                 se estiraba y este quedaba angosto en la misma fila. */}
-            <button onClick={nuevoGrupo} className={`${btnSutil} flex-1 sm:flex-none justify-center sm:justify-start`}>
+            <button onClick={nuevoGrupo} className={`${btnSutil} basis-full sm:basis-auto whitespace-nowrap justify-center sm:justify-start`}>
               <Plus aria-hidden className="w-3.5 h-3.5" /> Crear grupo
             </button>
             <span className="hidden sm:inline text-[12px] text-[#8a8a9c]">queda UNA anotación, no una por planta</span>
@@ -1070,10 +1070,10 @@ export default function PaginaSala() {
             return (
             <div key={carpa.id} style={{ maxWidth: colsVista * (anchoCelda + 5) + 20 }}
               className="w-full lg:w-auto rounded-3xl bg-[#111118] border border-white/[0.07] p-3">
-              <h2 className="flex items-center justify-between gap-2 text-[12px] font-semibold text-[#8a8a9c] mb-2 whitespace-nowrap">
-                <span className="truncate min-w-0">
+              <h2 className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] font-semibold text-[#ececf1] mb-2 whitespace-nowrap">
+                <span className="truncate min-w-0 flex-1 basis-[130px]">
                   {carpa.nombre}{' '}
-                  <span className="font-normal text-[#8a8a9c]">{medidaTexto(carpa)}</span>
+                  <span className="font-normal text-[12px] text-[#8a8a9c]">{medidaTexto(carpa)}</span>
                 </span>
                 <span className="flex items-center gap-0.5 shrink-0">
                   <button onClick={() => setModalArea(carpa)}
@@ -1089,9 +1089,9 @@ export default function PaginaSala() {
                 </span>
                 {modo === 'regar' && (
                   <button onClick={() => regarCarpa(carpa)}
-                    className="inline-flex items-center justify-center gap-1 px-2 py-1.5 sm:px-1.5 sm:py-0.5 min-h-[44px] sm:min-h-0 rounded border border-[#1d3a5a] bg-[#38bdf8]/10 hover:bg-[#38bdf8]/20 text-[12px] text-[#38bdf8] transition-colors"
+                    className="inline-flex items-center justify-center gap-1 px-2 py-1.5 sm:px-1.5 sm:py-0.5 min-h-[44px] sm:min-h-[30px] rounded-full border border-[#1d3a5a] bg-[#38bdf8]/10 hover:bg-[#38bdf8]/20 text-[12px] text-[#38bdf8] transition-colors"
                     title={`Regar todas las plantas de ${carpa.nombre}`}>
-                    <Droplets className="w-2.5 h-2.5" /> todas
+                    <Droplets className="w-3 h-3" /> Regar todas
                   </button>
                 )}
                 <span className="text-[#34c97a] tabular-nums shrink-0">
@@ -1227,15 +1227,13 @@ export default function PaginaSala() {
           <div className="relative w-full max-w-lg rounded-3xl bg-[#111118] border border-white/[0.09] shadow-2xl">
             <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/[0.07]">
               <h2 className="font-display font-semibold text-[16px] text-[#ececf1]">Importar datos</h2>
-              <button onClick={() => setModalImport(false)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ececf1]" aria-label="Cerrar">
-                <X className="w-4 h-4" />
-              </button>
+              <button onClick={() => setModalImport(false)} className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors" aria-label="Cerrar"><X className="w-4 h-4" /></button>
             </div>
             <div className="p-5 space-y-3">
               <p className="text-[12px] text-[#8f8f9f] leading-relaxed">
                 Pegá acá el JSON exportado. Acepta el export de GrowFlow o el localStorage de la app vieja
                 (en esa app, abrí la consola con F12 y ejecutá{' '}
-                <code className="font-mono text-[12px] text-[#c4b5fd] bg-white/[0.04] px-1 py-0.5 rounded">copy(localStorage.getItem('registro-riego-v1'))</code>
+                <code className="font-mono text-[12px] text-[#c4b5fd] bg-white/[0.04] px-2 py-0.5 rounded-full">copy(localStorage.getItem('registro-riego-v1'))</code>
                 {' '}para copiarlo). Los riegos se suman sin duplicar; las genéticas y posiciones se actualizan.
               </p>
               <textarea
@@ -1346,9 +1344,7 @@ function ModalArea({ area, orden, nombreInicial = '', onClose, onGuardado }: {
           <h2 className="font-display font-semibold text-[16px] text-[#ececf1]">
             {area ? `Editar ${area.nombre}` : 'Nueva área'}
           </h2>
-          <button onClick={onClose} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ececf1]" aria-label="Cerrar">
-            <X className="w-4 h-4" />
-          </button>
+          <button onClick={onClose} className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors" aria-label="Cerrar"><X className="w-4 h-4" /></button>
         </div>
 
         <div className="p-5 space-y-4">
@@ -1407,7 +1403,7 @@ function ModalArea({ area, orden, nombreInicial = '', onClose, onGuardado }: {
             <p className="text-[12px] text-[#8a8a9c] mt-1">Proponemos la grilla; si no coincide con el espacio real, corregila abajo.</p>
           </div>
 
-          <div className="rounded-xl bg-white/[0.04] border border-white/[0.07] p-3">
+          <div className="rounded-2xl bg-white/[0.04] border border-white/[0.07] p-3">
             <div className="flex items-end gap-2">
               <div className="flex-1">
                 <label className={etiquetaCampo} htmlFor="area-cols">Columnas</label>

@@ -90,7 +90,7 @@ export default function PaginaHistoriaPlanta() {
   const g = genetica
   return (
     <div className="flex-1 min-h-0 overflow-y-auto bg-[#0a0a0f] text-[#d4d4dd] font-sans">
-      <div className={`${cabecera} sm:mx-[max(1.5rem,calc((100%-720px)/2))]!`}>
+      <div className={`${cabecera}`}>
         <div className="flex items-center gap-3">
           <Link to="/plantas" aria-label="Volver a Plantas" className="flex-shrink-0 w-11 h-11 inline-flex items-center justify-center rounded-2xl bg-black/30 text-[#d4d4dd] hover:text-white"><ArrowLeft className="w-5 h-5" /></Link>
           <div className="min-w-0">
@@ -100,7 +100,7 @@ export default function PaginaHistoriaPlanta() {
         </div>
       </div>
 
-      <div className="px-3 sm:px-6 py-4 pb-20 max-w-3xl mx-auto">
+      <div className="px-3 sm:px-6 py-4 pb-20">
         {/* Cabecera: identidad + QR */}
         <div className="rounded-3xl bg-[#111118] border border-white/[0.07] p-3 sm:p-4 flex flex-col sm:flex-row gap-4 items-start">
           <div className="min-w-0 flex-1 w-full">

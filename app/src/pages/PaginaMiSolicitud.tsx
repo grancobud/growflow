@@ -130,7 +130,7 @@ function Estado({ e, copiado, onCopiar, token, onAdjunto }: {
         <p className="text-[13px] text-[#d4d4dd] mt-2 leading-relaxed">{sigue.detalle}</p>
 
         {sigue.tuTurno && e.codigo_vinculacion && (
-          <div className="mt-3 rounded-xl border border-white/[0.09] bg-white/[0.03] p-3">
+          <div className="mt-3 rounded-2xl border border-white/[0.09] bg-white/[0.03] p-3">
             <div className="flex items-center gap-1.5">
               <KeyRound aria-hidden className="w-3.5 h-3.5 text-[#a3e635]" strokeWidth={1.8} />
               <span className="text-[12px] text-[#8a8a9c] font-medium">

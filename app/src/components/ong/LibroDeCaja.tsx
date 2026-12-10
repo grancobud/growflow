@@ -44,7 +44,7 @@ import { confirmarBorrado } from '../../lib/confirmar'
 import { useDialogo } from '../../lib/useDialogo'
 import { hoyLocal } from '../../lib/fechaLocal'
 
-const fmtPesos = (n: number) => '$' + Math.round(n).toLocaleString('es-AR')
+const fmtPesos = (n: number) => (Math.round(n) < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('es-AR')
 
 export function LibroDeCaja({ caja, onCambio }: {
   caja: AsientoCaja[]
@@ -463,9 +463,7 @@ function ModalMovimientoInterno({ onCerrar, onGuardado }: {
         <div className="px-4 py-3 border-b border-white/[0.07] flex items-center gap-2 flex-shrink-0">
           <h3 className="font-display font-semibold text-[16px] text-[#ececf1] flex-1 basis-[200px] min-w-0">Movimiento interno</h3>
           <button onClick={onCerrar} aria-label="Cerrar"
-            className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center rounded-xl text-[#8a8a9c] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">
-            <X className="w-4 h-4" />
-          </button>
+            className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors"><X className="w-4 h-4" /></button>
         </div>
 
         <div className="p-4 space-y-3 overflow-y-auto">

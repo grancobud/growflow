@@ -392,7 +392,7 @@ function Fila({ s, onCambiar, onAlta, onCopiarLink }: {
         </p>
       )}
 
-      <div className="flex gap-2 mt-2.5 flex-wrap">
+      <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 mt-2.5">
         {abierta && (
           <>
             <button onClick={() => onAlta(s)} className={btnPrimario}>

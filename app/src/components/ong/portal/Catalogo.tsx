@@ -236,11 +236,11 @@ export function Catalogo({ lotes, pedidos, dispensas = [], geneticas, gramosCose
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 flex-wrap">
                       <p className="tabular-nums text-[13px] text-[#ececf1]">{l.codigo}</p>
-                      <span className="text-[12px] px-1.5 py-0.5 rounded bg-white/[0.04] border border-white/[0.09] text-[#a6a6b5]">
+                      <span className="text-[12px] px-2 py-0.5 rounded-full bg-white/[0.04] border border-white/[0.09] text-[#a6a6b5]">
                         {l.producto}
                       </span>
                       {l.activo === false && (
-                        <span className="text-[12px] px-1.5 py-0.5 rounded bg-white/[0.04] text-[#8a8a9c]">inactivo</span>
+                        <span className="text-[12px] px-2 py-0.5 rounded-full bg-white/[0.04] text-[#8a8a9c]">inactivo</span>
                       )}
                     </div>
                     <p className="text-[13px] text-[#8a8a9c] mt-1">
@@ -430,9 +430,7 @@ function ModalLote({ lote, geneticas, lotes, pedidos, dispensas, documentos, onC
             {f.id ? `Lote ${f.codigo}` : 'Nuevo lote'}
           </h3>
           <button onClick={onCerrar} aria-label="Cerrar"
-            className="ml-auto min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center rounded-xl text-[#8a8a9c] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">
-            <X className="w-4 h-4" />
-          </button>
+            className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors ml-auto"><X className="w-4 h-4" /></button>
         </div>
 
         <div className="p-4 space-y-3">

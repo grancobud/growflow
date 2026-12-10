@@ -109,7 +109,7 @@ export default function PaginaEstadisticas() {
 
   return (
     <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden ct-page-scroll bg-[#0a0a0f] text-[#d4d4dd] font-sans">
-      <div className={`${cabecera} sm:mx-[max(1.5rem,calc((100%-1104px)/2))]!`}>
+      <div className={`${cabecera}`}>
         {/* En el telefono el titulo va en su renglon y el selector abajo, a lo
             ancho: compartiendo fila, el subtitulo quedaba en «La asociación: la …». */}
         <div className="flex flex-wrap items-center gap-2 sm:gap-4">
@@ -157,7 +157,7 @@ export default function PaginaEstadisticas() {
             <Kpi etiqueta="Personas" valor={fmtNum(personas.vinculadas)}
               icono={<Users className="w-3 h-3" />} color={LILA}
               pie={<>{personas.activas} activas · {mesActual ? `+${mesActual.altas} este mes` : ''}</>} />
-            <Kpi etiqueta="Retiraron (90 días)" valor={fmtNum(vuelven.recientes)}
+            <Kpi etiqueta="Retiraron en 90 d" valor={fmtNum(vuelven.recientes)}
               icono={<HandCoins className="w-3 h-3" />}
               pie={<>{vuelven.vuelven} ya venían · {vuelven.nuevas} nuevas</>} />
             <Kpi etiqueta={`Entró (${total.meses} m)`} valor={fmtCorto(total.ingresos)}
@@ -327,7 +327,7 @@ export default function PaginaEstadisticas() {
 
 function Cifra({ n, t, color, icono }: { n: number; t: string; color: string; icono?: React.ReactNode }) {
   return (
-    <div className="rounded-xl bg-white/[0.04] border border-white/[0.07] p-2.5">
+    <div className="rounded-2xl bg-white/[0.04] border border-white/[0.07] p-2.5">
       <div className="flex items-center gap-1 text-[12px] text-[#8a8a9c] font-medium">
         {icono}<span className="truncate">{t}</span>
       </div>

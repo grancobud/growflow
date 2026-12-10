@@ -13,7 +13,7 @@ import {
   type ResumenEconomico, type VidaUtil, type ItemAmortizado,
 } from '../../lib/econometria'
 
-const fmt = (n: number) => '$' + Math.round(n).toLocaleString('es-AR')
+const fmt = (n: number) => (Math.round(n) < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('es-AR')
 const fmtG = (n: number) => Math.round(n).toLocaleString('es-AR')
 const pct = (parte: number, total: number) => total > 0 ? (parte / total) * 100 : 0
 
@@ -107,7 +107,7 @@ export function CostoPorGramo({ eco, material, nCosechas, plantasActivas, planta
           vas a gastar si comprás toda la lista. Mezclarlos daría un costo por
           gramo que no corresponde a ninguna realidad. */}
       {eco.faltantes > 0 && (
-        <div className="mt-3.5 rounded-xl bg-[#15151d]/80 border border-white/[0.09] p-3">
+        <div className="mt-3.5 rounded-2xl bg-[#15151d]/80 border border-white/[0.09] p-3">
           <div className="flex items-baseline justify-between gap-2 flex-wrap">
             <div className="text-[12px] text-[#8f8f9f] font-medium">
               Si comprás lo que falta
@@ -163,7 +163,7 @@ export function CostoPorGramo({ eco, material, nCosechas, plantasActivas, planta
           los gramos divididos cero cosechas. Antes decia «si rinden como las
           ya cosechadas (53g promedio)» sobre 795 g que no cosecho nadie. */}
       {hay && plantasEnFlora > 0 && costoProyectado != null && nCosechas > 0 && (
-        <div className="mt-3.5 rounded-xl bg-[#0d120a]/70 border border-[#243018] p-3">
+        <div className="mt-3.5 rounded-2xl bg-[#0d120a]/70 border border-[#243018] p-3">
           <div className="text-[12px] text-[#a6a6b5] font-medium mb-1.5">
             Proyección del ciclo en curso
           </div>

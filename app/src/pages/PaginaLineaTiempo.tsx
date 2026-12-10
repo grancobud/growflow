@@ -173,7 +173,7 @@ export default function PaginaLineaTiempo() {
 
       {cargando ? (
         <div className="px-3 sm:px-6 py-6 space-y-3">
-          {Array.from({ length: 6 }).map((_, i) => <div key={i} className="h-16 rounded-xl bg-[#111118] border border-white/[0.07] animate-pulse" />)}
+          {Array.from({ length: 6 }).map((_, i) => <div key={i} className="h-16 rounded-3xl bg-[#111118] border border-white/[0.07] animate-pulse" />)}
         </div>
       ) : perfiles.length === 0 ? (
         <div className="py-16 text-center">
@@ -328,7 +328,7 @@ function ModalEditar({ perfil, onCerrar, onGuardado }: { perfil: Perfil; onCerra
             <h2 className="font-display font-semibold text-[16px] text-[#ececf1] truncate">{g.nombre}</h2>
             <div className="text-[12px] text-[#8a8a9c]">{perfil.auto ? 'Automática' : 'Feminizada'}{g.genotipo ? ' · ' + g.genotipo : ''}{g.banco ? ' · ' + g.banco : ''}</div>
           </div>
-          <button onClick={onCerrar} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] border border-white/[0.07] bg-white/[0.03] rounded-xl text-[#a6a6b5] hover:text-[#ececf1]" aria-label="Cerrar"><X className="w-5 h-5" /></button>
+          <button onClick={onCerrar} className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors" aria-label="Cerrar"><X className="w-4 h-4" /></button>
         </div>
         <div className="p-4 space-y-3">
           <div><label className={etiquetaCampo}>Fecha de germinación</label><input type="date" className={inputFormulario} value={germ} onChange={e => setGerm(e.target.value)} /><p className="text-[12px] text-[#8a8a9c] mt-1">Se aplica a las {perfil.cantidad} plantas de esta variedad.</p></div>

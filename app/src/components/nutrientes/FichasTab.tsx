@@ -91,7 +91,7 @@ export default function FichasTab({ onClonar }: { onClonar?: (p: Perfil, nombre:
               className={`${inp} pl-8`} />
           </div>
           <button onClick={() => setEditando('nueva')}
-            className="flex items-center gap-1.5 px-3 py-2 min-h-[42px] rounded-xl text-[14px] font-medium bg-[#a3e635]/15 border border-[#a3e635]/30 text-[#d9f99d] hover:bg-[#a3e635]/25 transition-colors flex-shrink-0">
+            className="flex items-center gap-1.5 px-3 py-2 min-h-[42px] rounded-xl text-[14px] font-semibold bg-gradient-to-b from-[#bef264] to-[#a3e635] border border-transparent text-[#0a0a0f] hover:brightness-105 transition-colors flex-shrink-0">
             <Plus className="w-4 h-4" strokeWidth={2} /> Nueva ficha
           </button>
         </div>
@@ -173,11 +173,11 @@ function TarjetaFicha({ f, onEditar, onBorrar, onClonar }: {
 
       <div className="flex items-center gap-1.5 flex-wrap">
         {f.verificado ? (
-          <span className="inline-flex items-center gap-1 text-[13px] px-1.5 py-0.5 rounded bg-[#a3e635]/10 border border-[#a3e635]/30 text-[#d9f99d]">
+          <span className="inline-flex items-center gap-1 text-[13px] px-2 py-0.5 rounded-full bg-[#a3e635]/10 border border-[#a3e635]/30 text-[#d9f99d]">
             <CheckCircle2 className="w-3 h-3" strokeWidth={2} /> Cierra la cuenta
           </span>
         ) : (
-          <span className="inline-flex items-center gap-1 text-[13px] px-1.5 py-0.5 rounded bg-[#f59e0b]/10 border border-[#78500f] text-[#fcd34d]">
+          <span className="inline-flex items-center gap-1 text-[13px] px-2 py-0.5 rounded-full bg-[#f59e0b]/10 border border-[#78500f] text-[#fcd34d]">
             <AlertTriangle className="w-3 h-3" strokeWidth={2} /> La etiqueta no cierra
           </span>
         )}
@@ -188,7 +188,7 @@ function TarjetaFicha({ f, onEditar, onBorrar, onClonar }: {
       {Object.keys(f.composicion).length > 0 && (
         <div className="flex flex-wrap gap-1">
           {ELEMENTOS.filter(e => (f.composicion[e.key] ?? 0) > 0).map(e => (
-            <span key={e.key} className="text-[13px] tabular-nums px-1.5 py-0.5 rounded bg-white/[0.04] border border-white/[0.07] text-[#a6a6b5]">
+            <span key={e.key} className="text-[13px] tabular-nums px-2 py-0.5 rounded-full bg-white/[0.04] border border-white/[0.07] text-[#a6a6b5]">
               <span className="text-[#8a8a9c]">{e.key}</span> {f.composicion[e.key]}
             </span>
           ))}
@@ -303,9 +303,7 @@ function ModalFicha({ inicial, onCerrar, onGuardado }: {
             {inicial ? `${inicial.marca} · ${inicial.producto}` : 'Nueva ficha técnica'}
           </h3>
           <button onClick={onCerrar} aria-label="Cerrar"
-            className="ml-auto p-2 rounded-xl text-[#8a8a9c] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">
-            <X className="w-4 h-4" strokeWidth={2} />
-          </button>
+            className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors ml-auto"><X className="w-4 h-4" /></button>
         </div>
 
         <div className="p-4 space-y-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
@@ -396,7 +394,7 @@ function ModalFicha({ inicial, onCerrar, onGuardado }: {
               Cancelar
             </button>
             <button onClick={guardar} disabled={guardando}
-              className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 min-h-[44px] rounded-xl text-[14px] font-medium bg-[#a3e635]/15 border border-[#a3e635]/30 text-[#d9f99d] hover:bg-[#a3e635]/25 transition-colors disabled:opacity-50">
+              className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 min-h-[44px] rounded-xl text-[14px] font-semibold bg-gradient-to-b from-[#bef264] to-[#a3e635] border border-transparent text-[#0a0a0f] hover:brightness-105 transition-colors disabled:opacity-50">
               {guardando ? <Loader2 className="w-4 h-4 animate-spin" /> : <Beaker className="w-4 h-4" strokeWidth={1.8} />}
               {inicial ? 'Guardar cambios' : 'Crear ficha'}
             </button>

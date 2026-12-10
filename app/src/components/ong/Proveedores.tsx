@@ -19,7 +19,7 @@ import {
 } from '../../lib/ong'
 import { ModalFormulario } from './ModalFormulario'
 
-const pesos = (n: number) => `$${Math.round(n).toLocaleString('es-AR')}`
+const pesos = (n: number) => (Math.round(n) < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('es-AR')
 
 export function Proveedores({ lotes = [], entidad }: {
   lotes?: LoteIngreso[]

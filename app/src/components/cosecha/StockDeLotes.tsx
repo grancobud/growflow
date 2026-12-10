@@ -29,7 +29,7 @@ const g = (n: number) => `${Math.round(n).toLocaleString('es-AR')} g`
 
 function Tarjeta({ rotulo, valor, tono }: { rotulo: string; valor: string; tono?: string }) {
   return (
-    <div className="rounded-xl border border-white/[0.08] bg-white/[0.04] p-3">
+    <div className="rounded-2xl border border-white/[0.08] bg-white/[0.04] p-3">
       <p className={rotuloSeccion}>{rotulo}</p>
       <p className={`mt-1 text-[17px] font-display font-bold ${tono ?? 'text-[#ececf1]'}`}>{valor}</p>
     </div>
@@ -73,7 +73,7 @@ export function StockDeLotes() {
       </div>
 
       {t.sobregirados > 0 && (
-        <div className="flex items-start gap-2 rounded-xl border border-[#5a4a20] bg-[#f59e0b]/10 p-3">
+        <div className="flex items-start gap-2 rounded-2xl border border-[#5a4a20] bg-[#f59e0b]/10 p-3">
           <AlertTriangle className="w-4 h-4 text-[#f59e0b] flex-shrink-0 mt-0.5" />
           <p className="text-[13px] leading-relaxed text-[#f59e0b]">
             {t.sobregirados === 1

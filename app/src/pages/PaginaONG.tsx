@@ -584,7 +584,7 @@ export default function PaginaONG() {
       {/* LA CABECERA YA NO ES STICKY (09/12/2026). Con las dos botoneras en
           grilla mide ~250 px en el celular: fija arriba se comía media pantalla
           en cada solapa. Scrollea con el contenido, como el Panel. */}
-      <div className={`${cabecera} mx-4! sm:mx-6! lg:mx-8!`}>
+      <div className={cabecera}>
         {/* El título con la misma escala que el Panel (19/24 px) y el ícono en
             su ficha, como en el menú. `flex-1` en el bloque del título para que
             el botón quede contra el margen sin `ml-auto`. */}
@@ -865,7 +865,7 @@ function Estado({ entidad, vencimientos, capacidad, requisitos, nPacientes, padr
   return (
     <div className="space-y-4">
       {alarmas.length > 0 && (
-        <div className="rounded-xl border p-3 sm:p-4" style={{ background: 'rgba(122,40,32,0.10)', borderColor: '#7a2820' }}>
+        <div className="rounded-2xl border p-3 sm:p-4" style={{ background: 'rgba(122,40,32,0.10)', borderColor: '#7a2820' }}>
           <div className="flex items-center gap-2 mb-1">
             <AlertTriangle className="w-4 h-4 text-[#ff8a7a]" />
             <h3 className="font-display font-semibold text-[16px] text-[#ff8a7a]">
@@ -891,7 +891,7 @@ function Estado({ entidad, vencimientos, capacidad, requisitos, nPacientes, padr
               <div key={v.clave} className="rounded-xl bg-white/[0.04] border border-white/[0.07] px-3 py-2.5">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="text-[13px] font-medium text-[#ececf1]">{v.titulo}</span>
-                  <span className="text-[12px] px-1.5 py-0.5 rounded font-medium border"
+                  <span className="text-[12px] px-2 py-0.5 rounded-full font-medium border"
                     style={{ color: c.txt, background: c.bg, borderColor: c.borde }}>
                     {v.fecha ? c.label : 'sin cargar'}
                   </span>
@@ -1299,7 +1299,7 @@ function Autoridades({ autoridades, entidad, onCambio }: {
                   onChange={e => setForm({ ...form, hasta: e.target.value || null })} />
                 <AyudaCampo id="autoridad" campo="Mandato hasta" /></label>
             </div>
-            <div className="space-y-0.5 pt-1 border-t border-white/[0.07]">
+            <div className="grid gap-1 pt-3 border-t border-white/[0.07]">
               <span className={etiquetaCampo}>Requisitos de la Resolución 1780</span>
               <Check label="Antecedentes penales sin observaciones" v={!!form.antecedentes_penales_ok}
                 on={v => setForm({ ...form, antecedentes_penales_ok: v })} />
@@ -1432,7 +1432,7 @@ function Chip({ ok, txt }: { ok: boolean; txt: string }) {
 function Check({ label, v, on }: { label: string; v: boolean; on: (v: boolean) => void }) {
   return (
     <button type="button" onClick={() => on(!v)}
-      className="inline-flex items-center gap-2 text-[13px] text-[#d4d4dd] min-h-[44px] sm:min-h-0">
+      className="flex items-center gap-2.5 text-left text-[14px] text-[#d4d4dd] min-h-[44px] sm:min-h-[36px]">
       {v ? <CheckCircle2 className="w-4 h-4 text-[#bef264]" /> : <Circle className="w-4 h-4 text-[#8a8a9c]" />}
       {label}
     </button>
@@ -1448,13 +1448,11 @@ function Modal({ titulo, onCerrar, children }: { titulo: string; onCerrar: () =>
         <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.07] sticky top-0 bg-[#111118]">
           <h3 className="font-display font-semibold text-[17px] text-[#ececf1]">{titulo}</h3>
           <button onClick={onCerrar} aria-label="Cerrar"
-            className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center text-[#8f8f9f] hover:text-[#ececf1]">
-            <X className="w-4 h-4" />
-          </button>
+            className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors"><X className="w-4 h-4" /></button>
         </div>
         <div className="p-4">{children}</div>
-        <div className="px-4 py-3 border-t border-white/[0.07] sticky bottom-0 bg-[#111118]">
-          <button onClick={onCerrar} className="w-full min-h-[44px] flex items-center justify-center rounded-xl border border-white/[0.09] text-[13px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">Cerrar</button>
+        <div className="px-4 py-3 border-t border-white/[0.07] sticky bottom-0 bg-[#111118] rounded-b-3xl">
+          <button onClick={onCerrar} className="w-full min-h-[44px] flex items-center justify-center rounded-xl border border-white/[0.09] text-[14px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">Cerrar</button>
         </div>
       </div>
     </div>
