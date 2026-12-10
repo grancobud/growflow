@@ -20,6 +20,7 @@
 //   - https://www.codemzy.com/blog/fix-chunkloaderror-react
 
 import { lazy, type ComponentType } from 'react'
+import { traerVersionNueva } from './versionNueva'
 
 const SW_RELOAD_FLAG = 'canntrace_lazy_reloaded_at'
 const RELOAD_COOLDOWN_MS = 10_000
@@ -88,7 +89,7 @@ export function lazyWithRetry<T extends ComponentType<unknown>>(
           markReload()
           console.warn(`[lazyWithRetry] Recargando index.html para traer chunks nuevos...`)
           // Hard reload — baja index.html del origen con los hashes actuales
-          window.location.reload()
+          void traerVersionNueva()
           // Retornar promesa pendiente mientras reload sucede
           return new Promise<{ default: T }>(() => { /* never resolves */ })
         }
