@@ -9,11 +9,10 @@ export default function PaginaCreadorNutrientes() {
         <div className="flex items-center gap-2 sm:gap-4 w-full">
           <div className="min-w-0">
             <h1 className={tituloPantalla}>
-              Calculadora creadora de fertilizantes
+              Fertilizantes
             </h1>
             <div className={bajadaPantalla}>
-              Perfil objetivo → sales e insumos necesarios
-              <span className="hidden sm:inline"><span className="text-[#30303e] mx-1">│</span>Solver NNLS · base de sales · presets coco</span>
+              Elegí la etapa y te digo cuánto pesar de cada sal
             </div>
           </div>
           <div className="flex-1" />

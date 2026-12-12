@@ -77,28 +77,28 @@ export default function FichasTab({ onClonar }: { onClonar?: (p: Perfil, nombre:
   }
 
   return (
-    <div className="space-y-4">
-      <div className={`${card} p-3 sm:p-4`}>
-        <div className="flex items-center gap-2 flex-wrap">
-          <FileText className="w-4 h-4 text-[#a78bfa] flex-shrink-0" strokeWidth={1.8} />
-          <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">Fichas técnicas</h3>
-          <span className="text-[14px] text-[#8a8a9c]">
-            {fichas.length} producto{fichas.length === 1 ? '' : 's'} comercial{fichas.length === 1 ? '' : 'es'}
+    <div className="space-y-3">
+      <div className={`${card} space-y-3`}>
+        <div className="flex items-start gap-3">
+          <span className="w-9 h-9 rounded-xl bg-[#a78bfa]/10 border border-[#a78bfa]/20 flex items-center justify-center flex-shrink-0">
+            <FileText className="w-4 h-4 text-[#a78bfa]" strokeWidth={1.8} />
           </span>
-          <div className="relative ml-auto flex-1 sm:flex-none sm:w-56 min-w-[140px]">
-            <Search className="w-3.5 h-3.5 text-[#8a8a9c] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" strokeWidth={1.8} />
-            <input value={busca} onChange={e => setBusca(e.target.value)} placeholder="Buscar marca, producto, sal…"
-              className={`${inp} pl-8`} />
+          <div className="flex-1 min-w-0">
+            <h3 className="font-display font-semibold text-[17px] text-[#ececf1] leading-tight">Etiquetas de tus fertilizantes</h3>
+            <p className="text-[13px] text-[#8a8a9c] leading-snug mt-0.5">Sacale foto a la etiqueta de cada producto que tengas: después lo podés copiar con sales sueltas.</p>
           </div>
-          <button onClick={() => setEditando('nueva')}
-            className="flex items-center gap-1.5 px-3 py-2 min-h-[42px] rounded-xl text-[14px] font-semibold bg-gradient-to-b from-[#bef264] to-[#a3e635] border border-transparent text-[#0a0a0f] hover:brightness-105 transition-colors flex-shrink-0">
-            <Plus className="w-4 h-4" strokeWidth={2} /> Nueva ficha
-          </button>
         </div>
-        <p className="text-[14px] text-[#8a8a9c] mt-2 leading-relaxed">
-          Subí el PDF o la foto de la etiqueta de cada fertilizante que tengas. Guardá lo que declara y de qué
-          sales sale, y después clonás la marca sabiendo el origen de cada elemento.
-        </p>
+        <button onClick={() => setEditando('nueva')}
+          className="w-full flex items-center justify-center gap-1.5 min-h-[48px] rounded-xl text-[14px] font-semibold bg-gradient-to-b from-[#bef264] to-[#a3e635] text-[#0a0a0f] hover:brightness-105 transition">
+          <Plus className="w-4 h-4" strokeWidth={2} /> Cargar una etiqueta
+        </button>
+        {fichas.length > 3 && (
+          <div className="relative">
+            <Search className="w-4 h-4 text-[#6e6e80] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" strokeWidth={1.8} />
+            <input value={busca} onChange={e => setBusca(e.target.value)} placeholder={`Buscar entre ${fichas.length} productos`}
+              className={`${inp} pl-9 min-h-[44px]`} />
+          </div>
+        )}
       </div>
 
       {cargando ? (
@@ -106,12 +106,9 @@ export default function FichasTab({ onClonar }: { onClonar?: (p: Perfil, nombre:
           <Loader2 className="w-5 h-5 text-[#8a8a9c] animate-spin mx-auto" />
         </div>
       ) : porMarca.length === 0 ? (
-        <div className={`${card} p-10 text-center`}>
-          <FileText className="w-8 h-8 text-[#2a2a3a] mx-auto mb-3" strokeWidth={1.5} />
-          <p className="text-[15px] text-[#8f8f9f]">
-            {busca ? 'Ningún producto coincide con la búsqueda.' : 'Todavía no cargaste ninguna ficha.'}
-          </p>
-        </div>
+        <p className="text-[14px] text-[#8a8a9c] py-6 text-center leading-relaxed">
+          {busca ? 'Ningún producto coincide con la búsqueda.' : <>Todavía no cargaste ninguna etiqueta.<br />Tocá «Cargar una etiqueta» para empezar.</>}
+        </p>
       ) : porMarca.map(([marca, items]) => (
         <div key={marca} className="space-y-2">
           <div className="flex items-baseline gap-2 px-0.5">
