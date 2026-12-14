@@ -34,6 +34,20 @@ describe('sala 3D', () => {
     expect(c.lugares[3].z).toBeCloseTo(c.lugares[0].z)
   })
 
+  it('el lado con más lugares va sobre el lado más largo de la cama', () => {
+    // Sala 2 de Aguará: 3,75 × 1,85 m con grilla de 11 × 7. Sin girar, quedaban
+    // 11 plantas en 1,85 m (17 cm cada una) y 7 en 3,75 m.
+    const [c] = camasDe([area('a', 11, 7, 3.75, 1.85)])
+    expect([c.ancho, c.largo]).toEqual([1.85, 3.75])
+    const paso = (a: number, b: number) => Math.abs(a - b)
+    const aLoLargo = paso(c.lugares[0].z, c.lugares[1].z), aLoAncho = paso(c.lugares[0].x, c.lugares[11].x)
+    expect(aLoLargo).toBeGreaterThan(0.3) // 34 cm entre plantas
+    expect(aLoAncho).toBeGreaterThan(0.25) // 26 cm
+    // Con la grilla y las medidas en el mismo sentido, no se toca.
+    const [d] = camasDe([area('b', 11, 7, 1.85, 3.75)])
+    expect([d.ancho, d.largo]).toEqual([1.85, 3.75])
+  })
+
   it('ninguna planta cae fuera de su cama ni repite lugar', () => {
     const c = camasDe([area('a', 6, 3), area('b', 5, 4, 2, 3)])
     for (const cama of c) for (const l of cama.lugares) {

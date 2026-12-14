@@ -4,6 +4,7 @@
 // ============================================================================
 
 import { supabase } from './supabase'
+import { achicarFoto } from './achicarFoto'
 
 export type TipoGenetica = 'Feminizada' | 'Automatica' | 'Regular' | 'Esqueje' | 'Desconocido'
 export type FasePlanta =
@@ -595,7 +596,9 @@ export const cultivoService = {
   // Devuelve el PATH dentro del bucket, no una URL publica: el bucket `fotos`
   // es privado y las fotos se muestran con <FotoPrivada>, que pide una URL
   // firmada. Guardar la URL publica dejaria la foto accesible sin login.
-  async subirFoto(file: File): Promise<string> {
+  async subirFoto(original: File): Promise<string> {
+    // Achicada antes de subir: una foto de 3 MB dejaba trabada la pantalla que la muestra.
+    const file = await achicarFoto(original)
     const ext = (file.name.split('.').pop() || 'jpg').toLowerCase()
     const nombre = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`
     const { error } = await supabase.storage.from('fotos').upload(nombre, file, {
