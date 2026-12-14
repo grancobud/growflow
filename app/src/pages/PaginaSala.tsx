@@ -1139,7 +1139,7 @@ export default function PaginaSala() {
             return (
             <div key={carpa.id} style={{ maxWidth: colsVista * (anchoCelda + 5) + 20 }}
               className="w-full lg:w-auto rounded-3xl bg-[#111118] border border-white/[0.07] p-3">
-              <h2 className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] font-semibold text-[#ececf1] mb-2 whitespace-nowrap">
+              <h2 className={`flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] font-semibold text-[#ececf1] ${sin3D ? 'mb-2' : ''} whitespace-nowrap`}>
                 <span className="truncate min-w-0 flex-1 basis-[130px]">
                   {carpa.nombre}{' '}
                   <span className="font-normal text-[12px] text-[#8a8a9c]">{medidaTexto(carpa)}</span>
@@ -1180,6 +1180,10 @@ export default function PaginaSala() {
                   puede ser de 76px, que es donde el codigo respira sin que la
                   letra tenga que crecer. El `overflow-x` queda igual: es la red
                   para las areas que no se pueden rotar. */}
+              {/* EL TABLERO PLANO ES EL PLAN B (14/12/2026): las plantas se ven y se
+                  mueven en la Sala 3D de arriba. Esto se dibuja sólo si el dispositivo
+                  no puede con el 3D, para que nunca quede la sala sin mostrar. */}
+              {sin3D && (
               <div className="overflow-x-auto -mx-0.5 px-0.5">
               <div className="grid gap-[5px] w-max"
                 style={{ gridTemplateColumns: `repeat(${colsVista}, ${anchoCelda}px)`, ['--slot' as string]: `${anchoCelda}px` }}>
@@ -1203,6 +1207,7 @@ export default function PaginaSala() {
                 })}
               </div>
               </div>
+              )}
             </div>
           )})}
           <button onClick={() => setModalArea('nueva')}
