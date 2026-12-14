@@ -15,50 +15,61 @@ import { Plus, X, Loader2, Trash2, Pencil, ChevronLeft, ChevronRight, SlidersHor
 import {
   calendarioService, COLOR_CAL, TIPOS_CAL, REPETICIONES, LABEL_CAL, ICONO_CAL,
   type EventoCal, type TipoCal, type Recordatorio, type Repeticion, iconoCal } from '../lib/calendario'
-import { btnPrimario, btnSutil, tarjetaLimpia } from '../lib/ui'
-import { hoyLocal } from '../lib/fechaLocal'
+import { btnPrimario, btnSutil, tarjetaLimpia, cabecera, tituloPantalla, bajadaPantalla } from '../lib/ui'
+import { hoyLocal, fechaLocal } from '../lib/fechaLocal'
 import { useAnchoDesde, SM } from '../lib/useAnchoDesde'
 
 // text-[16px] en celular: iOS Safari hace zoom sobre cualquier campo con letra
 // menor y deja el formulario descuadrado. En desktop vuelve al tamaño real.
-const inputCls = 'w-full px-3 py-2.5 sm:py-2 rounded-lg bg-[#15151d] border border-[#2a2a3a] text-[16px] sm:text-[12.5px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#a3e635]/60 transition-colors'
-const labelCls = 'block text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium mb-1'
+const inputCls = 'w-full px-3 py-2.5 sm:py-2 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[14px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#a3e635]/60 transition-colors'
+const labelCls = 'block text-[12px] text-[#8a8a9c] font-medium mb-1'
 
 const hoyISO = () => hoyLocal()
 
 /**
- * Como se dibuja cada evento adentro de una celda del calendario.
+ * UN SOLO RENGLÓN POR TIPO Y POR DÍA (10/12/2026, «queda feo», Gastón).
  *
- * Por defecto FullCalendar pone un puntito y el titulo, y con once tipos de
- * paleta pastel el puntito no distingue nada. Va el icono del tipo, que se lee
- * sin consultar la leyenda.
- *
- * El icono no se encoge (`shrink-0`) y el texto se corta con puntos suspensivos:
- * sin eso, un titulo largo empujaba el icono y las filas de una misma semana
- * quedaban con los iconos a distintas alturas.
+ * Antes iba un ícono por evento: catorce plantas germinadas el mismo día eran
+ * el mismo brote repetido y un «+22 más». Ahora es el ícono una vez y la
+ * cantidad al lado; tocándolo se abre la lista del día.
  */
+interface Grupo { fecha: string; tipo: TipoCal; color: string; eventos: EventoCal[] }
+
+function agruparPor(evs: EventoCal[], clave: (e: EventoCal) => string): Grupo[] {
+  const m = new Map<string, Grupo>()
+  for (const e of evs) {
+    const k = clave(e)
+    const g = m.get(k)
+    if (g) g.eventos.push(e)
+    else m.set(k, { fecha: e.fecha, tipo: e.tipo, color: e.color, eventos: [e] })
+  }
+  return [...m.values()]
+}
+/** La misma anotación cargada en varias plantas es UNA cosa que pasó, no catorce. */
+const juntarIguales = (evs: EventoCal[]) => agruparPor(evs, e => `${e.fecha}|${e.tipo}|${e.detalle ?? e.titulo}`)
+
 function renderEvento(arg: EventContentArg) {
-  const ev = arg.event.extendedProps.ev as EventoCal | undefined
-  const Ic = ev ? iconoCal(ev.tipo) : null
+  const g = arg.event.extendedProps.grupo as Grupo
+  const Ic = iconoCal(g.tipo)
+  const n = g.eventos.length
   return (
-    <div className="flex items-center gap-1 w-full min-w-0 px-1 py-[2px] leading-none">
-      {Ic && <Ic className="w-3 h-3 shrink-0" strokeWidth={2} />}
-      <span className="truncate text-[11px]">{arg.event.title}</span>
+    <div className="flex items-center gap-1.5 w-full min-w-0 h-[24px] px-2 leading-none">
+      <Ic className="w-3.5 h-3.5 shrink-0" strokeWidth={2} />
+      <span className="truncate text-[12px] flex-1">{n > 1 ? (LABEL_CAL[g.tipo] ?? g.tipo) : arg.event.title}</span>
+      {n > 1 && <span className="shrink-0 text-[12px] font-semibold tabular-nums">{n}</span>}
     </div>
   )
 }
 
-/**
- * En el TELEFONO, solo el icono. Una celda mide ~48 px: el titulo se cortaba en
- * «C.» o «P.» y no decia nada. El icono del tipo se reconoce solo, y tocando el
- * dia se abre la lista con los titulos completos.
- */
+/** En el teléfono la celda mide ~50 px: ícono y cantidad, centrados. */
 function renderEventoIcono(arg: EventContentArg) {
-  const ev = arg.event.extendedProps.ev as EventoCal | undefined
-  const Ic = ev ? iconoCal(ev.tipo) : null
+  const g = arg.event.extendedProps.grupo as Grupo
+  const Ic = iconoCal(g.tipo)
+  const n = g.eventos.length
   return (
-    <span className="flex items-center justify-center w-[18px] h-[18px]" title={arg.event.title}>
-      {Ic && <Ic className="w-3 h-3" strokeWidth={2.2} />}
+    <span className="flex items-center justify-center gap-1 w-full h-[24px]" title={LABEL_CAL[g.tipo] ?? g.tipo}>
+      <Ic className="w-[15px] h-[15px] shrink-0" strokeWidth={2} />
+      {n > 1 && <span className="text-[12px] font-semibold leading-none tabular-nums">{n}</span>}
     </span>
   )
 }
@@ -75,10 +86,6 @@ function renderEventoIcono(arg: EventContentArg) {
 // - El número del día va arriba a la izquierda, como se lee una agenda.
 // - Los eventos son pastillas con una franja del color de su tipo.
 const CAL_CSS = `
-.gf-cal-angosto .fc-daygrid-day-events { display:flex; flex-wrap:wrap; gap:2px; padding:0 3px 3px; min-height:0 !important; }
-.gf-cal-angosto .fc-daygrid-event-harness { margin-top:0 !important; }
-.gf-cal-angosto .fc-daygrid-event { margin:0 !important; padding:0 !important; border-radius:5px; }
-.gf-cal-angosto .fc-daygrid-day-bottom { flex-basis:100%; font-size:10px; }
 .gf-cal { --fc-border-color:rgba(255,255,255,0.06); --fc-page-bg-color:#101016; --fc-neutral-bg-color:#0c0c11; --fc-today-bg-color:transparent; overflow-x:hidden; }
 .gf-cal .fc-scrollgrid { table-layout:fixed !important; border:none !important; }
 .gf-cal .fc-scrollgrid, .gf-cal .fc-scrollgrid > table, .gf-cal .fc-col-header, .gf-cal .fc-daygrid-body, .gf-cal .fc-scrollgrid-sync-table { width:100% !important; }
@@ -86,7 +93,7 @@ const CAL_CSS = `
 .gf-cal .fc-daygrid-day-frame { overflow:hidden; }
 .gf-cal .fc { color:#cfcfda; font-family:inherit; }
 .gf-cal .fc .fc-col-header-cell { background:#0c0c11; border-bottom:1px solid rgba(255,255,255,0.06) !important; }
-.gf-cal .fc .fc-col-header-cell-cushion { color:#8a8a9c; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.12em; text-decoration:none; padding:10px 4px; }
+.gf-cal .fc .fc-col-header-cell-cushion { color:#8a8a9c; font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.12em; text-decoration:none; padding:10px 4px; }
 .gf-cal .fc .fc-daygrid-day-top { flex-direction:row; padding:6px 6px 2px; }
 .gf-cal .fc .fc-daygrid-day-number { color:#c4c4d0; font-size:12.5px; font-weight:500; text-decoration:none; padding:0; width:26px; height:26px; display:flex; align-items:center; justify-content:center; border-radius:999px; font-variant-numeric:tabular-nums; }
 .gf-cal .fc .fc-day-today .fc-daygrid-day-number { background:#a3e635; color:#0a0a0f; font-weight:700; box-shadow:0 0 0 3px rgba(163,230,53,0.18); }
@@ -97,12 +104,18 @@ const CAL_CSS = `
 .gf-cal .fc .fc-daygrid-day { cursor:pointer; transition:background-color .15s ease; }
 .gf-cal .fc .fc-daygrid-day:not(.fc-day-other):hover { background:rgba(255,255,255,0.025); }
 .gf-cal .fc-theme-standard td, .gf-cal .fc-theme-standard th { border-color:rgba(255,255,255,0.06); }
-.gf-cal .fc-daygrid-event { border-style:solid !important; border-width:0 0 0 3px !important; border-radius:6px; padding:3px 6px; margin:2px 5px; font-size:11px; font-weight:500; cursor:pointer; transition:filter .12s ease; }
-.gf-cal-angosto .fc-daygrid-event { border-width:0 !important; }
+.gf-cal .fc-daygrid-event { border-style:solid !important; border-width:0 0 0 3px !important; border-radius:8px; padding:0; margin:0 6px 4px !important; overflow:hidden; font-size:12px; font-weight:500; cursor:pointer; transition:filter .12s ease; }
+.gf-cal.gf-cal-angosto .fc-daygrid-event { border-width:0 !important; }
 .gf-cal .fc-daygrid-event:hover { filter:brightness(1.3); }
-.gf-cal .fc .fc-daygrid-day-frame { min-height:72px; }
-@media (min-width: 640px) { .gf-cal .fc .fc-daygrid-day-frame { min-height:104px; } }
-.gf-cal .fc .fc-more-link { color:#a6a6b5; font-size:11px; font-weight:500; padding-left:6px; }
+.gf-cal .fc .fc-daygrid-day-frame { min-height:132px; }
+.gf-cal-angosto .fc .fc-daygrid-day-frame { min-height:94px; }
+.gf-cal-angosto .fc .fc-daygrid-day-top { justify-content:center; padding:6px 0 4px; }
+.gf-cal-angosto .fc .fc-col-header-cell-cushion { letter-spacing:0.04em; padding:10px 0; }
+.gf-cal-angosto .fc .fc-daygrid-event { margin:0 4px 3px !important; padding:0; border-radius:8px; }
+.gf-cal-angosto .fc .fc-daygrid-day-bottom { margin:0 !important; text-align:center; }
+.gf-cal-angosto .fc .fc-more-link { padding:2px 0; float:none; }
+.gf-cal .fc .fc-daygrid-day-top, .gf-cal .fc .fc-day-other .fc-daygrid-day-top { opacity:1; }
+.gf-cal .fc .fc-more-link { color:#a6a6b5; font-size:12px; font-weight:500; padding-left:6px; }
 `
 
 export default function PaginaCalendarioCultivo() {
@@ -148,12 +161,11 @@ export default function PaginaCalendarioCultivo() {
     setTitulo(arg.view.title.replace(' de ', ' '))
   }
 
-  const eventosFC: EventInput[] = useMemo(() => eventos
-    .filter(e => !ocultos.has(e.tipo))
-    .map(e => ({
-      id: e.id, title: e.titulo, start: e.fecha, allDay: true,
-      backgroundColor: e.color + '1f', borderColor: e.color, textColor: e.color,
-      extendedProps: { ev: e },
+  const eventosFC: EventInput[] = useMemo(() => agruparPor(eventos.filter(e => !ocultos.has(e.tipo)), e => `${e.fecha}|${e.tipo}`)
+    .map(g => ({
+      id: `${g.fecha}|${g.tipo}`, title: g.eventos[0].titulo, start: g.fecha, allDay: true,
+      backgroundColor: g.color + '26', borderColor: g.color, textColor: g.color,
+      extendedProps: { grupo: g },
     })), [eventos, ocultos])
 
   const toggleTipo = (t: TipoCal) => setOcultos(prev => {
@@ -161,10 +173,10 @@ export default function PaginaCalendarioCultivo() {
   })
 
   const onEventClick = (arg: EventClickArg) => {
-    // En el telefono el icono mide 18 px: tocarlo abre el dia entero, que es
-    // un blanco que se puede acertar con el dedo.
-    if (!anchoPC) { setDia(arg.event.startStr.slice(0, 10)); return }
-    setDetalle(arg.event.extendedProps.ev as EventoCal)
+    // En el teléfono, o si son varios, se abre la lista del día.
+    const g = arg.event.extendedProps.grupo as Grupo
+    if (!anchoPC || g.eventos.length > 1) { setDia(g.fecha); return }
+    setDetalle(g.eventos[0])
   }
 
   const borrarDetalle = async () => {
@@ -192,29 +204,30 @@ export default function PaginaCalendarioCultivo() {
   const eventosDelDia = dia ? eventos.filter(e => e.fecha === dia && !ocultos.has(e.tipo)) : []
 
   const recargar = () => cargar(rango.desde, rango.hasta)
-  const conteo = (t: TipoCal) => eventos.filter(e => e.tipo === t).length
+  const juntos = juntarIguales(eventos)
+  const conteo = (t: TipoCal) => juntos.filter(g => g.tipo === t).length
 
   return (
     <div className="flex-1 overflow-y-auto bg-[#0a0a0f] text-[#d4d4dd] font-sans">
       <style>{CAL_CSS}</style>
-      <div className="sticky top-0 z-40 bg-[#0a0a0f]/90 backdrop-blur supports-[backdrop-filter]:bg-[#0a0a0f]/75 border-b border-[#1f1f2b]">
+      <div className={`${cabecera}`}>
         {/* La misma cabecera que el Panel y la Sala: título grande, el dato del
             mes abajo y la acción principal a la derecha. */}
-        <div className="mx-auto max-w-[1120px] flex items-center gap-3 sm:gap-4 px-4 sm:px-6 lg:px-8 py-3 sm:py-4">
+        <div className="flex items-center gap-3 sm:gap-4">
           <div className="min-w-0">
-            <h1 className="font-display font-bold tracking-[-0.02em] text-[19px] sm:text-[24px] leading-tight text-[#ececf1]">Calendario</h1>
-            <p className="mt-1 text-[11px] sm:text-[12px] text-[#8a8a9c]">
-              <span className="text-[#ececf1] font-medium tabular-nums">{eventos.length}</span> {eventos.length === 1 ? 'evento' : 'eventos'} en este mes
+            <h1 className={tituloPantalla}>Calendario</h1>
+            <p className={bajadaPantalla}>
+              <span className="text-[#ececf1] font-medium tabular-nums">{juntos.length}</span> {juntos.length === 1 ? 'evento' : 'eventos'} en este mes
             </p>
           </div>
           <div className="flex-1" />
           <button onClick={() => { setEditRec(null); setFechaPre(hoyISO()); setModal(true) }} className={btnPrimario}>
-            <Plus aria-hidden className="w-4 h-4" /> <span className="hidden sm:inline">Recordatorio</span>
+            <Plus aria-hidden className="w-4 h-4" /> <span>Recordatorio</span>
           </button>
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1120px] px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-24 space-y-4">
+      <div className="w-full px-3 sm:px-6 pt-4 sm:pt-6 pb-24 space-y-4">
         {/* Filtros por tipo: chips con el ícono en el color del tipo. Tocar uno
             lo oculta; el chip queda apagado para que se vea qué falta.
             EN EL CELULAR VAN DETRÁS DE UN BOTÓN: los nueve chips eran cuatro
@@ -224,7 +237,7 @@ export default function PaginaCalendarioCultivo() {
           className="sm:hidden w-full flex items-center gap-2 px-3.5 min-h-[44px] rounded-xl border border-white/[0.08] bg-[linear-gradient(180deg,#191922_0%,#13131a_100%)] text-[13px] font-medium text-[#d4d4dd]">
           <SlidersHorizontal aria-hidden className="w-4 h-4 text-[#8a8a9c]" />
           Filtrar por tipo
-          {ocultos.size > 0 && <span className="px-1.5 rounded-full bg-[#a3e635]/15 text-[11px] text-[#d9f99d] tabular-nums">{ocultos.size} oculto{ocultos.size === 1 ? '' : 's'}</span>}
+          {ocultos.size > 0 && <span className="px-1.5 rounded-full bg-[#a3e635]/15 text-[12px] text-[#d9f99d] tabular-nums">{ocultos.size} oculto{ocultos.size === 1 ? '' : 's'}</span>}
           <ChevronDown aria-hidden className={`ml-auto w-4 h-4 text-[#8a8a9c] transition-transform ${filtrosAbiertos ? 'rotate-180' : ''}`} />
         </button>
         {/* UNA GRILLA PAREJA Y NO CHIPS SUELTOS (08/12/2026). Los chips medían
@@ -240,18 +253,18 @@ export default function PaginaCalendarioCultivo() {
             const n = conteo(t)
             return (
               <button key={t} onClick={() => toggleTipo(t)}
-                className={`relative flex flex-col items-center justify-start gap-1.5 px-1 pt-2.5 pb-2 min-h-[76px] rounded-xl border text-[11.5px] font-medium leading-tight text-center transition-[color,background-color,border-color,opacity] ${
+                className={`relative flex flex-col items-center justify-start gap-1.5 px-1 pt-2.5 pb-2 min-h-[76px] rounded-xl border text-[12px] font-medium leading-tight text-center transition-[color,background-color,border-color,opacity] ${
                   off ? 'border-white/[0.04] bg-transparent text-[#8a8a9c]'
                       : 'border-white/[0.08] bg-[linear-gradient(180deg,#191922_0%,#13131a_100%)] text-[#d4d4dd] hover:border-white/[0.16]'}`}
                 title={off ? `Mostrar ${LABEL_CAL[t]}` : `Ocultar ${LABEL_CAL[t]}`}
                 aria-pressed={!off}>
-                <span aria-hidden className="ficha-3d w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 border"
+                <span aria-hidden className="ficha-3d w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 border"
                   style={{ background: off ? '#15151d' : COLOR_CAL[t] + '1f', borderColor: off ? 'rgba(255,255,255,0.06)' : COLOR_CAL[t] + '55' }}>
                   <Ic className="w-4 h-4" strokeWidth={1.8} style={{ color: off ? '#6e6e80' : COLOR_CAL[t] }} />
                 </span>
                 <span className="w-full truncate px-0.5">{LABEL_CAL[t]}</span>
                 {n > 0 && (
-                  <span className="absolute top-1.5 right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-white/[0.08] text-[10.5px] leading-[18px] text-[#d4d4dd] tabular-nums">{n}</span>
+                  <span className="absolute top-1.5 right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-white/[0.08] text-[12px] leading-[18px] text-[#d4d4dd] tabular-nums">{n}</span>
                 )}
               </button>
             )
@@ -268,15 +281,15 @@ export default function PaginaCalendarioCultivo() {
             <div className="flex-1" />
             <div className="flex items-center gap-1 p-1 rounded-xl border border-white/[0.07] bg-[#0c0c11]">
               <button onClick={() => calRef.current?.getApi().prev()} aria-label="Mes anterior"
-                className="w-11 h-11 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center text-[#a6a6b5] hover:text-[#ececf1] hover:bg-white/[0.06] transition-colors">
+                className="w-11 h-11 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center text-[#a6a6b5] hover:text-[#ececf1] hover:bg-white/[0.06] transition-colors">
                 <ChevronLeft className="w-4 h-4" />
               </button>
               <button onClick={() => calRef.current?.getApi().today()}
-                className="h-11 sm:h-9 px-3 sm:px-3.5 rounded-lg text-[12.5px] font-medium text-[#d4d4dd] hover:text-[#ececf1] hover:bg-white/[0.06] transition-colors">
+                className="h-11 sm:h-9 px-3 sm:px-3.5 rounded-xl text-[13px] font-medium text-[#d4d4dd] hover:text-[#ececf1] hover:bg-white/[0.06] transition-colors">
                 Hoy
               </button>
               <button onClick={() => calRef.current?.getApi().next()} aria-label="Mes siguiente"
-                className="w-11 h-11 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center text-[#a6a6b5] hover:text-[#ececf1] hover:bg-white/[0.06] transition-colors">
+                className="w-11 h-11 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center text-[#a6a6b5] hover:text-[#ececf1] hover:bg-white/[0.06] transition-colors">
                 <ChevronRight className="w-4 h-4" />
               </button>
             </div>
@@ -294,51 +307,82 @@ export default function PaginaCalendarioCultivo() {
               datesSet={onDatesSet}
               eventClick={onEventClick}
               dateClick={onDateClick}
-              dayMaxEvents={anchoPC ? 3 : 6}
+              dayMaxEvents={anchoPC ? 3 : 2}
+              moreLinkContent={arg => (anchoPC ? `+${arg.num} más` : `+${arg.num}`)}
+              moreLinkClick={arg => { setDia(fechaLocal(arg.date)) }}
               fixedWeekCount={false}
               eventContent={anchoPC ? renderEvento : renderEventoIcono}
             />
           </div>
         </section>
-        <p className="text-[12px] text-[#8a8a9c] [text-wrap:pretty]">{anchoPC ? 'Tocá un día para agregar un recordatorio.' : 'Tocá un día para ver sus eventos o agregar un recordatorio.'} Las fertilizaciones, podas, cosechas y mantenimientos aparecen solos desde lo que cargás en la app; los riegos no, porque son de todos los días.</p>
+        <p className="text-[13px] text-[#8a8a9c] [text-wrap:pretty]">{anchoPC ? 'Tocá un día para agregar un recordatorio.' : 'Tocá un día para ver sus eventos o agregar un recordatorio.'} Las fertilizaciones, podas, cosechas y mantenimientos aparecen solos desde lo que cargás en la app; los riegos no, porque son de todos los días.</p>
       </div>
 
       {modal && <ModalRecordatorio rec={editRec} fechaPre={fechaPre} onCerrar={() => setModal(false)} onGuardado={() => { setModal(false); recargar() }} />}
 
       {dia && (
-        <div ref={refDia} className="fixed inset-0 z-[60] flex items-end justify-center bg-black/60" onClick={() => setDia(null)}>
-          <div className="bg-[#0d0d12] border border-[#1f1f2b] w-full rounded-t-2xl max-h-[80dvh] flex flex-col" onClick={e => e.stopPropagation()}>
-            <div className="px-4 py-3 border-b border-[#1f1f2b] flex items-center gap-2">
-              <h2 className="font-display font-semibold text-[14px] text-[#ececf1] flex-1 first-letter:uppercase">
+        <div ref={refDia} className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm sm:p-4" onClick={() => setDia(null)}>
+          <div className="bg-[#111118] border border-white/[0.09] w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl max-h-[80dvh] flex flex-col" onClick={e => e.stopPropagation()}>
+            <div className="px-4 py-3 border-b border-white/[0.07] flex items-center gap-2">
+              <h2 className="font-display font-semibold text-[16px] text-[#ececf1] flex-1 first-letter:uppercase">
                 {new Date(dia + 'T00:00:00').toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' })}
               </h2>
-              <button onClick={() => setDia(null)} aria-label="Cerrar" className="min-h-[44px] min-w-[44px] flex items-center justify-center text-[#8a8a9c] hover:text-[#ececf1]"><X className="w-5 h-5" /></button>
+              <button onClick={() => setDia(null)} aria-label="Cerrar" className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors"><X className="w-4 h-4" /></button>
             </div>
             <div className="overflow-y-auto overscroll-contain">
               {eventosDelDia.length === 0
-                ? <p className="px-4 py-6 text-center text-[12px] text-[#8a8a9c]">No hay nada cargado este día.</p>
-                : <ul className="divide-y divide-[#1f1f2b]">
-                    {eventosDelDia.map(e => {
-                      const Ic = iconoCal(e.tipo)
-                      return (
+                ? <p className="px-4 py-6 text-center text-[13px] text-[#8a8a9c]">No hay nada cargado este día.</p>
+                : <ul className="divide-y divide-white/[0.07]">
+                    {juntarIguales(eventosDelDia).map(g => {
+                      const Ic = iconoCal(g.tipo)
+                      const [e] = g.eventos
+                      const n = g.eventos.length
+                      const ficha = (
+                        <span className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 border"
+                          style={{ background: g.color + '1a', borderColor: g.color + '40' }}>
+                          <Ic className="w-4 h-4" style={{ color: g.color }} strokeWidth={2} />
+                        </span>
+                      )
+                      const tipo = LABEL_CAL[g.tipo] ?? g.tipo
+                      if (n === 1) return (
                         <li key={e.id}>
                           <button onClick={() => { setDia(null); setDetalle(e) }}
-                            className="w-full flex items-center gap-3 px-4 py-2.5 min-h-[52px] text-left hover:bg-[#15151d] transition-colors">
-                            <span className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 border"
-                              style={{ background: e.color + '1a', borderColor: e.color + '40' }}>
-                              <Ic className="w-4 h-4" style={{ color: e.color }} strokeWidth={2} />
-                            </span>
+                            className="w-full flex items-center gap-3 px-4 py-2.5 min-h-[56px] text-left hover:bg-white/[0.06] transition-colors">
+                            {ficha}
                             <span className="min-w-0 flex-1">
-                              <span className="block text-[13px] text-[#ececf1] truncate">{e.titulo}</span>
-                              <span className="block text-[11px] text-[#8a8a9c]">{LABEL_CAL[e.tipo] ?? e.tipo}</span>
+                              <span className="block text-[14px] text-[#ececf1] truncate">{e.titulo}</span>
+                              <span className="block text-[12px] text-[#8a8a9c] truncate">{e.detalle ?? tipo}</span>
                             </span>
                           </button>
+                        </li>
+                      )
+                      return (
+                        <li key={e.id}>
+                          <details className="group">
+                            <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer flex items-center gap-3 px-4 py-2.5 min-h-[56px] hover:bg-white/[0.06] transition-colors">
+                              {ficha}
+                              <span className="min-w-0 flex-1">
+                                <span className="block text-[14px] text-[#ececf1]">{tipo}</span>
+                                {e.detalle && <span className="block text-[12px] text-[#8a8a9c] line-clamp-2">{e.fuente === 'planta' ? `${n} variedades` : e.detalle}</span>}
+                              </span>
+                              <span className="min-w-[28px] px-2 py-0.5 rounded-full bg-white/[0.08] text-center text-[13px] font-semibold text-[#ececf1] tabular-nums">{n}</span>
+                              <ChevronDown aria-hidden className="w-4 h-4 text-[#8a8a9c] flex-shrink-0 transition-transform group-open:rotate-180" />
+                            </summary>
+                            <ul className="pb-2">
+                              {g.eventos.map(x => (
+                                <li key={x.id}>
+                                  <button onClick={() => { setDia(null); setDetalle(x) }}
+                                    className="w-full min-h-[44px] pl-16 pr-4 text-left text-[13px] text-[#d4d4dd] truncate hover:bg-white/[0.06] transition-colors">{x.titulo}</button>
+                                </li>
+                              ))}
+                            </ul>
+                          </details>
                         </li>
                       )
                     })}
                   </ul>}
             </div>
-            <div className="px-4 py-3 border-t border-[#1f1f2b] pb-[calc(0.75rem+env(safe-area-inset-bottom))] flex gap-2">
+            <div className="px-4 py-3 border-t border-white/[0.07] pb-[calc(0.75rem+env(safe-area-inset-bottom))] flex gap-2">
               <button onClick={() => setDia(null)} className={`${btnSutil} min-h-[44px] px-4`}>Cerrar</button>
               <button onClick={() => { const f = dia; setDia(null); setEditRec(null); setFechaPre(f); setModal(true) }}
                 className={`${btnPrimario} flex-1 justify-center min-h-[44px]`}>
@@ -350,29 +394,29 @@ export default function PaginaCalendarioCultivo() {
       )}
 
       {detalle && (
-        <div ref={refDetalle} className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4" onClick={() => setDetalle(null)}>
-          <div className="bg-[#0d0d12] border border-[#1f1f2b] w-full sm:max-w-sm sm:rounded-2xl rounded-t-2xl" onClick={e => e.stopPropagation()}>
-            <div className="px-4 py-3 border-b border-[#1f1f2b] flex items-center gap-2.5">
+        <div ref={refDetalle} className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm p-0 sm:p-4" onClick={() => setDetalle(null)}>
+          <div className="bg-[#111118] border border-white/[0.09] w-full sm:max-w-sm sm:rounded-3xl rounded-t-3xl" onClick={e => e.stopPropagation()}>
+            <div className="px-4 py-3 border-b border-white/[0.07] flex items-center gap-2.5">
               {(() => { const Ic = iconoCal(detalle.tipo); return (
-                <span className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 border"
+                <span className="w-7 h-7 rounded-xl flex items-center justify-center flex-shrink-0 border"
                   style={{ background: detalle.color + '1a', borderColor: detalle.color + '40' }}>
                   <Ic className="w-3.5 h-3.5" style={{ color: detalle.color }} strokeWidth={2} />
                 </span>
               ) })()}
               <div className="min-w-0 flex-1">
                 <div className="font-display font-semibold text-[14px] text-[#ececf1] truncate">{detalle.titulo}</div>
-                <div className="text-[11px] text-[#8a8a9c] capitalize">{detalle.tipo} · {new Date(detalle.fecha + 'T00:00:00').toLocaleDateString('es-AR', { weekday: 'long', day: '2-digit', month: 'long' })}</div>
+                <div className="text-[12px] text-[#8a8a9c] first-letter:uppercase">{LABEL_CAL[detalle.tipo] ?? detalle.tipo} · {new Date(detalle.fecha + 'T00:00:00').toLocaleDateString('es-AR', { weekday: 'long', day: '2-digit', month: 'long' })}</div>
               </div>
-              <button onClick={() => setDetalle(null)} aria-label="Cerrar" className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1 text-[#8a8a9c] hover:text-[#ececf1]"><X className="w-5 h-5" /></button>
+              <button onClick={() => setDetalle(null)} aria-label="Cerrar" className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors"><X className="w-4 h-4" /></button>
             </div>
             <div className="px-4 py-3 space-y-1.5">
-              {detalle.detalle && <p className="text-[12.5px] text-[#d4d4dd] leading-relaxed">{detalle.detalle}</p>}
-              <p className="text-[10.5px] text-[#8a8a9c]">Origen: {({ evento: 'Evento de planta', riego: 'Riego / escorrentía', aplicacion: 'Aplicación', cosecha: 'Cosecha', mantenimiento: 'Mantenimiento (Stock)', recordatorio: 'Recordatorio propio', planta: 'Ficha de planta (germinación / cosecha)' })[detalle.fuente]}</p>
+              {detalle.detalle && <p className="text-[13px] text-[#d4d4dd] leading-relaxed">{detalle.detalle}</p>}
+              <p className="text-[12px] text-[#8a8a9c]">Origen: {({ evento: 'Evento de planta', riego: 'Riego / escorrentía', aplicacion: 'Aplicación', cosecha: 'Cosecha', mantenimiento: 'Mantenimiento (Stock)', recordatorio: 'Recordatorio propio', planta: 'Ficha de planta (germinación / cosecha)' })[detalle.fuente]}</p>
             </div>
-            <div className="px-4 py-3 border-t border-[#1f1f2b] flex justify-between gap-2">
+            <div className="px-4 py-3 border-t border-white/[0.07] flex justify-between gap-2">
               {detalle.fuente === 'planta'
-                ? <span className="text-[10.5px] text-[#8a8a9c] self-center">Se edita desde la ficha de la planta</span>
-                : <button onClick={borrarDetalle} className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#5a2a26] bg-[#ff8a7a]/10 hover:bg-[#ff8a7a]/20 transition-colors text-[11px] text-[#ff8a7a]"><Trash2 className="w-3.5 h-3.5" /> Borrar</button>}
+                ? <span className="text-[12px] text-[#8a8a9c] self-center">Se edita desde la ficha de la planta</span>
+                : <button onClick={borrarDetalle} className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-[#5a2a26] bg-[#ff8a7a]/10 hover:bg-[#ff8a7a]/20 transition-colors text-[12px] text-[#ff8a7a]"><Trash2 className="w-3.5 h-3.5" /> Borrar</button>}
               {detalle.fuente === 'recordatorio'
                 ? <button onClick={editarDetalle} className={btnPrimario}><Pencil className="w-3.5 h-3.5" /> Editar</button>
                 : <button onClick={() => setDetalle(null)} className={btnSutil}>Cerrar</button>}
@@ -414,11 +458,11 @@ function ModalRecordatorio({ rec, fechaPre, onCerrar, onGuardado }: { rec: Recor
   }
 
   return (
-    <div ref={refDialogo} className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4" onClick={onCerrar}>
-      <div className="bg-[#0d0d12] border border-[#1f1f2b] w-full sm:max-w-md sm:rounded-2xl rounded-t-2xl max-h-[92vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
-        <div className="sticky top-0 bg-[#0d0d12] border-b border-[#1f1f2b] px-4 py-3 flex items-center justify-between">
-          <h2 className="font-display font-bold text-[15px] text-[#ececf1]">{rec ? 'Editar recordatorio' : 'Nuevo recordatorio'}</h2>
-          <button onClick={onCerrar} aria-label="Cerrar" className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1 text-[#8a8a9c] hover:text-[#ececf1]"><X className="w-5 h-5" /></button>
+    <div ref={refDialogo} className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm p-0 sm:p-4" onClick={onCerrar}>
+      <div className="bg-[#111118] border border-white/[0.09] w-full sm:max-w-md sm:rounded-3xl rounded-t-3xl max-h-[92vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
+        <div className="sticky top-0 bg-[#111118] border-b border-white/[0.07] px-4 py-3 flex items-center justify-between">
+          <h2 className="font-display font-semibold text-[16px] text-[#ececf1]">{rec ? 'Editar recordatorio' : 'Nuevo recordatorio'}</h2>
+          <button onClick={onCerrar} aria-label="Cerrar" className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors"><X className="w-4 h-4" /></button>
         </div>
         <div className="p-4 space-y-3">
           <div><label className={labelCls}>Título *</label><input className={inputCls} value={f.titulo ?? ''} onChange={e => set('titulo', e.target.value)} placeholder="Ej: Regar carpa, Cambiar solución, Revisar pH" /></div>
@@ -447,8 +491,8 @@ function ModalRecordatorio({ rec, fechaPre, onCerrar, onGuardado }: { rec: Recor
           )}
           <div><label className={labelCls}>Notas</label><textarea rows={2} className={inputCls + ' resize-none'} value={f.notas ?? ''} onChange={e => set('notas', e.target.value)} /></div>
         </div>
-        <div className="sticky bottom-0 bg-[#0d0d12] border-t border-[#1f1f2b] px-4 py-3 flex justify-between gap-2">
-          <div>{rec && <button onClick={borrar} className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#5a2a26] bg-[#ff8a7a]/10 hover:bg-[#ff8a7a]/20 transition-colors text-[11px] text-[#ff8a7a]"><Trash2 className="w-3.5 h-3.5" /> Borrar</button>}</div>
+        <div className="sticky bottom-0 bg-[#111118] border-t border-white/[0.07] px-4 py-3 flex justify-between gap-2">
+          <div>{rec && <button onClick={borrar} className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-[#5a2a26] bg-[#ff8a7a]/10 hover:bg-[#ff8a7a]/20 transition-colors text-[12px] text-[#ff8a7a]"><Trash2 className="w-3.5 h-3.5" /> Borrar</button>}</div>
           <div className="flex gap-2">
             <button onClick={onCerrar} className={btnSutil}>Cancelar</button>
             <button onClick={guardar} disabled={guardando} className={btnPrimario}>{guardando ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Plus className="w-3.5 h-3.5" />}{rec ? 'Guardar' : 'Crear'}</button>

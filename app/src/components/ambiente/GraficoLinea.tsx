@@ -59,7 +59,7 @@ export function GraficoLinea({ puntos, rango, color, unidad, etiqueta }: {
 
   if (!g) {
     return (
-      <div className="h-[120px] flex items-center justify-center text-[11px] text-[#8a8a9c]">
+      <div className="h-[120px] flex items-center justify-center text-[12px] text-[#8a8a9c]">
         Sin lecturas en este período.
       </div>
     )
@@ -92,7 +92,7 @@ export function GraficoLinea({ puntos, rango, color, unidad, etiqueta }: {
         ))}
       </svg>
 
-      <div className="flex justify-between text-[10px] text-[#8a8a9c] mt-1 px-0.5">
+      <div className="flex justify-between text-[12px] text-[#8a8a9c] mt-1 px-0.5">
         <span>{fmt(puntos[0].t)}</span>
         <span className="text-[#a3e635]/70">
           ideal {rango.min}–{rango.max}{unidad}

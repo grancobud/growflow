@@ -16,7 +16,7 @@
 // · Cada dato lleva su `<title>`: es el tooltip nativo del navegador, funciona
 //   con el dedo y no necesita estado ni JavaScript.
 
-import type { ReactNode } from 'react'
+import { useId, type ReactNode } from 'react'
 import { tarjeta } from '../../lib/ui'
 import { VERDE, CORAL, LILA, AMBAR, GRIS, REJILLA, fmtPesos, fmtCorto, fmtNum, fmtPct } from '../../lib/formatoGrafico'
 
@@ -31,9 +31,9 @@ export function Panel({ titulo, ayuda, extra, children, className = '' }: {
     <section className={`${tarjeta} p-3 sm:p-4 ${className}`}>
       <div className="flex items-start gap-2 mb-3">
         <div className="min-w-0">
-          <h3 className="font-display font-semibold text-[13px] text-[#ececf1]">{titulo}</h3>
+          <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">{titulo}</h3>
           {/* La ayuda dice cómo LEER el gráfico, no repite el título. */}
-          {ayuda && <p className="text-[11px] text-[#8a8a9c] leading-relaxed mt-0.5">{ayuda}</p>}
+          {ayuda && <p className="text-[13px] text-[#8a8a9c] leading-relaxed mt-0.5">{ayuda}</p>}
         </div>
         {extra && <div className="ml-auto flex-shrink-0">{extra}</div>}
       </div>
@@ -45,7 +45,7 @@ export function Panel({ titulo, ayuda, extra, children, className = '' }: {
 export function Vacio({ children }: { children: ReactNode }) {
   return (
     <div className="h-[120px] flex items-center justify-center text-center px-4">
-      <p className="text-[11px] text-[#8a8a9c] leading-relaxed">{children}</p>
+      <p className="text-[13px] text-[#8a8a9c] leading-relaxed">{children}</p>
     </div>
   )
 }
@@ -56,12 +56,12 @@ export function Kpi({ etiqueta, valor, pie, color = '#ececf1', icono }: {
 }) {
   return (
     <div className={`${tarjeta} p-3`}>
-      <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium">
+      <div className="flex items-center gap-1.5 text-[12px] text-[#8a8a9c] font-medium">
         {icono}<span className="truncate">{etiqueta}</span>
       </div>
       <div className="font-display font-bold text-[19px] sm:text-[23px] leading-none mt-1.5 tabular-nums"
         style={{ color }}>{valor}</div>
-      {pie && <div className="text-[11px] text-[#8a8a9c] mt-1 tabular-nums">{pie}</div>}
+      {pie && <div className="text-[13px] text-[#8a8a9c] mt-1 tabular-nums">{pie}</div>}
     </div>
   )
 }
@@ -102,7 +102,7 @@ export function BarrasPares({ datos, rotuloA, rotuloB, colorA = VERDE, colorB = 
 
   return (
     <div>
-      <div className="flex items-center gap-3 mb-2 text-[10px] text-[#8a8a9c]">
+      <div className="flex items-center gap-3 mb-2 text-[12px] text-[#8a8a9c]">
         <span className="flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-sm inline-block" style={{ background: colorA }} />{rotuloA}</span>
         <span className="flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-sm inline-block" style={{ background: colorB }} />{rotuloB}</span>
         <span className="ml-auto tabular-nums">máx {formato(max)}</span>
@@ -148,7 +148,7 @@ export function BarrasSimples({ datos, color = VERDE, formato = fmtNum, alto = 1
   return (
     <div>
       {rotulo && (
-        <div className="flex items-center gap-2 mb-2 text-[10px] text-[#8a8a9c]">
+        <div className="flex items-center gap-2 mb-2 text-[12px] text-[#8a8a9c]">
           <span className="flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-sm inline-block" style={{ background: color }} />{rotulo}</span>
           <span className="ml-auto tabular-nums">máx {formato(max)}</span>
         </div>
@@ -186,7 +186,7 @@ function EjeMeses({ datos }: { datos: { clave: string; etiqueta: string }[] }) {
   return (
     <div className="flex mt-1.5">
       {datos.map((d, i) => (
-        <div key={d.clave} className="flex-1 text-center text-[10px] text-[#8a8a9c] truncate">
+        <div key={d.clave} className="flex-1 text-center text-[12px] text-[#8a8a9c] truncate">
           {i % cada === 0 ? d.etiqueta : ''}
         </div>
       ))}
@@ -204,6 +204,7 @@ export function AreaAcumulada({ datos, color = LILA, formato = fmtCorto, alto = 
   datos: { clave: string; etiqueta: string; v: number }[]
   color?: string; formato?: (n: number) => string; alto?: number
 }) {
+  const idGrad = useId()
   if (datos.length < 2) return <Vacio>Hace falta más de un mes para ver una evolución.</Vacio>
 
   const vs = datos.map(d => d.v)
@@ -217,29 +218,29 @@ export function AreaAcumulada({ datos, color = LILA, formato = fmtCorto, alto = 
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-2 text-[10px] text-[#8a8a9c] tabular-nums">
+      <div className="flex items-center justify-between mb-2 text-[12px] text-[#8a8a9c] tabular-nums">
         <span>mín {formato(min)}</span><span>máx {formato(max)}</span>
       </div>
       <div className="relative" style={{ height: alto }}>
         <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 w-full h-full overflow-visible">
           <defs>
-            <linearGradient id="areaAcum" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id={idGrad} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor={color} stopOpacity="0.35" />
               <stop offset="100%" stopColor={color} stopOpacity="0.02" />
             </linearGradient>
           </defs>
-          <polygon points={`0,${cero} ${linea} ${W},${cero}`} fill="url(#areaAcum)" />
+          <polygon points={`0,${cero} ${linea} ${W},${cero}`} fill={`url(#${idGrad})`} />
           {/* El cero se marca aparte: es la línea que separa tener de deber. */}
           <line x1="0" y1={cero} x2={W} y2={cero} stroke={REJILLA} strokeWidth="0.5" strokeDasharray="2 2" vectorEffect="non-scaling-stroke" />
           <polyline points={linea} fill="none" stroke={color} strokeWidth="2"
             vectorEffect="non-scaling-stroke" strokeLinejoin="round" strokeLinecap="round" />
-          {datos.map((d, i) => (
-            <circle key={d.clave} cx={x(i)} cy={y(d.v)} r="2.5" fill="#0d0d12" stroke={color} strokeWidth="1.5"
-              vectorEffect="non-scaling-stroke">
-              <title>{`${d.etiqueta}: ${formato(d.v)}`}</title>
-            </circle>
-          ))}
         </svg>
+        {/* Los puntos van en HTML: en el SVG estirado salían ovalados. */}
+        {datos.map((d, i) => (
+          <span key={d.clave} title={`${d.etiqueta}: ${formato(d.v)}`}
+            className="absolute w-2 h-2 -ml-1 -mt-1 rounded-full border-[1.5px] bg-[#0d0d12]"
+            style={{ left: `${x(i)}%`, top: `${y(d.v)}%`, borderColor: color }} />
+        ))}
       </div>
       <EjeMeses datos={datos} />
     </div>
@@ -259,12 +260,12 @@ export function BarrasHorizontales({ datos, color = VERDE, formato = fmtPesos, t
     <div className="space-y-2">
       {lista.map(d => (
         <div key={d.etiqueta}>
-          <div className="flex items-baseline gap-2 text-[11px]">
+          <div className="flex items-baseline gap-2 text-[13px]">
             <span className="text-[#d4d4dd] truncate min-w-0">{d.etiqueta}</span>
-            {d.nota && <span className="text-[10px] text-[#8a8a9c] flex-shrink-0">{d.nota}</span>}
+            {d.nota && <span className="text-[12px] text-[#8a8a9c] flex-shrink-0">{d.nota}</span>}
             <span className="ml-auto text-[#ececf1] tabular-nums flex-shrink-0">{formato(d.valor)}</span>
           </div>
-          <div className="h-1.5 rounded-full bg-[#15151d] mt-1 overflow-hidden">
+          <div className="h-1.5 rounded-full bg-white/[0.04] mt-1 overflow-hidden">
             <div className="h-full rounded-full" style={{ width: `${(d.valor / max) * 100}%`, background: color }} />
           </div>
         </div>
@@ -317,7 +318,7 @@ export function Dona({ datos, total, unidad = '', colores = [VERDE, LILA, AMBAR,
       </svg>
       <ul className="min-w-0 flex-1 space-y-1">
         {gajos.map((g, i) => (
-          <li key={g.etiqueta} className="flex items-baseline gap-1.5 text-[11px]">
+          <li key={g.etiqueta} className="flex items-baseline gap-1.5 text-[13px]">
             <i className="w-2 h-2 rounded-sm flex-shrink-0" style={{ background: colores[i % colores.length] }} />
             <span className="text-[#d4d4dd] truncate">{g.etiqueta}</span>
             <span className="ml-auto text-[#8a8a9c] tabular-nums flex-shrink-0">{fmtPct(g.parte)}</span>
@@ -337,6 +338,7 @@ export function Dona({ datos, total, unidad = '', colores = [VERDE, LILA, AMBAR,
 export function CurvaConcentracion({ curva, alto = 150 }: {
   curva: { i: number; parteAcum: number }[]; alto?: number
 }) {
+  const idGrad = useId()
   if (curva.length < 3) return <Vacio>Hacen falta más personas con aporte para medir la concentración.</Vacio>
   const n = curva.length
   const pts = curva.map(p => `${(p.i / n) * 100},${100 - p.parteAcum * 100}`).join(' ')
@@ -345,12 +347,12 @@ export function CurvaConcentracion({ curva, alto = 150 }: {
     <div className="relative" style={{ height: alto }}>
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 w-full h-full">
         <defs>
-          <linearGradient id="conc" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id={idGrad} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor={AMBAR} stopOpacity="0.28" />
             <stop offset="100%" stopColor={AMBAR} stopOpacity="0.02" />
           </linearGradient>
         </defs>
-        <polygon points={`0,100 ${pts} 100,100`} fill="url(#conc)" />
+        <polygon points={`0,100 ${pts} 100,100`} fill={`url(#${idGrad})`} />
         <line x1="0" y1="100" x2="100" y2="0" stroke={REJILLA} strokeWidth="1" strokeDasharray="3 3" vectorEffect="non-scaling-stroke" />
         <polyline points={pts} fill="none" stroke={AMBAR} strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
       </svg>
@@ -375,8 +377,8 @@ export function Barritas({ datos, color = LILA, alto = 90 }: {
       <div className="flex gap-1.5 mt-1.5">
         {datos.map(d => (
           <div key={d.dia} className="flex-1 text-center">
-            <div className="text-[10px] text-[#8a8a9c]">{d.dia}</div>
-            <div className="text-[10px] text-[#a6a6b5] tabular-nums">{d.n}</div>
+            <div className="text-[12px] text-[#8a8a9c]">{d.dia}</div>
+            <div className="text-[12px] text-[#a6a6b5] tabular-nums">{d.n}</div>
           </div>
         ))}
       </div>
@@ -391,7 +393,7 @@ export function BarraPartida({ partes, colores = [VERDE, LILA, AMBAR, CORAL, '#4
   if (!partes.length) return null
   return (
     <div>
-      <div className="flex h-2.5 rounded-full overflow-hidden bg-[#15151d]">
+      <div className="flex h-2.5 rounded-full overflow-hidden bg-white/[0.04]">
         {partes.map((p, i) => (
           <div key={p.etiqueta} style={{ width: `${p.parte * 100}%`, background: colores[i % colores.length] }}
             title={`${p.etiqueta}: ${fmtNum(p.n)} (${fmtPct(p.parte)})`} />
@@ -399,7 +401,7 @@ export function BarraPartida({ partes, colores = [VERDE, LILA, AMBAR, CORAL, '#4
       </div>
       <ul className="flex flex-wrap gap-x-3 gap-y-1 mt-2">
         {partes.map((p, i) => (
-          <li key={p.etiqueta} className="flex items-center gap-1.5 text-[11px] text-[#a6a6b5]">
+          <li key={p.etiqueta} className="flex items-center gap-1.5 text-[13px] text-[#a6a6b5]">
             <i className="w-2 h-2 rounded-sm" style={{ background: colores[i % colores.length] }} />
             {p.etiqueta}<span className="text-[#8a8a9c] tabular-nums">{fmtPct(p.parte)}</span>
           </li>

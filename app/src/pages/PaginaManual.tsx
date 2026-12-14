@@ -8,7 +8,7 @@
 // parado importa tanto como poder saltar.
 
 import { useMemo, useState, useEffect, useRef, useCallback } from 'react'
-import { BookOpen, Search, X, Printer, ArrowUpRight, List, AlertTriangle } from 'lucide-react'
+import { Search, X, Printer, ArrowUpRight, List, AlertTriangle } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { rutaDe } from '../lib/rutasManual'
 import { PuestaEnMarcha } from '../components/manual/PuestaEnMarcha'
@@ -16,7 +16,7 @@ import { IndiceManual } from '../components/manual/IndiceManual'
 import { seccionesDe, agruparCapitulos, partirTitulo } from '../lib/indiceManual'
 import manualMd from '../contenido/manual.md?raw'
 import { parsearMarkdown, parsearInline, type Bloque, type Trozo } from '../lib/markdown'
-import { btnSutil, campoBase } from '../lib/ui'
+import { btnSutil, campoBase, tituloPantalla, bajadaPantalla } from '../lib/ui'
 import { useDialogo } from '../lib/useDialogo'
 
 /** Alto del encabezado fijo si todavia no se pudo medir (desktop, un renglon). */
@@ -151,15 +151,14 @@ export default function PaginaManual() {
 
   return (
     <div ref={scroller} className="flex-1 min-h-0 overflow-y-auto bg-[#0a0a0f] text-[#d4d4dd] font-sans">
-      <div ref={refHeader} className="sticky top-0 z-40 bg-[#0a0a0f] border-b border-[#1f1f2b]">
-        <div className="flex items-center gap-3 flex-wrap px-3 sm:px-6 py-3">
+      <div ref={refHeader} className="cabecera-pantalla overflow-hidden mx-3 sm:mx-6 rounded-3xl sticky top-3 sm:top-4 mt-4 sm:mt-6 z-40 border border-white/[0.07]">
+        <div className="flex items-center gap-3 flex-wrap p-4">
           {/* En el telefono el titulo va en su propio renglon: compartiendolo con
               el buscador, el subtitulo quedaba en una columna de cuatro palabras. */}
           <div className="min-w-0 basis-full sm:basis-auto sm:flex-1">
-            <h1 className="font-display font-bold tracking-tight text-[15px] sm:text-[17px] text-[#ececf1] flex items-center gap-2">
-              <BookOpen className="w-4 h-4 text-[#a3e635]" strokeWidth={1.8} /> Manual
+            <h1 className={tituloPantalla}>Manual
             </h1>
-            <p className="mt-0.5 text-[10px] sm:text-[11px] text-[#8a8a9c]">
+            <p className={bajadaPantalla}>
               Cómo se usa el sistema, en el orden en que se usa
             </p>
           </div>
@@ -167,7 +166,7 @@ export default function PaginaManual() {
           <div className="relative flex-1 sm:flex-none sm:w-64 min-w-[150px]">
             <Search className="w-3.5 h-3.5 text-[#8a8a9c] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input value={busca} onChange={e => setBusca(e.target.value)}
-              className={`w-full pl-8 pr-8 py-2 sm:text-[12px] ${campoBase}`}
+              className={`w-full pl-8 pr-8 py-2 sm:text-[13px] ${campoBase}`}
               placeholder="Buscar en el manual" aria-label="Buscar en el manual" />
             {busca && (
               <button onClick={() => setBusca('')} aria-label="Limpiar búsqueda"
@@ -195,7 +194,7 @@ export default function PaginaManual() {
 
         {/* CUÁNTO LLEVÁS LEÍDO. Un hilo de 2px, no una barra: informa sin
             competir con el texto, que es a lo que se vino. */}
-        <div className="h-0.5 bg-[#15151d]" aria-hidden="true">
+        <div className="h-0.5 bg-white/[0.04]" aria-hidden="true">
           <div className="h-full bg-[#a3e635] transition-[width] duration-150 ease-out"
             style={{ width: `${progreso * 100}%` }} />
         </div>
@@ -213,7 +212,7 @@ export default function PaginaManual() {
 
         <div ref={contenedor} className="min-w-0 flex flex-col gap-3">
           {busca && (
-            <p className="text-[11px] text-[#8a8a9c] pb-1">
+            <p className="text-[13px] text-[#8a8a9c] pb-1">
               {visibles.length === 0
                 ? `No hay nada sobre "${busca}" en el manual.`
                 : `Mostrando los capítulos que mencionan "${busca}".`}
@@ -242,15 +241,13 @@ function CajonIndice({ grupos, activo, activoSub, onIr, onCerrar }: {
   const refDialogo = useDialogo(onCerrar)
   return (
     <div ref={refDialogo}
-      className="fixed inset-0 z-50 bg-black/70 flex items-end justify-center lg:hidden">
-      <div className="w-full max-h-[82vh] overflow-y-auto bg-[#0d0d12] border-t border-[#1f1f2b] rounded-t-2xl">
-        <div className="px-4 py-3 border-b border-[#1f1f2b] flex items-center gap-2 sticky top-0 bg-[#0d0d12] z-10">
-          <h2 className="font-display font-semibold text-[14px] text-[#ececf1] flex-1">
+      className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end justify-center lg:hidden">
+      <div className="w-full max-h-[82vh] overflow-y-auto bg-[#111118] border-t border-white/[0.09] rounded-t-3xl">
+        <div className="px-4 py-3 border-b border-white/[0.07] flex items-center gap-2 sticky top-0 bg-[#111118] z-10">
+          <h2 className="font-display font-semibold text-[17px] text-[#ececf1] flex-1">
             Contenido del manual
           </h2>
-          <button onClick={onCerrar} aria-label="Cerrar" className={btnSutil}>
-            <X className="w-4 h-4" />
-          </button>
+          <button onClick={onCerrar} aria-label="Cerrar" className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors"><X className="w-4 h-4" /></button>
         </div>
         <div className="p-3">
           <IndiceManual grupos={grupos} activo={activo} activoSub={activoSub} onIr={onIr} />
@@ -259,7 +256,7 @@ function CajonIndice({ grupos, activo, activoSub, onIr, onCerrar }: {
             cierra el cajón, pero eso sirve para ir a algún lado: acá hace falta
             poder salir SIN ir a ningún lado, y con el pulgar, que llega al
             borde de abajo y no a la X de arriba. */}
-        <div className="px-4 py-3 border-t border-[#1f1f2b] sticky bottom-0 bg-[#0d0d12]">
+        <div className="px-4 py-3 border-t border-white/[0.07] sticky bottom-0 bg-[#111118]">
           <button onClick={onCerrar} className={`${btnSutil} w-full justify-center`}>
             Cerrar
           </button>
@@ -300,13 +297,13 @@ function Inline({ texto }: { texto: string }) {
                  renglones justo en la pantalla que la persona vino a LEER, asi
                  que el area crece por afuera y el dibujo no se mueve un pixel.
                  Es el mismo idioma del «Gestionar» del panel. */
-              className="relative after:absolute after:-inset-y-2.5 after:content-[''] sm:after:hidden inline-flex items-center gap-1 font-mono text-[0.88em] px-1.5 py-0.5 rounded bg-[#1e2a12] border border-[#404d20] text-[#bef264] hover:bg-[#26340f] hover:border-[#5a6d2c] transition-colors break-words">
+              className="relative after:absolute after:-inset-y-2.5 after:content-[''] sm:after:hidden inline-flex items-center gap-1 tabular-nums text-[0.92em] px-1.5 py-0.5 rounded bg-[#1e2a12] border border-[#a3e635]/30 text-[#bef264] hover:bg-[#26340f] hover:border-[#5a6d2c] transition-colors break-words">
               {t.v}
               <ArrowUpRight className="w-3 h-3 flex-shrink-0 opacity-70" />
             </Link>
           )
           return (
-            <code key={i} className="font-mono text-[0.88em] px-1.5 py-0.5 rounded bg-[#15151d] border border-[#1f1f2b] text-[#bef264] break-words">
+            <code key={i} className="font-mono text-[0.92em] px-1.5 py-0.5 rounded bg-white/[0.04] border border-white/[0.07] text-[#bef264] break-words">
               {t.v}
             </code>
           )
@@ -341,9 +338,9 @@ function RenderBloque({ b }: { b: Bloque }) {
         // lo mismo que está escrito en el markdown.
         const { numero, titulo } = partirTitulo(b.texto)
         return (
-          <h2 id={b.id} className="mt-9 pt-5 border-t border-[#1f1f2b] scroll-mt-24">
+          <h2 id={b.id} className="mt-9 pt-5 border-t border-white/[0.07] scroll-mt-24">
             {numero && (
-              <span className="block font-mono text-[11px] tracking-[0.12em] text-[#8a8a9c] mb-1">
+              <span className="block tabular-nums text-[13px] tracking-[0.12em] text-[#8a8a9c] mb-1">
                 {numero}
               </span>
             )}
@@ -354,7 +351,7 @@ function RenderBloque({ b }: { b: Bloque }) {
         )
       }
       return (
-        <h3 id={b.id} className="font-display font-semibold text-[14px] sm:text-[15px] text-[#ececf1] mt-5 scroll-mt-24 flex items-baseline gap-2">
+        <h3 id={b.id} className="font-display font-semibold text-[16px] sm:text-[15px] text-[#ececf1] mt-5 scroll-mt-24 flex items-baseline gap-2">
           <span aria-hidden="true" className="w-1 h-1 rounded-full bg-[#a3e635] flex-shrink-0 translate-y-[-3px]" />
           {b.texto}
         </h3>
@@ -389,11 +386,11 @@ function RenderBloque({ b }: { b: Bloque }) {
       const alerta = /^\s*⚠/.test(b.texto)
       const limpio = alerta ? b.texto.replace(/^\s*⚠️?\s*/, '') : b.texto
       return (
-        <div className={`rounded-lg px-3.5 py-3 max-w-[68ch] border border-l-2 ${
+        <div className={`rounded-xl px-3.5 py-3 max-w-[68ch] border border-l-2 ${
           alerta
             ? 'bg-[#191207] border-[#3a2c10] border-l-[#f59e0b]'
-            : 'bg-[#101016] border-[#1f1f2b] border-l-[#a3e635]'}`}>
-          <p className={`text-[12px] sm:text-[13px] leading-relaxed flex gap-2 ${
+            : 'bg-[#111118] border-white/[0.07] border-l-[#a3e635]'}`}>
+          <p className={`text-[13px] sm:text-[13px] leading-relaxed flex gap-2 ${
             alerta ? 'text-[#e5cfa4]' : 'text-[#a6a6b5]'}`}>
             {alerta && (
               <AlertTriangle className="w-3.5 h-3.5 text-[#f59e0b] flex-shrink-0 mt-0.5" strokeWidth={1.8} />
@@ -406,12 +403,12 @@ function RenderBloque({ b }: { b: Bloque }) {
 
     case 'tabla':
       return (
-        <div className="overflow-x-auto rounded-xl border border-[#1f1f2b] bg-[#101016]">
-          <table className="w-full border-collapse text-[12px] min-w-[520px]">
+        <div className="overflow-x-auto rounded-3xl bg-[#111118] border border-white/[0.07]">
+          <table className="w-full border-collapse text-[13px] min-w-[520px]">
             <thead>
               <tr>
                 {b.encabezados.map((h, i) => (
-                  <th key={i} className="text-left px-3.5 py-2.5 bg-[#15151d] border-b border-[#1f1f2b] text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium whitespace-nowrap">
+                  <th key={i} className="text-left px-3.5 py-2.5 bg-white/[0.04] border-b border-white/[0.07] text-[12px] text-[#8a8a9c] font-medium whitespace-nowrap">
                     <Inline texto={h} />
                   </th>
                 ))}
@@ -425,9 +422,9 @@ function RenderBloque({ b }: { b: Bloque }) {
                   alternadas porque varias tienen cuatro columnas anchas, donde
                   el ojo se pasa de renglón. */}
               {b.filas.map((f, i) => (
-                <tr key={i} className={`${i % 2 ? 'bg-[#0e0e14]' : ''} hover:bg-[#15151d] transition-colors`}>
+                <tr key={i} className={`${i % 2 ? 'bg-[#0e0e14]' : ''} hover:bg-white/[0.06] transition-colors`}>
                   {f.map((c, j) => (
-                    <td key={j} className={`px-3.5 py-2.5 border-b border-[#1f1f2b] align-top leading-snug last:border-r-0 ${
+                    <td key={j} className={`px-3.5 py-2.5 border-b border-white/[0.07] align-top leading-snug last:border-r-0 ${
                       j === 0 ? 'text-[#d4d4dd]' : 'text-[#b8b8c4]'}`}>
                       <Inline texto={c} />
                     </td>

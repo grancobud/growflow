@@ -233,17 +233,17 @@ export function Solicitudes({ onAlta, padron = [], padronListo = true, topeVincu
   /** Lo que hizo el alta automática al abrir la bandeja. */
   const avisoAuto = autoAltas
     && (autoAltas.hechas > 0 || autoAltas.frenadas > 0 || autoAltas.actualizadas > 0) ? (
-    <p className="text-[11px] rounded-lg bg-[#15151d] border border-[#2a2a3a] px-3 py-2 leading-relaxed">
+    <p className="text-[13px] rounded-xl bg-[#0c0c12] border border-white/[0.09] px-3 py-2 leading-relaxed">
       {autoAltas.hechas > 0 && (
         <span className="text-[#d9f99d]">
           Se {autoAltas.hechas === 1 ? 'dio' : 'dieron'} de alta{' '}
-          <strong className="font-mono tabular-nums">{autoAltas.hechas}</strong>{' '}
+          <strong className="tabular-nums">{autoAltas.hechas}</strong>{' '}
           {autoAltas.hechas === 1 ? 'solicitud' : 'solicitudes'} sola{autoAltas.hechas === 1 ? '' : 's'}.{' '}
         </span>
       )}
       {autoAltas.actualizadas > 0 && (
         <span className="text-[#38bdf8]">
-          <strong className="font-mono tabular-nums">{autoAltas.actualizadas}</strong>{' '}
+          <strong className="tabular-nums">{autoAltas.actualizadas}</strong>{' '}
           {autoAltas.actualizadas === 1 ? 'era de alguien' : 'eran de gente'} que ya estaba:{' '}
           se {autoAltas.actualizadas === 1 ? 'actualizó su legajo' : 'actualizaron sus legajos'}{' '}
           en vez de crear {autoAltas.actualizadas === 1 ? 'una ficha nueva' : 'fichas nuevas'}.{' '}
@@ -251,12 +251,12 @@ export function Solicitudes({ onAlta, padron = [], padronListo = true, topeVincu
       )}
       {autoAltas.frenadas > 0 && (
         <span className="text-[#f59e0b]">
-          <strong className="font-mono tabular-nums">{autoAltas.frenadas}</strong>{' '}
+          <strong className="tabular-nums">{autoAltas.frenadas}</strong>{' '}
           {autoAltas.frenadas === 1 ? 'quedó' : 'quedaron'} para que{' '}
           {autoAltas.frenadas === 1 ? 'la mires' : 'las mires'}: el motivo está en cada una.
         </span>
       )}
-      <span className="block text-[10px] text-[#8a8a9c] mt-1">
+      <span className="block text-[12px] text-[#8a8a9c] mt-1">
         El alta como asociado la ratifica el acta de Comisión Directiva: quedan en la cola
         de altas sin acta para que una sola las respalde a todas.
       </span>
@@ -296,14 +296,14 @@ export function Solicitudes({ onAlta, padron = [], padronListo = true, topeVincu
       <div className={tarjeta}>
         <div className="flex items-center gap-2 flex-wrap">
           <Inbox className="w-4 h-4 text-[#38bdf8]" strokeWidth={1.8} />
-          <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">Solicitudes de alta</h3>
+          <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">Solicitudes de alta</h3>
           {sinRevisar > 0 && (
-            <span className="text-[11px] font-medium px-2 py-0.5 rounded-lg border border-[#f59e0b]/40 bg-[#f59e0b]/10 text-[#fbbf24]">
+            <span className="text-[13px] font-medium px-2 py-0.5 rounded-xl border border-[#f59e0b]/40 bg-[#f59e0b]/10 text-[#fbbf24]">
               {sinRevisar} sin revisar
             </span>
           )}
         </div>
-        <p className="text-[11px] text-[#8a8a9c] mt-2 leading-snug">
+        <p className="text-[13px] text-[#8a8a9c] mt-2 leading-snug">
           Entran por <a href="/sumate" target="_blank" rel="noopener noreferrer"
             className="text-[#d9f99d] hover:underline">/sumate</a>, la página pública.
           Cada persona sigue su trámite por un link propio; si lo perdió, copiáselo de acá.
@@ -316,7 +316,7 @@ export function Solicitudes({ onAlta, padron = [], padronListo = true, topeVincu
         <div className="flex gap-2 mt-3 flex-wrap">
           <div className="relative flex-1 min-w-[160px]">
             <Search className="w-3.5 h-3.5 text-[#8a8a9c] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input className={`w-full pl-8 pr-3 py-2 sm:text-[12px] ${campoBase}`} value={busca}
+            <input className={`w-full pl-8 pr-3 py-2 sm:text-[13px] ${campoBase}`} value={busca}
               onChange={e => setBusca(e.target.value)} placeholder="Nombre o DNI" />
           </div>
           <select className={selectFiltro} value={filtro}
@@ -329,13 +329,13 @@ export function Solicitudes({ onAlta, padron = [], padronListo = true, topeVincu
       </div>
 
       {cargando ? (
-        <p className={`${tarjeta} flex items-center justify-center gap-2 text-[12px] text-[#8a8a9c] py-8`}>
+        <p className={`${tarjeta} flex items-center justify-center gap-2 text-[13px] text-[#8a8a9c] py-8`}>
           <Loader2 className="w-4 h-4 animate-spin" /> Cargando…
         </p>
       ) : visibles.length === 0 ? (
         <div className={`${tarjeta} text-center py-8`}>
           <Inbox className="w-7 h-7 text-[#2a2a3a] mx-auto" strokeWidth={1.5} />
-          <p className="text-[12px] text-[#8a8a9c] mt-2">
+          <p className="text-[13px] text-[#8a8a9c] mt-2">
             {filas.length === 0
               ? 'Todavía no entró ninguna solicitud.'
               : 'Ninguna coincide con el filtro.'}
@@ -362,37 +362,37 @@ function Fila({ s, onCambiar, onAlta, onCopiarLink }: {
   const abierta = s.estado === 'pendiente' || s.estado === 'en_revision'
 
   return (
-    <div className="rounded-xl bg-[#101016] border border-[#1f1f2b] p-3">
+    <div className="rounded-3xl bg-[#111118] border border-white/[0.07] p-3">
       <div className="flex items-start gap-2 flex-wrap">
         <div className="min-w-0 flex-1">
           <p className="text-[13px] font-medium text-[#ececf1] truncate">{s.nombre}</p>
-          <p className="text-[11px] text-[#8a8a9c] tabular-nums truncate">
+          <p className="text-[13px] text-[#8a8a9c] tabular-nums truncate">
             DNI {s.dni}
             {s.email ? ` · ${s.email}` : ''}
             {s.telefono ? ` · ${s.telefono}` : ''}
           </p>
-          <p className="text-[10px] text-[#8a8a9c] mt-0.5">
+          <p className="text-[12px] text-[#8a8a9c] mt-0.5">
             {new Date(s.creada_en).toLocaleDateString('es-AR')}
           </p>
         </div>
-        <span className="text-[11px] font-medium px-2 py-1 rounded-lg border flex-shrink-0"
+        <span className="text-[13px] font-medium px-2 py-1 rounded-xl border flex-shrink-0"
           style={{ color, borderColor: `${color}55`, background: `${color}14` }}>
           {etiquetaEstado(s.estado)}
         </span>
       </div>
 
       {s.notas && (
-        <p className="text-[11px] text-[#a6a6b5] mt-2 leading-snug rounded-lg bg-[#15151d] border border-[#1f1f2b] p-2">
+        <p className="text-[13px] text-[#a6a6b5] mt-2 leading-snug rounded-xl bg-white/[0.04] border border-white/[0.07] p-2">
           {s.notas}
         </p>
       )}
       {s.motivo && (
-        <p className="text-[11px] text-[#ff8a7a] mt-2 leading-snug">
+        <p className="text-[13px] text-[#ff8a7a] mt-2 leading-snug">
           Se le respondió: {s.motivo}
         </p>
       )}
 
-      <div className="flex gap-2 mt-2.5 flex-wrap">
+      <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 mt-2.5">
         {abierta && (
           <>
             <button onClick={() => onAlta(s)} className={btnPrimario}>

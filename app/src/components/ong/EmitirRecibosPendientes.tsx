@@ -1,3 +1,4 @@
+import { btnPrimario } from '../../lib/ui'
 // Emitir de una vez los recibos que nunca se emitieron.
 //
 // Al 23/08/2026 había 1.241 entregas cargadas y CERO recibos. Se numeraron 846
@@ -83,21 +84,21 @@ export function EmitirRecibosPendientes({
     ? Math.round((avance.hechos + avance.fallados.length) / avance.total * 100) : 0
 
   return (
-    <div className="rounded-xl bg-[#101016] border border-[#f59e0b]/30 p-3 sm:p-4">
+    <div className="rounded-2xl bg-[#111118] border border-[#f59e0b]/30 p-3 sm:p-4">
       <div className="flex items-start gap-2">
         <Receipt size={15} className="text-[#f59e0b] mt-0.5 shrink-0" />
         <div className="min-w-0">
           <p className="font-display font-semibold text-[13px] text-[#ececf1]">
             {pendientes.length} recibos numerados sin papel emitido
           </p>
-          <p className="text-[11px] text-[#a6a6b5] mt-0.5 leading-relaxed">
+          <p className="text-[13px] text-[#a6a6b5] mt-0.5 leading-relaxed">
             Ya tienen su número correlativo en el libro. Lo que falta es el PDF archivado
             de cada uno. Se emiten con <strong>la fecha de la entrega</strong>, no con la de hoy.
           </p>
 
           {(sinCuit || sinReprocann > 0) && (
-            <div className="mt-2 rounded-lg bg-[#f59e0b]/10 px-2.5 py-2">
-              <p className="flex items-start gap-1.5 text-[11px] text-[#f59e0b]">
+            <div className="mt-2 rounded-xl bg-[#f59e0b]/10 px-2.5 py-2">
+              <p className="flex items-start gap-1.5 text-[13px] text-[#f59e0b]">
                 <AlertTriangle size={12} className="mt-[2px] shrink-0" />
                 <span>
                   Van a salir incompletos.
@@ -116,7 +117,7 @@ export function EmitirRecibosPendientes({
           <div className="h-1.5 rounded-full bg-[#1f1f2b] overflow-hidden">
             <div className="h-full w-full rounded-full bg-[#f59e0b] origin-left transition-transform" style={{ transform: `scaleX(${pct / 100})` }} />
           </div>
-          <p className="text-[11px] text-[#8a8a9c] mt-1 tabular-nums">
+          <p className="text-[13px] text-[#8a8a9c] mt-1 tabular-nums">
             {avance.hechos} de {avance.total}
             {avance.fallados.length > 0 && ` · ${avance.fallados.length} fallaron`}
           </p>
@@ -124,16 +125,14 @@ export function EmitirRecibosPendientes({
       )}
 
       {avance && !corriendo && avance.fallados.length > 0 && (
-        <p className="mt-2 text-[11px] text-[#ff8a7a]">
+        <p className="mt-2 text-[13px] text-[#ff8a7a]">
           {avance.fallados.length} quedaron sin emitir. Se pueden reintentar: los que ya
           salieron no se vuelven a emitir.
         </p>
       )}
 
       <button onClick={emitir} disabled={corriendo}
-        className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-lg border
-          border-[#f59e0b]/40 bg-[#f59e0b]/10 hover:bg-[#f59e0b]/20 px-3 py-2 min-h-[44px]
-          sm:min-h-0 text-[12px] font-medium text-[#f59e0b] disabled:opacity-50 transition-colors">
+        className={`${btnPrimario} mt-3`}>
         <Receipt size={13} />
         {corriendo ? 'Emitiendo…' : `Emitir los ${pendientes.length}`}
       </button>

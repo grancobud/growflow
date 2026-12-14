@@ -25,7 +25,7 @@ const QRCodeBase = (
 
 export default function QR({ value, size = 128 }: { value: string; size?: number }) {
   return (
-    <div className="inline-block bg-white p-2 rounded-lg">
+    <div className="inline-block bg-white p-2 rounded-xl">
       <QRCodeBase value={value} size={size} level="M" />
     </div>
   )

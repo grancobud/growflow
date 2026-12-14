@@ -98,9 +98,9 @@ export const presionFila = 'transition-[color,background-color,border-color,tran
  * De sm: para arriba se apaga, porque con mouse no hace falta y en desktop
  * botones de 44 px de alto en una barra quedan enormes.
  */
-export const btnPrimario = `inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 rounded-lg border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 ${presionBoton} text-[12px] font-medium text-[#d9f99d] disabled:opacity-50`
+export const btnPrimario = `inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[44px] min-w-[44px] rounded-2xl bg-gradient-to-b from-[#bef264] to-[#a3e635] hover:brightness-105 ${presionBoton} text-[14px] font-semibold text-[#0a0a0f] disabled:opacity-50`
 
-export const btnSutil = `inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 rounded-lg border border-[#2a2a3a] bg-[#15151d] hover:bg-[#1c1c27] hover:border-[#404d20] ${presionBoton} text-[11px] text-[#a6a6b5] hover:text-[#ececf1]`
+export const btnSutil = `inline-flex items-center justify-center gap-2 px-3 py-2 min-h-[44px] min-w-[44px] sm:min-h-[40px] sm:min-w-0 rounded-xl border border-white/[0.08] bg-white/[0.04] hover:bg-white/[0.08] ${presionBoton} text-[13px] font-medium text-[#d4d4dd] hover:text-white`
 
 /**
  * Botón de sólo ícono (lápiz, tacho, refrescar).
@@ -109,7 +109,7 @@ export const btnSutil = `inline-flex items-center justify-center gap-1.5 px-2.5 
  * y en el celular se le erra. El área táctil crece sin agrandar el ícono ni
  * empujar el layout: en desktop vuelve a ser compacto.
  */
-export const btnIcono = `inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:p-1.5 rounded-lg ${presionBoton} text-[#8a8a9c] hover:text-[#ececf1] hover:bg-[#15151d]`
+export const btnIcono = `inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] ${presionBoton} text-[#a6a6b5] hover:text-white hover:bg-white/[0.08]`
 
 /**
  * Nombre clickeable dentro de una tarjeta (una planta, un paciente, una genética).
@@ -141,9 +141,9 @@ export const nombreTocable =
  * cualquier input con letra menor y deja la página descuadrada. De sm: para
  * arriba baja al tamaño real de la interfaz.
  */
-export const campoBase = 'text-[16px] rounded-lg bg-[#15151d] border border-[#2a2a3a] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#a3e635]/60 transition-colors min-h-[44px] sm:min-h-0'
+export const campoBase = 'text-[16px] rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#a3e635]/60 transition-colors min-h-[44px]'
 
-export const inputFormulario = `w-full px-3 py-2.5 sm:py-2 sm:text-[12px] ${campoBase}`
+export const inputFormulario = `w-full px-3.5 py-2.5 sm:text-[14px] ${campoBase}`
 
 /**
  * Para los campos donde el teclado del teléfono ESTORBA: códigos, DNI, CUIT,
@@ -165,7 +165,7 @@ export const sinAutocorreccion = {
 } as const
 
 /** Select o input de una barra de filtros: más chico y no ocupa todo el ancho. */
-export const selectFiltro = `px-2.5 py-2 sm:text-[11px] cursor-pointer max-w-[170px] ${campoBase} text-[#a6a6b5]`
+export const selectFiltro = `px-3 py-2 sm:text-[13px] cursor-pointer max-w-[200px] ${campoBase} text-[#d4d4dd]`
 
 /**
  * El rótulo de una sección: «TODOS LOS DÍAS», «RANKING POR GRAMOS SECOS».
@@ -180,7 +180,7 @@ export const selectFiltro = `px-2.5 py-2 sm:text-[11px] cursor-pointer max-w-[17
  * falta (`mb-1`, `truncate`, `whitespace-nowrap`); lo que no se cambia es el
  * tamaño, el tracking ni el color.
  */
-export const rotuloSeccion = 'text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium'
+export const rotuloSeccion = 'text-[12px] text-[#a6a6b5] font-medium'
 
 /**
  * La etiqueta de un campo de formulario.
@@ -207,8 +207,8 @@ export const etiquetaCampo = `block ${rotuloSeccion} mb-1`
  * `tarjetaLimpia` es la misma sin padding, para las que lo manejan adentro
  * —una lista con filas a sangre, una cabecera fija— y llevan `overflow-hidden`.
  */
-export const tarjeta = 'rounded-xl bg-[#101016] border border-[#1f1f2b] p-3 sm:p-4'
-export const tarjetaLimpia = 'rounded-xl bg-[#101016] border border-[#1f1f2b]'
+export const tarjeta = 'rounded-3xl bg-[#111118] border border-white/[0.07] p-4 sm:p-5'
+export const tarjetaLimpia = 'rounded-3xl bg-[#111118] border border-white/[0.07]'
 
 /**
  * El título de una tarjeta o de una sección.
@@ -227,4 +227,17 @@ export const tarjetaLimpia = 'rounded-xl bg-[#101016] border border-[#1f1f2b]'
 // el cuerpo de 13 quedaban a un píxel —la mezcla que este mismo comentario
 // condena—; con 15 y el ajuste óptico de tracking que se le pone a la letra
 // grande, el título se despega del cuerpo por tamaño Y por peso.
-export const tituloSeccion = 'font-display font-semibold text-[15px] tracking-[-0.01em] text-[#ececf1] [text-wrap:balance]'
+export const tituloSeccion = 'font-display font-semibold text-[17px] tracking-[-0.01em] text-white [text-wrap:balance]'
+
+/**
+ * LA CABECERA DE TODAS LAS PANTALLAS: la tarjeta con luz verde que estrenó
+ * Genéticas. No queda fija arriba, así al bajar se ve más contenido.
+ */
+export const cabecera = 'cabecera-pantalla mx-3 sm:mx-6 mt-4 sm:mt-6 rounded-3xl border border-white/[0.07] p-4 sm:p-5'
+export const tituloPantalla = 'font-display font-bold tracking-tight text-[26px] sm:text-[30px] leading-none text-white'
+export const bajadaPantalla = 'mt-2 text-[13px] leading-snug text-[#a6a6b5]'
+
+/** Pestañas dentro de la cabecera: un riel oscuro con la elegida levantada. */
+export const pestanas = 'flex flex-wrap sm:flex-nowrap gap-1 rounded-2xl bg-black/30 p-1'
+export const pestana = (activa: boolean) =>
+  `flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-3 sm:px-4 min-h-[44px] rounded-xl text-[14px] font-medium whitespace-nowrap transition-colors ${activa ? 'bg-[#22222e] text-white [&>svg]:text-[#a3e635]' : 'text-[#a6a6b5] hover:text-white'}`

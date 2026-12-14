@@ -63,33 +63,33 @@ export function PasosAlta({ compacto = false, omitir = [] }: {
     <div className={compacto ? 'space-y-2' : 'space-y-3'}>
       {pasos.map(p => (
         <div key={p.n}
-          className={`rounded-xl border bg-[#101016] ${compacto ? 'p-3' : 'p-4'} ${
-            p.opcional ? 'border-[#1f1f2b]' : 'border-[#2a2a3a]'}`}>
+          className={`rounded-xl border bg-[#111118] ${compacto ? 'p-3' : 'p-4'} ${
+            p.opcional ? 'border-white/[0.07]' : 'border-white/[0.09]'}`}>
           <div className="flex items-start gap-3">
-            <span className={`shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-semibold border ${
+            <span className={`shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-[13px] font-semibold border ${
               p.opcional
-                ? 'border-[#2a2a3a] bg-[#15151d] text-[#8a8a9c]'
-                : 'border-[#404d20] bg-[#a3e635]/10 text-[#d9f99d]'}`}>
+                ? 'border-white/[0.09] bg-white/[0.04] text-[#8a8a9c]'
+                : 'border-[#a3e635]/30 bg-[#a3e635]/10 text-[#d9f99d]'}`}>
               {p.n}
             </span>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="text-[13px] font-medium text-[#ececf1]">{p.titulo}</span>
                 {p.opcional && (
-                  <span className="text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium border border-[#2a2a3a] rounded px-1.5 py-0.5">
+                  <span className="text-[12px] text-[#8a8a9c] font-medium border border-white/[0.09] rounded-full px-2 py-0.5">
                     opcional · pago
                   </span>
                 )}
               </div>
-              <p className="mt-1 text-[11px] text-[#a6a6b5] leading-snug">{p.detalle}</p>
+              <p className="mt-1 text-[13px] text-[#a6a6b5] leading-snug">{p.detalle}</p>
 
               <div className="mt-2.5 flex items-center gap-1.5 flex-wrap">
                 <a href={urlAbsoluta(p.url)} target="_blank" rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-0 rounded-lg border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[12px] font-medium text-[#d9f99d]">
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-2xl border border-transparent bg-gradient-to-b from-[#bef264] to-[#a3e635] hover:brightness-105 transition-colors text-[13px] font-semibold text-[#0a0a0f]">
                   <ExternalLink className="w-3.5 h-3.5" /> {p.accion}
                 </a>
                 <button onClick={() => copiar(p.n, urlAbsoluta(p.url))}
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 rounded-lg border border-[#2a2a3a] bg-[#15151d] hover:bg-[#1c1c27] transition-colors text-[12px] text-[#a6a6b5]"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 rounded-xl border border-white/[0.08] bg-white/[0.04] hover:bg-white/[0.06] transition-colors text-[13px] text-[#a6a6b5]"
                   title="Copiar el link para mandarlo">
                   {copiado === p.n
                     ? <><Check className="w-3.5 h-3.5 text-[#a3e635]" /> Copiado</>

@@ -180,6 +180,9 @@ export const TIPOS_EVENTO: TipoEvento[] = [
   'Riego', 'Fertilizacion', 'Poda', 'Trasplante', 'CambioFase',
   'Entrenamiento', 'Problema', 'Foto', 'Nota',
 ]
+/** Cómo se lee el tipo en pantalla: con tilde, y «Desconocido» en palabras. */
+export const etiquetaTipo = (t: string | null | undefined) =>
+  t === 'Automatica' ? 'Automática' : t === 'Desconocido' ? 'Todavía no se sabe' : t ?? ''
 export const TIPOS_GENETICA: TipoGenetica[] = [
   'Feminizada', 'Automatica', 'Regular', 'Esqueje', 'Desconocido',
 ]

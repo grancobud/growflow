@@ -49,7 +49,7 @@ export function EscanerQR({ onLeido, onCerrar }: {
     <div ref={refDialogo} className="fixed inset-0 z-[80] flex items-center justify-center bg-black/85 p-4" onClick={onCerrar}>
       <div className="w-full max-w-sm" onClick={e => e.stopPropagation()}>
         <div className="flex items-center justify-between mb-2">
-          <p className="text-[12px] text-[#ececf1] flex items-center gap-1.5">
+          <p className="text-[13px] text-[#ececf1] flex items-center gap-1.5">
             <Camera className="w-3.5 h-3.5 text-[#a3e635]" /> Escaneá el QR de la reserva
           </p>
           <button onClick={onCerrar} className={btnSutil} aria-label="Cerrar escáner">
@@ -57,18 +57,18 @@ export function EscanerQR({ onLeido, onCerrar }: {
           </button>
         </div>
         <div className="px-4 pb-4">
-          <button onClick={onCerrar} className="w-full min-h-[44px] flex items-center justify-center rounded-lg border border-[#2a2a3a] text-[12px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">Cancelar</button>
+          <button onClick={onCerrar} className="w-full min-h-[44px] flex items-center justify-center rounded-xl border border-white/[0.09] text-[13px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">Cancelar</button>
         </div>
 
         {error ? (
-          <div className="rounded-xl bg-[#101016] border border-[#ff8a7a]/30 p-4">
-            <p className="text-[12px] text-[#ff8a7a]">{error}</p>
-            <p className="text-[11px] text-[#8a8a9c] mt-2">
+          <div className="rounded-3xl bg-[#111118] border border-[#ff8a7a]/30 p-4">
+            <p className="text-[13px] text-[#ff8a7a]">{error}</p>
+            <p className="text-[13px] text-[#8a8a9c] mt-2">
               Podés escribir el código a mano en el buscador: es el que figura arriba del QR.
             </p>
           </div>
         ) : (
-          <div className="rounded-xl overflow-hidden border border-[#2a2a3a] bg-black">
+          <div className="rounded-xl overflow-hidden border border-white/[0.09] bg-black">
             <video ref={videoRef} className="w-full aspect-square object-cover" muted playsInline />
           </div>
         )}

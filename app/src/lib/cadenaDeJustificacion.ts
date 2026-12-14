@@ -141,7 +141,7 @@ export interface Eslabon {
  */
 const TOLERANCIA_REEMBOLSO = 0.05
 
-const pesos = (n: number) => '$' + Math.round(n).toLocaleString('es-AR')
+const pesos = (n: number) => (Math.round(n) < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('es-AR')
 const gramos = (n: number) => `${Math.round(n).toLocaleString('es-AR')} g`
 
 export function cadenaDeJustificacion(d: DatosCadena): Eslabon[] {

@@ -9,18 +9,18 @@ import { instalacionesService, type ItemInstalacion } from '../../lib/instalacio
 
 const fmt = (n: number | null | undefined) => n != null ? '$' + Number(n).toLocaleString('es-AR') : '—'
 
-const card = 'rounded-xl bg-[#111119] border border-[#1f1f2b] p-4 sm:p-5'
+const card = 'rounded-3xl bg-[#111118] border border-white/[0.07] p-4 sm:p-5'
 
 function Seccion({ icon: Icon, titulo, sub, children }: { icon: LucideIcon; titulo: string; sub?: string; children: React.ReactNode }) {
   return (
     <section className={card}>
       <div className="flex items-center gap-2.5 mb-3">
-        <div className="w-8 h-8 rounded-lg bg-[#7dd3fc]/10 border border-[#7dd3fc]/30 flex items-center justify-center flex-shrink-0">
+        <div className="w-8 h-8 rounded-xl bg-[#7dd3fc]/10 border border-[#7dd3fc]/30 flex items-center justify-center flex-shrink-0">
           <Icon className="w-4 h-4 text-[#7dd3fc]" strokeWidth={1.8} />
         </div>
         <div>
-          <h2 className="font-display font-semibold text-[14px] text-[#ececf1]">{titulo}</h2>
-          {sub && <p className="text-[11px] text-[#8a8a9c] mt-0.5">{sub}</p>}
+          <h2 className="font-display font-semibold text-[16px] text-[#ececf1]">{titulo}</h2>
+          {sub && <p className="text-[12px] text-[#8a8a9c] mt-0.5">{sub}</p>}
         </div>
       </div>
       {children}
@@ -57,9 +57,9 @@ function ComponentesReales() {
   return (
     <Seccion icon={Boxes} titulo="Componentes del riego" sub="Los insumos que cargaste en la pestaña Insumos">
       {cargando ? (
-        <p className="text-[12px] text-[#8a8a9c] py-3">Cargando…</p>
+        <p className="text-[13px] text-[#8a8a9c] py-3">Cargando…</p>
       ) : ordenados.length === 0 ? (
-        <p className="text-[12px] text-[#8a8a9c] py-3">
+        <p className="text-[13px] text-[#8a8a9c] py-3">
           Todavía no cargaste insumos. Andá a la pestaña <b className="text-[#7dd3fc]">Insumos</b> y agregá los tuyos:
           ahí aparecen acá con su descripción y precio, y los marcás con la estrella.
         </p>
@@ -68,37 +68,37 @@ function ComponentesReales() {
           {ordenados.map(it => {
             const desc = [it.marca, it.modelo, it.specs].filter(Boolean).join(' · ')
             return (
-              <div key={it.id} className="flex items-center gap-3 bg-[#15151d] border border-[#1f1f2b] rounded-lg px-3 py-2">
+              <div key={it.id} className="flex items-center gap-3 bg-white/[0.04] border border-white/[0.07] rounded-xl px-3 py-2">
                 <button title={it.favorito ? 'Quitar de elegidos' : 'Marcar como elegido'} onClick={() => toggleFav(it)} className="flex-shrink-0">
                   <Star className="w-4 h-4" fill={it.favorito ? '#facc15' : 'none'} stroke={it.favorito ? '#facc15' : '#8a8a9c'} />
                 </button>
                 <div className="min-w-0 flex-1">
-                  <p className="text-[12.5px] font-medium text-[#ececf1] truncate">{it.nombre}</p>
-                  {desc && <p className="text-[10.5px] text-[#8a8a9c] truncate">{desc}</p>}
+                  <p className="text-[13px] font-medium text-[#ececf1] truncate">{it.nombre}</p>
+                  {desc && <p className="text-[12px] text-[#8a8a9c] truncate">{desc}</p>}
                 </div>
-                <span className="text-[12px] font-mono font-bold text-[#d9f99d] flex-shrink-0">
-                  {fmt(it.precio)}{it.unidad ? <span className="text-[10px] text-[#8a8a9c]"> /{it.unidad}</span> : null}
+                <span className="text-[13px] tabular-nums font-bold text-[#d9f99d] flex-shrink-0">
+                  {fmt(it.precio)}{it.unidad ? <span className="text-[12px] text-[#8a8a9c]"> /{it.unidad}</span> : null}
                 </span>
               </div>
             )
           })}
         </div>
       )}
-      <p className="text-[11px] text-[#8a8a9c] mt-2">Válvulas 220V = relé directo; la bomba = contactor (ver Hardware DIY). La estrella marca lo que ya elegiste comprar.</p>
+      <p className="text-[12px] text-[#8a8a9c] mt-2">Válvulas 220V = relé directo; la bomba = contactor (ver Hardware DIY). La estrella marca lo que ya elegiste comprar.</p>
     </Seccion>
   )
 }
 
 export default function GuiaRiego() {
   return (
-    <div className="space-y-4 max-w-[1100px]">
+    <div className="space-y-4">
       {/* Intro */}
       <div className={card}>
         <p className="text-[13px] text-[#d4d4dd] leading-relaxed">
           Sección de <b className="text-[#7dd3fc]">riego</b> del controlador propio — válvulas por cama, bomba, sensores de sustrato y el motor de
           <b> crop steering (P0/P1/P2)</b> como el de Growcast. Todo controlado por el ESP32 + ESPHome, integrado al Hardware DIY.
         </p>
-        <p className="text-[11px] text-[#8a8a9c] mt-2 border-t border-[#1f1f2b] pt-2">🚧 Estructura inicial — se va completando con el detalle real de tu instalación.</p>
+        <p className="text-[12px] text-[#8a8a9c] mt-2 border-t border-white/[0.07] pt-2">Estructura inicial — se va completando con el detalle real de tu instalación.</p>
       </div>
 
       {/* Componentes reales cargados en Insumos */}
@@ -113,18 +113,18 @@ export default function GuiaRiego() {
             { f: 'P2 — Mantenimiento', c: '#7dd3fc', d: 'Shots espaciados durante el día para mantener la humedad objetivo.' },
             { f: 'Dryback por sensor', c: '#a78bfa', d: 'Con sensor de sustrato: riega cuando la humedad cae X% del objetivo (targetHumidity + dryback%).' },
           ].map((p, i) => (
-            <div key={i} className="rounded-lg bg-[#101016] border border-[#1f1f2b] p-3">
-              <p className="font-display font-semibold text-[12px]" style={{ color: p.c }}>{p.f}</p>
-              <p className="text-[12px] text-[#d4d4dd] mt-0.5">{p.d}</p>
+            <div key={i} className="rounded-2xl bg-white/[0.04] border border-white/[0.07] p-4">
+              <p className="font-display font-semibold text-[13px]" style={{ color: p.c }}>{p.f}</p>
+              <p className="text-[13px] text-[#d4d4dd] mt-0.5">{p.d}</p>
             </div>
           ))}
         </div>
-        <p className="text-[11px] text-[#8a8a9c] mt-2">Sincronizado con el fotoperiodo (arranca cuando prenden las luces). No hay timer físico: el ciclado está dentro de cada fase.</p>
+        <p className="text-[12px] text-[#8a8a9c] mt-2">Sincronizado con el fotoperiodo (arranca cuando prenden las luces). No hay timer físico: el ciclado está dentro de cada fase.</p>
       </Seccion>
 
       {/* ESPHome */}
       <Seccion icon={FileCode} titulo="ESPHome — script de riego por fases" sub="Listo para copiar; ajustá los tiempos a tu cultivo">
-        <pre className="text-[10.5px] font-mono bg-[#0a0a0f] border border-[#1f1f2b] rounded-lg p-3 overflow-x-auto text-[#7dd3fc] leading-relaxed">{`switch:
+        <pre className="text-[12px] font-mono bg-[#0a0a0f] border border-white/[0.07] rounded-xl p-3 overflow-x-auto text-[#7dd3fc] leading-relaxed">{`switch:
   - platform: gpio
     pin: GPIO25
     id: valvula_cama1
@@ -154,12 +154,12 @@ time:
     on_time:
       - hours: 7                  # cuando prenden las luces...
         then: { script.execute: ciclo_riego }   # ...arranca el riego del día`}</pre>
-        <p className="text-[11px] text-[#8a8a9c] mt-2">Para varias camas: una válvula (switch) por cama, y el script las riega en secuencia o en paralelo según prefieras. Para dryback real, se lee el sensor de humedad en vez de tiempos fijos.</p>
+        <p className="text-[12px] text-[#8a8a9c] mt-2">Para varias camas: una válvula (switch) por cama, y el script las riega en secuencia o en paralelo según prefieras. Para dryback real, se lee el sensor de humedad en vez de tiempos fijos.</p>
       </Seccion>
 
       {/* Pendiente */}
       <Seccion icon={ListChecks} titulo="Por definir (lo vamos armando)" sub="Decime los datos y completo esta sección">
-        <ul className="space-y-1.5 text-[12px] text-[#d4d4dd]">
+        <ul className="space-y-1.5 text-[13px] text-[#d4d4dd]">
           <li>• Cuántas camas y el diámetro del caño de cada una (tamaño de válvula).</li>
           <li>• Tipo de riego: por horario (P0/P1/P2) o por sensor de humedad (dryback).</li>
           <li>• Bomba: modelo/potencia (para el contactor y el interlock de tanque).</li>
@@ -168,8 +168,8 @@ time:
         </ul>
       </Seccion>
 
-      <p className="text-[10.5px] text-[#8a8a9c] px-1 pb-4">
-        Sección de riego del proyecto growcast-diy. Se integra con el Hardware DIY (mismo ESP32/ESPHome). Documentación completa en el repo: <span className="font-mono">growcast-diy/</span>.
+      <p className="text-[12px] text-[#8a8a9c] px-1 pb-4">
+        Sección de riego del proyecto growcast-diy. Se integra con el Hardware DIY (mismo ESP32/ESPHome). Documentación completa en el repo: <span className="tabular-nums">growcast-diy/</span>.
       </p>
     </div>
   )

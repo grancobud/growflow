@@ -90,7 +90,7 @@ function Lista({ titulo, items, numerada = false }: { titulo: string; items: str
   const Etiqueta = numerada ? 'ol' : 'ul'
   return (
     <div>
-      <h3 className="mb-2 font-mono text-[11px] uppercase tracking-[0.15em] text-[#a3e635]">{titulo}</h3>
+      <h3 className="mb-2 font-mono text-[12px] uppercase tracking-[0.15em] text-[#a3e635]">{titulo}</h3>
       <Etiqueta className="space-y-2 text-[13px] leading-snug text-[#d4d4dd]">
         {items.map((t, i) => (
           <li key={t} className="flex gap-2.5">
@@ -113,9 +113,7 @@ function ModalPrueba({ dias, vence, onCerrar }: { dias: number; vence?: string |
       >
         <div className="sticky top-0 flex items-center justify-between border-b border-[#1f1f2b] bg-[#0d0d12] px-4 py-3">
           <h2 className="font-display text-[15px] font-bold text-[#ececf1]">Tu prueba gratis de 15 días</h2>
-          <button onClick={onCerrar} aria-label="Cerrar" className="min-h-[44px] min-w-[44px] p-1 text-[#8a8a9c] hover:text-[#ececf1] sm:min-h-0 sm:min-w-0">
-            <X className="h-5 w-5" />
-          </button>
+          <button onClick={onCerrar} aria-label="Cerrar" className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors"><X className="w-4 h-4" /></button>
         </div>
         <div className="space-y-5 p-4">
           <div className="rounded-xl border border-[#404d20] bg-[#a3e635]/[0.06] px-4 py-3 text-[13px] text-[#ececf1]">
@@ -183,7 +181,7 @@ export default function PuertaPrueba({ children }: { children: ReactNode }) {
         {children}
         <button
           onClick={() => setVerInfo(true)}
-          className="fixed bottom-3 left-3 z-[9999] rounded-full border border-[#404d20] bg-[#0a0a0f]/90 px-3 py-1.5 text-[11px] font-medium text-[#bef264] shadow-lg backdrop-blur sm:left-auto sm:right-3"
+          className="fixed bottom-3 left-3 z-[9999] rounded-full border border-[#404d20] bg-[#0a0a0f]/90 px-3 py-1.5 text-[12px] font-medium text-[#bef264] shadow-lg backdrop-blur sm:left-auto sm:right-3"
         >
           Prueba gratis · {estado.dias === 1 ? 'queda 1 día' : `quedan ${estado.dias} días`}
         </button>

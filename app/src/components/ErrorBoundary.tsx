@@ -1,4 +1,5 @@
 import { Component, type ReactNode } from 'react'
+import { traerVersionNueva } from '../lib/versionNueva'
 
 interface Props { children: ReactNode }
 interface State { error: Error | null }
@@ -29,7 +30,7 @@ export default class ErrorBoundary extends Component<Props, State> {
     if (isChunkLoadError(error) && shouldAutoReload()) {
       try { sessionStorage.setItem(RELOAD_FLAG, String(Date.now())) } catch { /* ok */ }
       console.warn('[ErrorBoundary] ChunkLoadError detectado, recargando index.html...')
-      window.location.reload()
+      void traerVersionNueva()
     }
     return { error }
   }
@@ -40,7 +41,7 @@ export default class ErrorBoundary extends Component<Props, State> {
 
   handleReload = () => {
     try { sessionStorage.removeItem(RELOAD_FLAG) } catch { /* ok */ }
-    window.location.reload()
+    void traerVersionNueva()
   }
 
   render() {

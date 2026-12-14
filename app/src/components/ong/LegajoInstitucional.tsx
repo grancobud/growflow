@@ -49,10 +49,10 @@ export function LegajoInstitucional({ docs, entidad = null, onCambio }: {
         <div className="flex items-start gap-2">
           <Landmark className="w-4 h-4 text-[#a3e635] flex-shrink-0 mt-0.5" strokeWidth={1.8} />
           <div className="min-w-0 flex-1">
-            <h3 className="font-display font-semibold text-[13px] text-[#ececf1]">
+            <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">
               Papeles de la entidad
             </h3>
-            <p className="text-[11px] text-[#8a8a9c] mt-1">
+            <p className="text-[13px] text-[#8a8a9c] mt-1">
               El estatuto, el acta constitutiva y todo lo que constituye a la persona
               jurídica. No son comprobantes de gasto ni documentos emitidos: van acá y
               los ve cualquiera con perfil, incluido quien no ve la plata.
@@ -65,14 +65,14 @@ export function LegajoInstitucional({ docs, entidad = null, onCambio }: {
         </div>
 
         {falta.length > 0 ? (
-          <p className="flex items-start gap-1.5 text-[11px] text-[#f59e0b] mt-3 pt-3 border-t border-[#1f1f2b]">
+          <p className="flex items-start gap-1.5 text-[13px] text-[#f59e0b] mt-3 pt-3 border-t border-white/[0.07]">
             <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0 mt-px" strokeWidth={1.8} />
             <span>Falta cargar: <b>{falta.join(' y ')}</b>. Es lo primero que pide
               cualquier organismo, y sin el estatuto los documentos que emite la app
               no tienen de dónde citar los artículos.</span>
           </p>
         ) : (
-          <p className="flex items-center gap-1.5 text-[11px] text-[#bef264] mt-3 pt-3 border-t border-[#1f1f2b]">
+          <p className="flex items-center gap-1.5 text-[13px] text-[#bef264] mt-3 pt-3 border-t border-white/[0.07]">
             <CheckCircle2 className="w-3.5 h-3.5 flex-shrink-0" strokeWidth={1.8} />
             Estatuto y acta constitutiva cargados.
           </p>
@@ -82,7 +82,7 @@ export function LegajoInstitucional({ docs, entidad = null, onCambio }: {
             en la ficha: es la confusión que el legajo existe para evitar. */}
         {estatuto?.persona_juridica
           && estatuto.persona_juridica !== (entidad?.razon_social ?? '') && (
-          <p className="text-[11px] text-[#a6a6b5] mt-2">
+          <p className="text-[13px] text-[#a6a6b5] mt-2">
             El estatuto vigente es de <b className="text-[#ececf1]">{estatuto.persona_juridica}</b>,
             que no es la entidad cargada en esta instalación. Los documentos que la app
             emite siguen citando a la entidad de arriba.
@@ -126,7 +126,7 @@ function FichaDelLegajo({ d, onEditar, onBorrar }: {
       <div className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
           <p className="font-display font-semibold text-[13px] text-[#ececf1] truncate">{d.titulo}</p>
-          <p className="text-[10px] text-[#8a8a9c] mt-0.5 truncate">
+          <p className="text-[12px] text-[#8a8a9c] mt-0.5 truncate">
             {[d.tipo, d.numero, d.fecha].filter(Boolean).join(' · ')}
           </p>
         </div>
@@ -137,29 +137,29 @@ function FichaDelLegajo({ d, onEditar, onBorrar }: {
       </div>
 
       <div className="flex items-center gap-2 flex-wrap mt-2">
-        <span className={`text-[10px] px-1.5 py-0.5 rounded ${d.vigente
+        <span className={`text-[12px] px-1.5 py-0.5 rounded ${d.vigente
           ? 'bg-[#a3e635]/15 text-[#bef264]' : 'bg-[#1f1f2b] text-[#8a8a9c]'}`}>
           {d.vigente ? 'Vigente' : 'Reemplazado'}
         </span>
         {d.persona_juridica && (
-          <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#1f1f2b] text-[#a6a6b5] truncate max-w-full">
+          <span className="text-[12px] px-2 py-0.5 rounded-full bg-[#1f1f2b] text-[#a6a6b5] truncate max-w-full">
             {d.persona_juridica}
           </span>
         )}
       </div>
 
-      {d.notas && <p className="text-[11px] text-[#8a8a9c] mt-2">{d.notas}</p>}
+      {d.notas && <p className="text-[13px] text-[#8a8a9c] mt-2">{d.notas}</p>}
 
-      <div className="mt-2 pt-2 border-t border-[#1f1f2b]">
+      <div className="mt-2 pt-2 border-t border-white/[0.07]">
         {d.archivo_path ? (
           <button onClick={abrir} disabled={abriendo}
-            className="flex items-center gap-1.5 text-[11px] text-[#38bdf8] hover:underline py-2 min-h-[44px] sm:min-h-0">
+            className="flex items-center gap-1.5 text-[13px] text-[#38bdf8] hover:underline py-2 min-h-[44px] sm:min-h-0">
             {abriendo ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Paperclip className="w-3.5 h-3.5" />}
             <span className="truncate max-w-[220px]">{d.archivo_nombre || 'Ver archivo'}</span>
             <ExternalLink className="w-3 h-3 flex-shrink-0" />
           </button>
         ) : (
-          <p className="flex items-center gap-1.5 text-[11px] text-[#f59e0b] py-1">
+          <p className="flex items-center gap-1.5 text-[13px] text-[#f59e0b] py-1">
             <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0" strokeWidth={1.8} />
             Sin archivo adjunto: es una anotación, no el papel.
           </p>
@@ -209,15 +209,13 @@ function FormDelLegajo({ form, setForm, onCambio }: {
   }
 
   return (
-    <div ref={refDialogo} className="fixed inset-0 z-50 bg-black/70 flex items-end sm:items-center justify-center p-0 sm:p-4">
-      <div className="w-full sm:max-w-lg max-h-[90vh] overflow-y-auto bg-[#0d0d12] border border-[#1f1f2b] rounded-t-2xl sm:rounded-2xl">
-        <div className="px-4 py-3 border-t-0 border-b border-[#1f1f2b] flex items-center gap-2 sticky top-0 bg-[#0d0d12] z-10">
-          <h3 className="font-display font-semibold text-[14px] text-[#ececf1] flex-1">
+    <div ref={refDialogo} className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div className="w-full sm:max-w-lg max-h-[90vh] overflow-y-auto bg-[#111118] border border-white/[0.09] rounded-t-3xl sm:rounded-3xl">
+        <div className="px-4 py-3 border-t-0 border-b border-white/[0.07] flex items-center gap-2 sticky top-0 bg-[#111118] z-10">
+          <h3 className="font-display font-semibold text-[17px] text-[#ececf1] flex-1">
             {form.id ? 'Editar papel' : 'Cargar papel institucional'}
           </h3>
-          <button onClick={() => setForm(null)} aria-label="Cerrar" className={btnSutil}>
-            <X className="w-4 h-4" />
-          </button>
+          <button onClick={() => setForm(null)} aria-label="Cerrar" className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors"><X className="w-4 h-4" /></button>
         </div>
 
         <div className="p-4 space-y-3">
@@ -240,7 +238,7 @@ function FormDelLegajo({ form, setForm, onCambio }: {
               <input type="date" className={inputFormulario} value={form.fecha ?? ''}
                 onChange={e => setForm({ ...form, fecha: e.target.value || null })} /></label>
           </div>
-          <p className="text-[10px] text-[#8a8a9c] -mt-1">
+          <p className="text-[12px] text-[#8a8a9c] -mt-1">
             El número va tal como lo emitió el organismo, con letras y todo.
             La fecha es la del acto, no la de hoy.
           </p>
@@ -249,7 +247,7 @@ function FormDelLegajo({ form, setForm, onCambio }: {
             <input className={inputFormulario} value={form.persona_juridica ?? ''} {...sinAutocorreccion}
               placeholder="Vacío = la entidad de esta instalación"
               onChange={e => setForm({ ...form, persona_juridica: e.target.value || null })} /></label>
-          <p className="text-[10px] text-[#8a8a9c] -mt-1">
+          <p className="text-[12px] text-[#8a8a9c] -mt-1">
             Completalo sólo si el papel es de otra entidad — por ejemplo el estatuto de
             una cooperativa distinta de la asociación que opera acá.
           </p>
@@ -260,9 +258,9 @@ function FormDelLegajo({ form, setForm, onCambio }: {
             <input type="checkbox" className="w-4 h-4 accent-[#a3e635]"
               checked={form.vigente ?? true}
               onChange={e => setForm({ ...form, vigente: e.target.checked })} />
-            <span className="text-[12px] text-[#d4d4dd]">Vigente</span>
+            <span className="text-[13px] text-[#d4d4dd]">Vigente</span>
           </label>
-          <p className="text-[10px] text-[#8a8a9c] -mt-2">
+          <p className="text-[12px] text-[#8a8a9c] -mt-2">
             Destildalo sólo si otro papel lo reemplazó. Que la entidad no esté operando
             no apaga su estatuto.
           </p>
@@ -271,30 +269,30 @@ function FormDelLegajo({ form, setForm, onCambio }: {
             <input className={inputFormulario} value={form.notas ?? ''}
               onChange={e => setForm({ ...form, notas: e.target.value || null })} /></label>
 
-          <div className="rounded-lg bg-[#101016] border border-[#1f1f2b] p-3">
+          <div className="rounded-3xl bg-[#111118] border border-white/[0.07] p-4">
             <span className={etiquetaCampo}>Archivo</span>
             {form.archivo_path ? (
               <div className="flex items-center gap-2">
                 <Paperclip className="w-3.5 h-3.5 text-[#38bdf8] flex-shrink-0" />
-                <span className="text-[12px] text-[#d4d4dd] truncate flex-1">{form.archivo_nombre}</span>
+                <span className="text-[13px] text-[#d4d4dd] truncate flex-1">{form.archivo_nombre}</span>
                 <button onClick={() => setForm({ ...form, archivo_path: null, archivo_nombre: null })}
                   className={btnSutil} aria-label="Quitar archivo"><Trash2 className="w-3.5 h-3.5" /></button>
               </div>
             ) : (
-              <label className="flex items-center justify-center gap-2 rounded-lg border border-dashed border-[#2a2a3a] py-3 min-h-[44px] cursor-pointer text-[12px] text-[#7dd3fc] hover:border-[#404d20]">
+              <label className="flex items-center justify-center gap-2 rounded-xl border border-dashed border-white/[0.09] py-3 min-h-[44px] cursor-pointer text-[13px] text-[#7dd3fc] hover:border-[#a3e635]/30">
                 {subiendo ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
                 {subiendo ? 'Subiendo…' : 'Subir PDF o foto'}
                 <input type="file" className="hidden" accept="image/*,application/pdf"
                   onChange={subir} disabled={subiendo} />
               </label>
             )}
-            <p className="text-[10px] text-[#8a8a9c] mt-2">
+            <p className="text-[12px] text-[#8a8a9c] mt-2">
               Va a un bucket privado: sólo se ve con sesión iniciada y el enlace caduca.
             </p>
           </div>
         </div>
 
-        <div className="px-4 py-3 border-t border-[#1f1f2b] flex gap-2 sticky bottom-0 bg-[#0d0d12]">
+        <div className="px-4 py-3 border-t border-white/[0.07] flex gap-2 sticky bottom-0 bg-[#111118]">
           <button onClick={() => setForm(null)} className={btnSutil}>Cancelar</button>
           <button onClick={guardar} disabled={guardando || subiendo} className={`${btnPrimario} flex-1`}>
             {guardando ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : null} Guardar

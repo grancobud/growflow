@@ -19,7 +19,7 @@ import {
 } from '../../lib/ong'
 import { ModalFormulario } from './ModalFormulario'
 
-const pesos = (n: number) => `$${Math.round(n).toLocaleString('es-AR')}`
+const pesos = (n: number) => (Math.round(n) < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('es-AR')
 
 export function Proveedores({ lotes = [], entidad }: {
   lotes?: LoteIngreso[]
@@ -70,7 +70,7 @@ export function Proveedores({ lotes = [], entidad }: {
     return (
       <div className={`${tarjeta} text-center py-8`}>
         <Landmark className="w-7 h-7 text-[#2a2a3a] mx-auto" strokeWidth={1.5} />
-        <p className="text-[12px] text-[#8a8a9c] mt-2">
+        <p className="text-[13px] text-[#8a8a9c] mt-2">
           Todavía no hay órdenes de servicio cargadas. El saldo se arma solo:
           cada orden suma lo comprado y cada pago lo descuenta.
         </p>
@@ -87,9 +87,9 @@ export function Proveedores({ lotes = [], entidad }: {
       <div className={tarjeta}>
         <div className="flex items-center gap-2 mb-1">
           <Landmark className="w-4 h-4 text-[#38bdf8]" strokeWidth={1.8} />
-          <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">Saldo con proveedores</h3>
+          <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">Saldo con proveedores</h3>
         </div>
-        <p className="text-[11px] text-[#8a8a9c] mb-3">
+        <p className="text-[13px] text-[#8a8a9c] mb-3">
           Lo comprado por orden de servicio menos lo efectivamente pagado. Es lo
           que tenés que poder responder si te preguntan cuánto se debe.
         </p>
@@ -105,7 +105,7 @@ export function Proveedores({ lotes = [], entidad }: {
             <div className="mt-3 h-1.5 rounded-full bg-[#1f1f2b] overflow-hidden">
               <div className="h-full rounded-full bg-[#a3e635]" style={{ width: `${Math.min(100, t.pctPagado)}%` }} />
             </div>
-            <p className="text-[10px] text-[#8a8a9c] mt-1">
+            <p className="text-[12px] text-[#8a8a9c] mt-1">
               Pagado el {t.pctPagado.toFixed(1)}% de {t.ordenes} órdenes ·
               {' '}{t.conSaldo} de {t.proveedores} proveedores con saldo.
             </p>
@@ -118,19 +118,19 @@ export function Proveedores({ lotes = [], entidad }: {
           de una que ese numero no es deuda. Enterrarla abajo dejaria la duda de
           si esta contada o no. */}
       {propia.length > 0 && (
-        <div className={`${tarjeta} border-[#404d20] bg-[#a3e635]/[0.05]`}>
+        <div className={`${tarjeta} border-[#a3e635]/30 bg-[#a3e635]/[0.05]`}>
           <div className="flex items-center gap-2 mb-1">
             <Sprout className="w-4 h-4 text-[#a3e635]" strokeWidth={1.8} />
-            <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">
+            <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">
               Producción propia
             </h3>
           </div>
-          <p className="text-[11px] text-[#8a8a9c] mb-2.5">
+          <p className="text-[13px] text-[#8a8a9c] mb-2.5">
             Cargado a nombre de <b className="text-[#a6a6b5]">{entidad?.proveedor_propio}</b>,
             que es la propia asociación. No es deuda: no se le debe a nadie, así que
             no suma al saldo de arriba.
           </p>
-          <div className="flex flex-wrap gap-x-6 gap-y-1 text-[12px]">
+          <div className="flex flex-wrap gap-x-6 gap-y-1 text-[13px]">
             <span className="text-[#8a8a9c]">
               Producido <b className="text-[#d9f99d] tabular-nums font-semibold">{pesos(tPropia.comprado)}</b>
             </span>
@@ -138,7 +138,7 @@ export function Proveedores({ lotes = [], entidad }: {
               en <b className="text-[#a6a6b5] tabular-nums">{tPropia.ordenes}</b> órdenes
             </span>
           </div>
-          <p className="text-[11px] text-[#8a8a9c] mt-2 leading-relaxed">
+          <p className="text-[13px] text-[#8a8a9c] mt-2 leading-relaxed">
             Se sigue registrando porque es lo que costó producirlo, y de ahí sale el
             costo por gramo. Lo que cambia es que no cuenta como deuda.
           </p>
@@ -162,7 +162,7 @@ export function Proveedores({ lotes = [], entidad }: {
               <ChevronRight className={`w-3.5 h-3.5 text-[#8a8a9c] shrink-0 transition-transform ${esta ? 'rotate-90' : ''}`} />
               <div className="min-w-0 flex-1">
                 <div className="text-[13px] font-medium text-[#ececf1] truncate">{f.proveedor}</div>
-                <div className="text-[10px] text-[#8a8a9c]">
+                <div className="text-[12px] text-[#8a8a9c]">
                   {f.ordenes} orden{f.ordenes === 1 ? '' : 'es'} · {f.ordenes_con_saldo} con saldo ·
                   {' '}{pesos(Number(f.pagado))} de {pesos(Number(f.comprado))}
                 </div>
@@ -171,7 +171,7 @@ export function Proveedores({ lotes = [], entidad }: {
                 <div className="text-[13px] font-semibold tabular-nums" style={{ color: saldo > 0 ? '#fbbf24' : '#38bdf8' }}>
                   {pesos(saldo)}
                 </div>
-                <div className="text-[10px] text-[#8a8a9c]">{Math.round(pct)}% pagado</div>
+                <div className="text-[12px] text-[#8a8a9c]">{Math.round(pct)}% pagado</div>
               </div>
             </button>
 
@@ -181,7 +181,7 @@ export function Proveedores({ lotes = [], entidad }: {
             </div>
 
             {domina && !entidad?.proveedor_propio && (
-              <p className="flex items-start gap-1.5 text-[11px] text-[#fbbf24] mt-2">
+              <p className="flex items-start gap-1.5 text-[13px] text-[#fbbf24] mt-2">
                 <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" />
                 Concentra el {Math.round((saldo / t.saldo) * 100)}% de todo el saldo.
                 Si el nombre es el de la propia entidad, revisá si es deuda con un
@@ -191,32 +191,32 @@ export function Proveedores({ lotes = [], entidad }: {
             )}
 
             {esta && (
-              <div className="mt-3 pt-3 border-t border-[#1f1f2b] space-y-1.5">
+              <div className="mt-3 pt-3 border-t border-white/[0.07] space-y-1.5">
                 {suyas.length === 0 ? (
-                  <p className="text-[11px] text-[#8a8a9c]">Sin órdenes con saldo.</p>
+                  <p className="text-[13px] text-[#8a8a9c]">Sin órdenes con saldo.</p>
                 ) : suyas.map(o => (
-                  <div key={`${o.orden_servicio}-${o.fecha ?? ''}-${o.total}`} className="flex items-baseline gap-2 text-[11px] flex-wrap">
-                    <span className="font-mono text-[#a6a6b5]">{o.orden_servicio}</span>
-                    <span className="text-[10px] text-[#8a8a9c]">{o.fecha ?? 'sin fecha'}</span>
+                  <div key={`${o.orden_servicio}-${o.fecha ?? ''}-${o.total}`} className="flex items-center gap-x-2 gap-y-1.5 text-[13px] flex-wrap rounded-2xl bg-white/[0.04] border border-white/[0.07] p-3">
+                    <span className="tabular-nums text-[#a6a6b5]">{o.orden_servicio}</span>
+                    <span className="text-[12px] text-[#8a8a9c]">{o.fecha ?? 'sin fecha'}</span>
                     {/* Qué trajo la orden. El código estaba adentro de la
                         descripción y no se podía cruzar contra el catálogo. */}
                     {o.lote_codigo && (
-                      <span className="font-mono text-[10px] text-[#38bdf8]">{o.lote_codigo}</span>
+                      <span className="tabular-nums text-[12px] text-[#38bdf8]">{o.lote_codigo}</span>
                     )}
-                    <span className="text-[10px] text-[#8a8a9c]">
+                    <span className="text-[12px] text-[#8a8a9c]">
                       {o.pagos} pago{o.pagos === 1 ? '' : 's'}
                     </span>
                     <span className="ml-auto text-[#8a8a9c] tabular-nums">
                       {pesos(Number(o.pagado))} / {pesos(Number(o.total))}
                     </span>
-                    <span className="tabular-nums font-medium text-[#fbbf24] w-[92px] text-right">
+                    <span className="tabular-nums font-medium text-[#fbbf24] max-sm:text-[15px] max-sm:mr-auto sm:w-[92px] sm:text-right">
                       {pesos(Number(o.saldo))}
                     </span>
                     {/* El boton va POR ORDEN y no por proveedor: sin saber que
                         orden quedo saldada, no se puede contestar cuando alguien
                         reclama una factura vieja. */}
                     <button type="button" onClick={() => setPagando(o)}
-                      className="text-[11px] px-2.5 py-1.5 min-h-[44px] rounded-lg border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[#d9f99d]">
+                      className="text-[13px] font-semibold px-4 py-1.5 min-h-[44px] sm:min-h-[38px] rounded-2xl border border-transparent bg-gradient-to-b from-[#bef264] to-[#a3e635] hover:brightness-105 transition-colors text-[#0a0a0f]">
                       Anotar pago
                     </button>
                   </div>
@@ -229,7 +229,7 @@ export function Proveedores({ lotes = [], entidad }: {
 
       {conSaldo.length === 0 && (
         <div className={`${tarjeta} text-center py-6`}>
-          <p className="text-[12px] text-[#a3e635]">
+          <p className="text-[13px] text-[#a3e635]">
             No queda saldo pendiente con ningún proveedor.
           </p>
         </div>
@@ -239,11 +239,11 @@ export function Proveedores({ lotes = [], entidad }: {
         <div className={tarjeta}>
           <div className="flex items-center gap-2 mb-1">
             <Sprout className="w-4 h-4 text-[#a3e635]" strokeWidth={1.8} />
-            <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">
+            <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">
               Producción por productor
             </h3>
           </div>
-          <p className="text-[11px] text-[#8a8a9c] mb-3">
+          <p className="text-[13px] text-[#8a8a9c] mb-3">
             Cuánto entregó cada uno, sobre {Math.round(gramosTotal).toLocaleString('es-AR')} g
             en total. Sólo suma lo que se mide en gramos: los frascos van aparte.
           </p>
@@ -252,16 +252,16 @@ export function Proveedores({ lotes = [], entidad }: {
               const pct = gramosTotal > 0 ? (x.gramos / gramosTotal) * 100 : 0
               return (
                 <div key={x.productor}>
-                  <div className="flex items-baseline gap-2 text-[12px]">
+                  <div className="flex items-baseline gap-2 text-[13px]">
                     <span className="text-[#ececf1] truncate min-w-0 flex-1">{x.productor}</span>
-                    <span className="text-[10px] text-[#8a8a9c] shrink-0">
+                    <span className="text-[12px] text-[#8a8a9c] shrink-0">
                       {x.lotes} lote{x.lotes === 1 ? '' : 's'}
                       {x.otrasUnidades > 0 && ` · ${x.otrasUnidades} fuera de gramos`}
                     </span>
                     <span className="tabular-nums text-[#d4d4dd] shrink-0 w-[86px] text-right">
                       {x.gramos.toLocaleString('es-AR')} g
                     </span>
-                    <span className="tabular-nums text-[10px] text-[#8a8a9c] shrink-0 w-[42px] text-right">
+                    <span className="tabular-nums text-[12px] text-[#8a8a9c] shrink-0 w-[42px] text-right">
                       {pct.toFixed(1)}%
                     </span>
                   </div>
@@ -280,16 +280,16 @@ export function Proveedores({ lotes = [], entidad }: {
 
 function Caja({ t, v, c }: { t: string; v: string; c: string }) {
   return (
-    <div className="rounded-lg px-2 py-2 text-center border"
+    <div className="rounded-xl px-2 py-2 text-center border"
       style={{ borderColor: `${c}44`, background: `${c}11` }}>
-      <div className="text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium">{t}</div>
+      <div className="text-[12px] text-[#8a8a9c] font-medium">{t}</div>
       <div className="text-[13px] font-semibold mt-0.5 tabular-nums" style={{ color: c }}>{v}</div>
     </div>
   )
 }
 
 
-const inputCls = 'w-full px-3 py-2.5 rounded-lg bg-[#15151d] border border-[#2a2a3a] text-[16px] sm:text-[13px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#a3e635]/60 transition-colors'
+const inputCls = 'w-full px-3 py-2.5 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[14px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#a3e635]/60 transition-colors'
 
 /**
  * Anotar un pago contra una orden.
@@ -355,7 +355,7 @@ function ModalPago({ orden, onCerrar, onGuardado }: {
   return (
     <ModalFormulario titulo={`Anotar pago · ${orden.orden_servicio}`}
       onCerrar={onCerrar} onGuardar={guardando ? () => {} : guardar}>
-      <p className="text-[11px] text-[#a6a6b5] leading-relaxed">
+      <p className="text-[13px] text-[#a6a6b5] leading-relaxed">
         {orden.proveedor} · saldo <b className="text-[#fbbf24] tabular-nums">{pesos(saldo)}</b> de{' '}
         <span className="tabular-nums">{pesos(Number(orden.total))}</span>
       </p>
@@ -380,11 +380,11 @@ function ModalPago({ orden, onCerrar, onGuardado }: {
             onChange={e => setReferencia(e.target.value)} /></label>
       </div>
 
-      {invalido && <p className="text-[11px] text-[#ff8a7a]">{invalido}</p>}
+      {invalido && <p className="text-[13px] text-[#ff8a7a]">{invalido}</p>}
 
-      <p className="text-[11px] text-[#8a8a9c] leading-relaxed">
-        El saldo no se marca: se calcula restando los pagos. Esto no se anota en el
-        libro de caja — son dos registros distintos y cruzarlos contaría el pago dos veces.
+      <p className="text-[13px] text-[#8a8a9c] leading-relaxed">
+        El saldo se calcula solo, restando los pagos. El pago también queda anotado en la
+        caja: no lo cargues de nuevo en Movimientos.
       </p>
     </ModalFormulario>
   )

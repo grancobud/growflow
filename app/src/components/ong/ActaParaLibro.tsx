@@ -46,12 +46,12 @@ export function Asistentes({ nombres, candidatos, requerido, onChange }: {
   const extras = nombres.filter(n => !candidatos.includes(n))
 
   return (
-    <div className="rounded-lg bg-[#101016] border border-[#1f1f2b] p-3">
+    <div className="rounded-3xl bg-[#111118] border border-white/[0.07] p-4">
       <div className="flex items-baseline gap-2 flex-wrap">
         <span className={etiquetaCampo}>
           <Users className="w-3 h-3 inline mr-1 -mt-0.5" />Asistentes
         </span>
-        <span className="text-[11px] tabular-nums ml-auto font-medium"
+        <span className="text-[13px] tabular-nums ml-auto font-medium"
           style={{ color: falta != null && falta > 0 ? '#ff8a7a' : '#bef264' }}>
           {nombres.length}{requerido != null ? ` de ${requerido}` : ''}
           {falta != null && falta > 0 ? ` · faltan ${falta} para el quórum` : ''}
@@ -64,7 +64,7 @@ export function Asistentes({ nombres, candidatos, requerido, onChange }: {
             const puesto = nombres.includes(n)
             return (
               <button key={n} type="button" onClick={() => toggle(n)}
-                className="text-[11px] px-2.5 py-2 sm:py-1 min-h-[44px] sm:min-h-0 rounded-lg border transition-colors"
+                className="text-[13px] px-2.5 py-2 sm:py-1 min-h-[44px] sm:min-h-[40px] rounded-xl border transition-colors"
                 style={puesto
                   ? { borderColor: '#404d20', background: 'rgba(163,230,53,0.12)', color: '#d9f99d' }
                   : { borderColor: '#2a2a3a', background: '#15151d', color: '#a6a6b5' }}>
@@ -86,7 +86,7 @@ export function Asistentes({ nombres, candidatos, requerido, onChange }: {
         <div className="flex flex-wrap gap-1.5 mt-2">
           {extras.map(n => (
             <button key={n} type="button" onClick={() => toggle(n)}
-              className="text-[11px] px-2.5 py-1 rounded-lg border border-[#404d20] bg-[#a3e635]/12 text-[#d9f99d]"
+              className="text-[13px] px-2.5 py-1 rounded-xl border border-[#a3e635]/30 bg-[#a3e635]/12 text-[#d9f99d]"
               aria-label={`Quitar ${n}`}>
               {n} ×
             </button>
@@ -337,12 +337,12 @@ export function VisorDocumento({
   }
 
   return (
-    <div ref={refDialogo} className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4"
+    <div ref={refDialogo} className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm p-0 sm:p-4"
       onClick={onCerrar}>
-      <div className="bg-[#0d0d12] border border-[#1f1f2b] w-full sm:max-w-2xl sm:rounded-2xl rounded-t-2xl max-h-[92dvh] overflow-y-auto overscroll-contain"
+      <div className="bg-[#111118] border border-white/[0.09] w-full sm:max-w-2xl sm:rounded-3xl rounded-t-3xl max-h-[92dvh] overflow-y-auto overscroll-contain"
         onClick={e => e.stopPropagation()}>
-        <div className="px-4 py-3 border-b border-[#1f1f2b] sticky top-0 bg-[#0d0d12] flex items-center gap-2 flex-wrap">
-          <h3 className="font-display font-semibold text-[14px] text-[#ececf1] flex-1 min-w-0">{titulo}</h3>
+        <div className="px-4 py-3 border-b border-white/[0.07] sticky top-0 bg-[#111118] flex items-center gap-2 flex-wrap">
+          <h3 className="font-display font-semibold text-[17px] text-[#ececf1] flex-1 basis-[200px] min-w-0">{titulo}</h3>
           {extra}
           <div className="w-full sm:w-auto sm:ml-auto flex gap-2 items-center">
             <button onClick={copiar} className={btnSutil}><Copy className="w-3.5 h-3.5" /> Copiar</button>
@@ -354,33 +354,31 @@ export function VisorDocumento({
               </button>
             )}
             {yaArchivado && (
-              <span className="self-center text-[11px] text-[#8a8a9c]">Ya archivado</span>
+              <span className="self-center text-[13px] text-[#8a8a9c]">Ya archivado</span>
             )}
             <button onClick={imprimir} className={btnPrimario}><Printer className="w-3.5 h-3.5" /> Imprimir</button>
             <button onClick={onCerrar} aria-label="Cerrar"
-              className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center rounded-lg text-[#8a8a9c] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">
-              <X className="w-4 h-4" />
-            </button>
+              className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors"><X className="w-4 h-4" /></button>
           </div>
         </div>
 
         <div className="p-4">
           {faltan.length > 0 && (
-            <div className="rounded-lg bg-[#5a4a20]/15 border border-[#5a4a20] p-2.5 mb-3">
-              <p className="text-[11px] text-[#fbbf24] leading-relaxed">
+            <div className="rounded-2xl bg-[#5a4a20]/15 border border-[#5a4a20] p-2.5 mb-3">
+              <p className="text-[13px] text-[#fbbf24] leading-relaxed">
                 Falta cargar {faltan.join(', ')}. En el texto queda marcado entre corchetes: completalo a mano
                 o cargá el dato y volvé a abrir esto.
               </p>
             </div>
           )}
           {/* Serif y ancho de lectura: es un documento, no una pantalla */}
-          <pre className="whitespace-pre-wrap font-serif text-[12px] leading-[1.75] text-[#d4d4dd] bg-[#0a0a0f] rounded-lg border border-[#1f1f2b] p-4 overflow-x-auto">
+          <pre className="whitespace-pre-wrap font-serif text-[13px] leading-[1.75] text-[#d4d4dd] bg-[#0a0a0f] rounded-2xl border border-white/[0.07] p-4 overflow-x-auto">
             {texto}
           </pre>
-          {nota && <p className="text-[10px] text-[#8a8a9c] mt-2 leading-relaxed">{nota}</p>}
+          {nota && <p className="text-[12px] text-[#8a8a9c] mt-2 leading-relaxed">{nota}</p>}
         </div>
-        <div className="px-4 py-3 border-t border-[#1f1f2b] sticky bottom-0 bg-[#0d0d12]">
-          <button onClick={onCerrar} className="w-full min-h-[44px] flex items-center justify-center rounded-lg border border-[#2a2a3a] text-[12px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">Cerrar</button>
+        <div className="px-4 py-3 border-t border-white/[0.07] sticky bottom-0 bg-[#111118] rounded-b-3xl">
+          <button onClick={onCerrar} className="w-full min-h-[44px] flex items-center justify-center rounded-xl border border-white/[0.09] text-[14px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">Cerrar</button>
         </div>
       </div>
     </div>

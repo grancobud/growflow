@@ -47,18 +47,18 @@ export default function PaginaClave({ onListo }: { onListo: () => void }) {
     }
   }
 
-  const campo = 'w-full min-h-[44px] pl-9 pr-10 rounded-lg bg-[#15151d] border border-[#2a2a3a] ' +
-    'text-[13px] text-[#ececf1] placeholder:text-[#8a8a9c] focus:border-[#404d20] focus:outline-none'
+  const campo = 'w-full min-h-[44px] pl-9 pr-10 rounded-xl bg-[#0c0c12] border border-white/[0.09] ' +
+    'text-[13px] text-[#ececf1] placeholder:text-[#8a8a9c] focus:border-[#a3e635]/30 focus:outline-none'
 
   return (
     <div className="min-h-[100dvh] bg-[#0a0a0f] text-[#d4d4dd] flex items-center justify-center p-5 font-sans">
-      <div className="w-full max-w-sm">
+      <div className="cabecera-pantalla w-full max-w-md rounded-3xl border border-white/[0.07] p-6 sm:p-8">
         <div className="flex justify-center mb-7"><Marca tamano="md" /></div>
 
-        <h1 className="text-[17px] font-medium text-[#ececf1]">
+        <h1 className="font-display font-bold tracking-tight text-[24px] leading-tight text-white">
           {TIPO_DE_ENLACE === 'recovery' ? 'Elegí una clave nueva' : 'Definí tu contraseña'}
         </h1>
-        <p className="mt-1.5 text-[12px] leading-relaxed text-[#a6a6b5]">
+        <p className="mt-1.5 text-[13px] leading-relaxed text-[#a6a6b5]">
           {TIPO_DE_ENLACE === 'recovery'
             ? 'La anterior deja de servir apenas guardes ésta.'
             : 'Es la que vas a usar para entrar de acá en adelante. Sin esto, el enlace ' +
@@ -91,7 +91,7 @@ export default function PaginaClave({ onListo }: { onListo: () => void }) {
             />
           </div>
 
-          {aviso && <p className="text-[11px] text-[#f0a5a5]">{aviso}</p>}
+          {aviso && <p className="text-[13px] text-[#f0a5a5]">{aviso}</p>}
 
           <button type="submit" disabled={!!falta || guardando} className={`${btnPrimario} w-full`}>
             {guardando ? 'Guardando…' : 'Guardar y entrar'}

@@ -74,8 +74,8 @@ function Paso({ n, estado, icono: Ic, titulo, valor, a, onIr }: {
   const pendiente = estado === 'pendiente'
   const marca = {
     pendiente: 'border-[#5a4a20] bg-[#facc15]/[0.12] text-[#facc15]',
-    hecho: 'border-[#404d20] bg-[#a3e635]/[0.12] text-[#bef264]',
-    sin_saber: 'border-[#2a2a3a] bg-[#15151d] text-[#a6a6b5]',
+    hecho: 'border-[#a3e635]/30 bg-[#a3e635]/[0.12] text-[#bef264]',
+    sin_saber: 'border-white/[0.09] bg-white/[0.04] text-[#a6a6b5]',
   }[estado]
   // EN EL CELULAR ES UNA LISTA; EN LA PC, UNA COLUMNA POR PASO.
   //
@@ -88,25 +88,25 @@ function Paso({ n, estado, icono: Ic, titulo, valor, a, onIr }: {
     <>
       <span className="flex items-center gap-3 lg:w-full">
         <span aria-hidden
-          className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 text-[12px] font-display font-bold border tabular-nums ${marca}`}>
+          className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 text-[13px] font-display font-bold border tabular-nums ${marca}`}>
           {estado === 'hecho' ? <Check className="w-3.5 h-3.5" strokeWidth={2.4} /> : n}
         </span>
-        <span aria-hidden className="ficha-3d w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 border border-[#2a2a3a] bg-[#15151d]">
+        <span aria-hidden className="ficha-3d w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 border border-white/[0.09] bg-white/[0.04]">
           <Ic className={`w-4 h-4 ${pendiente ? 'text-[#facc15]' : 'text-[#a3e635]'}`} strokeWidth={1.8} />
         </span>
         <ChevronRight aria-hidden className="hidden lg:block ml-auto w-4 h-4 text-[#6e6e80] flex-shrink-0 transition-transform group-hover:translate-x-0.5" />
       </span>
       <span className="min-w-0 flex-1 lg:flex-none lg:w-full">
         <span className="block font-display font-semibold text-[13px] text-[#ececf1] leading-snug [text-wrap:balance]">{titulo}</span>
-        <span className="block text-[12px] text-[#a6a6b5] mt-1 leading-relaxed [text-wrap:pretty]">{valor}</span>
+        <span className="block text-[13px] text-[#a6a6b5] mt-1 leading-relaxed [text-wrap:pretty]">{valor}</span>
       </span>
       <ChevronRight aria-hidden className="lg:hidden w-4 h-4 text-[#6e6e80] flex-shrink-0" />
     </>
   )
   const cls = `group w-full flex items-center gap-3 px-4 py-3.5 min-h-[44px] text-left ${presionFila} `
     + 'lg:flex-col lg:items-start lg:gap-3 lg:px-5 lg:py-5 '
-    + 'border-t border-[#1f1f2b] first:border-t-0 lg:border-t-0 lg:border-l lg:first:border-l-0 '
-    + 'hover:bg-[#15151d] focus-visible:outline-none focus-visible:bg-[#15151d]'
+    + 'border-t border-white/[0.07] first:border-t-0 lg:border-t-0 lg:border-l lg:first:border-l-0 '
+    + 'hover:bg-white/[0.06] focus-visible:outline-none focus-visible:bg-[#15151d]'
 
   return a
     ? <Link to={a} className={cls}>{dentro}</Link>
@@ -153,10 +153,10 @@ export function AperturaDeSede({ ambiente, caja, stock, arqueoDeHoy, onArquear, 
   return (
     <section aria-labelledby="apertura-titulo"
       className={`${tarjetaLimpia} overflow-hidden`}>
-      <header className="flex items-center justify-between gap-4 px-4 lg:px-5 py-3.5 border-b border-[#1f1f2b]">
+      <header className="flex items-center justify-between gap-4 px-4 lg:px-5 py-3.5 border-b border-white/[0.07]">
         <h2 id="apertura-titulo" className={`${tituloSeccion} min-w-0`}>Al abrir la sede</h2>
         <div className="flex flex-col items-end gap-1.5 flex-shrink-0">
-          <span className="text-[11px] text-[#a6a6b5] tabular-nums">
+          <span className="text-[13px] text-[#a6a6b5] tabular-nums">
             <span className="text-[#ececf1] font-medium">{hechos}</span> de {estados.length} hechos
           </span>
           <span aria-hidden className="flex gap-1">
@@ -196,7 +196,7 @@ export function AperturaDeSede({ ambiente, caja, stock, arqueoDeHoy, onArquear, 
                 <> · sin discriminar <span className="text-[#ececf1] tabular-nums">{fmtPesos(caja.netoOtros)}</span></>
               )}
               {arqueoDeHoy?.caja && (
-                <span className="block text-[10.5px] text-[#bef264] mt-0.5">Contada hoy a las {arqueoDeHoy.hora}</span>
+                <span className="block text-[12px] text-[#bef264] mt-0.5">Contada hoy a las {arqueoDeHoy.hora}</span>
               )}
             </>
           } />
@@ -217,9 +217,9 @@ export function AperturaDeSede({ ambiente, caja, stock, arqueoDeHoy, onArquear, 
                       cada producto» fue el pedido, y con un total no se sabe si
                       lo que queda es de lo que la persona vino a buscar. */}
                   {arqueoDeHoy?.stock && (
-                    <span className="block text-[10.5px] text-[#bef264] mt-0.5">Contado hoy a las {arqueoDeHoy.hora}</span>
+                    <span className="block text-[12px] text-[#bef264] mt-0.5">Contado hoy a las {arqueoDeHoy.hora}</span>
                   )}
-                  <span className="block mt-1 text-[10.5px] text-[#8a8a9c] [text-wrap:pretty]">
+                  <span className="block mt-1 text-[12px] text-[#8a8a9c] [text-wrap:pretty]">
                     {stock.lotes.map(l =>
                       `${l.codigo} ${l.producto} ${l.disponible.toLocaleString('es-AR')}${l.sufijo}`).join(' · ')}
                   </span>

@@ -59,7 +59,7 @@ export default function PaginaAgronomico() {
     <div className="flex-1 min-h-0 flex flex-col gap-3">
       {/* Con el mismo margen que el resto del contenido: pegada a los bordes
           se leía como una barra del sistema, no como una tarjeta de la página. */}
-      <div className="px-4 sm:px-6 lg:px-8 pt-4">
+      <div className="px-3 sm:px-6 pt-4">
         <BotoneraCultivo />
       </div>
       <PestanasSeccion secciones={secciones} etiqueta="Secciones del módulo agronómico" />

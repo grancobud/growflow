@@ -88,14 +88,14 @@ export function Portal({
 
   return (
     <div className="space-y-3">
-      <div className="rounded-xl bg-[#101016] border border-[#1f1f2b] p-3 sm:p-4">
+      <div className="rounded-3xl bg-[#111118] border border-white/[0.07] p-3 sm:p-4">
         <div className="flex items-start justify-between gap-2 flex-wrap">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <Store className="w-4 h-4 text-[#a3e635]" strokeWidth={1.8} />
-              <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">Autodispensación</h3>
+              <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">Autodispensación</h3>
             </div>
-            <p className="text-[11px] text-[#8a8a9c] mt-1.5 leading-relaxed max-w-prose">
+            <p className="text-[13px] text-[#8a8a9c] mt-1.5 leading-relaxed max-w-prose">
               El paciente reserva del catálogo, tiene 72 horas para retirar y en la sede se valida y se
               entrega. Recién ahí nace la dispensa, el asiento en caja y el recibo: una reserva sin
               retirar todavía no es una entrega.
@@ -112,14 +112,14 @@ export function Portal({
             const activa = vista === v.id
             return (
               <button key={v.id} onClick={() => setVista(v.id)}
-                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-0 rounded-lg border text-[12px] transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-xl border text-[13px] transition-colors"
                 style={activa
                   ? { borderColor: '#404d20', background: 'rgba(163,230,53,0.12)', color: '#d9f99d' }
                   : { borderColor: '#2a2a3a', background: '#15151d', color: '#a6a6b5' }}>
                 <Icono className="w-3.5 h-3.5" />
                 {v.label}
                 {v.badge != null && v.badge > 0 && (
-                  <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-[#15151d] border border-[#2a2a3a] text-[#a6a6b5] tabular-nums">
+                  <span className="text-[12px] px-1.5 py-0.5 rounded-full bg-white/[0.04] border border-white/[0.09] text-[#a6a6b5] tabular-nums">
                     {v.badge}
                   </span>
                 )}
@@ -130,8 +130,8 @@ export function Portal({
       </div>
 
       {cargando ? (
-        <div className="rounded-xl bg-[#101016] border border-[#1f1f2b] py-10 text-center">
-          <p className="text-[12px] text-[#8a8a9c]">Cargando el portal…</p>
+        <div className="rounded-3xl bg-[#111118] border border-white/[0.07] py-10 text-center">
+          <p className="text-[13px] text-[#8a8a9c]">Cargando el portal…</p>
         </div>
       ) : vista === 'catalogo' ? (
         <Catalogo lotes={lotes} pedidos={pedidos} dispensas={dispensas} geneticas={geneticas}

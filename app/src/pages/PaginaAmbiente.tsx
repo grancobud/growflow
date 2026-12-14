@@ -10,11 +10,10 @@
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import { toast } from 'sonner'
 import {
-  Thermometer, Droplets, Gauge, Plus, Trash2, RefreshCw, Loader2,
+  Thermometer, Droplets, Gauge, Plus, Trash2, Loader2,
   TrendingUp, TrendingDown, AlertTriangle, CheckCircle2, CloudOff, Building2, Pencil,
   SlidersHorizontal,
 } from 'lucide-react'
-import { BarraPestanas } from '../components/layout/BarraPestanas'
 import AmbienteEnVivo from '../components/ambiente/AmbienteEnVivo'
 import { GraficoLinea, type Punto } from '../components/ambiente/GraficoLinea'
 import {
@@ -23,14 +22,15 @@ import {
   type Sala, type Lectura, type Etapa, type Estado,
 } from '../lib/ambiente'
 import { confirmarBorrado } from '../lib/confirmar'
+import { cabecera, tituloPantalla, bajadaPantalla } from '../lib/ui'
 
 type Tab = 'envivo' | 'cargar' | 'analisis' | 'salas'
 
-const TABS: { id: Tab; label: string }[] = [
-  { id: 'envivo', label: 'En vivo' },
-  { id: 'cargar', label: 'Cargar' },
-  { id: 'analisis', label: 'Análisis' },
-  { id: 'salas', label: 'Salas' },
+const TABS: { id: Tab; label: string; Ic: typeof Gauge }[] = [
+  { id: 'envivo', label: 'En vivo', Ic: Gauge },
+  { id: 'cargar', label: 'Cargar', Ic: Plus },
+  { id: 'analisis', label: 'Análisis', Ic: TrendingUp },
+  { id: 'salas', label: 'Salas', Ic: Building2 },
 ]
 
 const RANGOS_DIAS = [
@@ -52,12 +52,12 @@ function paraInput(d: Date) {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`
 }
 
-const inputCls = 'w-full bg-[#15151d] border border-[#2a2a3a] rounded-lg px-3 py-2.5 ' +
-  'min-h-[44px] text-[16px] sm:text-[13px] text-[#ececf1] ' +
+const inputCls = 'w-full bg-white/[0.04] border border-white/[0.09] rounded-xl px-3 py-2.5 ' +
+  'min-h-[44px] text-[16px] sm:text-[14px] text-[#ececf1] ' +
   'focus:outline-none focus:border-[#a3e635]/50 transition-colors'
-const labelCls = 'block text-[11px] font-medium text-[#a6a6b5] mb-1.5'
-const cardCls = 'bg-[#101016] border border-[#1f1f2b] rounded-xl p-4'
-const rotuloAmbiente = 'block text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium'
+const labelCls = 'block text-[13px] font-medium text-[#a6a6b5] mb-1.5'
+const cardCls = 'bg-[#111118] border border-white/[0.07] rounded-3xl p-4 sm:p-5'
+const rotuloAmbiente = 'block text-[12px] text-[#8a8a9c] font-medium'
 
 export default function PaginaAmbiente() {
   const [tab, setTab] = useState<Tab>('envivo')
@@ -225,47 +225,27 @@ export default function PaginaAmbiente() {
 
   return (
     <div className="flex-1 flex flex-col min-h-0 bg-[#0a0a0f] text-[#d4d4dd] font-sans overflow-hidden">
-      {/* LA CABECERA SIGUE EL ANCHO DEL CONTENIDO.
-          El contenido de las pestañas vive en `max-w-3xl mx-auto` —768 px
-          centrados—, y la cabecera iba a ancho completo. En una ventana de 1440
-          eso deja el título arrancando en 274 y el contenido en 485, con el
-          botón de refrescar en 1416 y el contenido terminando en 1205: 211 px
-          de desfase de cada lado. Se leen como dos bloques sin relación, y el
-          botón queda pegado al borde de la ventana en vez de al del contenido.
-
-          En el teléfono no cambia nada: `max-w-3xl` sólo actúa cuando sobra
-          ancho. */}
-      <div className="bg-[#0a0a0f] border-b border-[#1f1f2b] flex-shrink-0">
-        <div className="max-w-3xl mx-auto w-full flex items-center gap-3 px-3 sm:px-6 py-3">
-          <div className="min-w-0">
-            <h1 className="font-display font-bold tracking-tight text-[15px] sm:text-[17px] text-[#ececf1]">
-              Ambiente
-            </h1>
-            <div className="mt-0.5 text-[10px] sm:text-[11px] text-[#8a8a9c]">
-              {sala
-                ? `${sala.nombre} · ${ETAPA_LABEL[sala.etapa]} · ${resumen.lecturas} lecturas`
-                : 'Lecturas cargadas a mano'}
-            </div>
-          </div>
-          <div className="flex-1" />
-          <button onClick={() => { cargarSalas(); cargarLecturas() }}
-            className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1.5 rounded-lg border border-[#2a2a3a] bg-[#15151d] hover:bg-[#1c1c27] transition-colors text-[#a6a6b5]"
-            title="Refrescar">
-            <RefreshCw className="w-3.5 h-3.5" />
-          </button>
-        </div>
-        <div className="max-w-3xl mx-auto w-full">
-          <BarraPestanas pestanas={TABS} activa={tab} onCambio={setTab} />
-        </div>
-      </div>
-
       <div className="flex-1 overflow-auto">
+        <section className={`${cabecera}`}>
+          <h1 className={tituloPantalla}>Ambiente</h1>
+          <p className={bajadaPantalla}>{sala
+            ? <><span className="text-[#d9f99d]">{sala.nombre}</span> · {ETAPA_LABEL[sala.etapa]} · {resumen.lecturas} lecturas</>
+            : 'Lecturas cargadas a mano'}</p>
+          <nav aria-label="Secciones de Ambiente" className="mt-4 grid grid-cols-4 gap-1 rounded-2xl bg-black/30 p-1">
+            {TABS.map(t => (
+              <button key={t.id} onClick={() => setTab(t.id)} aria-current={tab === t.id ? 'page' : undefined}
+                className={`flex flex-col items-center justify-center gap-1 min-h-[58px] rounded-xl text-[13px] transition-colors ${tab === t.id ? 'bg-[#22222e] text-white font-semibold [&>svg]:text-[#a3e635]' : 'font-medium text-[#a6a6b5] hover:text-white hover:bg-white/[0.05]'}`}>
+                <t.Ic aria-hidden className="w-5 h-5" strokeWidth={1.8} />{t.label}
+              </button>
+            ))}
+          </nav>
+        </section>
         {tab === 'envivo' ? (
           <div className="max-w-3xl mx-auto w-full"><AmbienteEnVivo /></div>
         ) : cargando ? (
           <div className="p-6 space-y-2">
             {Array.from({ length: 3 }).map((_, i) => (
-              <div key={i} className="h-20 bg-[#15151d] rounded-xl animate-pulse" />
+              <div key={i} className="h-20 bg-white/[0.04] rounded-xl animate-pulse" />
             ))}
           </div>
         ) : salas.length === 0 && tab !== 'salas' ? (
@@ -274,7 +254,7 @@ export default function PaginaAmbiente() {
           // "Crear la primera sala" sin efecto visible.
           <SinSalas onIr={() => setTab('salas')} />
         ) : (
-          <div className="p-3 sm:p-6 max-w-3xl mx-auto space-y-4">
+          <div className="p-3 sm:p-6 space-y-4">
 
             {/* EN QUE SALA. Se muestra SIEMPRE, tambien con una sola.
                 Antes aparecia solo si habia dos o mas, y era la clase de
@@ -294,19 +274,19 @@ export default function PaginaAmbiente() {
                     {tab === 'cargar' ? 'En qué sala se carga' : 'Qué sala se mira'}
                   </span>
                   {activas.length === 1 ? (
-                    <div className="mt-1.5 inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-[#a3e635]/40 bg-[#a3e635]/10">
-                      <span className="text-[12px] font-medium text-[#d9f99d]">{activas[0].nombre}</span>
-                      <span className="text-[11px] text-[#8a8a9c]">{activas[0].etapa}</span>
+                    <div className="mt-1.5 inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-[#a3e635]/40 bg-[#a3e635]/10">
+                      <span className="text-[13px] font-medium text-[#d9f99d]">{activas[0].nombre}</span>
+                      <span className="text-[13px] text-[#8a8a9c]">{activas[0].etapa}</span>
                     </div>
                   ) : (
                     <div className="mt-1.5 flex gap-1.5 flex-wrap">
                       {activas.map(s => (
                         <button key={s.id} onClick={() => setSalaId(s.id)}
                           aria-pressed={s.id === salaId}
-                          className={`px-3 py-2 min-h-[44px] sm:min-h-0 rounded-lg text-[12px] font-medium border transition-colors ${
+                          className={`px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-xl text-[13px] font-medium border transition-colors ${
                             s.id === salaId
                               ? 'border-[#a3e635]/40 bg-[#a3e635]/10 text-[#d9f99d]'
-                              : 'border-[#2a2a3a] bg-[#15151d] text-[#a6a6b5] hover:text-[#ececf1]'}`}>
+                              : 'border-white/[0.09] bg-white/[0.04] text-[#a6a6b5] hover:text-[#ececf1]'}`}>
                           {s.nombre}
                         </button>
                       ))}
@@ -329,7 +309,7 @@ export default function PaginaAmbiente() {
                           alguien cargó, no como un default. Quien viene a
                           anotar la lectura de hace un rato no sabía que podía
                           cambiarlo. */}
-                      <p className="mt-1 text-[10.5px] text-[#8a8a9c]">
+                      <p className="mt-1 text-[12px] text-[#8a8a9c]">
                         Viene puesto en ahora. Si la medición fue antes, cambialo.
                       </p>
                     </div>
@@ -356,8 +336,8 @@ export default function PaginaAmbiente() {
                   </div>
 
                   {previa && (
-                    <div className="mt-4 rounded-lg border border-[#2a2a3a] bg-[#15151d] p-3">
-                      <div className="text-[10px] text-[#8a8a9c] mb-2">
+                    <div className="mt-4 rounded-2xl border border-white/[0.08] bg-white/[0.04] p-3">
+                      <div className="text-[12px] text-[#8a8a9c] mb-2">
                         Con esos dos números, en {ETAPA_LABEL[etapa].toLowerCase()}:
                       </div>
                       <div className="grid grid-cols-3 gap-2">
@@ -366,7 +346,7 @@ export default function PaginaAmbiente() {
                         <Chip label={`VPD ${previa.vpd}`} estado={previa.estadoVpd} />
                       </div>
                       {previa.estadoVpd !== 'ok' && (
-                        <p className="mt-2 text-[11px] text-[#a6a6b5] leading-snug">
+                        <p className="mt-2 text-[13px] text-[#a6a6b5] leading-snug">
                           El VPD ideal en {ETAPA_LABEL[etapa].toLowerCase()} va de{' '}
                           <b className="text-[#d4d4dd]">{rangos.vpd.min}</b> a{' '}
                           <b className="text-[#d4d4dd]">{rangos.vpd.max}</b> kPa.{' '}
@@ -379,7 +359,7 @@ export default function PaginaAmbiente() {
                   )}
 
                   <button onClick={guardar} disabled={guardando || !salaId}
-                    className="mt-4 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 disabled:opacity-40 transition-colors text-[13px] font-medium text-[#d9f99d]">
+                    className="mt-4 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-2xl border border-transparent bg-gradient-to-b from-[#bef264] to-[#a3e635] hover:brightness-105 disabled:opacity-40 transition-colors text-[13px] font-semibold text-[#0a0a0f]">
                     {guardando ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />}
                     Guardar lectura
                   </button>
@@ -409,10 +389,10 @@ export default function PaginaAmbiente() {
                 <div className="flex gap-1.5">
                   {RANGOS_DIAS.map(r => (
                     <button key={r.dias} onClick={() => setDias(r.dias)}
-                      className={`px-3 py-2 min-h-[44px] sm:min-h-0 rounded-lg text-[12px] font-medium border transition-colors ${
+                      className={`px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-xl text-[13px] font-medium border transition-colors ${
                         r.dias === dias
                           ? 'border-[#a3e635]/40 bg-[#a3e635]/10 text-[#d9f99d]'
-                          : 'border-[#2a2a3a] bg-[#15151d] text-[#a6a6b5] hover:text-[#ececf1]'}`}>
+                          : 'border-white/[0.09] bg-white/[0.04] text-[#a6a6b5] hover:text-[#ececf1]'}`}>
                       {r.label}
                     </button>
                   ))}
@@ -422,7 +402,7 @@ export default function PaginaAmbiente() {
                   <div className={`${cardCls} text-center py-10`}>
                     <Gauge className="w-6 h-6 text-[#8a8a9c] mx-auto mb-2" />
                     <div className="text-[13px] text-[#d4d4dd] font-medium">Todavía no hay lecturas</div>
-                    <div className="mt-1 text-[11px] text-[#8a8a9c]">
+                    <div className="mt-1 text-[13px] text-[#8a8a9c]">
                       Cargá dos o tres desde la pestaña <b>Cargar</b> y acá vas a ver
                       los promedios, los picos y cuándo te fuiste de rango.
                     </div>
@@ -431,10 +411,10 @@ export default function PaginaAmbiente() {
                   <>
                     {hallazgos.length > 0 && (
                       <div className={cardCls}>
-                        <div className="text-[11px] font-medium text-[#a6a6b5] mb-2.5">Qué dicen estos datos</div>
+                        <div className="text-[13px] font-medium text-[#a6a6b5] mb-2.5">Qué dicen estos datos</div>
                         <ul className="space-y-2">
                           {hallazgos.map((h, i) => (
-                            <li key={i} className="flex gap-2 text-[12px] leading-snug">
+                            <li key={i} className="flex gap-2 text-[13px] leading-snug">
                               {h.nivel === 'ok'
                                 ? <CheckCircle2 className="w-3.5 h-3.5 text-[#a3e635] shrink-0 mt-0.5" />
                                 : <AlertTriangle className="w-3.5 h-3.5 text-[#facc15] shrink-0 mt-0.5" />}
@@ -461,11 +441,11 @@ export default function PaginaAmbiente() {
 
                     {resumen.amplitudTemp != null && (
                       <div className={cardCls}>
-                        <div className="text-[11px] font-medium text-[#a6a6b5]">Mañana vs. tarde</div>
+                        <div className="text-[13px] font-medium text-[#a6a6b5]">Mañana vs. tarde</div>
                         <div className="mt-1 font-display font-bold text-[22px] text-[#ececf1]">
                           {resumen.amplitudTemp > 0 ? '+' : ''}{resumen.amplitudTemp} °C
                         </div>
-                        <p className="mt-1 text-[11px] text-[#8a8a9c] leading-snug">
+                        <p className="mt-1 text-[13px] text-[#8a8a9c] leading-snug">
                           Cuánto sube en promedio de la lectura de la mañana a la de la tarde.
                           Es lo que muestra si el equipo de frío da abasto en las horas de más luz,
                           y se pierde entero si sólo se mira el promedio del día.
@@ -480,7 +460,7 @@ export default function PaginaAmbiente() {
             {tab === 'salas' && (
               <>
                 <div className={cardCls}>
-                  <div className="text-[11px] font-medium text-[#a6a6b5] mb-2.5">Sala nueva</div>
+                  <div className="text-[13px] font-medium text-[#a6a6b5] mb-2.5">Sala nueva</div>
                   <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_auto] gap-2">
                     <input type="text" className={inputCls} placeholder="Sala 1, Carpa vegetativo…"
                       value={salaNueva} onChange={e => setSalaNueva(e.target.value)} />
@@ -490,11 +470,11 @@ export default function PaginaAmbiente() {
                       <option value="floracion">Floración</option>
                     </select>
                     <button onClick={crearSala}
-                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[44px] rounded-lg border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[12px] font-medium text-[#d9f99d]">
+                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[44px] rounded-2xl border border-transparent bg-gradient-to-b from-[#bef264] to-[#a3e635] hover:brightness-105 transition-colors text-[13px] font-semibold text-[#0a0a0f]">
                       <Plus className="w-3.5 h-3.5" /> Agregar
                     </button>
                   </div>
-                  <p className="mt-2 text-[11px] text-[#8a8a9c] leading-snug">
+                  <p className="mt-2 text-[13px] text-[#8a8a9c] leading-snug">
                     La etapa define contra qué rango se compara cada lectura: el VPD ideal
                     en vegetativo ({RANGOS.vegetativo.vpd.min}–{RANGOS.vegetativo.vpd.max} kPa)
                     no es el de floración ({RANGOS.floracion.vpd.min}–{RANGOS.floracion.vpd.max} kPa).
@@ -590,9 +570,11 @@ function FilaSala({ sala, onEtapa, onRangos, onBorrar }: {
 
   return (
     <div className={cardCls}>
-      <div className="flex items-center gap-3">
-        <Building2 className="w-4 h-4 text-[#8a8a9c] shrink-0" />
-        <div className="min-w-0 flex-1">
+      <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+        <span aria-hidden className="ficha-3d w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border border-[#2c3a1a] bg-[#a3e635]/[0.08]">
+          <Building2 className="w-5 h-5 text-[#a3e635]" strokeWidth={1.8} />
+        </span>
+        <div className="min-w-0 flex-1 basis-[calc(100%-60px)] sm:basis-0">
           {/* EL NOMBRE SE PUEDE CORREGIR.
               Se podían cambiar la etapa y los seis rangos, pero no el nombre:
               una sala mal escrita al crearla había que borrarla —perdiendo sus
@@ -606,14 +588,14 @@ function FilaSala({ sala, onEtapa, onRangos, onBorrar }: {
                 if (e.key === 'Enter') guardarNombre()
                 if (e.key === 'Escape') { setNombre(sala.nombre); setEditandoNombre(false) }
               }}
-              className="w-full bg-[#15151d] border border-[#a3e635]/50 rounded-lg px-2 py-1 text-[16px] sm:text-[13px] text-[#ececf1] focus:outline-none focus:border-[#a3e635]/60"
+              className="w-full bg-white/[0.04] border border-[#a3e635]/50 rounded-xl px-2 py-1 text-[16px] sm:text-[14px] text-[#ececf1] focus:outline-none focus:border-[#a3e635]/60"
               aria-label="Nombre de la sala" />
           ) : (
             <button onClick={() => setEditandoNombre(true)}
-              className="text-[13px] font-medium text-[#ececf1] truncate text-left hover:text-[#bef264] transition-colors w-full"
+              className="font-display text-[17px] font-semibold text-white truncate text-left hover:text-[#bef264] transition-colors w-full"
               title="Renombrar la sala">{sala.nombre}</button>
           )}
-          <div className="text-[10px] text-[#8a8a9c]">
+          <div className="text-[12px] text-[#8a8a9c]">
             {ETAPA_LABEL[sala.etapa]} · {r.temp.min}–{r.temp.max} °C · {r.humedad.min}–{r.humedad.max} % ·{' '}
             {r.vpd.min}–{r.vpd.max} kPa
             {propios
@@ -622,20 +604,20 @@ function FilaSala({ sala, onEtapa, onRangos, onBorrar }: {
           </div>
         </div>
         <select value={sala.etapa} onChange={e => onEtapa(e.target.value as Etapa)}
-          className="bg-[#15151d] border border-[#2a2a3a] rounded-lg px-2 py-2 min-h-[44px] sm:min-h-0 text-[12px] text-[#d4d4dd] focus:outline-none focus:border-[#a3e635]/60">
+          className="flex-1 sm:flex-none bg-white/[0.04] border border-white/[0.09] rounded-xl px-3 py-2 min-h-[44px] sm:min-h-[40px] text-[14px] text-[#d4d4dd] focus:outline-none focus:border-[#a3e635]/60">
           <option value="vegetativo">Vegetativo</option>
           <option value="floracion">Floración</option>
         </select>
         <button onClick={() => setAbierto(v => !v)}
-          className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-2 rounded-lg border border-[#2a2a3a] bg-[#15151d] hover:border-[#a3e635]/40 transition-colors text-[#8a8a9c] hover:text-[#a3e635]"
+          className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-2 rounded-xl border border-white/[0.08] bg-white/[0.04] hover:border-[#a3e635]/40 transition-colors text-[#8a8a9c] hover:text-[#a3e635]"
           title="Rangos de esta sala" aria-label="Rangos de esta sala">
           <SlidersHorizontal className="w-3.5 h-3.5" />
         </button>
         <button onClick={() => { if (confirmando) { onBorrar() } else { setConfirmando(true) } }}
-          className={`inline-flex items-center justify-center min-h-[44px] sm:min-h-0 px-2 py-2 rounded-lg border transition-colors ${
+          className={`inline-flex items-center justify-center min-h-[44px] sm:min-h-[40px] px-2 py-2 rounded-xl border transition-colors ${
             confirmando
-              ? 'border-[#7a2820] bg-[#7a2820]/20 text-[#ff8a7a] text-[11px] font-medium'
-              : 'min-w-[44px] sm:min-w-0 border-[#2a2a3a] bg-[#15151d] hover:border-[#f87171]/40 text-[#8a8a9c] hover:text-[#f87171]'}`}
+              ? 'border-[#7a2820] bg-[#7a2820]/20 text-[#ff8a7a] text-[13px] font-medium'
+              : 'min-w-[44px] sm:min-w-0 border-white/[0.09] bg-white/[0.04] hover:border-[#f87171]/40 text-[#8a8a9c] hover:text-[#f87171]'}`}
           title={confirmando ? 'Tocá otra vez para borrar' : 'Borrar sala'}
           aria-label={confirmando ? 'Confirmar borrado de la sala' : 'Borrar sala'}>
           {confirmando ? '¿Seguro?' : <Trash2 className="w-3.5 h-3.5" />}
@@ -643,8 +625,8 @@ function FilaSala({ sala, onEtapa, onRangos, onBorrar }: {
       </div>
 
       {abierto && (
-        <div className="mt-3 pt-3 border-t border-[#1f1f2b]">
-          <p className="text-[11px] text-[#8a8a9c] leading-snug mb-2.5">
+        <div className="mt-3 pt-3 border-t border-white/[0.07]">
+          <p className="text-[13px] text-[#8a8a9c] leading-snug mb-2.5">
             Dejá un campo vacío para usar el valor de la etapa. Sirve cuando el
             target real es más exigente que el rango general: con el de etapa,
             27 °C en vegetativo da verde.
@@ -652,7 +634,7 @@ function FilaSala({ sala, onEtapa, onRangos, onBorrar }: {
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             {campos.map(({ k, label }) => (
               <label key={k as string}>
-                <span className="block text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium mb-1">{label}</span>
+                <span className="block text-[12px] text-[#8a8a9c] font-medium mb-1">{label}</span>
                 <input type="number" inputMode="decimal" step="0.1"
                   className={inputCls} placeholder="etapa"
                   value={valor(k)}
@@ -662,12 +644,12 @@ function FilaSala({ sala, onEtapa, onRangos, onBorrar }: {
           </div>
           <div className="flex flex-wrap gap-2 mt-3">
             <button onClick={guardar}
-              className="inline-flex items-center justify-center px-4 py-2 min-h-[44px] rounded-lg border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[12px] font-medium text-[#d9f99d]">
+              className="inline-flex items-center justify-center px-4 py-2 min-h-[44px] rounded-2xl border border-transparent bg-gradient-to-b from-[#bef264] to-[#a3e635] hover:brightness-105 transition-colors text-[13px] font-semibold text-[#0a0a0f]">
               Guardar
             </button>
             {propios && (
               <button onClick={limpiar}
-                className="inline-flex items-center justify-center px-4 py-2 min-h-[44px] rounded-lg border border-[#2a2a3a] bg-[#15151d] hover:border-[#f87171]/40 transition-colors text-[12px] text-[#a6a6b5]">
+                className="inline-flex items-center justify-center px-4 py-2 min-h-[44px] rounded-xl border border-white/[0.08] bg-white/[0.04] hover:border-[#f87171]/40 transition-colors text-[13px] text-[#a6a6b5]">
                 Volver al rango de la etapa
               </button>
             )}
@@ -680,10 +662,10 @@ function FilaSala({ sala, onEtapa, onRangos, onBorrar }: {
 
 function Chip({ label, estado }: { label: string; estado: Estado }) {
   return (
-    <div className="rounded-lg px-2 py-1.5 text-center border"
+    <div className="rounded-xl px-2 py-1.5 text-center border"
       style={{ borderColor: `${COLOR_ESTADO[estado]}55`, background: `${COLOR_ESTADO[estado]}14` }}>
-      <div className="text-[10px] text-[#a6a6b5]">{label}</div>
-      <div className="text-[11px] font-medium" style={{ color: COLOR_ESTADO[estado] }}>
+      <div className="text-[12px] text-[#a6a6b5]">{label}</div>
+      <div className="text-[13px] font-medium" style={{ color: COLOR_ESTADO[estado] }}>
         {TEXTO_ESTADO[estado]}
       </div>
     </div>
@@ -701,9 +683,9 @@ function Metrica({ titulo, unidad, icono, m, rango, color, puntos, fmt }: {
     <div className={cardCls}>
       <div className="flex items-center gap-1.5 mb-3">
         <span style={{ color }}>{icono}</span>
-        <span className="text-[12px] font-medium text-[#ececf1]">{titulo}</span>
+        <span className="text-[13px] font-medium text-[#ececf1]">{titulo}</span>
         {m.fuera > 0 && (
-          <span className="ml-auto text-[10px] text-[#f87171]">
+          <span className="ml-auto text-[12px] text-[#f87171]">
             {m.fuera} fuera de rango
           </span>
         )}
@@ -728,12 +710,12 @@ function Dato({ etiqueta, valor, pie, icono }: {
   etiqueta: string; valor: string; pie?: string; icono?: React.ReactNode
 }) {
   return (
-    <div className="rounded-lg bg-[#15151d] border border-[#20202c] px-2.5 py-2">
-      <div className="flex items-center gap-1 text-[10px] text-[#8a8a9c]">
+    <div className="rounded-xl bg-white/[0.04] border border-white/[0.09] px-2.5 py-2">
+      <div className="flex items-center gap-1 text-[12px] text-[#8a8a9c]">
         {icono}{etiqueta}
       </div>
       <div className="font-display font-semibold text-[15px] text-[#ececf1] mt-0.5">{valor}</div>
-      {pie && <div className="text-[10px] text-[#8a8a9c] mt-0.5 truncate">{pie}</div>}
+      {pie && <div className="text-[12px] text-[#8a8a9c] mt-0.5 truncate">{pie}</div>}
     </div>
   )
 }
@@ -765,11 +747,11 @@ function UltimasLecturas({ lecturas, onBorrar, onGuardar, fmt }: {
 
   return (
     <div className={cardCls}>
-      <div className="text-[11px] font-medium text-[#a6a6b5] mb-2.5">Últimas lecturas</div>
+      <h3 className="font-display font-semibold text-[16px] text-white mb-2">Últimas lecturas</h3>
       <div className="space-y-1.5">
         {ultimas.map(l => editando === l.id ? (
-          <div key={l.id} className="py-2 border-b border-[#1f1f2b] last:border-0 space-y-2">
-            <div className="text-[10px] text-[#8a8a9c]">{fmt(l.medido_en)}</div>
+          <div key={l.id} className="py-2 border-b border-white/[0.07] last:border-0 space-y-2">
+            <div className="text-[12px] text-[#8a8a9c]">{fmt(l.medido_en)}</div>
             <div className="grid grid-cols-2 gap-2">
               <input type="number" inputMode="decimal" step="0.1" className={inputCls} placeholder="°C"
                 value={b.temp} onChange={e => setB(x => ({ ...x, temp: e.target.value }))} />
@@ -780,18 +762,19 @@ function UltimasLecturas({ lecturas, onBorrar, onGuardar, fmt }: {
               value={b.nota} onChange={e => setB(x => ({ ...x, nota: e.target.value }))} />
             <div className="flex gap-1.5">
               <button onClick={() => guardar(l)}
-                className="flex-1 px-3 py-2 min-h-[44px] sm:min-h-0 rounded-lg border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[12px] font-medium text-[#d9f99d]">
+                className="flex-1 px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-2xl border border-transparent bg-gradient-to-b from-[#bef264] to-[#a3e635] hover:brightness-105 transition-colors text-[13px] font-semibold text-[#0a0a0f]">
                 Guardar
               </button>
               <button onClick={() => setEditando(null)}
-                className="px-3 py-2 min-h-[44px] sm:min-h-0 rounded-lg border border-[#2a2a3a] bg-[#15151d] hover:bg-[#1c1c27] transition-colors text-[12px] text-[#a6a6b5]">
+                className="px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-xl border border-white/[0.08] bg-white/[0.04] hover:bg-white/[0.06] transition-colors text-[13px] text-[#a6a6b5]">
                 Cancelar
               </button>
             </div>
           </div>
         ) : (
-          <div key={l.id} className="flex items-center gap-2 text-[12px] py-1.5 border-b border-[#1f1f2b] last:border-0">
-            <span className="text-[#8a8a9c] w-[92px] shrink-0 text-[10px]">{fmt(l.medido_en)}</span>
+          <div key={l.id} className="flex items-center gap-2 text-[14px] py-2 border-b border-white/[0.07] last:border-0">
+            <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-x-2">
             <span className="text-[#ececf1] tabular-nums">{Number(l.temp_c)} °C</span>
             <span className="text-[#8a8a9c]">·</span>
             <span className="text-[#ececf1] tabular-nums">{Number(l.humedad_pct)} %</span>
@@ -799,16 +782,18 @@ function UltimasLecturas({ lecturas, onBorrar, onGuardar, fmt }: {
             <span className="text-[#a3e635] tabular-nums">
               {vpd(Number(l.temp_c), Number(l.humedad_pct))}
             </span>
-            <span className="text-[10px] text-[#8a8a9c]">{TURNO_LABEL[turnoDe(l.medido_en)]}</span>
-            <div className="flex-1" />
-            {l.nota && <span className="text-[10px] text-[#8a8a9c] truncate max-w-[90px]" title={l.nota}>{l.nota}</span>}
+            </div>
+            <div className="mt-0.5 text-[12px] text-[#8a8a9c] truncate" title={l.nota ?? undefined}>
+              {fmt(l.medido_en)} · {TURNO_LABEL[turnoDe(l.medido_en)]}{l.nota ? ` · ${l.nota}` : ''}
+            </div>
+            </div>
             <button onClick={() => abrir(l)}
-              className="p-2 sm:p-1.5 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 inline-flex items-center justify-center rounded text-[#8a8a9c] hover:text-[#d9f99d] transition-colors shrink-0"
+              className="inline-flex items-center justify-center shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] rounded-xl border border-white/[0.07] bg-white/[0.03] text-[#a6a6b5] transition-colors hover:text-[#d9f99d]"
               title="Corregir lectura">
               <Pencil className="w-3 h-3" />
             </button>
             <button onClick={() => onBorrar(l)}
-              className="p-2 sm:p-1.5 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 inline-flex items-center justify-center rounded text-[#8a8a9c] hover:text-[#f87171] transition-colors shrink-0"
+              className="inline-flex items-center justify-center shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] rounded-xl border border-white/[0.07] bg-white/[0.03] text-[#a6a6b5] transition-colors hover:text-[#f87171]"
               title="Borrar lectura">
               <Trash2 className="w-3 h-3" />
             </button>
@@ -822,19 +807,19 @@ function UltimasLecturas({ lecturas, onBorrar, onGuardar, fmt }: {
 function SinSalas({ onIr }: { onIr: () => void }) {
   return (
     <div className="p-6 max-w-md mx-auto text-center py-16">
-      <div className="mx-auto w-11 h-11 rounded-full bg-[#1c1c27] border border-[#20202c] flex items-center justify-center mb-3">
+      <div className="mx-auto w-11 h-11 rounded-full bg-[#1c1c27] border border-white/[0.09] flex items-center justify-center mb-3">
         <CloudOff className="w-5 h-5 text-[#8a8a9c]" />
       </div>
-      <div className="font-display font-semibold text-[#d4d4dd] text-[14px]">
+      <div className="font-display font-semibold text-[#ececf1] text-[17px]">
         Todavía no hay ninguna sala
       </div>
-      <p className="mt-2 text-[12px] text-[#8a8a9c] leading-relaxed">
+      <p className="mt-2 text-[13px] text-[#8a8a9c] leading-relaxed">
         Esta instalación no tiene sensores conectados: las lecturas se cargan a mano,
         normalmente dos veces por día. Creá primero la sala o carpa donde vas a medir,
         y después cargás temperatura y humedad. El VPD lo calcula solo.
       </p>
       <button onClick={onIr}
-        className="mt-4 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-lg border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[13px] font-medium text-[#d9f99d]">
+        className="mt-4 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-2xl border border-transparent bg-gradient-to-b from-[#bef264] to-[#a3e635] hover:brightness-105 transition-colors text-[13px] font-semibold text-[#0a0a0f]">
         <Plus className="w-4 h-4" /> Crear la primera sala
       </button>
     </div>

@@ -9,7 +9,7 @@
 // nueva veia cinco carpas que nunca habia creado.
 
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
-import { btnSutil, btnIcono, etiquetaCampo, btnPrimario, tarjetaLimpia } from '../lib/ui'
+import { btnSutil, btnIcono, etiquetaCampo, btnPrimario, tarjetaLimpia, cabecera, tituloPantalla, bajadaPantalla } from '../lib/ui'
 import { toast } from 'sonner'
 import { Droplets, Move, Dna, RefreshCw, Download, Upload, X, Loader2, SprayCan, Plus, Pencil, Trash2, LayoutGrid, ChevronDown, TestTube } from 'lucide-react'
 import { supabase } from '../lib/supabase'
@@ -50,7 +50,7 @@ type Modo = 'regar' | 'escorrentia' | 'fumigar' | 'mover' | 'genetica'
 function hoyStr() { return new Date().toLocaleDateString('en-CA') }
 
 // text-[16px] en mobile a proposito: menos de 16 y iOS hace zoom al enfocar.
-const inputReceta = 'px-2.5 py-1.5 rounded-lg bg-[#0c0c11] border border-white/[0.08] text-[16px] sm:text-[12px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#38bdf8]/60 min-h-[44px] sm:min-h-0'
+const inputReceta = 'px-2.5 py-1.5 rounded-xl bg-[#0c0c11] border border-white/[0.08] text-[16px] sm:text-[14px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#38bdf8]/60 min-h-[44px] sm:min-h-[40px]'
 
 /**
  * Las dos filas que esta pantalla lee de la base, con lo minimo que usa.
@@ -733,7 +733,7 @@ export default function PaginaSala() {
         onDragStart={e => { e.dataTransfer.setData('text/plain', p.id); e.dataTransfer.effectAllowed = 'move'; setMoviendo(p.id) }}
         onDragEnd={() => setMoviendo(null)}
         title={`${codigo ? codigo + ' · ' : ''}${genNombre ? `${genNombre} (${nGen} de la variedad)` : (p.apodo ?? 'Planta')} · riego: ${diasSinRiego(p)}`}
-        className={`absolute inset-[2px] rounded-lg bg-[#1c1c27] flex flex-col items-center justify-center gap-[1px] px-0 py-[2px] overflow-hidden transition-transform active:scale-95 ${
+        className={`absolute inset-[2px] rounded-xl bg-[#1c1c27] flex flex-col items-center justify-center gap-[1px] px-0 py-[2px] overflow-hidden transition-transform active:scale-95 ${
           modo === 'mover' ? 'cursor-grab active:cursor-grabbing' : ''
         } ${
           moviendo === p.id ? 'ring-2 ring-[#38bdf8] scale-105 z-10 opacity-60' : ''
@@ -767,13 +767,13 @@ export default function PaginaSala() {
           No se unifican los conceptos: una sala puede tener varias camas. Lo
           que faltaba era avisar. */}
       {salasSinArea.length > 0 && (
-        <div className="mx-3 sm:mx-6 mt-3 rounded-xl border border-[#1d3a5a] bg-[#38bdf8]/[0.06] p-3">
-          <p className="text-[12px] font-medium text-[#7dd3fc]">
+        <div className="mx-3 sm:mx-6 mt-4 rounded-3xl border border-white/[0.07] bg-[#111118] p-4 sm:p-5">
+          <p className="font-display text-[16px] font-semibold text-white">
             {salasSinArea.length === 1
               ? 'Tenés una sala en Ambiente sin área de cultivo'
               : `Tenés ${salasSinArea.length} salas en Ambiente sin área de cultivo`}
           </p>
-          <p className="text-[11px] text-[#a6a6b5] leading-relaxed mt-1">
+          <p className="text-[12px] text-[#a6a6b5] leading-relaxed mt-1">
             Las salas de <b className="text-[#c9cabf]">Ambiente</b> sirven para cargar temperatura
             y humedad. Para poner plantas hace falta un <b className="text-[#c9cabf]">área de
             cultivo</b>, que es lo que se crea acá. Son dos cosas distintas: una sala puede tener
@@ -783,21 +783,21 @@ export default function PaginaSala() {
             {salasSinArea.map(sa => (
               <button key={sa.nombre} type="button"
                 onClick={() => { setNombreSugerido(sa.nombre); setModalArea('nueva') }}
-                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-0 rounded-lg border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[12px] font-medium text-[#d9f99d]">
+                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-2xl border border-transparent bg-gradient-to-b from-[#bef264] to-[#a3e635] hover:brightness-105 transition-colors text-[13px] font-semibold text-[#0a0a0f]">
                 <Plus className="w-3.5 h-3.5" /> Crear el área de «{sa.nombre}»
               </button>
             ))}
           </div>
         </div>
       )}
-      <div className="sticky top-0 z-40 bg-[#0a0a0f]/90 backdrop-blur supports-[backdrop-filter]:bg-[#0a0a0f]/75 border-b border-[#1f1f2b]">
+      <div className={cabecera}>
         {/* Misma cabecera que el Panel: título en 19/24 con tracking negativo y
             el dato del día abajo, chico. Es la segunda pantalla que más se abre
             y tenía el título de 17 px que el Panel ya dejó atrás. */}
-        <div className="flex items-center gap-3 sm:gap-4 px-4 sm:px-6 lg:px-8 py-3 sm:py-4 flex-wrap">
+        <div className="flex items-start gap-3 sm:gap-4">
           <div className="min-w-0">
-            <h1 className="font-display font-bold tracking-[-0.02em] text-[19px] sm:text-[24px] leading-tight text-[#ececf1]">Sala de riego</h1>
-            <div className="mt-1 text-[11px] sm:text-[12px] text-[#8a8a9c]">
+            <h1 className={tituloPantalla}>Sala</h1>
+            <div className={bajadaPantalla}>
               <span className="text-[#34c97a] font-semibold tabular-nums">{regadasHoy}</span> de <span className="tabular-nums">{plantas.length}</span> regadas hoy
             </div>
           </div>
@@ -842,13 +842,13 @@ export default function PaginaSala() {
             el ícono arriba y el nombre abajo, en cinco partes iguales —así sí
             entran—, y desde `sm` en fila, juntos a la izquierda. */}
         <div role="tablist" aria-label="Modo de trabajo"
-          className="mx-4 sm:mx-6 lg:mx-8 flex sm:w-fit gap-1.5">
+          className="mt-4 flex sm:w-fit gap-1.5">
           {([['regar', Droplets, 'Regar'], ['escorrentia', TestTube, 'Escorrentía'], ['fumigar', SprayCan, 'Fumigar'], ['mover', Move, 'Mover'], ['genetica', Dna, 'Genética']] as const).map(([m, Ic, lbl]) => {
             const activo = modo === m
             return (
               <button key={m} role="tab" aria-selected={activo} aria-label={lbl}
                 onClick={() => { setModo(m); setMoviendo(null) }}
-                className={`group flex-1 sm:flex-none min-w-0 inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 h-[52px] sm:h-9 px-1 sm:px-3.5 rounded-xl border text-[10.5px] sm:text-[12px] font-medium whitespace-nowrap transition-[color,background-color,border-color] duration-200 ${
+                className={`group flex-1 sm:flex-none min-w-0 inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 h-[52px] sm:h-9 px-1 sm:px-3.5 rounded-xl border text-[12px] sm:text-[13px] font-medium whitespace-nowrap transition-[color,background-color,border-color] duration-200 ${
                   activo
                     ? 'border-[#a3e635]/45 bg-[#a3e635]/[0.05] text-[#ecfccb]'
                     : 'border-white/[0.07] bg-[linear-gradient(180deg,#191922_0%,#13131a_100%)] text-[#a6a6b5] hover:text-[#ececf1] hover:border-white/[0.14]'
@@ -859,17 +859,17 @@ export default function PaginaSala() {
             )
           })}
         </div>
-        <div className="flex items-center gap-2 px-4 sm:px-6 lg:px-8 pt-2 flex-wrap">
+        <div className="flex items-center gap-2 pt-2 flex-wrap">
           {modo === 'genetica' && (
             <select value={genSel} onChange={e => setGenSel(e.target.value)}
-              className="px-2 py-1.5 rounded-lg bg-[#15151d] border border-[#2a2a3a] text-[16px] sm:text-[11px] text-[#ececf1] focus:outline-none focus:border-[#a3e635]/60 min-h-[44px] sm:min-h-0">
+              className="px-2 py-1.5 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[12px] text-[#ececf1] focus:outline-none focus:border-[#a3e635]/60 min-h-[44px] sm:min-h-[40px]">
               <option value="">Elegir genética...</option>
               {geneticas.map(g => <option key={g.id} value={g.id}>{g.nombre}</option>)}
             </select>
           )}
         </div>
         {/* Leyenda */}
-        <div className="flex flex-wrap gap-x-4 gap-y-1 px-4 sm:px-6 lg:px-8 pt-1 pb-3 text-[11px] text-[#8a8a9c]">
+        <div className="flex flex-wrap gap-x-4 gap-y-1 mt-3 text-[12px] text-[#8a8a9c]">
           {[['Regada hoy', ESTADOS.hoy], ['1-2 días', ESTADOS.reciente], ['3+ días', ESTADOS.atrasada], ['Sin registro', ESTADOS.nunca]].map(([l, c]) => (
             <span key={l} className="inline-flex items-center gap-1.5">
               <i className="w-2.5 h-2.5 rounded-full inline-block" style={{ background: c }} /> {l}
@@ -884,13 +884,13 @@ export default function PaginaSala() {
         </div>
         {/* Receta de riego: se aplica a cada planta que toques */}
         {modo === 'regar' && (
-          <div className="px-4 sm:px-6 lg:px-8 pb-3">
+          <div className="mt-3">
           {/* El boton que la abre, solo en el telefono. Dice lo que hay
               cargado: cerrada resume el dato, no lo esconde. */}
           <button type="button" onClick={() => setRecetaAbierta(v => !v)}
             aria-expanded={recetaAbierta}
-            className="sm:hidden w-full inline-flex items-center gap-2 px-3 py-2 min-h-[44px] rounded-lg border border-[#2a2a3a] bg-[#15151d] text-[11px] text-left">
-            <span className="text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium shrink-0">
+            className="sm:hidden w-full inline-flex items-center gap-2 px-3 py-2 min-h-[44px] rounded-xl border border-white/[0.08] bg-white/[0.04] text-[12px] text-left">
+            <span className="text-[12px] text-[#8a8a9c] font-medium shrink-0">
               Receta
             </span>
             <span className={`min-w-0 truncate ${resumenReceta ? 'text-[#7dd3fc]' : 'text-[#8a8a9c]'}`}>
@@ -910,10 +910,10 @@ export default function PaginaSala() {
               fila entra entera y cada campo puede medir lo que su contenido
               pide. */}
           <Desplegable abierto={recetaAbierta} sinRecorte={anchoSm}
-            className="grid grid-cols-2 gap-2 pt-2 sm:flex sm:items-center sm:flex-wrap sm:gap-2.5 sm:pt-0 sm:px-3 sm:py-2.5 sm:rounded-xl sm:border sm:border-white/[0.07] sm:bg-[#101016]">
+            className="grid grid-cols-2 gap-2 pt-2 sm:flex sm:items-center sm:flex-wrap sm:gap-2.5 sm:pt-0 sm:px-3 sm:py-2.5 sm:rounded-xl sm:border sm:border-white/[0.07] sm:bg-[#111118]">
             {/* En la PC la receta es UNA tarjeta y no siete campos sueltos en la
                 cabecera: se lee como «la mezcla de hoy», que es lo que es. */}
-            <span className="hidden sm:inline-flex items-center gap-1.5 pr-1 text-[12px] font-display font-semibold text-[#ececf1]">
+            <span className="hidden sm:inline-flex items-center gap-1.5 pr-1 text-[13px] font-display font-semibold text-[#ececf1]">
               <Droplets aria-hidden className="w-4 h-4 text-[#38bdf8]" strokeWidth={1.8} /> Receta del riego
             </span>
             {/* La fecha es editable. Antes iba fija en hoy y un riego de ayer no
@@ -922,7 +922,7 @@ export default function PaginaSala() {
               onChange={e => setReceta(r => ({ ...r, fecha: e.target.value }))}
               className={`${inputReceta} w-full sm:w-[150px] ${receta.fecha !== hoyStr() ? 'border-[#fbbf24]/60 text-[#fbbf24]' : ''}`} />
             {receta.fecha !== hoyStr() && (
-              <span className="col-span-2 sm:col-auto text-[10px] text-[#fbbf24]">riego atrasado</span>
+              <span className="col-span-2 sm:col-auto text-[12px] text-[#fbbf24]">riego atrasado</span>
             )}
             {([['volumen', 'Volumen ml', '2000'], ['ph', 'pH', '6.2']] as const).map(([k, ph, eg]) => (
               <input key={k} type="number" inputMode="decimal" value={receta[k]}
@@ -958,7 +958,7 @@ export default function PaginaSala() {
               <option value={500}>×500</option>
               <option value={700}>×700</option>
             </select>
-            <span className="col-span-2 sm:col-auto text-[11px] text-[#8a8a9c]">se guarda en cada planta que toques</span>
+            <span className="col-span-2 sm:col-auto text-[12px] text-[#8a8a9c]">se guarda en cada planta que toques</span>
           </Desplegable>
           </div>
         )}
@@ -971,14 +971,14 @@ export default function PaginaSala() {
             a la par —el sustrato y el pie solo en pantalla ancha, donde sobra
             lugar— y el bloque baja a una fila. */}
         {modo === 'regar' && grupos.length > 0 && (
-          <div className="flex items-center flex-wrap gap-2 px-4 sm:px-6 lg:px-8 pb-3">
-            <span className="w-full sm:w-auto text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium">
+          <div className="flex items-center flex-wrap gap-2 mt-3">
+            <span className="w-full sm:w-auto text-[12px] text-[#8a8a9c] font-medium">
               <span className="sm:hidden">o de una vez:</span>
               <span className="hidden sm:inline">o registrala de una vez para:</span>
             </span>
             {grupos.map(g => (
               <button key={g.id} onClick={() => regarGrupo(g)}
-                className="flex-1 sm:flex-none min-w-0 inline-flex items-center justify-center sm:justify-start gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-0 rounded-lg border border-[#38bdf8]/40 bg-[#38bdf8]/10 hover:bg-[#38bdf8]/20 transition-colors text-[12px] text-[#7dd3fc]">
+                className="basis-full sm:basis-auto min-w-0 inline-flex items-center justify-center sm:justify-start gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-xl border border-[#38bdf8]/40 bg-[#38bdf8]/10 hover:bg-[#38bdf8]/20 transition-colors text-[13px] text-[#7dd3fc]">
                 <Droplets aria-hidden className="w-3.5 h-3.5 shrink-0" />
                 <span className="truncate">{g.nombre}</span>
                 <span className="text-[#8a8a9c] shrink-0">
@@ -992,32 +992,32 @@ export default function PaginaSala() {
                 los usa es el lugar donde se los crea. */}
             {/* `flex-1` como los botones de grupo de al lado: sin el, «Grupo A»
                 se estiraba y este quedaba angosto en la misma fila. */}
-            <button onClick={nuevoGrupo} className={`${btnSutil} flex-1 sm:flex-none justify-center sm:justify-start`}>
+            <button onClick={nuevoGrupo} className={`${btnSutil} basis-full sm:basis-auto whitespace-nowrap justify-center sm:justify-start`}>
               <Plus aria-hidden className="w-3.5 h-3.5" /> Crear grupo
             </button>
-            <span className="hidden sm:inline text-[10px] text-[#8a8a9c]">queda UNA anotación, no una por planta</span>
+            <span className="hidden sm:inline text-[12px] text-[#8a8a9c]">queda UNA anotación, no una por planta</span>
           </div>
         )}
         {/* Receta de fumigacion/aplicacion */}
         {modo === 'fumigar' && (
-          <div className="flex items-center flex-wrap gap-2 px-4 sm:px-6 lg:px-8 pb-3">
-            <span className="text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium">Aplicación:</span>
+          <div className="flex items-center flex-wrap gap-2 mt-3">
+            <span className="text-[12px] text-[#8a8a9c] font-medium">Aplicación:</span>
             <select value={recetaA.categoria} onChange={e => setRecetaA(r => ({ ...r, categoria: e.target.value }))}
-              className="px-2 py-1 rounded-lg bg-[#15151d] border border-[#2a2a3a] text-[16px] sm:text-[11px] text-[#ececf1] focus:outline-none focus:border-[#c4b5fd]/60 min-h-[44px] sm:min-h-0">
+              className="px-2 py-1 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[12px] text-[#ececf1] focus:outline-none focus:border-[#c4b5fd]/60 min-h-[44px] sm:min-h-[40px]">
               {CATEGORIAS_APLIC.map(c => <option key={c} value={c}>{c}</option>)}
             </select>
             <input value={recetaA.producto} onChange={e => setRecetaA(r => ({ ...r, producto: e.target.value }))}
               placeholder="Producto (ej Neem)"
-              className="w-[150px] px-2 py-1 rounded-lg bg-[#15151d] border border-[#2a2a3a] text-[16px] sm:text-[11px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#c4b5fd]/60 min-h-[44px] sm:min-h-0" />
+              className="w-[150px] px-2 py-1 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[12px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#c4b5fd]/60 min-h-[44px] sm:min-h-[40px]" />
             <input value={recetaA.dosis} onChange={e => setRecetaA(r => ({ ...r, dosis: e.target.value }))}
               placeholder="Dosis (ej 5ml/L)"
-              className="w-[130px] px-2 py-1 rounded-lg bg-[#15151d] border border-[#2a2a3a] text-[16px] sm:text-[11px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#c4b5fd]/60 min-h-[44px] sm:min-h-0" />
-            <span className="text-[10px] text-[#c4b5fd]">tocá las plantas a las que les aplicaste</span>
+              className="w-[130px] px-2 py-1 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[12px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#c4b5fd]/60 min-h-[44px] sm:min-h-[40px]" />
+            <span className="text-[12px] text-[#c4b5fd]">tocá las plantas a las que les aplicaste</span>
           </div>
         )}
       </div>
 
-      <div className="px-4 sm:px-6 lg:px-8 py-6 pb-20">
+      <div className="px-3 sm:px-6 py-6 pb-20">
         {/* Sin areas todavia: no dibujamos un tablero inventado. */}
         {!cargando && areas.length === 0 ? (
           // Mismo ancho que la bandeja «Sin ubicar» de abajo (max-w-2xl): con
@@ -1069,11 +1069,11 @@ export default function PaginaSala() {
             const anchoCelda = parada ? 76 : 64
             return (
             <div key={carpa.id} style={{ maxWidth: colsVista * (anchoCelda + 5) + 20 }}
-              className="w-full lg:w-auto rounded-xl bg-[#101016] border-2 border-[#1f1f2b] p-2.5">
-              <h2 className="flex items-center justify-between gap-2 text-[11px] font-semibold text-[#8a8a9c] mb-2 whitespace-nowrap">
-                <span className="truncate min-w-0">
+              className="w-full lg:w-auto rounded-3xl bg-[#111118] border border-white/[0.07] p-3">
+              <h2 className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] font-semibold text-[#ececf1] mb-2 whitespace-nowrap">
+                <span className="truncate min-w-0 flex-1 basis-[130px]">
                   {carpa.nombre}{' '}
-                  <span className="font-normal text-[#8a8a9c]">{medidaTexto(carpa)}</span>
+                  <span className="font-normal text-[12px] text-[#8a8a9c]">{medidaTexto(carpa)}</span>
                 </span>
                 <span className="flex items-center gap-0.5 shrink-0">
                   <button onClick={() => setModalArea(carpa)}
@@ -1089,9 +1089,9 @@ export default function PaginaSala() {
                 </span>
                 {modo === 'regar' && (
                   <button onClick={() => regarCarpa(carpa)}
-                    className="inline-flex items-center justify-center gap-1 px-2 py-1.5 sm:px-1.5 sm:py-0.5 min-h-[44px] sm:min-h-0 rounded border border-[#1d3a5a] bg-[#38bdf8]/10 hover:bg-[#38bdf8]/20 text-[10px] text-[#38bdf8] transition-colors"
+                    className="inline-flex items-center justify-center gap-1 px-2 py-1.5 sm:px-1.5 sm:py-0.5 min-h-[44px] sm:min-h-[30px] rounded-full border border-[#1d3a5a] bg-[#38bdf8]/10 hover:bg-[#38bdf8]/20 text-[12px] text-[#38bdf8] transition-colors"
                     title={`Regar todas las plantas de ${carpa.nombre}`}>
-                    <Droplets className="w-2.5 h-2.5" /> todas
+                    <Droplets className="w-3 h-3" /> Regar todas
                   </button>
                 )}
                 <span className="text-[#34c97a] tabular-nums shrink-0">
@@ -1126,7 +1126,7 @@ export default function PaginaSala() {
                       className={`relative aspect-square rounded-[9px] border border-dashed transition-colors ${
                         modo === 'mover' && moviendo && moviendo !== p?.id
                           ? 'border-[#38bdf8] bg-[#38bdf8]/10 cursor-pointer'
-                          : 'border-[#2a2a3a]'
+                          : 'border-white/[0.09]'
                       }`}>
                       {p && renderPlanta(p)}
                     </div>
@@ -1137,7 +1137,7 @@ export default function PaginaSala() {
             </div>
           )})}
           <button onClick={() => setModalArea('nueva')}
-            className="self-center inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[44px] rounded-xl border border-dashed border-[#2a2a3a] hover:border-[#404d20] bg-[#101016] hover:bg-[#15151d] transition-colors text-[12px] text-[#8f8f9f] hover:text-[#d9f99d]">
+            className="self-center inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[44px] rounded-xl border border-dashed border-white/[0.09] hover:border-[#a3e635]/30 bg-[#111118] hover:bg-white/[0.06] transition-colors text-[13px] text-[#8f8f9f] hover:text-[#d9f99d]">
             <Plus className="w-4 h-4" /> Nueva área
           </button>
         </div>
@@ -1145,8 +1145,8 @@ export default function PaginaSala() {
 
         {/* Bandeja sin ubicar */}
         {sinUbicar.length > 0 && (
-          <div className="mt-5 rounded-xl bg-[#101016] border border-[#1f1f2b] p-3 max-w-2xl mx-auto">
-            <h2 className="text-[11px] font-semibold text-[#8a8a9c] mb-2">Sin ubicar ({sinUbicar.length}) — en modo mover, tocá una y después un slot libre</h2>
+          <div className="mt-5 rounded-3xl bg-[#111118] border border-white/[0.07] p-3 max-w-2xl mx-auto">
+            <h2 className="text-[12px] font-semibold text-[#8a8a9c] mb-2">Sin ubicar ({sinUbicar.length}) — en modo mover, tocá una y después un slot libre</h2>
             <div className="flex flex-wrap gap-[5px]">
               {sinUbicar.map(p => (
                 <div key={p.id} className="relative w-[52px] h-[52px]">{renderPlanta(p)}</div>
@@ -1165,12 +1165,12 @@ export default function PaginaSala() {
       {escPlanta && (
         <ModalFormulario titulo="Escorrentía de una planta"
           onCerrar={cerrarEscorrentia} onGuardar={guardarEscorrentia}>
-          <div className="rounded-xl bg-[#15151d] border border-[#1f1f2b] px-3 py-2.5 text-center">
-            <div className="text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium">Planta</div>
-            <div className="font-mono font-semibold text-[18px] tabular-nums text-[#ececf1] mt-1 break-all">
+          <div className="rounded-xl bg-white/[0.04] border border-white/[0.07] px-3 py-2.5 text-center">
+            <div className="text-[12px] text-[#8a8a9c] font-medium">Planta</div>
+            <div className="tabular-nums font-semibold text-[18px] tabular-nums text-[#ececf1] mt-1 break-all">
               {escPlanta.codigo ?? escPlanta.apodo ?? 'sin código'}
             </div>
-            <div className="text-[11px] text-[#8a8a9c] mt-1">
+            <div className="text-[12px] text-[#8a8a9c] mt-1">
               {geneticas.find(g => g.id === escPlanta.genetica_id)?.nombre ?? 'sin genética'}
               {' · '}{receta.fecha || hoyStr()}
             </div>
@@ -1178,7 +1178,7 @@ export default function PaginaSala() {
           {/* Lo que ENTRO, para comparar. Una escorrentia sola no dice nada: el
               dato es la diferencia contra el riego. Si la receta esta vacia se
               dice, en vez de mostrar un renglon con dos guiones. */}
-          <div className="text-[11px] text-[#8a8a9c] text-center leading-relaxed">
+          <div className="text-[12px] text-[#8a8a9c] text-center leading-relaxed">
             {receta.ec.trim() || receta.ph.trim()
               ? <>Entró: {receta.ec.trim() && <b className="text-[#a6a6b5]">EC {receta.ec}</b>}
                   {receta.ec.trim() && receta.ph.trim() && ' · '}
@@ -1186,7 +1186,7 @@ export default function PaginaSala() {
               : 'La receta no tiene EC ni pH cargados, así que no hay con qué comparar.'}
           </div>
           {escCargando ? (
-            <div className="flex items-center justify-center gap-2 py-6 text-[12px] text-[#8a8a9c]">
+            <div className="flex items-center justify-center gap-2 py-6 text-[13px] text-[#8a8a9c]">
               <Loader2 className="w-4 h-4 animate-spin" /> Buscando lo que ya haya cargado…
             </div>
           ) : (
@@ -1199,12 +1199,12 @@ export default function PaginaSala() {
                   <input id={`esc-${k}`} type="number" inputMode="decimal" step={step}
                     value={esc[k]} onChange={e => setEsc(v => ({ ...v, [k]: e.target.value }))}
                     placeholder={`ej ${eg}`}
-                    className="w-full px-2 py-1 rounded-lg bg-[#15151d] border border-[#2a2a3a] text-[16px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#7dd3fc]/60 min-h-[44px] tabular-nums" />
+                    className="w-full px-2 py-1 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#7dd3fc]/60 min-h-[44px] tabular-nums" />
                 </div>
               ))}
             </div>
           )}
-          <p className="text-[11px] text-[#8a8a9c] leading-relaxed">
+          <p className="text-[12px] text-[#8a8a9c] leading-relaxed">
             Se guarda sólo en esta planta. Si dejás los tres campos vacíos, se borra
             la lectura que tenía ese día.
           </p>
@@ -1224,32 +1224,30 @@ export default function PaginaSala() {
       {modalImport && (
         <div ref={refDialogo1} className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/60" onClick={() => setModalImport(false)} />
-          <div className="relative w-full max-w-lg rounded-xl bg-[#101016] border border-[#2a2a3a] shadow-2xl">
-            <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#1f1f2b]">
-              <h2 className="font-display font-semibold text-[14px] text-[#ececf1]">Importar datos</h2>
-              <button onClick={() => setModalImport(false)} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1 text-[#8a8a9c] hover:text-[#ececf1]" aria-label="Cerrar">
-                <X className="w-4 h-4" />
-              </button>
+          <div className="relative w-full max-w-lg rounded-3xl bg-[#111118] border border-white/[0.09] shadow-2xl">
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/[0.07]">
+              <h2 className="font-display font-semibold text-[16px] text-[#ececf1]">Importar datos</h2>
+              <button onClick={() => setModalImport(false)} className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors" aria-label="Cerrar"><X className="w-4 h-4" /></button>
             </div>
             <div className="p-5 space-y-3">
-              <p className="text-[11px] text-[#8f8f9f] leading-relaxed">
+              <p className="text-[12px] text-[#8f8f9f] leading-relaxed">
                 Pegá acá el JSON exportado. Acepta el export de GrowFlow o el localStorage de la app vieja
                 (en esa app, abrí la consola con F12 y ejecutá{' '}
-                <code className="font-mono text-[10px] text-[#c4b5fd] bg-[#15151d] px-1 py-0.5 rounded">copy(localStorage.getItem('registro-riego-v1'))</code>
+                <code className="font-mono text-[12px] text-[#c4b5fd] bg-white/[0.04] px-2 py-0.5 rounded-full">copy(localStorage.getItem('registro-riego-v1'))</code>
                 {' '}para copiarlo). Los riegos se suman sin duplicar; las genéticas y posiciones se actualizan.
               </p>
               <textarea
                 autoFocus rows={8} value={textoImport}
                 onChange={e => setTextoImport(e.target.value)}
                 placeholder='{"plants":{"1":{"slot":"c1-0","riegos":[...]},...}}'
-                className="w-full px-3 py-2 rounded-lg bg-[#15151d] border border-[#2a2a3a] text-[16px] sm:text-[11px] font-mono text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#a3e635]/60 transition-colors resize-y min-h-[44px] sm:min-h-0"
+                className="w-full px-3 py-2 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[12px] tabular-nums text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#a3e635]/60 transition-colors resize-y min-h-[44px] sm:min-h-[40px]"
               />
               <button onClick={importar} disabled={importando || !textoImport.trim()}
-                className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[12px] font-medium text-[#d9f99d] disabled:opacity-50">
+                className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[13px] font-medium text-[#d9f99d] disabled:opacity-50">
                 {importando ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
                 Importar
               </button>
-              <button onClick={() => setModalImport(false)} className="w-full min-h-[44px] flex items-center justify-center rounded-lg border border-[#2a2a3a] text-[12px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">Cancelar</button>
+              <button onClick={() => setModalImport(false)} className="w-full min-h-[44px] flex items-center justify-center rounded-xl border border-white/[0.09] text-[13px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">Cancelar</button>
             </div>
           </div>
         </div>
@@ -1336,19 +1334,17 @@ function ModalArea({ area, orden, nombreInicial = '', onClose, onGuardado }: {
     }
   }
 
-  const inputCls = 'w-full px-3 py-2 rounded-lg bg-[#15151d] border border-[#2a2a3a] text-[16px] sm:text-[12px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#a3e635]/60 transition-colors min-h-[44px] sm:min-h-0'
+  const inputCls = 'w-full px-3 py-2 rounded-xl bg-[#0c0c12] border border-white/[0.09] text-[16px] sm:text-[14px] text-[#ececf1] placeholder-[#8a8a9c] focus:outline-none focus:border-[#a3e635]/60 transition-colors min-h-[44px] sm:min-h-[40px]'
   
   return (
     <div ref={refDialogo2} className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/60" onClick={onClose} />
-      <div className="relative w-full max-w-md rounded-xl bg-[#101016] border border-[#2a2a3a] shadow-2xl max-h-[90dvh] overflow-y-auto overscroll-contain">
-        <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#1f1f2b]">
-          <h2 className="font-display font-semibold text-[14px] text-[#ececf1]">
+      <div className="relative w-full max-w-md rounded-3xl bg-[#111118] border border-white/[0.09] shadow-2xl max-h-[90dvh] overflow-y-auto overscroll-contain">
+        <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/[0.07]">
+          <h2 className="font-display font-semibold text-[16px] text-[#ececf1]">
             {area ? `Editar ${area.nombre}` : 'Nueva área'}
           </h2>
-          <button onClick={onClose} className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-1 text-[#8a8a9c] hover:text-[#ececf1]" aria-label="Cerrar">
-            <X className="w-4 h-4" />
-          </button>
+          <button onClick={onClose} className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors" aria-label="Cerrar"><X className="w-4 h-4" /></button>
         </div>
 
         <div className="p-5 space-y-4">
@@ -1371,12 +1367,12 @@ function ModalArea({ area, orden, nombreInicial = '', onClose, onGuardado }: {
             <div className="flex items-center gap-2">
               <input value={ancho} onChange={e => setAncho(e.target.value)} inputMode="decimal"
                 placeholder="Ancho" aria-label="Ancho en metros" className={inputCls} />
-              <span className="text-[12px] text-[#8a8a9c] shrink-0">×</span>
+              <span className="text-[13px] text-[#8a8a9c] shrink-0">×</span>
               <input value={largo} onChange={e => setLargo(e.target.value)} inputMode="decimal"
                 placeholder="Largo" aria-label="Largo en metros" className={inputCls} />
-              <span className="text-[12px] text-[#8a8a9c] shrink-0">m</span>
+              <span className="text-[13px] text-[#8a8a9c] shrink-0">m</span>
             </div>
-            <p className="text-[10px] text-[#8a8a9c] mt-1">Van en el cartel del área. Opcionales.</p>
+            <p className="text-[12px] text-[#8a8a9c] mt-1">Van en el cartel del área. Opcionales.</p>
           </div>
 
           {/* B5: potencia. Es lo que permite repartir la factura de luz entre
@@ -1389,7 +1385,7 @@ function ModalArea({ area, orden, nombreInicial = '', onClose, onGuardado }: {
               <input value={horasLuz} onChange={e => setHorasLuz(e.target.value)}
                 inputMode="decimal" placeholder="Horas/día (ej 18)" className={inputCls} />
             </div>
-            <p className="text-[10px] text-[#8a8a9c] mt-1">
+            <p className="text-[12px] text-[#8a8a9c] mt-1">
               {(() => {
                 const k = kwhDia({ watts: num(watts), horas_luz: num(horasLuz) })
                 const m = kwhMes({ watts: num(watts), horas_luz: num(horasLuz) })
@@ -1404,48 +1400,48 @@ function ModalArea({ area, orden, nombreInicial = '', onClose, onGuardado }: {
             <label className={etiquetaCampo} htmlFor="area-cant">Cuántas plantas entran</label>
             <input id="area-cant" value={cantidad} onChange={e => cambiarCantidad(e.target.value)}
               inputMode="numeric" placeholder="ej 12" className={inputCls} />
-            <p className="text-[10px] text-[#8a8a9c] mt-1">Proponemos la grilla; si no coincide con el espacio real, corregila abajo.</p>
+            <p className="text-[12px] text-[#8a8a9c] mt-1">Proponemos la grilla; si no coincide con el espacio real, corregila abajo.</p>
           </div>
 
-          <div className="rounded-lg bg-[#15151d] border border-[#1f1f2b] p-3">
+          <div className="rounded-2xl bg-white/[0.04] border border-white/[0.07] p-3">
             <div className="flex items-end gap-2">
               <div className="flex-1">
                 <label className={etiquetaCampo} htmlFor="area-cols">Columnas</label>
                 <input id="area-cols" type="number" min={1} max={LIMITE_LADO} value={cols}
                   onChange={e => cambiarLado('cols', e.target.value)} className={inputCls} />
               </div>
-              <span className="text-[12px] text-[#8a8a9c] pb-3">×</span>
+              <span className="text-[13px] text-[#8a8a9c] pb-3">×</span>
               <div className="flex-1">
                 <label className={etiquetaCampo} htmlFor="area-rows">Filas</label>
                 <input id="area-rows" type="number" min={1} max={LIMITE_LADO} value={rows}
                   onChange={e => cambiarLado('rows', e.target.value)} className={inputCls} />
               </div>
               <div className="pb-2 text-right">
-                <div className="text-[10px] uppercase tracking-[0.14em] text-[#8a8a9c] font-medium">Lugares</div>
+                <div className="text-[12px] text-[#8a8a9c] font-medium">Lugares</div>
                 <div className="text-[16px] font-semibold text-[#d9f99d] tabular-nums leading-tight">{cols * rows}</div>
               </div>
             </div>
             {/* Vista previa: lo que se va a dibujar en el tablero. */}
             <div className="mt-3 grid gap-[3px] justify-center" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 14px))` }}>
               {Array.from({ length: cols * rows }).map((_, i) => (
-                <div key={i} className="aspect-square rounded-[3px] border border-dashed border-[#2a2a3a]" />
+                <div key={i} className="aspect-square rounded-[3px] border border-dashed border-white/[0.09]" />
               ))}
             </div>
           </div>
 
           {area && (
-            <p className="text-[10px] text-[#e2b93b] leading-relaxed">
+            <p className="text-[12px] text-[#e2b93b] leading-relaxed">
               Achicar la grilla puede dejar fuera plantas que estén en los últimos lugares:
               no se borran, pero dejan de verse hasta que las vuelvas a ubicar.
             </p>
           )}
 
           <button onClick={guardar} disabled={!puedeGuardar}
-            className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] rounded-lg border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 transition-colors text-[12px] font-medium text-[#d9f99d] disabled:opacity-50">
+            className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] rounded-2xl border border-transparent bg-gradient-to-b from-[#bef264] to-[#a3e635] hover:brightness-105 transition-colors text-[13px] font-semibold text-[#0a0a0f] disabled:opacity-50">
             {guardando ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Plus className="w-3.5 h-3.5" />}
             {area ? 'Guardar cambios' : 'Crear área'}
           </button>
-          <button onClick={onClose} className="w-full min-h-[44px] flex items-center justify-center rounded-lg border border-[#2a2a3a] text-[12px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">Cancelar</button>
+          <button onClick={onClose} className="w-full min-h-[44px] flex items-center justify-center rounded-xl border border-white/[0.09] text-[13px] text-[#a6a6b5] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">Cancelar</button>
         </div>
       </div>
     </div>

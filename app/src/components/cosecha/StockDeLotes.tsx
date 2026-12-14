@@ -23,13 +23,13 @@ import { toast } from 'sonner'
 import {
   stockService, totalesDeStock, ordenarPorLoQueQueda, type LoteEnStock,
 } from '../../lib/stockDeLotes'
-import { rotuloSeccion } from '../../lib/ui'
+import { rotuloSeccion, tarjeta, tituloSeccion } from '../../lib/ui'
 
 const g = (n: number) => `${Math.round(n).toLocaleString('es-AR')} g`
 
 function Tarjeta({ rotulo, valor, tono }: { rotulo: string; valor: string; tono?: string }) {
   return (
-    <div className="rounded-lg border border-[#2a2a3a] bg-[#15151d] p-3">
+    <div className="rounded-2xl border border-white/[0.08] bg-white/[0.04] p-3">
       <p className={rotuloSeccion}>{rotulo}</p>
       <p className={`mt-1 text-[17px] font-display font-bold ${tono ?? 'text-[#ececf1]'}`}>{valor}</p>
     </div>
@@ -47,16 +47,16 @@ export function StockDeLotes() {
       .finally(() => setCargando(false))
   }, [])
 
-  if (cargando) return <p className="text-[12px] text-[#8a8a9c]">Cargando…</p>
+  if (cargando) return <p className="text-[13px] text-[#8a8a9c]">Cargando…</p>
 
   const t = totalesDeStock(lotes)
   const orden = ordenarPorLoQueQueda(lotes)
 
   return (
     <div className="space-y-4">
-      <div>
-        <h2 className="text-[15px] font-medium text-[#ececf1]">Stock por lote</h2>
-        <p className="mt-1 text-[12px] leading-relaxed text-[#a6a6b5]">
+      <div className={tarjeta}>
+        <h2 className={tituloSeccion}>Stock por lote</h2>
+        <p className="mt-1 text-[13px] leading-relaxed text-[#a6a6b5]">
           Lo que entró a cada lote, lo que salió y lo que queda. Los gramos entregados
           vienen sumados por lote: acá no se ve a quién se le dio ni cuánto aportó.
         </p>
@@ -73,9 +73,9 @@ export function StockDeLotes() {
       </div>
 
       {t.sobregirados > 0 && (
-        <div className="flex items-start gap-2 rounded-lg border border-[#5a4a20] bg-[#f59e0b]/10 p-3">
+        <div className="flex items-start gap-2 rounded-2xl border border-[#5a4a20] bg-[#f59e0b]/10 p-3">
           <AlertTriangle className="w-4 h-4 text-[#f59e0b] flex-shrink-0 mt-0.5" />
-          <p className="text-[12px] leading-relaxed text-[#f59e0b]">
+          <p className="text-[13px] leading-relaxed text-[#f59e0b]">
             {t.sobregirados === 1
               ? 'Un lote entregó más de lo que declara haber tenido.'
               : `${t.sobregirados} lotes entregaron más de lo que declaran haber tenido.`}
@@ -92,20 +92,20 @@ export function StockDeLotes() {
           const fmt = (n: number) => unidad ? g(n) : `${Math.round(n)} u`
           return (
             <div key={l.id}
-              className={`rounded-lg border p-3 ${queda > 0
-                ? 'border-[#2a2a3a] bg-[#15151d]' : 'border-[#2a2a3a]/60 bg-[#101017] opacity-60'}`}>
+              className={`rounded-xl border p-3 ${queda > 0
+                ? 'border-white/[0.09] bg-white/[0.04]' : 'border-[#2a2a3a]/60 bg-[#101017] opacity-60'}`}>
               <div className="flex flex-wrap items-start gap-2">
                 <div className="flex-1 min-w-0">
                   <p className="text-[13px] font-medium text-[#ececf1] break-words">
                     {l.producto || 'Sin producto'}
                   </p>
-                  <p className="mt-0.5 flex items-center gap-1 text-[11px] text-[#8a8a9c] break-all">
+                  <p className="mt-0.5 flex items-center gap-1 text-[13px] text-[#8a8a9c] break-all">
                     <Package className="w-3 h-3 flex-shrink-0" /> {l.codigo}
                     {l.origen === 'propio' && <span className="text-[#a3e635]">· propio</span>}
                     {l.origen === 'propio_sin_cosecha' && <span className="text-[#f59e0b]">· propio sin cosecha</span>}
                   </p>
                   {(l.thc_pct != null || l.cbd_pct != null) && (
-                    <p className="mt-0.5 flex items-center gap-1 text-[11px] text-[#8a8a9c]">
+                    <p className="mt-0.5 flex items-center gap-1 text-[13px] text-[#8a8a9c]">
                       <FlaskConical className="w-3 h-3 flex-shrink-0" />
                       {l.thc_pct != null && `THC ${l.thc_pct}%`}
                       {l.thc_pct != null && l.cbd_pct != null && ' · '}
@@ -121,7 +121,7 @@ export function StockDeLotes() {
                     queda > 0 ? 'text-[#ececf1]' : queda < 0 ? 'text-[#ff8a7a]' : 'text-[#8a8a9c]'}`}>
                     {fmt(queda)}
                   </p>
-                  <p className="text-[11px] text-[#8a8a9c]">
+                  <p className="text-[13px] text-[#8a8a9c]">
                     de {fmt(Number(l.gramos_totales) || 0)}
                   </p>
                 </div>

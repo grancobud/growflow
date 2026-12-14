@@ -39,7 +39,7 @@ import { confirmarBorrado } from '../../lib/confirmar'
 import { Kpi } from './Kpi'
 import { hoyLocal } from '../../lib/fechaLocal'
 
-const fmtPesos = (n: number) => '$' + Math.round(n).toLocaleString('es-AR')
+const fmtPesos = (n: number) => (Math.round(n) < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('es-AR')
 
 export function Documentos({ documentos, asociados, pacientes, dispensas, caja, entidad = null, autoridades = [], variedades = [], actas = [], lotes = [], onCambio }: {
   documentos: DocumentoONG[]; asociados: Asociado[]; pacientes: Paciente[]
@@ -167,18 +167,18 @@ export function Documentos({ documentos, asociados, pacientes, dispensas, caja, 
       <div className={tarjeta}>
         <div className="flex items-center gap-2 flex-wrap">
           <FileStack className="w-4 h-4 text-[#c4b5fd]" strokeWidth={1.8} />
-          <h3 className="font-display font-semibold text-[14px] text-[#ececf1] flex-1 min-w-0">Documentos</h3>
+          <h3 className="font-display font-semibold text-[16px] text-[#ececf1] flex-1 basis-[200px] min-w-0">Documentos</h3>
           <button onClick={nuevo} className={`${btnPrimario} flex-shrink-0`}>
             <Plus className="w-3.5 h-3.5" /> {vista === 'emitido' ? 'Emitir documento' : 'Cargar comprobante'}
           </button>
         </div>
-        <p className="text-[11px] text-[#8a8a9c] mt-2">
+        <p className="text-[13px] text-[#8a8a9c] mt-2">
           Dos puntas: lo que la asociación <b className="text-[#a6a6b5]">emite</b> a nombre de alguien, y los
           <b className="text-[#a6a6b5]"> comprobantes de gasto</b> que respaldan lo que se pagó. Sin comprobante,
           el costo por gramo es un número que no se puede defender.
         </p>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3 pt-3 border-t border-[#1f1f2b] auto-rows-fr">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3 pt-3 border-t border-white/[0.07] auto-rows-fr">
           <Kpi t="Emitidos" v={String(r.emitidos)} c="#c4b5fd" />
           <Kpi t="Comprobantes" v={String(r.gastos)} c="#38bdf8" />
           <Kpi t="Gasto respaldado" v={fmtPesos(r.totalGastos)} c="#facc15" />
@@ -189,11 +189,11 @@ export function Documentos({ documentos, asociados, pacientes, dispensas, caja, 
         <div className="flex gap-2 mt-3">
           {(['emitido', 'gasto'] as const).map(v => (
             <button key={v} onClick={() => setVista(v)}
-              className={`flex items-center gap-1.5 text-[12px] px-3 py-2 min-h-[44px] sm:min-h-0 rounded-lg border transition-colors ${
-                vista === v ? 'border-[#a3e635]/50 bg-[#a3e635]/10 text-[#d9f99d]' : 'border-[#2a2a3a] text-[#8f8f9f] hover:text-[#d4d4dd]'}`}>
+              className={`flex items-center gap-1.5 text-[13px] px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-xl border transition-colors ${
+                vista === v ? 'border-[#a3e635]/50 bg-[#a3e635]/10 text-[#d9f99d]' : 'border-white/[0.09] text-[#8f8f9f] hover:text-[#d4d4dd]'}`}>
               {v === 'emitido' ? <FileCheck2 className="w-3.5 h-3.5" /> : <ReceiptText className="w-3.5 h-3.5" />}
               {v === 'emitido' ? 'Emitidos' : 'Gastos'}
-              <span className="font-mono tabular-nums text-[11px] opacity-70">{v === 'emitido' ? r.emitidos : r.gastos}</span>
+              <span className="tabular-nums text-[13px] opacity-70">{v === 'emitido' ? r.emitidos : r.gastos}</span>
             </button>
           ))}
         </div>
@@ -220,13 +220,13 @@ export function Documentos({ documentos, asociados, pacientes, dispensas, caja, 
       {/* Reparto del gasto por rubro: el cruce contra Econometría */}
       {vista === 'gasto' && r.porCategoria.length > 0 && (
         <div className={tarjeta}>
-          <h3 className="font-display font-semibold text-[13px] text-[#ececf1]">Gasto respaldado por rubro</h3>
+          <h3 className="font-display font-semibold text-[16px] text-[#ececf1]">Gasto respaldado por rubro</h3>
           <div className="mt-2 space-y-1.5">
             {r.porCategoria.map(c => (
               <Rubro key={c.categoria} c={c} total={r.totalGastos} documentos={documentos} />
             ))}
           </div>
-          <p className="text-[11px] text-[#8a8a9c] mt-2">
+          <p className="text-[13px] text-[#8a8a9c] mt-2">
             Este total es sólo lo que tiene comprobante cargado acá. Econometría calcula el costo con todos
             los insumos, tengan papel o no: si los números no coinciden, faltan comprobantes.
             Tocá un rubro para ver en qué se fue.
@@ -301,7 +301,7 @@ function Ficha({ d, asociados, pacientes, onEditar, onBorrar, onVer }: {
           <p className="font-display font-semibold text-[13px] text-[#ececf1] truncate">
             {d.descripcion || d.subtipo || 'Sin descripción'}
           </p>
-          <p className="text-[10px] text-[#8a8a9c] mt-0.5 truncate">
+          <p className="text-[12px] text-[#8a8a9c] mt-0.5 truncate">
             {[d.subtipo, d.numero && `Nº ${d.numero}`, d.fecha].filter(Boolean).join(' · ')}
           </p>
         </div>
@@ -313,11 +313,11 @@ function Ficha({ d, asociados, pacientes, onEditar, onBorrar, onVer }: {
 
       <div className="flex items-center gap-2 flex-wrap mt-2">
         {d.monto != null && (
-          <span className="text-[13px] font-mono tabular-nums font-bold text-[#facc15]">{fmtPesos(d.monto)}</span>
+          <span className="text-[13px] tabular-nums font-bold text-[#facc15]">{fmtPesos(d.monto)}</span>
         )}
-        {d.proveedor && <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#1f1f2b] text-[#a6a6b5]">{d.proveedor}</span>}
-        {d.categoria && <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#1f1f2b] text-[#a6a6b5]">{d.categoria}</span>}
-        {aNombreDe && <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#38bdf8]/15 text-[#38bdf8]">{aNombreDe}</span>}
+        {d.proveedor && <span className="text-[12px] px-2 py-0.5 rounded-full bg-[#1f1f2b] text-[#a6a6b5]">{d.proveedor}</span>}
+        {d.categoria && <span className="text-[12px] px-2 py-0.5 rounded-full bg-[#1f1f2b] text-[#a6a6b5]">{d.categoria}</span>}
+        {aNombreDe && <span className="text-[12px] px-2 py-0.5 rounded-full bg-[#38bdf8]/15 text-[#38bdf8]">{aNombreDe}</span>}
       </div>
 
       {/* Un documento emitido guarda su TEXTO COMPLETO en notas. Volcarlo acá
@@ -326,27 +326,27 @@ function Ficha({ d, asociados, pacientes, onEditar, onBorrar, onVer }: {
           mostrando como antes. */}
       {resumen && (esDocumentoLargo ? (
         <button onClick={onVer}
-          className="mt-2 w-full flex items-center gap-2 rounded-lg bg-[#15151d] border border-[#1f1f2b] px-2.5 py-2 min-h-[44px] text-left hover:border-[#38bdf8]/40 transition-colors">
+          className="mt-2 w-full flex items-center gap-2 rounded-xl bg-white/[0.04] border border-white/[0.07] px-2.5 py-2 min-h-[44px] text-left hover:border-[#38bdf8]/40 transition-colors">
           <FileText className="w-3.5 h-3.5 text-[#38bdf8] flex-shrink-0" />
-          <span className="text-[11px] text-[#a6a6b5] truncate min-w-0 flex-1">
+          <span className="text-[13px] text-[#a6a6b5] truncate min-w-0 flex-1">
             {(resumen.split('\n').find(l => l.trim()) ?? '').slice(0, 60)}…
           </span>
-          <span className="text-[10px] text-[#38bdf8] flex-shrink-0">Ver e imprimir</span>
+          <span className="text-[12px] text-[#38bdf8] flex-shrink-0">Ver e imprimir</span>
         </button>
       ) : (
-        <p className="text-[11px] text-[#8a8a9c] mt-2">{resumen}</p>
+        <p className="text-[13px] text-[#8a8a9c] mt-2">{resumen}</p>
       ))}
 
-      <div className="mt-2 pt-2 border-t border-[#1f1f2b]">
+      <div className="mt-2 pt-2 border-t border-white/[0.07]">
         {d.archivo_path ? (
           <button onClick={abrir} disabled={abriendo}
-            className="flex items-center gap-1.5 text-[11px] text-[#38bdf8] hover:underline py-2 min-h-[44px] sm:min-h-0">
+            className="flex items-center gap-1.5 text-[13px] text-[#38bdf8] hover:underline py-2 min-h-[44px] sm:min-h-0">
             {abriendo ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Paperclip className="w-3.5 h-3.5" />}
             <span className="truncate max-w-[220px]">{d.archivo_nombre || 'Ver archivo'}</span>
             <ExternalLink className="w-3 h-3 flex-shrink-0" />
           </button>
         ) : (
-          <p className="flex items-center gap-1.5 text-[11px] text-[#f59e0b] py-1">
+          <p className="flex items-center gap-1.5 text-[13px] text-[#f59e0b] py-1">
             <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0" strokeWidth={1.8} />
             Sin archivo adjunto: es una anotación, no un respaldo.
           </p>
@@ -423,18 +423,16 @@ function FormDocumento({ form, setForm, asociados, pacientes, dispensas, documen
   }
 
   return (
-    <div ref={refDialogo} className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4"
+    <div ref={refDialogo} className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm p-0 sm:p-4"
       onClick={() => setForm(null)}>
-      <div className="bg-[#0d0d12] border border-[#1f1f2b] w-full sm:max-w-lg sm:rounded-2xl rounded-t-2xl max-h-[92dvh] overflow-y-auto overscroll-contain"
+      <div className="bg-[#111118] border border-white/[0.09] w-full sm:max-w-lg sm:rounded-3xl rounded-t-3xl max-h-[92dvh] overflow-y-auto overscroll-contain"
         onClick={e => e.stopPropagation()}>
-        <div className="px-4 py-3 border-b border-[#1f1f2b] sticky top-0 bg-[#0d0d12] flex items-center gap-2">
-          <h3 className="font-display font-semibold text-[14px] text-[#ececf1]">
+        <div className="px-4 py-3 border-b border-white/[0.07] sticky top-0 bg-[#111118] flex items-center gap-2">
+          <h3 className="font-display font-semibold text-[17px] text-[#ececf1]">
             {form.id ? 'Editar documento' : esGasto ? 'Nuevo comprobante de gasto' : 'Nuevo documento emitido'}
           </h3>
           <button onClick={() => setForm(null)} aria-label="Cerrar"
-            className="ml-auto min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center rounded-lg text-[#8a8a9c] hover:text-[#ececf1] hover:bg-[#1f1f2b] transition-colors">
-            <X className="w-4 h-4" />
-          </button>
+            className="inline-flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl border border-white/[0.07] bg-white/[0.04] text-[#a6a6b5] hover:text-white hover:bg-white/[0.08] transition-colors ml-auto"><X className="w-4 h-4" /></button>
         </div>
         <div className="p-4 space-y-3">
           {/* Cada lado de la pantalla tiene su guia: emitir una constancia y
@@ -477,12 +475,12 @@ function FormDocumento({ form, setForm, asociados, pacientes, dispensas, documen
                   ingresos de los lotes del 29/08. */}
               {!form.id && !form.numero && esGasto && (
                 <button type="button" onClick={() => setForm({ ...form, numero: proximo })}
-                  className="mt-1.5 inline-flex items-center gap-1 px-2 py-1.5 min-h-[44px] sm:min-h-0 rounded-lg text-[11px] text-[#d9f99d] hover:bg-[#a3e635]/10 transition-colors">
+                  className="mt-1.5 inline-flex items-center gap-1 px-2 py-1.5 min-h-[44px] sm:min-h-[40px] rounded-xl text-[13px] text-[#d9f99d] hover:bg-[#a3e635]/10 transition-colors">
                   Usar {proximo}, que es el próximo libre
                 </button>
               )}
               {repetido && (
-                <p className="mt-1.5 text-[11px] text-[#ff8a7a] leading-relaxed">
+                <p className="mt-1.5 text-[13px] text-[#ff8a7a] leading-relaxed">
                   Ese número ya está usado. Los pagos se ligan a la orden por el
                   número: si está repetido, no se puede saber a cuál se le pagó.
                 </p>
@@ -548,7 +546,7 @@ function FormDocumento({ form, setForm, asociados, pacientes, dispensas, documen
             {form.tipo === 'emitido' ? 'Texto del documento' : 'Notas'}
           </span>
             {form.tipo === 'emitido' ? (
-              <textarea className={`${inputFormulario} font-mono leading-relaxed`} rows={16}
+              <textarea className={`${inputFormulario} tabular-nums leading-relaxed`} rows={16}
                 value={form.notas ?? ''}
                 onChange={e => setForm({ ...form, notas: e.target.value || null })} />
             ) : (
@@ -557,36 +555,36 @@ function FormDocumento({ form, setForm, asociados, pacientes, dispensas, documen
             )}
           </label>
           {form.tipo === 'emitido' && (form.notas ?? '').includes('[') && (
-            <p className="text-[10px] text-[#fbbf24] -mt-1">
+            <p className="text-[12px] text-[#fbbf24] -mt-1">
               Lo que está entre corchetes es lo que faltaba al emitirlo. Completalo
               acá y queda guardado en el documento.
             </p>
           )}
 
           {/* Archivo */}
-          <div className="rounded-lg bg-[#101016] border border-[#1f1f2b] p-3">
+          <div className="rounded-3xl bg-[#111118] border border-white/[0.07] p-4">
             <span className={etiquetaCampo}>Archivo</span>
             {form.archivo_path ? (
               <div className="flex items-center gap-2">
                 <Paperclip className="w-3.5 h-3.5 text-[#38bdf8] flex-shrink-0" />
-                <span className="text-[12px] text-[#d4d4dd] truncate flex-1">{form.archivo_nombre}</span>
+                <span className="text-[13px] text-[#d4d4dd] truncate flex-1">{form.archivo_nombre}</span>
                 <button onClick={() => setForm({ ...form, archivo_path: null, archivo_nombre: null })}
                   className={btnSutil} aria-label="Quitar archivo"><Trash2 className="w-3.5 h-3.5" /></button>
               </div>
             ) : (
-              <label className="flex items-center justify-center gap-2 rounded-lg border border-dashed border-[#2a2a3a] py-3 min-h-[44px] cursor-pointer text-[12px] text-[#7dd3fc] hover:border-[#404d20]">
+              <label className="flex items-center justify-center gap-2 rounded-xl border border-dashed border-white/[0.09] py-3 min-h-[44px] cursor-pointer text-[13px] text-[#7dd3fc] hover:border-[#a3e635]/30">
                 {subiendo ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
                 {subiendo ? 'Subiendo…' : 'Subir PDF o foto'}
                 <input type="file" className="hidden" accept="image/*,application/pdf" onChange={subir} disabled={subiendo} />
               </label>
             )}
-            <p className="text-[10px] text-[#8a8a9c] mt-2">
+            <p className="text-[12px] text-[#8a8a9c] mt-2">
               Va a un bucket privado: sólo se ve con sesión iniciada y el enlace caduca.
             </p>
           </div>
         </div>
         {!form.id && esGasto && <div className="px-4 pb-3"><OjoDelFormulario id="comprar" /></div>}
-        <div className="px-4 py-3 border-t border-[#1f1f2b] flex gap-2 sticky bottom-0 bg-[#0d0d12]">
+        <div className="px-4 py-3 border-t border-white/[0.07] flex gap-2 sticky bottom-0 bg-[#111118]">
           <button onClick={() => setForm(null)} className={btnSutil}>Cancelar</button>
           <button onClick={guardar} disabled={guardando || subiendo} className={`${btnPrimario} flex-1`}>
             {guardando ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : null} Guardar
@@ -624,39 +622,39 @@ function Rubro({ c, total, documentos }: {
       <button onClick={() => setAbierto(v => !v)}
         className="w-full flex items-center gap-2 text-left min-h-[44px] sm:min-h-0 sm:py-0.5">
         <ChevronRight className={`w-3 h-3 text-[#8a8a9c] flex-shrink-0 transition-transform ${abierto ? 'rotate-90' : ''}`} />
-        <span className="text-[11px] text-[#a6a6b5] w-28 sm:w-40 truncate flex-shrink-0">{c.categoria}</span>
-        <div className="flex-1 h-1.5 rounded-full bg-[#15151d] overflow-hidden">
+        <span className="text-[13px] text-[#a6a6b5] w-28 sm:w-40 truncate flex-shrink-0">{c.categoria}</span>
+        <div className="flex-1 h-1.5 rounded-full bg-white/[0.04] overflow-hidden">
           <div className="h-full rounded-full bg-[#38bdf8]"
             style={{ width: `${total > 0 ? (c.monto / total) * 100 : 0}%` }} />
         </div>
-        <span className="text-[11px] font-mono tabular-nums text-[#ececf1] flex-shrink-0">{fmtPesos(c.monto)}</span>
+        <span className="text-[13px] tabular-nums text-[#ececf1] flex-shrink-0">{fmtPesos(c.monto)}</span>
       </button>
 
       {abierto && (
         <div className="ml-5 mt-1.5 mb-2 space-y-1">
           {conceptos.length === 0 ? (
-            <p className="text-[11px] text-[#8a8a9c]">Sin descripción cargada en este rubro.</p>
+            <p className="text-[13px] text-[#8a8a9c]">Sin descripción cargada en este rubro.</p>
           ) : (
             <>
               {conceptos.slice(0, TOPE).map(x => (
-                <div key={x.concepto} className="flex items-baseline gap-2 text-[11px]">
+                <div key={x.concepto} className="flex items-baseline gap-2 text-[13px]">
                   <span className="text-[#d4d4dd] truncate min-w-0 flex-1">{x.concepto}</span>
                   {/* Avisar cuándo se juntaron formas distintas de escribirlo:
                       si no, el total parece salido de la nada. */}
                   {x.grafias > 1 && (
-                    <span className="text-[10px] text-[#8a8a9c] flex-shrink-0"
+                    <span className="text-[12px] text-[#8a8a9c] flex-shrink-0"
                       title={`${x.grafias} formas de escribirlo, sumadas`}>
                       {x.grafias} grafías
                     </span>
                   )}
-                  <span className="text-[10px] text-[#8a8a9c] flex-shrink-0">{x.comprobantes}</span>
-                  <span className="font-mono tabular-nums text-[#a6a6b5] flex-shrink-0">{fmtPesos(x.monto)}</span>
+                  <span className="text-[12px] text-[#8a8a9c] flex-shrink-0">{x.comprobantes}</span>
+                  <span className="tabular-nums text-[#a6a6b5] flex-shrink-0">{fmtPesos(x.monto)}</span>
                 </div>
               ))}
               {resto.length > 0 && (
-                <div className="flex items-baseline gap-2 text-[11px] text-[#8a8a9c] pt-0.5">
+                <div className="flex items-baseline gap-2 text-[13px] text-[#8a8a9c] pt-0.5">
                   <span className="truncate min-w-0 flex-1">y {resto.length} concepto{resto.length === 1 ? '' : 's'} más</span>
-                  <span className="font-mono tabular-nums flex-shrink-0">{fmtPesos(restoMonto)}</span>
+                  <span className="tabular-nums flex-shrink-0">{fmtPesos(restoMonto)}</span>
                 </div>
               )}
             </>
@@ -682,9 +680,9 @@ function QueEsEsteComprobante({ clase }: { clase?: string | null }) {
   const t = tipoDocumentoDe(clase)
   if (!t) return null
   return (
-    <div className="mt-1.5 rounded-lg bg-[#15151d] border border-[#2a2a3a] px-2.5 py-2">
-      <p className="text-[11px] text-[#d4d4dd] leading-relaxed">{t.paraQue}</p>
-      <p className="text-[10px] text-[#8a8a9c] mt-1 leading-relaxed">
+    <div className="mt-1.5 rounded-xl bg-[#0c0c12] border border-white/[0.09] px-2.5 py-2">
+      <p className="text-[13px] text-[#d4d4dd] leading-relaxed">{t.paraQue}</p>
+      <p className="text-[12px] text-[#8a8a9c] mt-1 leading-relaxed">
         <span className="text-[#a6a6b5]">Cuándo:</span> {t.cuando}
       </p>
     </div>

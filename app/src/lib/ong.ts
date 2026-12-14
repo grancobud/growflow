@@ -3283,10 +3283,8 @@ export const saldosService = {
    * reclama una factura vieja. `orden_servicio` es texto y engancha por el
    * `numero` del documento, igual que `lote_codigo` en las dispensas.
    *
-   * NO escribe en el libro de caja. Son dos registros distintos a proposito:
-   * este dice cuanto se le debe a quien, y la caja dice que entro y salio. Un
-   * pago que se anota en los dos lados sin que nadie lo cruce termina contado
-   * dos veces, y no hay forma de saber cual de los dos es el bueno.
+   * TAMBIÉN asienta la salida en el libro de caja, enlazada por el id del pago:
+   * no hay que cargarla de nuevo en Movimientos.
    */
   async registrarPago(p: {
     orden_servicio: string
@@ -4827,7 +4825,7 @@ export function chequeosCoherencia(datos: {
       .map(a => a.dispensa_id as string))
     const faltan = dispCoh.filter(d => (Number(d.aporte) || 0) > 0 && !asentadas.has(d.id))
     const plata = faltan.reduce((t, d) => t + (Number(d.aporte) || 0), 0)
-    const pesosF = (n: number) => '$' + Math.round(n).toLocaleString('es-AR')
+    const pesosF = (n: number) => (Math.round(n) < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('es-AR')
     c.push(faltan.length === 0
       ? { clave: 'entregas_sin_asiento', titulo: 'Entregas asentadas en caja', estado: 'ok',
           valor: `${dispCoh.filter(d => (Number(d.aporte) || 0) > 0).length} de ${dispCoh.filter(d => (Number(d.aporte) || 0) > 0).length}`,
@@ -4896,7 +4894,7 @@ export function chequeosCoherencia(datos: {
     && !reversas.has(claveEspejo(a)))
   if (caja30.length > 0) {
     const plataH = cajaHuer.reduce((t, a) => t + (Number(a.monto) || 0), 0)
-    const pesosH = (n: number) => '$' + Math.round(n).toLocaleString('es-AR')
+    const pesosH = (n: number) => (Math.round(n) < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('es-AR')
     const codigos = [...new Set(cajaHuer
       .map(a => (a.concepto ?? '').replace('Dispensa a ', '').trim())
       .filter(Boolean))]
@@ -4943,7 +4941,7 @@ export function chequeosCoherencia(datos: {
     const desde = datos.fechaCorte || ''
     const sueltos = pagosCoh.filter(p => (!desde || p.fecha > desde) && !conAsiento.has(p.id))
     const plataS = sueltos.reduce((t, p) => t + (Number(p.monto) || 0), 0)
-    const pesosS = (n: number) => '$' + Math.round(n).toLocaleString('es-AR')
+    const pesosS = (n: number) => (Math.round(n) < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('es-AR')
     c.push(sueltos.length === 0
       ? { clave: 'pagos_sin_asiento', titulo: 'Pagos con su asiento', estado: 'ok',
           valor: 'todos',

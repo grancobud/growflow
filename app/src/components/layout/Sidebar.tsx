@@ -123,20 +123,20 @@ export default function Sidebar({ colapsado: colapsadoProp }: { colapsado?: bool
         } rounded-xl border border-transparent font-medium transition-colors duration-150 ${
           isActive
             ? `bg-[#a3e635]/[0.08] text-[#ececf1] font-semibold ${colapsado ? '' : "before:content-[''] before:absolute before:-left-2.5 before:top-1/2 before:-translate-y-1/2 before:h-5 before:w-[3px] before:rounded-r-full before:bg-[#a3e635]"}`
-            : 'text-[#a6a6b5] hover:bg-[#15151d] hover:text-[#ececf1]'
+            : 'text-[#a6a6b5] hover:bg-white/[0.06] hover:text-[#ececf1]'
         }`}
       >
         {/* EL ÍCONO EN SU FICHA, como en las secciones de Cultivo y en la
             botonera: el menú y la pantalla hablan el mismo idioma. Los
             submenús llevan la ficha más chica, que es lo que dice «cuelga». */}
-        <span aria-hidden className={`ficha-3d flex items-center justify-center flex-shrink-0 rounded-lg border transition-colors ${
+        <span aria-hidden className={`ficha-3d flex items-center justify-center flex-shrink-0 rounded-xl border transition-colors ${
           item.sub ? 'w-7 h-7' : 'w-8 h-8'} ${
-          isActive ? 'border-[#2c3a1a] bg-[#a3e635]/[0.12]' : 'border-white/[0.07] bg-[#15151d] group-hover:border-white/[0.14]'}`}>
+          isActive ? 'border-[#2c3a1a] bg-[#a3e635]/[0.12]' : 'border-white/[0.07] bg-white/[0.04] group-hover:border-white/[0.14]'}`}>
           <item.icono strokeWidth={1.8}
             className={`${item.sub ? 'w-[15px] h-[15px]' : 'w-[17px] h-[17px]'} ${isActive ? 'text-[#a3e635]' : 'text-[#a6a6b5] group-hover:text-[#ececf1]'}`} />
         </span>
         {colapsado ? (
-          <span className="text-[10px] mt-1 leading-tight text-center truncate max-w-full">{item.nombre}</span>
+          <span className="text-[12px] mt-1 leading-tight text-center truncate max-w-full">{item.nombre}</span>
         ) : (
           <span className="flex-1 truncate font-sans tracking-[-0.005em]">{item.nombre}</span>
         )}
@@ -170,33 +170,33 @@ export default function Sidebar({ colapsado: colapsadoProp }: { colapsado?: bool
       </nav>
 
       {/* Footer usuario */}
-      <div className={`px-3 py-3 border-t border-[#1f1f2b] flex-shrink-0 flex items-center ${colapsado ? 'justify-center' : 'gap-2.5'}`}>
-        <div className="w-9 h-9 rounded-full bg-[#a3e635]/15 border border-[#404d20] flex items-center justify-center flex-shrink-0 text-[13px] font-display font-bold text-[#d9f99d]">
+      <div className={`px-3 py-3 border-t border-white/[0.07] flex-shrink-0 flex items-center ${colapsado ? 'justify-center' : 'gap-2.5'}`}>
+        <div className="w-9 h-9 rounded-full bg-[#a3e635]/15 border border-[#a3e635]/30 flex items-center justify-center flex-shrink-0 text-[13px] font-display font-bold text-[#d9f99d]">
           {inicial}
         </div>
         {!colapsado && (
           <>
             <div className="flex-1 min-w-0">
-              <p className="text-[12px] font-semibold text-[#ececf1] truncate leading-tight">{nombre}</p>
+              <p className="text-[13px] font-semibold text-[#ececf1] truncate leading-tight">{nombre}</p>
               {/* El ROL de quien entro, no la palabra «Cultivador» escrita a mano.
                   Estuvo fija desde siempre: al administrador tambien le decia
                   «Cultivador». Se noto recien el 30/08/2026, probando el primer
                   usuario que no era el dueno de la instalacion — que es cuando
                   un cartel que miente empieza a importar. */}
-              <p className="text-[10px] mt-0.5 font-medium text-[#a78bfa]">
+              <p className="text-[12px] mt-0.5 font-medium text-[#a78bfa]">
                 {usuario?.rol ? etiquetaDeRol(usuario.rol) : '—'}
               </p>
             </div>
             <button
               onClick={togglePin}
-              className={`min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center p-1.5 rounded-lg transition-colors flex-shrink-0 hover:bg-[#15151d] ${hayPin ? 'text-[#bef264]' : 'text-[#8a8a9c] hover:text-[#a6a6b5]'}`}
+              className={`min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center p-1.5 rounded-xl transition-colors flex-shrink-0 hover:bg-white/[0.06] ${hayPin ? 'text-[#bef264]' : 'text-[#8a8a9c] hover:text-[#a6a6b5]'}`}
               title={hayPin ? 'PIN activo (tocá para desactivar)' : 'Configurar PIN de desbloqueo'}
             >
               <KeyRound className="w-4 h-4" />
             </button>
             <button
               onClick={logout}
-              className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center p-1.5 text-[#8a8a9c] hover:text-[#ff8a7a] hover:bg-[#15151d] rounded-lg transition-colors flex-shrink-0"
+              className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center p-1.5 text-[#8a8a9c] hover:text-[#ff8a7a] hover:bg-white/[0.06] rounded-xl transition-colors flex-shrink-0"
               title="Cerrar sesión"
             >
               <LogOut className="w-4 h-4" />

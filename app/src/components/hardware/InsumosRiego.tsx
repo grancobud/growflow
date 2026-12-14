@@ -12,9 +12,9 @@ import {
 } from '../../lib/instalaciones'
 
 const SISTEMA = 'Riego'
-const card = 'rounded-xl bg-[#111119] border border-[#1f1f2b] p-4 sm:p-5'
-const inp = 'w-full bg-[#15151d] border border-[#1f1f2b] rounded-md px-2 py-1.5 text-[16px] sm:text-[12px] text-[#ececf1] focus:border-[#404d20] outline-none'
-const btnIcono = 'flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 rounded-lg hover:bg-[#1f1f2b] transition-colors'
+const card = 'rounded-3xl bg-[#111118] border border-white/[0.07] p-4 sm:p-5'
+const inp = 'w-full bg-white/[0.04] border border-white/[0.07] rounded-lg px-2 py-1.5 text-[16px] sm:text-[14px] text-[#ececf1] focus:border-[#a3e635]/30 outline-none'
+const btnIcono = 'flex items-center justify-center flex-shrink-0 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 rounded-xl hover:bg-[#1f1f2b] transition-colors'
 
 // Reescala una imagen a max 1000px y devuelve data URL JPEG (base64 liviano).
 function comprimirImagen(file: File, max = 1000): Promise<string> {
@@ -89,9 +89,9 @@ export default function InsumosRiego() {
   return (
     <div className="space-y-3">
       <div className="flex items-center gap-2">
-        <p className="text-[12px] text-[#a6a6b5]">Insumos de riego · {items.length}</p>
+        <p className="text-[13px] text-[#a6a6b5]">Insumos de riego · {items.length}</p>
         <div className="flex-1" />
-        <button onClick={() => setNuevoOpen(v => !v)} className="flex items-center justify-center gap-1 text-[11px] bg-[#7dd3fc]/15 border border-[#7dd3fc]/30 text-[#7dd3fc] rounded-md px-2 py-2 min-h-[44px] sm:min-h-0 sm:py-1 hover:bg-[#7dd3fc]/25">
+        <button onClick={() => setNuevoOpen(v => !v)} className="flex items-center justify-center gap-1 text-[14px] font-semibold bg-gradient-to-b from-[#bef264] to-[#a3e635] text-[#0a0a0f] rounded-2xl px-4 py-2 min-h-[44px] hover:brightness-105">
           <Plus className="w-3.5 h-3.5" /> Nuevo insumo
         </button>
       </div>
@@ -99,7 +99,7 @@ export default function InsumosRiego() {
       {nuevoOpen && <FormItem onListo={() => { setNuevoOpen(false); cargar() }} />}
 
       {items.length === 0 && !nuevoOpen && (
-        <p className="text-[12px] text-[#8a8a9c] py-6 text-center">Todavía no cargaste insumos de riego. Tocá «Nuevo insumo».</p>
+        <p className="text-[13px] text-[#8a8a9c] py-6 text-center">Todavía no cargaste insumos de riego. Tocá «Nuevo insumo».</p>
       )}
 
       {items.map(it => (
@@ -111,15 +111,15 @@ export default function InsumosRiego() {
             <button onClick={() => toggle(it.id)} className="flex-1 flex items-center gap-3 text-left min-w-0">
               <div className="min-w-0 flex-1">
                 <p className="text-[13px] font-display font-semibold text-[#ececf1] truncate">{it.nombre}</p>
-                <p className="text-[10.5px] text-[#8a8a9c]">{[it.marca, it.modelo, it.specs].filter(Boolean).join(' · ') || 'Sin datos'}</p>
+                <p className="text-[12px] text-[#8a8a9c]">{[it.marca, it.modelo, it.specs].filter(Boolean).join(' · ') || 'Sin datos'}</p>
               </div>
-              <span className="text-[13px] font-mono font-bold text-[#d9f99d]">{fmt(it.precio)}{it.unidad ? <span className="text-[10px] text-[#8a8a9c]"> /{it.unidad}</span> : null}</span>
+              <span className="text-[13px] tabular-nums font-bold text-[#d9f99d]">{fmt(it.precio)}{it.unidad ? <span className="text-[12px] text-[#8a8a9c]"> /{it.unidad}</span> : null}</span>
               <ChevronDown className={`w-4 h-4 text-[#8a8a9c] transition-transform ${abierto === it.id ? 'rotate-180' : ''}`} />
             </button>
           </div>
 
           {abierto === it.id && (
-            <div className="mt-3 pt-3 border-t border-[#1f1f2b] space-y-2">
+            <div className="mt-3 pt-3 border-t border-white/[0.07] space-y-2">
               {editItem === it.id
                 ? <FormItem item={it} onListo={() => { setEditItem(null); cargar() }} onCancelar={() => setEditItem(null)} />
                 : (ofertas[it.id] ?? []).map(o => (
@@ -127,15 +127,15 @@ export default function InsumosRiego() {
                     <FormOferta key={o.id} itemId={it.id} provs={provs} oferta={o} onCancelar={() => setEditOferta(null)}
                       onListo={async () => { setEditOferta(null); await refrescarOfertas(it.id); cargar() }} />
                   ) : (
-                    <div key={o.id} className="flex items-center gap-2 bg-[#15151d] border border-[#1f1f2b] rounded-lg p-2">
+                    <div key={o.id} className="flex items-center gap-2 bg-white/[0.04] border border-white/[0.07] rounded-xl p-2">
                       {o.imagen
-                        ? <button onClick={() => setVerImg(o.imagen!)} className="flex-shrink-0"><img src={o.imagen} alt="" className="w-12 h-12 rounded-lg object-cover border border-[#2a2a3a]" /></button>
-                        : <div className="w-12 h-12 rounded-lg bg-[#101016] border border-[#2a2a3a] flex items-center justify-center flex-shrink-0"><Store className="w-4 h-4 text-[#3a3a4a]" /></div>}
+                        ? <button onClick={() => setVerImg(o.imagen!)} className="flex-shrink-0"><img src={o.imagen} alt="" className="w-12 h-12 rounded-xl object-cover border border-white/[0.09]" /></button>
+                        : <div className="w-12 h-12 rounded-xl bg-[#111118] border border-white/[0.09] flex items-center justify-center flex-shrink-0"><Store className="w-4 h-4 text-[#3a3a4a]" /></div>}
                       <div className="min-w-0 flex-1">
-                        <p className="text-[12px] text-[#d4d4dd] truncate">{o.proveedor_id ? provNombre[o.proveedor_id] ?? 'Proveedor' : 'Proveedor'}</p>
-                        <p className="text-[10.5px] text-[#8a8a9c] truncate">{[o.presentacion, o.nota].filter(Boolean).join(' · ')}</p>
+                        <p className="text-[13px] text-[#d4d4dd] truncate">{o.proveedor_id ? provNombre[o.proveedor_id] ?? 'Proveedor' : 'Proveedor'}</p>
+                        <p className="text-[12px] text-[#8a8a9c] truncate">{[o.presentacion, o.nota].filter(Boolean).join(' · ')}</p>
                       </div>
-                      <span className="text-[12px] font-mono font-bold text-[#ececf1]">{fmt(o.precio)}</span>
+                      <span className="text-[13px] tabular-nums font-bold text-[#ececf1]">{fmt(o.precio)}</span>
                       <button title="Usar este precio" className={btnIcono} onClick={async () => { await instalacionesService.elegirOferta(o.id, it.id, o.precio ?? null, o.proveedor_id ?? null); await cargar(); }}>
                         <Star className="w-4 h-4" fill={o.elegido ? '#facc15' : 'none'} stroke={o.elegido ? '#facc15' : '#8a8a9c'} />
                       </button>
@@ -156,11 +156,11 @@ export default function InsumosRiego() {
               {editItem !== it.id && <>
                 {!editOferta && <FormOferta itemId={it.id} provs={provs} onListo={() => refrescarOfertas(it.id)} />}
                 <div className="flex items-center gap-3 pt-1">
-                  <button onClick={() => setEditItem(it.id)} className="flex items-center gap-1 text-[10.5px] text-[#7dd3fc] hover:underline py-2 min-h-[44px] sm:min-h-0">
+                  <button onClick={() => setEditItem(it.id)} className="flex items-center gap-1 text-[12px] text-[#a3e635] hover:underline py-2 min-h-[44px] sm:min-h-0">
                     <Pencil className="w-3 h-3" /> Editar ficha
                   </button>
                   <button onClick={async () => { if (confirm(`¿Eliminar "${it.nombre}" y sus precios de proveedor?`)) { await instalacionesService.eliminarItem(it.id); cargar() } }}
-                    className="flex items-center gap-1 text-[10.5px] text-[#ff8a7a] hover:underline py-2 min-h-[44px] sm:min-h-0">
+                    className="flex items-center gap-1 text-[12px] text-[#ff8a7a] hover:underline py-2 min-h-[44px] sm:min-h-0">
                     <Trash2 className="w-3 h-3" /> Eliminar insumo
                   </button>
                 </div>
@@ -172,9 +172,9 @@ export default function InsumosRiego() {
 
       {verImg && (
         <div ref={refVerImg} className="fixed inset-0 z-50 bg-black/80 flex flex-col items-center justify-center gap-4 p-6" onClick={() => setVerImg(null)}>
-          <img src={verImg} alt="" className="max-w-full max-h-[80vh] rounded-lg" />
+          <img src={verImg} alt="" className="max-w-full max-h-[80vh] rounded-xl" />
           <button onClick={() => setVerImg(null)} aria-label="Cerrar" className="absolute top-4 right-4 min-h-[44px] min-w-[44px] flex items-center justify-center text-white"><X className="w-6 h-6" /></button>
-          <button onClick={() => setVerImg(null)} className="px-5 min-h-[44px] rounded-lg border border-white/20 text-white text-[14px]">Cerrar</button>
+          <button onClick={() => setVerImg(null)} className="px-5 min-h-[44px] rounded-xl border border-white/20 text-white text-[14px]">Cerrar</button>
         </div>
       )}
     </div>
@@ -203,20 +203,20 @@ function FormItem({ item, onListo, onCancelar }: { item?: ItemInstalacion; onLis
   return (
     <div className={card}>
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-        <label className="text-[10px] text-[#a6a6b5] col-span-2 sm:col-span-1">Nombre<input className={`${inp} mt-0.5`} value={f.nombre} onChange={e => set('nombre', e.target.value)} placeholder="Electroválvula RPE 3/4" /></label>
-        <label className="text-[10px] text-[#a6a6b5]">Marca<input className={`${inp} mt-0.5`} value={f.marca} onChange={e => set('marca', e.target.value)} /></label>
-        <label className="text-[10px] text-[#a6a6b5]">Modelo<input className={`${inp} mt-0.5`} value={f.modelo} onChange={e => set('modelo', e.target.value)} /></label>
-        <label className="text-[10px] text-[#a6a6b5]">Unidad
+        <label className="text-[12px] text-[#a6a6b5] col-span-2 sm:col-span-1">Nombre<input className={`${inp} mt-0.5`} value={f.nombre} onChange={e => set('nombre', e.target.value)} placeholder="Electroválvula RPE 3/4" /></label>
+        <label className="text-[12px] text-[#a6a6b5]">Marca<input className={`${inp} mt-0.5`} value={f.marca} onChange={e => set('marca', e.target.value)} /></label>
+        <label className="text-[12px] text-[#a6a6b5]">Modelo<input className={`${inp} mt-0.5`} value={f.modelo} onChange={e => set('modelo', e.target.value)} /></label>
+        <label className="text-[12px] text-[#a6a6b5]">Unidad
           <select className={`${inp} mt-0.5`} value={f.unidad} onChange={e => set('unidad', e.target.value)}>{UNIDADES_INST.map(u => <option key={u} value={u}>{u}</option>)}</select>
         </label>
-        <label className="text-[10px] text-[#a6a6b5] col-span-2 sm:col-span-2">Specs<input className={`${inp} mt-0.5`} value={f.specs} onChange={e => set('specs', e.target.value)} placeholder="NC 220V, 3/4, diafragma" /></label>
-        <label className="text-[10px] text-[#a6a6b5] col-span-2 sm:col-span-3">Link (opcional)<input className={`${inp} mt-0.5`} value={f.url} onChange={e => set('url', e.target.value)} placeholder="https://..." /></label>
+        <label className="text-[12px] text-[#a6a6b5] col-span-2 sm:col-span-2">Specs<input className={`${inp} mt-0.5`} value={f.specs} onChange={e => set('specs', e.target.value)} placeholder="NC 220V, 3/4, diafragma" /></label>
+        <label className="text-[12px] text-[#a6a6b5] col-span-2 sm:col-span-3">Link (opcional)<input className={`${inp} mt-0.5`} value={f.url} onChange={e => set('url', e.target.value)} placeholder="https://..." /></label>
       </div>
       <div className="flex items-center gap-2 mt-2">
-        <button onClick={guardar} className="text-[11px] bg-[#7dd3fc]/15 border border-[#7dd3fc]/30 text-[#7dd3fc] rounded-md px-3 py-2 min-h-[44px] sm:min-h-0 sm:py-1.5 hover:bg-[#7dd3fc]/25">
+        <button onClick={guardar} className="text-[14px] font-semibold bg-gradient-to-b from-[#bef264] to-[#a3e635] text-[#0a0a0f] rounded-2xl px-4 py-2 min-h-[44px] hover:brightness-105">
           {item ? 'Guardar cambios' : 'Guardar insumo'}
         </button>
-        {onCancelar && <button onClick={onCancelar} className="text-[11px] text-[#8a8a9c] px-2 py-2 min-h-[44px] sm:min-h-0 hover:text-[#a6a6b5]">Cancelar</button>}
+        {onCancelar && <button onClick={onCancelar} className="text-[12px] text-[#8a8a9c] px-2 py-2 min-h-[44px] sm:min-h-0 hover:text-[#a6a6b5]">Cancelar</button>}
       </div>
     </div>
   )
@@ -265,13 +265,13 @@ function FormOferta({ itemId, provs, oferta, onListo, onCancelar }: {
     } catch (e) { toast.error(String(e)) }
   }
   return (
-    <div className="rounded-lg bg-[#101016] border border-[#1f1f2b] p-2.5">
+    <div className="rounded-2xl bg-[#111118] border border-white/[0.07] p-2.5">
       <div className="flex items-start gap-2">
         {f.imagen
-          ? <img src={f.imagen} alt="" className="w-16 h-16 rounded-lg object-cover border border-[#2a2a3a] flex-shrink-0" />
-          : <label className="w-16 h-16 rounded-lg bg-[#15151d] border border-dashed border-[#2a2a3a] flex flex-col items-center justify-center gap-0.5 cursor-pointer flex-shrink-0 text-[#7dd3fc]">
+          ? <img src={f.imagen} alt="" className="w-16 h-16 rounded-xl object-cover border border-white/[0.09] flex-shrink-0" />
+          : <label className="w-16 h-16 rounded-xl bg-white/[0.04] border border-dashed border-white/[0.09] flex flex-col items-center justify-center gap-0.5 cursor-pointer flex-shrink-0 text-[#a3e635]">
               {subiendo ? <Loader2 className="w-4 h-4 animate-spin" /> : <ImagePlus className="w-4 h-4" />}
-              <span className="text-[8px]">Foto</span>
+              <span className="text-[12px]">Foto</span>
               <input type="file" accept="image/*" className="hidden" onChange={onFoto} />
             </label>}
         <div className="flex-1 grid grid-cols-2 gap-1.5">
@@ -282,11 +282,11 @@ function FormOferta({ itemId, provs, oferta, onListo, onCancelar }: {
         </div>
       </div>
       <div className="flex items-center gap-2 mt-2 flex-wrap">
-        <button onClick={guardar} className="text-[11px] bg-[#7dd3fc]/15 border border-[#7dd3fc]/30 text-[#7dd3fc] rounded-md px-3 py-2 min-h-[44px] sm:min-h-0 sm:py-1 hover:bg-[#7dd3fc]/25">
+        <button onClick={guardar} className="text-[14px] font-semibold bg-gradient-to-b from-[#bef264] to-[#a3e635] text-[#0a0a0f] rounded-2xl px-4 py-2 min-h-[44px] hover:brightness-105">
           {oferta ? 'Guardar cambios' : 'Agregar proveedor'}
         </button>
-        {onCancelar && <button onClick={onCancelar} className="text-[11px] text-[#8a8a9c] px-2 py-2 min-h-[44px] sm:min-h-0 hover:text-[#a6a6b5]">Cancelar</button>}
-        {f.imagen && <button onClick={() => set('imagen', '')} className="text-[10.5px] text-[#ff8a7a] hover:underline px-2 py-2 min-h-[44px] sm:min-h-0">Quitar foto</button>}
+        {onCancelar && <button onClick={onCancelar} className="text-[12px] text-[#8a8a9c] px-2 py-2 min-h-[44px] sm:min-h-0 hover:text-[#a6a6b5]">Cancelar</button>}
+        {f.imagen && <button onClick={() => set('imagen', '')} className="text-[12px] text-[#ff8a7a] hover:underline px-2 py-2 min-h-[44px] sm:min-h-0">Quitar foto</button>}
       </div>
     </div>
   )

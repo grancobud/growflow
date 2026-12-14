@@ -2,7 +2,7 @@
 //
 // POR QUÉ EXISTE
 //
-// Esta misma fila —56px de alto, `rounded-lg`, borde `#2a2a3a` sobre `#15151d`,
+// Esta misma fila —56px de alto, `rounded-xl`, borde `#2a2a3a` sobre `#15151d`,
 // el hover que corre el borde a lima— se escribió TRES veces: en el Panel, en la
 // portada de la O.N.G. y en las tarjetas de variedad de Cosecha. Las dos
 // primeras se unificaron el 28/08/2026 y quedó `FilaAccion`; la tercera seguía
