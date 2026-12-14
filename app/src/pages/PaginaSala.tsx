@@ -8,7 +8,7 @@
 // disposicion fisica de la instalacion de origen: al forkear, la instalacion
 // nueva veia cinco carpas que nunca habia creado.
 
-import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
+import { useState, useEffect, useCallback, useMemo, useRef, lazy, Suspense } from 'react'
 import { btnSutil, btnIcono, etiquetaCampo, btnPrimario, tarjetaLimpia, cabecera, tituloPantalla, bajadaPantalla } from '../lib/ui'
 import { toast } from 'sonner'
 import { Droplets, Move, Dna, RefreshCw, Download, Upload, X, Loader2, SprayCan, Plus, Pencil, Trash2, LayoutGrid, ChevronDown, TestTube } from 'lucide-react'
@@ -28,6 +28,12 @@ import { useAnchoDesde, SM } from '../lib/useAnchoDesde'
 import { pedirDatos } from '../lib/pedirDatos'
 import { confirmarAccion, confirmarBorrado } from '../lib/confirmar'
 import { useAbrirAlLlegar } from '../lib/useAbrirAlLlegar'
+import { faseEfectiva, type FasePlanta, type TipoGenetica } from '../lib/cultivo'
+import { diasEntre } from '../lib/estadisticas'
+import type { Planta3D } from '../components/sala/Sala3D'
+
+// La librería 3D pesa: se baja sólo al abrir la Sala, y no entra al precache.
+const Sala3D = lazy(() => import('../components/sala/Sala3D'))
 
 // Paleta amplia para distinguir muchas genéticas (>=24 colores bien diferenciados).
 const COLORES_GEN = [
@@ -43,8 +49,11 @@ const ESTADOS = {
 }
 
 
-interface Planta { id: string; apodo: string | null; codigo: string | null; slot: string | null; genetica_id: string | null; activa: boolean }
-interface Genetica { id: string; nombre: string }
+interface Planta {
+  id: string; apodo: string | null; codigo: string | null; slot: string | null; genetica_id: string | null; activa: boolean
+  fase: string | null; fecha_germinacion: string | null; paciente_id: string | null
+}
+interface Genetica { id: string; nombre: string; tipo: string | null; tiempo_vege_dias: number | null; foto_url: string | null }
 type Modo = 'regar' | 'escorrentia' | 'fumigar' | 'mover' | 'genetica'
 
 function hoyStr() { return new Date().toLocaleDateString('en-CA') }
@@ -87,6 +96,8 @@ export default function PaginaSala() {
   const [genSel, setGenSel] = useState<string>('')
   const [moviendo, setMoviendo] = useState<string | null>(null)
   const [cargando, setCargando] = useState(true)
+  /** El dispositivo no puede con el 3D: queda sólo el tablero. */
+  const [sin3D, setSin3D] = useState(false)
   const [areas, setAreas] = useState<Area[]>([])
   const [modalArea, setModalArea] = useState<Area | 'nueva' | null>(null)
   // `nueva=area` abre el alta de area al llegar. La clave NO es `1`: esta
@@ -204,8 +215,8 @@ export default function PaginaSala() {
   const cargar = useCallback(async () => {
     try {
       const [pl, gen, ri, ar, gr, cg] = await Promise.all([
-        supabase.from('plantas').select('id,apodo,codigo,slot,genetica_id,activa').eq('activa', true),
-        supabase.from('geneticas').select('id,nombre').order('nombre'),
+        supabase.from('plantas').select('id,apodo,codigo,slot,genetica_id,activa,fase,fecha_germinacion,paciente_id').eq('activa', true),
+        supabase.from('geneticas').select('id,nombre,tipo,tiempo_vege_dias,foto_url').order('nombre'),
         supabase.from('resumen_plantas').select('id,ultimo_riego').eq('activa', true),
         areasService.getAreas(),
         gruposService.getGrupos(),
@@ -454,6 +465,49 @@ export default function PaginaSala() {
     } catch (e) {
       toast.error(`No se pudo guardar: ${(e as Error).message}`)
     }
+  }
+
+  /** Cada planta con su etapa: la guardada, o floración si es automática y ya tiene edad. */
+  const plantas3D = useMemo<Planta3D[]>(() => plantas.map(p => {
+    const g = geneticas.find(x => x.id === p.genetica_id)
+    const dias = p.fecha_germinacion ? diasEntre(p.fecha_germinacion, hoyStr()) : null
+    return {
+      id: p.id, codigo: p.codigo, apodo: p.apodo, slot: p.slot, genetica_id: p.genetica_id, dias,
+      paciente: p.paciente_id ? 'Paciente asignado' : null,
+      fase: faseEfectiva({
+        fase: (p.fase ?? 'Vegetativo') as FasePlanta, tipo: (g?.tipo ?? null) as TipoGenetica | null,
+        dias_de_vida: dias, tiempo_vege_dias: g?.tiempo_vege_dias,
+      }),
+    }
+  }), [plantas, geneticas])
+
+  /** Un toque en el 3D con un modo elegido: hace lo mismo que el tablero. */
+  const tocarEn3D = (slot: string, dibujada: { id: string } | undefined) => {
+    const area = areas.find(a => slot.startsWith(a.id + '-'))
+    if (modo === 'mover' && moviendo && area) {
+      // Tocar de nuevo la misma: si ya tenía ese lugar, se suelta; si era de muestra, se queda ahí.
+      if (porSlot[slot]?.id === moviendo) setMoviendo(null)
+      else soltarEnSlot(slot, area, porSlot[slot])
+      return
+    }
+    const p = plantas.find(x => x.id === dibujada?.id)
+    if (p) clickPlanta(p)
+  }
+
+  /** El botón Regar del 3D: riega esa planta y nada más, sea cual sea el modo. */
+  const regarDesde3D = async (id: string) => {
+    try {
+      await registrarRiegos([id])
+      setRiegos(r => ({ ...r, [id]: hoyStr() }))
+      toast.success('Planta regada')
+    } catch (err) {
+      toast.error(`No se pudo registrar: ${(err as Error).message}`)
+    }
+  }
+  const textoRiego = (id: string) => {
+    const p = plantas.find(x => x.id === id)
+    const d = p ? diasSinRiego(p) : '—'
+    return d === 'hoy' ? 'Regada hoy' : d === '—' ? 'Sin riego cargado' : `Último riego hace ${d}`
   }
 
   const clickPlanta = async (p: Planta) => {
@@ -1016,6 +1070,21 @@ export default function PaginaSala() {
           </div>
         )}
       </div>
+
+      {!cargando && areas.length > 0 && !sin3D && (
+        <Suspense fallback={null}>
+          <Sala3D areas={areas} plantas={plantas3D}
+            colorRiego={p => ESTADOS[estadoRiego(p as unknown as Planta)]}
+            variedadDe={p => {
+              const g = geneticas.find(x => x.id === p.genetica_id)
+              return { nombre: g?.nombre ?? 'Sin genética', foto: g?.foto_url ?? null }
+            }}
+            riegoDe={p => textoRiego(p.id)} regadaHoy={p => riegos[p.id] === hoyStr()}
+            onRegar={p => regarDesde3D(p.id)}
+            alTocar={modo === 'regar' ? null : tocarEn3D} moviendo={moviendo}
+            alFallar={() => setSin3D(true)} />
+        </Suspense>
+      )}
 
       <div className="px-3 sm:px-6 py-6 pb-20">
         {/* Sin areas todavia: no dibujamos un tablero inventado. */}
