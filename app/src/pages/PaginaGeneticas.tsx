@@ -194,15 +194,9 @@ export default function PaginaGeneticas() {
             </div>
           </div>
         ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 md:auto-rows-fr">
-            {/* `md:auto-rows-fr` y no `auto-rows-fr` a secas.
-              `auto-rows-fr` iguala todas las filas a la mas alta. Con DOS o tres
-              columnas eso es lo que se quiere: las tarjetas de una misma fila
-              miden lo mismo. Pero en el telefono la grilla es de UNA columna, asi
-              que cada tarjeta es su propia fila — y todas quedaban estiradas al
-              alto de la mas alta, la que tiene foto. Medido el 29/08/2026: las
-              fichas vacias median 548 px para mostrar cuarenta caracteres.
-              Emparejar solo tiene sentido cuando hay mas de una por fila. */}
+              <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-3">
+            {/* De a dos en el celular, como en Florever: la tarjeta es la foto cuadrada
+                con el nombre abajo, y de a una quedaba del alto de la pantalla. */}
             {filtradas.map(g => {
               const cg = g.genotipo ? COLOR_GENOTIPO[g.genotipo] : null
               return (
