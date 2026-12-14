@@ -54,13 +54,15 @@ function cartel(texto: string) {
 }
 
 export async function crearEscena(caja: HTMLElement, { camas, alTocar, alPasar }: Opciones) {
-  const renderer = new THREE.WebGLRenderer({ antialias: true })
+  // En el teléfono, sin suavizado de bordes: con 76 plantas en flor son 350.000
+  // triángulos de hojas recortadas, y el suavizado multiplica el trabajo de cada uno.
+  const tactil = matchMedia('(pointer: coarse)').matches
+  const renderer = new THREE.WebGLRenderer({ antialias: !tactil, powerPreference: 'high-performance' })
   // Dibujar a 2x (o a 3x en el teléfono) con sombras y hojas recortadas traba la sala
-  // en muchas compus (Mauro, 12/12/2026). Arranca en 1.5 (1.25 en el teléfono) y baja
+  // en muchas compus (Mauro, 12/12/2026). Arranca en 1.5 (1 en el teléfono) y baja
   // sola si no da abasto. Mientras se mueve la cámara dibuja a 1x y al soltar vuelve:
   // el giro queda fluido y la imagen quieta, nítida.
-  const tactil = matchMedia('(pointer: coarse)').matches
-  let nitidez = Math.min(window.devicePixelRatio, tactil ? 1.25 : 1.5)
+  let nitidez = Math.min(window.devicePixelRatio, tactil ? 1 : 1.5)
   renderer.setPixelRatio(nitidez)
   renderer.toneMapping = THREE.ACESFilmicToneMapping
   renderer.toneMappingExposure = 1.25
@@ -99,7 +101,7 @@ export async function crearEscena(caja: HTMLElement, { camas, alTocar, alPasar }
   sol.castShadow = true
   const media = Math.max(ancho, LARGO) / 2 + 1
   Object.assign(sol.shadow.camera, { left: -media, right: media, top: media, bottom: -media, near: 1, far: 12 })
-  sol.shadow.mapSize.set(2048, 2048)
+  sol.shadow.mapSize.set(tactil ? 1024 : 2048, tactil ? 1024 : 2048)
   sol.shadow.bias = -0.0015
   sol.shadow.normalBias = 0.03
   sol.shadow.radius = 3
@@ -217,7 +219,13 @@ export async function crearEscena(caja: HTMLElement, { camas, alTocar, alPasar }
     if (!moviendo) { moviendo = true; aplicarNitidez() }
   }
   const tiempo = { value: 0 }
-  const animar = () => aLaVista && !lento && !menosMovimiento.matches && document.visibilityState === 'visible'
+  // El viento obliga a dibujar sin parar mientras la sala está en pantalla. Con
+  // muchas plantas, o en el teléfono, eso traba la página entera y calienta el
+  // equipo (Gastón, 14/12/2026): ahí la sala queda quieta y sólo se dibuja al
+  // girarla, tocarla o acercarla.
+  const POCAS = 30
+  const animar = () => aLaVista && !lento && !tactil && lista.length <= POCAS
+    && !menosMovimiento.matches && document.visibilityState === 'visible'
   const pedir = () => {
     hacenFalta = 40 // el freno suave del giro necesita unos cuadros más
     if (!cuadro && vivo) cuadro = requestAnimationFrame(paso)
@@ -484,6 +492,10 @@ export async function crearEscena(caja: HTMLElement, { camas, alTocar, alPasar }
       }
     }
     renderer.shadowMap.needsUpdate = true
+    // Los shaders se preparan en segundo plano: si no, el primer cuadro congela
+    // la pantalla un momento mientras el teléfono los compila.
+    try { await renderer.compileAsync(escena, camara) } catch { /* se compilan al dibujar */ }
+    if (!vivo || mia !== tanda) return
     ponerMarca()
   }
 
