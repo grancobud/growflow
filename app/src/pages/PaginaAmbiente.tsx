@@ -10,11 +10,10 @@
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import { toast } from 'sonner'
 import {
-  Thermometer, Droplets, Gauge, Plus, Trash2, RefreshCw, Loader2,
+  Thermometer, Droplets, Gauge, Plus, Trash2, Loader2,
   TrendingUp, TrendingDown, AlertTriangle, CheckCircle2, CloudOff, Building2, Pencil,
   SlidersHorizontal,
 } from 'lucide-react'
-import { BarraPestanas } from '../components/layout/BarraPestanas'
 import AmbienteEnVivo from '../components/ambiente/AmbienteEnVivo'
 import { GraficoLinea, type Punto } from '../components/ambiente/GraficoLinea'
 import {
@@ -27,11 +26,11 @@ import { cabecera, tituloPantalla, bajadaPantalla } from '../lib/ui'
 
 type Tab = 'envivo' | 'cargar' | 'analisis' | 'salas'
 
-const TABS: { id: Tab; label: string }[] = [
-  { id: 'envivo', label: 'En vivo' },
-  { id: 'cargar', label: 'Cargar' },
-  { id: 'analisis', label: 'Análisis' },
-  { id: 'salas', label: 'Salas' },
+const TABS: { id: Tab; label: string; Ic: typeof Gauge }[] = [
+  { id: 'envivo', label: 'En vivo', Ic: Gauge },
+  { id: 'cargar', label: 'Cargar', Ic: Plus },
+  { id: 'analisis', label: 'Análisis', Ic: TrendingUp },
+  { id: 'salas', label: 'Salas', Ic: Building2 },
 ]
 
 const RANGOS_DIAS = [
@@ -229,8 +228,10 @@ export default function PaginaAmbiente() {
       <div className="flex-1 overflow-auto">
         <section className={`${cabecera}`}>
           <h1 className={tituloPantalla}>Ambiente</h1>
-          <p className={bajadaPantalla}>{salas.length ? <>Sala <span className="text-[#d9f99d]">{salas.filter(x => x.activa).map(x => x.nombre).join(', ')}</span></> : 'Temperatura, humedad y VPD de la sala'}</p>
-          <nav aria-label="Secciones de Ambiente" className="mt-4 grid grid-cols-5 gap-1 rounded-2xl bg-black/30 p-1">
+          <p className={bajadaPantalla}>{sala
+            ? <><span className="text-[#d9f99d]">{sala.nombre}</span> · {ETAPA_LABEL[sala.etapa]} · {resumen.lecturas} lecturas</>
+            : 'Lecturas cargadas a mano'}</p>
+          <nav aria-label="Secciones de Ambiente" className="mt-4 grid grid-cols-4 gap-1 rounded-2xl bg-black/30 p-1">
             {TABS.map(t => (
               <button key={t.id} onClick={() => setTab(t.id)} aria-current={tab === t.id ? 'page' : undefined}
                 className={`flex flex-col items-center justify-center gap-1 min-h-[58px] rounded-xl text-[13px] transition-colors ${tab === t.id ? 'bg-[#22222e] text-white font-semibold [&>svg]:text-[#a3e635]' : 'font-medium text-[#a6a6b5] hover:text-white hover:bg-white/[0.05]'}`}>
@@ -240,9 +241,7 @@ export default function PaginaAmbiente() {
           </nav>
         </section>
         {tab === 'envivo' ? (
-          <div className="w-full"><SalaEnVivo /></div>
-        ) : tab === 'registro' ? (
-          <div className="w-full"><HistoriaAmbiente rangos={rangos} /></div>
+          <div className="max-w-3xl mx-auto w-full"><AmbienteEnVivo /></div>
         ) : cargando ? (
           <div className="p-6 space-y-2">
             {Array.from({ length: 3 }).map((_, i) => (

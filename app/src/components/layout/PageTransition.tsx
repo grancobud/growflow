@@ -56,12 +56,6 @@ export default function PageTransition() {
             <BarraFlujo flujoId={params.get('flujo')} pasoCrudo={params.get('paso')} />
           </div>
         )}
-        {arriba.length > 0 && (
-          // Con tope de alto: es un agregado, no puede tapar la pantalla.
-          <div className="flex-shrink-0 max-h-[35dvh] overflow-y-auto px-3 sm:px-6 pt-4 pb-3 space-y-4 border-b border-white/[0.07]">
-            {arriba.map(p => <BloquesPropios key={p.ruta} bloques={p.bloques} />)}
-          </div>
-        )}
         <Outlet />
       </motion.div>
     </AnimatePresence>

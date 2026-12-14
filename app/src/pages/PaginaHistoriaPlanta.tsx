@@ -143,7 +143,7 @@ export default function PaginaHistoriaPlanta() {
         </div>
 
         {/* Ficha de genética (resumen) */}
-        {g && (g.genotipo || g.thc_estimado != null || g.cbg_estimado != null || g.usos_medicinales) && (
+        {g && (g.genotipo || g.thc_estimado != null || g.usos_medicinales) && (
           <div className="mt-3 rounded-3xl bg-[#111118] border border-white/[0.07] p-3 sm:p-4">
             <div className="flex items-center gap-2 mb-2"><Dna className="w-4 h-4 text-[#38bdf8]" /><h3 className="font-display font-semibold text-[16px] text-[#ececf1]">Genética</h3></div>
             <div className="grid grid-cols-2 gap-2">

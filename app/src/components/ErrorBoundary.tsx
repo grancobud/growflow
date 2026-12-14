@@ -1,5 +1,4 @@
 import { Component, type ReactNode } from 'react'
-import { EMBLEMA, EMBLEMA_FLOREVER, NOMBRE_APP } from '../lib/marca'
 import { traerVersionNueva } from '../lib/versionNueva'
 
 interface Props { children: ReactNode }

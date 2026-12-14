@@ -4,14 +4,15 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import { toast } from 'sonner'
-import { Dna, Plus, X, Search, Loader2, Trash2, Pencil, Upload, Sprout, FlaskConical, Clock, Scale } from 'lucide-react'
+import { Dna, Plus, X, Search, Loader2, Trash2, Pencil, Upload, Sprout, FlaskConical, Clock } from 'lucide-react'
 import {
-  cultivoService, TIPOS_GENETICA, GENOTIPOS, ALTURAS, DIFICULTADES, AMBIENTES,
+  cultivoService, etiquetaTipo, TIPOS_GENETICA, GENOTIPOS, ALTURAS, DIFICULTADES, AMBIENTES,
   type Genetica,
 } from '../lib/cultivo'
 import { MODO_DEMO } from '../lib/supabase'
 import { FotoPrivada } from '../components/FotoPrivada'
-import { btnPrimario, btnSutil, etiquetaCampo, inputFormulario, rotuloSeccion } from '../lib/ui'
+import { FotoGenetica } from '../components/FotoGenetica'
+import { btnPrimario, btnSutil, etiquetaCampo, inputFormulario } from '../lib/ui'
 import { AyudaCampo } from '../components/ong/GuiaDelFormulario'
 import { useDialogo } from '../lib/useDialogo'
 import { confirmarBorrado } from '../lib/confirmar'
@@ -410,7 +411,7 @@ function ModalGeneticaFicha({ genetica, onCerrar, onGuardado }: {
         <div><label className={etiquetaCampo}>Linaje / Cruza</label><input className={inputFormulario} placeholder="Chem's Sister x Sour Dubb x Chocolate Diesel" value={form.linaje} onChange={e => set('linaje', e.target.value)} /></div>
 
         <div className="pt-2 border-t border-white/[0.07]"><div className="font-display font-semibold text-[15px] text-[#ececf1] mb-2">Cannabinoides y tiempos</div></div>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div><label className={etiquetaCampo}>THC %</label><input className={inputFormulario} type="number" step="0.1" placeholder="25" value={form.thc} onChange={e => set('thc', e.target.value)} /></div>
           <div><label className={etiquetaCampo}>CBD %</label><input className={inputFormulario} type="number" step="0.1" placeholder="0.1" value={form.cbd} onChange={e => set('cbd', e.target.value)} /></div>
           <div><label className={etiquetaCampo}>Vege (días)</label><input className={inputFormulario} type="number" placeholder="28" value={form.vege} onChange={e => set('vege', e.target.value)} /></div>

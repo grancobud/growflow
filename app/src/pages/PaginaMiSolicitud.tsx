@@ -81,7 +81,7 @@ export default function PaginaMiSolicitud() {
         )}
 
         <footer className="mt-8 text-center text-[12px] text-[#8a8a9c]">
-          Florever Seeds Bank · trazabilidad de cultivo
+          GrowFlow · trazabilidad de cultivo
         </footer>
       </div>
     </div>

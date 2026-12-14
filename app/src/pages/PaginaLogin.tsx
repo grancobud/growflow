@@ -210,7 +210,7 @@ export default function PaginaLogin({ onLogin }: Props) {
           </div>
 
           <div className="mt-4 pt-3 border-t border-white/[0.09] text-[12px] text-[#8a8a9c] text-center tabular-nums">
-            Florever Seeds Bank · trazabilidad de cultivo
+            GrowFlow · trazabilidad de cultivo
           </div>
         </motion.div>
       </div>

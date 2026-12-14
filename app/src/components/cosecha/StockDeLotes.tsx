@@ -104,7 +104,7 @@ export function StockDeLotes() {
                     {l.origen === 'propio' && <span className="text-[#a3e635]">· propio</span>}
                     {l.origen === 'propio_sin_cosecha' && <span className="text-[#f59e0b]">· propio sin cosecha</span>}
                   </p>
-                  {(l.thc_pct != null || l.cbd_pct != null || l.cbg_pct != null) && (
+                  {(l.thc_pct != null || l.cbd_pct != null) && (
                     <p className="mt-0.5 flex items-center gap-1 text-[13px] text-[#8a8a9c]">
                       <FlaskConical className="w-3 h-3 flex-shrink-0" />
                       {l.thc_pct != null && `THC ${l.thc_pct}%`}

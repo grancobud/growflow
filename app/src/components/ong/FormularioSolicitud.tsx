@@ -77,7 +77,8 @@ const tituloCls = 'font-display font-semibold text-[14px] text-[#ececf1]'
 
 function ComoSacarlo() {
   const oficial = PASOS_ALTA.find(p => p.n === 2)
-  const boton = 'inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-xl border text-[13px] font-medium transition-colors'
+  const atajo = PASOS_ALTA.find(p => p.n === 3)
+  const boton = 'inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-0 rounded-lg border text-[12px] font-medium transition-colors'
 
   return (
     <div className="mt-3 rounded-2xl border border-[#1d3a5a] bg-[#38bdf8]/[0.06] p-3">
@@ -100,9 +101,26 @@ function ComoSacarlo() {
             </a>
           </div>
         )}
-        <p className="text-[13px] text-[#c9cabf]">
-          Una vez que tenés el código de vinculación, contactá a un médico.
-        </p>
+        {/* «opcional · pago» se mantiene aunque el texto nuevo no lo diga.
+            Es un servicio de terceros con el referido de la asociacion, y sin la
+            aclaracion la pantalla se lee como que hay que pagar para sacar el
+            REPROCANN, que es gratis. La aclaracion va corta y al costado del
+            boton para no pelearse con la redaccion de Cristian. */}
+        {atajo && (
+          <div>
+            <p className="text-[11px] text-[#c9cabf]">
+              Una vez que tenés el código de vinculación, contactá a un médico. Si no tenés,
+              acá podés hacer la consulta 100% online:
+            </p>
+            <div className="flex items-center gap-2 flex-wrap mt-1.5">
+              <a href={atajo.url} target="_blank" rel="noopener noreferrer"
+                className={`${boton} border-[#2a2a3a] bg-[#15151d] hover:bg-[#1c1c27] text-[#a6a6b5]`}>
+                {atajo.accion}
+              </a>
+              <span className="text-[10px] text-[#8a8a9c]">servicio particular, pago · no es requisito</span>
+            </div>
+          </div>
+        )}
       </div>
 
       <p className="mt-2.5 text-[13px] text-[#a6a6b5] leading-relaxed">

@@ -92,9 +92,9 @@ export function PestanasSeccion({ secciones, etiqueta }: {
           // Las columnas salen de cuántas secciones hay: Cultivo tiene siete,
           // Econometría e Instalación menos. En el celular, de a cuatro como
           // máximo (más no entran con el nombre); de `sm` a `lg`, todas en una fila.
-          style={{ '--cols-cel': Math.min(4, visibles.length), '--cols': visibles.length } as React.CSSProperties}
-          className="grid grid-cols-[repeat(var(--cols-cel),minmax(0,1fr))] sm:grid-cols-[repeat(var(--cols),minmax(0,1fr))] gap-1 sm:gap-2 px-3 sm:px-6 py-2">
-          {visibles.map(({ ruta, label, icono: Ic }) => (
+          style={{ '--cols-cel': Math.min(4, secciones.length), '--cols': secciones.length } as React.CSSProperties}
+          className="grid grid-cols-[repeat(var(--cols-cel),minmax(0,1fr))] sm:grid-cols-[repeat(var(--cols),minmax(0,1fr))] gap-1.5 sm:gap-2 px-4 sm:px-6 lg:px-8 py-3">
+          {secciones.map(({ ruta, label, icono: Ic }) => (
             <NavLink key={ruta} to={ruta}
               className={({ isActive }) =>
                 `group flex flex-col items-center justify-start gap-1.5 rounded-2xl px-1 pt-2 pb-1.5 min-h-[66px] sm:min-h-[76px] text-[13px] sm:text-[13px] leading-tight text-center font-semibold border transition-[color,background-color,border-color,box-shadow] duration-200 ${

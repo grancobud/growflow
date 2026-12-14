@@ -545,15 +545,13 @@ export default function PaginaPlantas() {
                               <span className="text-[13px] text-[#8a8a9c] tabular-nums flex-shrink-0">
                                 {new Date(e.fecha + 'T00:00:00').toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit' })}
                               </span>
-                              <span className="text-[13px] font-medium text-[#d4d4dd] flex-shrink-0">{e.tipo}</span>
-                              {e.detalle && <span className="text-[13px] text-[#8a8a9c] truncate">{e.detalle}</span>}
-                              {e.planta_id
-                                ? <button onClick={() => eliminarEvento(p.id, e.id)}
+                              <span className="text-[11px] font-medium text-[#d4d4dd] flex-shrink-0">{e.tipo}</span>
+                              {e.detalle && <span className="text-[11px] text-[#8a8a9c] truncate">{e.detalle}</span>}
+                              <button onClick={() => eliminarEvento(p.id, e.id)}
                                 className="ml-auto p-1 text-[#8a8a9c] opacity-0 group-hover:opacity-100 hover:text-[#ff8a7a] rounded transition flex-shrink-0"
                                 title="Borrar evento" aria-label="Cerrar">
                                 <X className="w-3 h-3" />
                               </button>
-                                : <span className="ml-auto text-[13px] text-[#a6a6b5] flex-shrink-0">Todo el lote</span>}
                             </li>
                           ))}
                         </ul>

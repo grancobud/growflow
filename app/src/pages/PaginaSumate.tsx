@@ -43,8 +43,33 @@ export default function PaginaSumate() {
           <FormularioSolicitud />
         </div>
 
-        <footer className="mt-8 text-center text-[12px] text-[#8a8a9c]">
-          Florever Seeds Bank · trazabilidad de cultivo
+        {/* EL CIERRE DEL FORMULARIO, y es lo único que va acá.
+            Antes esta sección explicaba el trámite del REPROCANN en tres pasos.
+            Panacea la sacó: esa charla la dan presencialmente en la primera
+            visita, y acá lo que hacía era alargar una pantalla cuyo único
+            objetivo es que la persona escriba para coordinar.
+            El botón va DESPUÉS del formulario a propósito: el mensaje dice que
+            ya lo completó, así que ofrecerlo antes invita a mandarlo sin haberlo
+            hecho. */}
+        <section className="mt-8 rounded-xl border border-[#a3e635]/25 bg-[#a3e635]/[0.06] p-4 text-center">
+          <h2 className="text-[13px] font-medium text-[#ececf1]">Siguiente paso</h2>
+          <p className="mt-1.5 text-[12px] text-[#a6a6b5] leading-relaxed">
+            Escribinos para agendar tu visita a la sede. Ahí hacemos el resto del
+            trámite con vos.
+          </p>
+          <a href={linkWhatsapp()} target="_blank" rel="noopener noreferrer"
+            className="mt-3.5 w-full inline-flex items-center justify-center gap-2 text-[13px] text-[#07070b] bg-[#a3e635] hover:bg-[#bef264] rounded-lg px-3 py-3 min-h-[44px] font-medium transition-colors">
+            Escribinos por WhatsApp
+          </a>
+          {/* El numero en texto tambien: no todo el mundo abre WhatsApp desde el
+              navegador, y alguien puede querer guardarlo o llamar. */}
+          <p className="mt-2.5 text-[11px] text-[#8a8a9c] leading-relaxed">
+            {WHATSAPP.visible} · {WHATSAPP.atencion}
+          </p>
+        </section>
+
+        <footer className="mt-8 text-center text-[10px] text-[#8a8a9c]">
+          GrowFlow · trazabilidad de cultivo
         </footer>
       </div>
     </div>
