@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js'
 import { crearClienteDemo } from './demo/demoClient'
+import { fetchConLimite } from './fetchConLimite'
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
@@ -16,7 +17,7 @@ export const MODO_DEMO = esPlaceholder(supabaseUrl) || esPlaceholder(supabaseAno
 
 export const supabase = MODO_DEMO
   ? (crearClienteDemo() as unknown as ReturnType<typeof createClient>)
-  : createClient(supabaseUrl as string, supabaseAnonKey as string)
+  : createClient(supabaseUrl as string, supabaseAnonKey as string, { global: { fetch: fetchConLimite } })
 
 if (MODO_DEMO && typeof console !== 'undefined') {
   console.info('[GrowFlow] Modo DEMO activo: datos locales en localStorage, sin backend ni login.')

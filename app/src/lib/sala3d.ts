@@ -28,7 +28,14 @@ const medida = (m: number | null | undefined, porDefecto: number) =>
 export function camasDe(areas: Pick<Area, 'id' | 'nombre' | 'cols' | 'rows' | 'ancho_m' | 'largo_m'>[]): Cama3D[] {
   const base = areas
     .filter(a => a.cols > 0 && a.rows > 0)
-    .map(a => ({ a, ancho: medida(a.ancho_m, ANCHO_CAMA), largo: medida(a.largo_m, LARGO_CAMA) }))
+    .map(a => {
+      const ancho = medida(a.ancho_m, ANCHO_CAMA), largo = medida(a.largo_m, LARGO_CAMA)
+      // Las columnas van a lo largo. Si la grilla tiene más columnas que filas
+      // pero el área se cargó más ancha que larga (o al revés), la cama se gira:
+      // el lado con más lugares va siempre sobre el lado más largo.
+      const girar = a.cols !== a.rows && (a.cols > a.rows) !== (largo >= ancho)
+      return girar ? { a, ancho: largo, largo: ancho } : { a, ancho, largo }
+    })
   const total = base.reduce((s, c) => s + c.ancho, 0) + PASILLO * Math.max(0, base.length - 1)
   let borde = -total / 2
   return base.map(({ a, ancho, largo }) => {

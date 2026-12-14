@@ -103,17 +103,26 @@ export function SolapasOng({ solapas, activa, onCambio }: {
   onCambio: (id: Tab) => void
 }) {
   // Cada una mide lo que su nombre pide y se estira hasta llenar el renglón, así
-  // ninguna sale cortada en el celular.
+  // ninguna sale cortada en el celular. Con tres, en el celular van en tres
+  // columnas iguales con el ícono arriba: antes quedaban dos y una sola abajo,
+  // ocupando el renglón entero.
+  // Con seis, una grilla pareja (2, 3 o 6 por renglón): en flex quedaban cinco
+  // arriba y «Seguimiento» sola abajo.
+  const tres = solapas.length === 3
+  const caja = tres ? 'grid grid-cols-3 gap-1.5 sm:flex sm:flex-wrap sm:gap-2'
+    : solapas.length === 6 ? 'grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-1.5 sm:gap-2'
+      : 'flex flex-wrap gap-1.5 sm:gap-2'
   return (
-    <div role="tablist" aria-label="Pantallas del área"
-      className="flex flex-wrap gap-1.5 sm:gap-2">
+    <div role="tablist" aria-label="Pantallas del área" className={caja}>
       {solapas.map(s => {
         const sel = activa === s.id
         const Ic = iconoTab(s.id)
         return (
           <button key={s.id} role="tab" aria-selected={sel} data-activa={sel ? '1' : undefined}
             onClick={() => onCambio(s.id)}
-            className={`group flex-1 whitespace-nowrap inline-flex items-center justify-center gap-2 h-11 px-3 rounded-xl border text-[13px] sm:text-[14px] font-medium transition-[color,background-color,border-color] duration-200 ${
+            className={`group flex-1 inline-flex items-center justify-center rounded-xl border sm:whitespace-nowrap sm:flex-row sm:gap-2 sm:h-11 sm:px-3 sm:text-[14px] ${tres
+              ? 'flex-col gap-1 min-h-[56px] sm:min-h-0 px-1 py-1.5 sm:py-0 text-[12px] leading-tight text-center'
+              : 'whitespace-nowrap gap-2 h-11 px-3 text-[13px]'} font-medium transition-[color,background-color,border-color] duration-200 ${
               sel
                 ? 'border-[#a3e635]/45 bg-[#a3e635]/[0.05] text-[#ecfccb]'
                 : 'border-white/[0.07] bg-[linear-gradient(180deg,#191922_0%,#13131a_100%)] text-[#a6a6b5] hover:text-[#ececf1] hover:border-white/[0.14]'}`}>

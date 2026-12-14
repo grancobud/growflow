@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Leaf } from 'lucide-react'
 import { urlDeFoto } from '../lib/archivos'
 import { recortar } from '../lib/recorte'
@@ -24,8 +24,20 @@ export function FotoGenetica({ valor, nombre, referencia = false, className = ''
   const [foto, setFoto] = useState<{ de: string; url: string; recorte: string | null } | null>(null)
   const [fallo, setFallo] = useState<string | null>(null)
   const [tam, setTam] = useState<{ url: string; w: number; h: number } | null>(null)
+  // La foto se baja y se recorta recién cuando la tarjeta está por entrar en
+  // pantalla. Antes se hacían todas juntas al abrir Genéticas, y el recorte corre
+  // en el procesador del teléfono: la página quedaba trabada.
+  const caja = useRef<HTMLDivElement>(null)
+  const [cerca, setCerca] = useState(typeof IntersectionObserver === 'undefined')
   useEffect(() => {
-    if (!valor) return
+    const el = caja.current
+    if (cerca || !el) return
+    const obs = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) setCerca(true) }, { rootMargin: '300px' })
+    obs.observe(el)
+    return () => obs.disconnect()
+  }, [cerca])
+  useEffect(() => {
+    if (!valor || !cerca) return
     let vigente = true
     urlDeFoto(valor)
       .then(async url => {
@@ -34,14 +46,14 @@ export function FotoGenetica({ valor, nombre, referencia = false, className = ''
       })
       .catch(() => { if (vigente) setFallo(valor) })
     return () => { vigente = false }
-  }, [valor])
+  }, [valor, cerca])
 
   const lista = foto && foto.de === valor ? foto : null
   const vacia = !valor || fallo === valor
   const e = encuadreDe(valor)
   const medida = tam && tam.url === lista?.url ? tam : null
   return (
-    <div className={`relative overflow-hidden ${className}`} style={{ background: ESCENA }}>
+    <div ref={caja} className={`relative overflow-hidden ${className}`} style={{ background: ESCENA }}>
       {vacia && (
         <div className="absolute inset-0 flex items-center justify-center" title="Todavía sin foto">
           <Leaf aria-hidden className="w-14 h-14 text-[#a3e635]/30" strokeWidth={1.1} />
@@ -49,7 +61,7 @@ export function FotoGenetica({ valor, nombre, referencia = false, className = ''
       )}
       {!vacia && !lista && <div className="absolute inset-0 animate-pulse bg-white/[0.03]" />}
       {!vacia && lista && (lista.recorte ? (
-        <img src={lista.recorte} alt={nombre}
+        <img src={lista.recorte} alt={nombre} decoding="async"
           className="absolute left-1/2 -translate-x-1/2 bottom-0 h-[94%] w-auto max-w-none transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04]"
           style={{ filter: `${TONO} drop-shadow(0 0 18px rgba(163,230,53,0.16))`, maskImage: BORDES_RECORTE, WebkitMaskImage: BORDES_RECORTE, maskComposite: 'intersect', WebkitMaskComposite: 'source-in' }} />
       ) : (
@@ -60,7 +72,7 @@ export function FotoGenetica({ valor, nombre, referencia = false, className = ''
             aspectRatio: medida ? `${e.w * medida.w} / ${e.h * medida.h}` : '1 / 1', opacity: medida ? 1 : 0,
             mixBlendMode: 'lighten', maskImage: e.brillo ? CERRADO : REDONDO, WebkitMaskImage: e.brillo ? CERRADO : REDONDO,
           }}>
-          <img src={lista.url} alt={nombre} referrerPolicy="no-referrer" onError={() => setFallo(valor ?? null)}
+          <img src={lista.url} alt={nombre} decoding="async" referrerPolicy="no-referrer" onError={() => setFallo(valor ?? null)}
             onLoad={ev => setTam({ url: lista.url, w: ev.currentTarget.naturalWidth, h: ev.currentTarget.naturalHeight })}
             className="absolute max-w-none"
             style={{ width: `${100 / e.w}%`, height: `${100 / e.h}%`, left: `${-100 * e.x / e.w}%`, top: `${-100 * e.y / e.h}%`, filter: e.brillo ? `saturate(0.95) contrast(1.2) brightness(${e.brillo})` : TONO }} />
